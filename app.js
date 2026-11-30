@@ -5635,8 +5635,210 @@
     });
   }
 
+  /* ================= RESPIRATORY SUBSTRATES: STEP-BY-STEP RQ CALCULATOR ================= */
+  function initRqStepCalculator() {
+    const tabsEl = document.getElementById('rqEqTabs');
+    const stepBtnsEl = document.getElementById('rqStepBtns');
+    const stageEl = document.getElementById('rqCalcStage');
+    const refEl = document.getElementById('rqRefRow');
+    const walkBtn = document.getElementById('rqWalkBtn');
+    if (!tabsEl || !stepBtnsEl || !stageEl || !refEl || !walkBtn) return;
+
+    const RQ_EQUATIONS = [
+      {
+        id: 'glucose', tab: 'Glucose', substrate: 'Carbohydrate', ref: 'carb',
+        reactants: [{ f: 'C6H12O6', n: 1, role: 'sub' }, { f: 'O2', n: 6, role: 'o2' }],
+        products: [{ f: 'CO2', n: 6, role: 'co2' }, { f: 'H2O', n: 6, role: 'h2o' }],
+        co2: 6, o2: 6,
+        meaning: 'RQ = 1.0 &rarr; the substrate is a <strong>carbohydrate</strong> (equal numbers of O<sub>2</sub> and CO<sub>2</sub> molecules).'
+      },
+      {
+        id: 'palmitic', tab: 'Palmitic acid', substrate: 'Lipid', ref: 'lipid',
+        reactants: [{ f: 'C16H32O2', n: 1, role: 'sub' }, { f: 'O2', n: 23, role: 'o2' }],
+        products: [{ f: 'CO2', n: 16, role: 'co2' }, { f: 'H2O', n: 16, role: 'h2o' }],
+        co2: 16, o2: 23,
+        meaning: 'RQ &asymp; 0.7 &rarr; the substrate is a <strong>lipid</strong>. Fatty acids have many H atoms and few O atoms, so much more O<sub>2</sub> is needed per CO<sub>2</sub> released.'
+      },
+      {
+        id: 'oleic', tab: 'Oleic acid', substrate: 'Lipid', ref: 'lipid',
+        reactants: [{ f: 'C18H34O2', n: 1, role: 'sub' }, { f: 'O2', n: 25.5, role: 'o2' }],
+        products: [{ f: 'CO2', n: 18, role: 'co2' }, { f: 'H2O', n: 17, role: 'h2o' }],
+        co2: 18, o2: 25.5,
+        meaning: 'RQ &asymp; 0.7 &rarr; the substrate is a <strong>lipid</strong>. (A coefficient such as 25.5 is allowed; you can also double the whole equation.)'
+      },
+      {
+        id: 'malic', tab: 'Malic acid', substrate: 'Organic acid', ref: 'anaerobic',
+        reactants: [{ f: 'C4H6O5', n: 1, role: 'sub' }, { f: 'O2', n: 3, role: 'o2' }],
+        products: [{ f: 'CO2', n: 4, role: 'co2' }, { f: 'H2O', n: 3, role: 'h2o' }],
+        co2: 4, o2: 3,
+        meaning: 'RQ &gt; 1.0 &rarr; the substrate is an <strong>organic acid</strong>: it already contains a lot of O, so less O<sub>2</sub> is needed per CO<sub>2</sub> released.'
+      },
+      {
+        id: 'yeast', tab: 'Yeast (no O\u2082)', substrate: 'Anaerobic', ref: 'anaerobic',
+        reactants: [{ f: 'C6H12O6', n: 1, role: 'sub' }],
+        products: [{ f: 'C2H5OH', n: 2, role: 'eth' }, { f: 'CO2', n: 2, role: 'co2' }],
+        co2: 2, o2: 0,
+        meaning: 'No O<sub>2</sub> is taken in but CO<sub>2</sub> is released &rarr; RQ cannot be calculated (very high, <strong>&gt; 1.0</strong>): this is <strong>anaerobic respiration</strong>.'
+      }
+    ];
+
+    const REF_CARDS = [
+      { key: 'carb', val: '1.0', lbl: 'Carbohydrate' },
+      { key: 'protein', val: '0.9', lbl: 'Protein' },
+      { key: 'lipid', val: '0.7', lbl: 'Lipid' },
+      { key: 'anaerobic', val: '> 1.0', lbl: 'Anaerobic / organic acid' }
+    ];
+
+    const sub = (f) => f.replace(/(\d+)/g, '<sub>$1</sub>');
+    const fmtN = (n) => (n === 1 ? '' : String(n));
+
+    function atomCount(side) {
+      const tot = { C: 0, H: 0, O: 0 };
+      side.forEach((t) => {
+        const re = /([A-Z][a-z]?)(\d*)/g;
+        let m;
+        while ((m = re.exec(t.f)) !== null) {
+          const el = m[1];
+          const c = m[2] ? Number(m[2]) : 1;
+          if (tot[el] !== undefined) tot[el] += c * t.n;
+        }
+      });
+      return tot;
+    }
+
+    let eqIdx = 0;
+    let stepSel = 1; // 1..5 or 'all'
+    let walkTimer = null;
+
+    function stopWalk() {
+      if (walkTimer) clearInterval(walkTimer);
+      walkTimer = null;
+      walkBtn.classList.remove('playing');
+      walkBtn.innerHTML = '&#9654; Step-by-Step Process';
+    }
+
+    function termHtml(t, hi) {
+      const cls = ['rq-term'];
+      if (t.role === 'co2') cls.push('role-co2');
+      if (t.role === 'o2') cls.push('role-o2');
+      if (hi === t.role) cls.push('is-hi');
+      return `<span class="${cls.join(' ')}">${t.n === 1 ? '' : `<b class="rq-coef">${fmtN(t.n)}</b>`}${sub(t.f)}</span>`;
+    }
+
+    function render() {
+      const eq = RQ_EQUATIONS[eqIdx];
+      const showAll = stepSel === 'all';
+      const cur = showAll ? 5 : stepSel;
+
+      tabsEl.querySelectorAll('.rq-eq-tab').forEach((b, i) => b.classList.toggle('active', i === eqIdx));
+      stepBtnsEl.querySelectorAll('[data-rq-step]').forEach((b) => b.classList.toggle('active', b.dataset.rqStep === String(stepSel)));
+
+      const hi = !showAll && cur === 2 ? 'co2' : !showAll && cur === 3 ? 'o2' : '';
+      const eqHtml =
+        eq.reactants.map((t) => termHtml(t, hi)).join('<span class="rq-plus">+</span>') +
+        '<span class="rq-arrow">&rarr;</span>' +
+        eq.products.map((t) => termHtml(t, hi)).join('<span class="rq-plus">+</span>');
+
+      const L = atomCount(eq.reactants);
+      const R = atomCount(eq.products);
+      const balanceHtml = ['C', 'H', 'O']
+        .map((el) => `<span class="rq-bal-item">${el}: ${L[el]} = ${R[el]}</span>`)
+        .join('');
+
+      const ok = L.C === R.C && L.H === R.H && L.O === R.O;
+      const rqVal = eq.o2 === 0 ? null : eq.co2 / eq.o2;
+      const rqTxt = rqVal === null ? 'undefined' : rqVal.toFixed(2);
+
+      const rows = [];
+      rows.push({
+        n: 1,
+        html: `<strong>Write the balanced equation.</strong> Check the atoms on both sides: <span class="rq-bal">${balanceHtml}</span> ${ok ? '&#10003; balanced' : ''}`
+      });
+      rows.push({
+        n: 2,
+        html: `<strong>Find the CO<sub>2</sub> produced.</strong> Read the number in front of CO<sub>2</sub> in the products: <span class="rq-val rq-val-co2">${eq.co2} CO<sub>2</sub></span>`
+      });
+      rows.push({
+        n: 3,
+        html: eq.o2 === 0
+          ? `<strong>Find the O<sub>2</sub> taken in.</strong> There is no O<sub>2</sub> in the reactants: <span class="rq-val rq-val-o2">0 O<sub>2</sub></span>`
+          : `<strong>Find the O<sub>2</sub> taken in.</strong> Read the number in front of O<sub>2</sub> in the reactants: <span class="rq-val rq-val-o2">${fmtN(eq.o2) || 1} O<sub>2</sub></span>`
+      });
+      rows.push({
+        n: 4,
+        html: `<strong>Substitute into the formula.</strong> <span class="rq-calc-line">RQ = CO<sub>2</sub> &divide; O<sub>2</sub> = ${eq.co2} &divide; ${eq.o2}</span>`
+      });
+      rows.push({
+        n: 5,
+        html: rqVal === null
+          ? `<strong>Calculate &amp; interpret.</strong> <span class="rq-calc-line">${eq.co2} &divide; 0 &rarr; undefined</span> ${eq.meaning}`
+          : `<strong>Calculate &amp; interpret.</strong> <span class="rq-calc-line">RQ = ${rqTxt}</span> (2 d.p.) &nbsp;${eq.meaning}`
+      });
+
+      const rowsHtml = rows
+        .filter((r) => showAll || r.n <= cur)
+        .map((r) => `<div class="rq-step-row${!showAll && r.n === cur ? ' is-current' : ''}"><span class="rq-step-badge">${r.n}</span><div>${r.html}</div></div>`)
+        .join('');
+
+      stageEl.innerHTML = `
+        <div class="rq-eq-line">${eqHtml}</div>
+        <div class="rq-eq-name">${sub(eq.reactants[0].f)} &mdash; ${eq.tab.replace('\u2082', '<sub>2</sub>')}</div>
+        <div class="rq-step-list">${rowsHtml}</div>`;
+
+      const showRef = showAll || cur >= 5;
+      refEl.innerHTML = REF_CARDS.map((c) => {
+        const active = showRef && c.key === eq.ref;
+        return `<div class="rq-ref-chip${active ? ' active' : ''}"><span class="rq-ref-val">${c.val}</span><span class="rq-ref-lbl">${c.lbl}</span></div>`;
+      }).join('');
+    }
+
+    tabsEl.innerHTML = RQ_EQUATIONS.map((e, i) => `<button type="button" class="rq-eq-tab" data-rq-eq="${i}">${e.tab.replace('\u2082', '<sub>2</sub>')}</button>`).join('');
+    stepBtnsEl.innerHTML =
+      '<button type="button" class="ctrl-btn" data-rq-step="all">All</button>' +
+      [1, 2, 3, 4, 5].map((n) => `<button type="button" class="ctrl-btn" data-rq-step="${n}">${n}</button>`).join('');
+
+    tabsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-rq-eq]');
+      if (!b) return;
+      stopWalk();
+      eqIdx = Number(b.dataset.rqEq);
+      stepSel = 1;
+      render();
+    });
+
+    stepBtnsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-rq-step]');
+      if (!b) return;
+      stopWalk();
+      stepSel = b.dataset.rqStep === 'all' ? 'all' : Number(b.dataset.rqStep);
+      render();
+    });
+
+    walkBtn.addEventListener('click', () => {
+      if (walkTimer) {
+        stopWalk();
+        return;
+      }
+      stepSel = 1;
+      render();
+      walkBtn.classList.add('playing');
+      walkBtn.innerHTML = '&#9646;&#9646; Auto-Stepping...';
+      walkTimer = setInterval(() => {
+        if (stepSel === 'all' || stepSel >= 5) {
+          stopWalk();
+          return;
+        }
+        stepSel += 1;
+        render();
+      }, 3200);
+    });
+
+    render();
+  }
+
   setAtpState('ATP');
   initRqExercise();
+  initRqStepCalculator();
   initRespirometerSim();
   initElectrochemistryInteractives();
   refreshSiteFromData(false);

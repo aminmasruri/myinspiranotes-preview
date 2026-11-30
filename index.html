@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261130h" />
+  <link rel="stylesheet" href="styles.css?v=20261201a" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -2413,8 +2413,8 @@
             <div class="slide-grid energy-wide-grid">
               <div class="figure-card">
                 <div class="figure-svg-wrap">
-                  <svg viewBox="0 0 820 435" id="substratesOverviewSvg" role="img" aria-label="Relative energy densities and respiratory quotients of carbohydrates, lipids, and proteins">
-                    <rect x="6" y="6" width="808" height="423" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+                  <svg viewBox="0 0 820 232" id="substratesOverviewSvg" role="img" aria-label="Relative energy densities and respiratory quotients of carbohydrates, lipids, and proteins">
+                    <rect x="6" y="6" width="808" height="220" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
 
                     <!-- Top: Energy Density Bar Chart -->
                     <rect x="24" y="20" width="772" height="196" rx="12" fill="#ffffff" stroke="#d8e5ee" stroke-width="1.6" />
@@ -2437,36 +2437,24 @@
 
                     <text x="410" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6375">More hydrogen (H) atoms per gram &rarr; more reduced NAD &amp; FAD &rarr; more ATP via oxidative phosphorylation</text>
 
-                    <!-- Bottom: Respiratory Quotient (RQ) Formula & Reference Values -->
-                    <rect x="24" y="230" width="772" height="184" rx="12" fill="#ffffff" stroke="#d8e5ee" stroke-width="1.6" />
-                    <text x="42" y="256" font-size="13" font-weight="800" fill="#0c354d">Respiratory Quotient (RQ)</text>
-
-                    <rect x="42" y="268" width="320" height="52" rx="10" fill="#0c354d" />
-                    <text x="202" y="290" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff5bf">RQ = CO&#8322; produced / O&#8322; taken in</text>
-                    <text x="202" y="308" text-anchor="middle" font-size="10.2" font-weight="600" fill="#cbe4f2">(measured in molecules, moles, or volume per unit time)</text>
-
-                    <!-- 4 RQ Cards -->
-                    <rect x="382" y="268" width="96" height="52" rx="10" fill="#e2f5ed" stroke="#248a62" stroke-width="1.8" />
-                    <text x="430" y="290" text-anchor="middle" font-size="16" font-weight="800" fill="#248a62">1.0</text>
-                    <text x="430" y="308" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c354d">Carbohydrate</text>
-
-                    <rect x="488" y="268" width="96" height="52" rx="10" fill="#e6f2f8" stroke="#20719c" stroke-width="1.8" />
-                    <text x="536" y="290" text-anchor="middle" font-size="16" font-weight="800" fill="#20719c">0.9</text>
-                    <text x="536" y="308" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c354d">Protein</text>
-
-                    <rect x="594" y="268" width="96" height="52" rx="10" fill="#fce8f2" stroke="#b8296b" stroke-width="1.8" />
-                    <text x="642" y="290" text-anchor="middle" font-size="16" font-weight="800" fill="#b8296b">0.7</text>
-                    <text x="642" y="308" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c354d">Lipid</text>
-
-                    <rect x="700" y="268" width="80" height="52" rx="10" fill="#fffbeb" stroke="#dfb228" stroke-width="1.8" />
-                    <text x="740" y="290" text-anchor="middle" font-size="15" font-weight="800" fill="#8a6800">&gt; 1.0</text>
-                    <text x="740" y="308" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6e5200">Anaerobic</text>
-
-                    <!-- Example Equations -->
-                    <text x="42" y="352" font-size="11.5" font-weight="700" fill="#248a62">Glucose: C&#8326;H&#8321;&#8322;O&#8326; + 6 O&#8322; &rarr; 6 CO&#8322; + 6 H&#8322;O  &rArr;  RQ = 6 / 6 = 1.0</text>
-                    <text x="42" y="376" font-size="11.5" font-weight="700" fill="#b8296b">Oleic acid (lipid): C&#8321;&#8328;H&#8323;&#8324;O&#8322; + 25.5 O&#8322; &rarr; 18 CO&#8322; + 17 H&#8322;O  &rArr;  RQ = 18 / 25.5 = 0.71</text>
-                    <text x="42" y="400" font-size="11" font-weight="600" fill="#4a6375">Lipids have a much higher H : O ratio than carbohydrates, so they require more O&#8322; per CO&#8322; produced (lower RQ).</text>
                   </svg>
+                </div>
+
+                <div class="rq-calc-card" id="rqCalcCard">
+                  <div class="rq-calc-head">
+                    <h3>Respiratory Quotient (RQ)</h3>
+                    <span class="rq-formula-chip">RQ = CO&#8322; produced &divide; O&#8322; taken in</span>
+                  </div>
+                  <div class="rq-calc-row">
+                    <span class="rq-ctl-label">Equation:</span>
+                    <div class="rq-eq-tabs" id="rqEqTabs"></div>
+                  </div>
+                  <div class="rq-calc-row">
+                    <button type="button" class="step-walk-btn" id="rqWalkBtn">&#9654; Step-by-Step Process</button>
+                    <div class="figure-controls" id="rqStepBtns"></div>
+                  </div>
+                  <div class="rq-calc-stage" id="rqCalcStage"></div>
+                  <div class="rq-ref-row" id="rqRefRow"></div>
                 </div>
               </div>
 
@@ -3564,6 +3552,6 @@
   </div>
 
   <script src="data/site-data.js"></script>
-  <script src="app.js?v=20261130f" defer></script>
+  <script src="app.js?v=20261201a" defer></script>
 </body>
 </html>
