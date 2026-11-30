@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261201c" />
+  <link rel="stylesheet" href="styles.css?v=20261201d" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -2551,23 +2551,35 @@
           </section>
 
           <!-- SUBSTRATES SLIDE 3: VIRTUAL RESPIROMETER SIMULATOR -->
-          <section class="slide" data-index="3" data-title="Practical Simulator: Differential Respirometer (O&#8322; Uptake &amp; RQ)">
+          <section class="slide" data-index="3" data-title="Practical Simulator: Differential Respirometer (O&#8322; Uptake, RQ &amp; Temperature)">
             <div class="slide-banner">
               <div class="slide-title-group">
-                <span class="stage-pill magenta">Virtual Practical</span>
-                <span class="location-tag">&#129514; Measure O&#8322; uptake rate (Run 1: with KOH) &amp; net change (Run 2: no KOH)</span>
+                <span class="stage-pill magenta">Virtual Practical 12.1</span>
+                <span class="location-tag" id="respBannerTag">&#129514; Measure O&#8322; uptake rate (with KOH), calculate RQ, or plot rate vs temperature</span>
               </div>
               <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <div class="resp-inv-tabs" role="tablist" aria-label="Investigation Mode">
+                  <button type="button" class="ctrl-btn active" id="respTabRqBtn" data-inv="rq" role="tab" aria-selected="true">RQ Investigation</button>
+                  <button type="button" class="ctrl-btn accent-green" id="respTabTempBtn" data-inv="temp" role="tab" aria-selected="false">Temperature &amp; Graph</button>
+                </div>
                 <button class="step-walk-btn" id="respRunBtn">&#9654; Run 2-Min Trial</button>
-                <button class="ctrl-btn accent-green" id="respLevelSyringeBtn" disabled title="Push syringe plunger to level manometer fluid back to 0 mm">Level Fluid with Syringe</button>
+                <button class="ctrl-btn accent-green" id="respLevelSyringeBtn" disabled title="Push syringe plunger to level manometer fluid back to 0 mm">Level Fluid</button>
                 <button class="ctrl-btn" id="respResetBtn">&#8635; Reset</button>
               </div>
             </div>
 
             <div class="slide-grid energy-wide-grid">
-              <!-- Left Textbook-Authentic Differential Respirometer Apparatus -->
-              <div class="figure-card">
-                <div class="figure-svg-wrap">
+              <!-- Left Column: Apparatus View & Temperature Graph View -->
+              <div class="figure-card resp-figure-card">
+                <div class="figure-toolbar resp-view-toolbar" id="respViewToolbar">
+                  <span style="font-size:11.5px; font-weight:800; color:var(--dark-blue);" id="respViewTitle">Differential Respirometer</span>
+                  <div class="resp-view-switch">
+                    <button type="button" class="ctrl-btn active" id="respViewApparatusBtn" data-view="apparatus">Apparatus</button>
+                    <button type="button" class="ctrl-btn accent-magenta" id="respViewGraphBtn" data-view="graph">Temperature Graph <span class="resp-count-badge" id="respGraphCountBadge">0/7</span></button>
+                  </div>
+                </div>
+
+                <div class="figure-svg-wrap" id="respApparatusWrap">
                   <svg viewBox="0 0 820 465" id="respirometerSvg" role="img" aria-label="Textbook differential respirometer with experimental tube, rubber bungs, screw-clip, capillary U-tube manometer, control thermobarometer tube, 1 cm3 graduated syringe, three-way tap, and thermostatic water bath">
                     <rect x="6" y="6" width="808" height="453" rx="14" fill="#ffffff" stroke="#c5d9e8" stroke-width="1.8" />
 
@@ -2763,10 +2775,20 @@
                     <text x="680" y="403" font-size="9.2" font-weight="600" fill="#4a6375">(compensates for pressure)</text>
                   </svg>
                 </div>
+
+                <!-- Temperature vs Mean Rate of O2 Consumption Graph View -->
+                <div class="resp-graph-wrap" id="respGraphWrap" hidden>
+                  <div class="figure-svg-wrap">
+                    <svg viewBox="0 0 820 430" id="respGraphSvg" role="img" aria-label="Graph of mean rate of oxygen consumption in cm3 per minute against temperature in degrees Celsius"></svg>
+                  </div>
+                  <div class="resp-graph-note" id="respGraphNote">
+                    <strong>Practical 12.1:</strong> Take repeat measurements with KOH at each water-bath temperature (15&ndash;45 &deg;C), calculate the mean O<sub>2</sub> uptake rate, and plot mean rate against temperature.
+                  </div>
+                </div>
               </div>
 
-              <!-- Right Lab Controls & Live RQ Calculation Card -->
-              <div class="info-column">
+              <!-- Right Lab Controls & Live Calculation / Temperature Table -->
+              <div class="info-column resp-info-col">
                 <div class="info-card highlight-blue resp-control-card">
                   <h3>Experiment Setup</h3>
                   <label class="resp-field">
@@ -2794,16 +2816,27 @@
                     </label>
                   </div>
 
-                  <div class="resp-field">
+                  <!-- RQ Mode Absorbent Selector -->
+                  <div class="resp-field" id="respKohField">
                     <span>4. Experimental Tube Absorbent</span>
                     <div class="resp-mode-toggle">
                       <button type="button" class="ctrl-btn active" id="respModeKohBtn" data-koh="true">Run 1: With KOH</button>
                       <button type="button" class="ctrl-btn accent-magenta" id="respModeNoKohBtn" data-koh="false">Run 2: No KOH</button>
                     </div>
                   </div>
+
+                  <!-- Temperature Mode Quick Actions -->
+                  <div class="resp-field" id="respTempActionsField" hidden>
+                    <span>4. Temperature Investigation (KOH present &mdash; absorbs CO<sub>2</sub>)</span>
+                    <div class="resp-temp-actions">
+                      <button type="button" class="ctrl-btn accent-green" id="respRunRepeatBtn">+ Record Repeat at 25 &deg;C</button>
+                      <button type="button" class="step-walk-btn" id="respRunAllTempsBtn">&#9889; Run All Temps (15&ndash;45 &deg;C)</button>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="info-card highlight-magenta">
+                <!-- RQ Results Card (shown in RQ mode) -->
+                <div class="info-card highlight-magenta" id="respRqCard">
                   <h3>Respiration Rate (cm&#179; min&#8315;&#185;) &amp; RQ</h3>
                   <div class="resp-results-grid">
                     <div class="resp-metric">
@@ -2825,6 +2858,34 @@
                   </div>
                   <p style="font-size:11.3px; line-height:1.4; color:var(--text-secondary); margin-top:7px;" id="respStatusHint">
                     Run both <strong>With KOH</strong> and <strong>No KOH</strong> at the same temperature to calculate RQ.
+                  </p>
+                </div>
+
+                <!-- Temperature Repeat Readings & Mean Table Card (shown in Temp mode) -->
+                <div class="info-card highlight-green resp-temp-table-card" id="respTempTableCard" hidden>
+                  <div class="resp-table-head-row">
+                    <h3>Mean O<sub>2</sub> Consumption vs Temperature</h3>
+                    <div style="display:flex; gap:5px; align-items:center;">
+                      <button type="button" class="ctrl-btn accent-magenta" id="respOpenGraphBtn">View Graph</button>
+                      <button type="button" class="ctrl-btn" id="respClearTempBtn">Clear</button>
+                    </div>
+                  </div>
+                  <div class="resp-table-wrap">
+                    <table class="resp-data-table" id="respTempTable" aria-label="Repeat O2 consumption rates and mean across temperatures">
+                      <thead>
+                        <tr>
+                          <th>Temp / &deg;C</th>
+                          <th>Trial 1</th>
+                          <th>Trial 2</th>
+                          <th>Trial 3</th>
+                          <th>Mean / cm&#179; min&#8315;&#185;</th>
+                        </tr>
+                      </thead>
+                      <tbody id="respTempTableBody"></tbody>
+                    </table>
+                  </div>
+                  <p class="resp-table-hint" id="respTempHint">
+                    Click any temperature row to set the water bath, run up to 3 repeats per temperature, or click <strong>Run All Temps</strong>.
                   </p>
                 </div>
               </div>
@@ -3591,7 +3652,7 @@
     </div>
   </div>
 
-  <script src="data/site-data.js?v=20261201c"></script>
-  <script src="app.js?v=20261201c" defer></script>
+  <script src="data/site-data.js?v=20261201d"></script>
+  <script src="app.js?v=20261201d" defer></script>
 </body>
 </html>

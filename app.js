@@ -5000,7 +5000,7 @@
     resetState();
   }
 
-  /* ================= SUBSTRATES SLIDE 2: VIRTUAL RESPIROMETER SIMULATOR ================= */
+  /* ================= SUBSTRATES SLIDE 3: VIRTUAL RESPIROMETER SIMULATOR ================= */
   function initRespirometerSim() {
     const orgSel = document.getElementById('respOrganismSelect');
     const tempSlider = document.getElementById('respTempSlider');
@@ -5015,6 +5015,29 @@
     const levelBtn = document.getElementById('respLevelSyringeBtn');
     const resetBtn = document.getElementById('respResetBtn');
     if (!orgSel || !tempSlider || !kohBtn || !noKohBtn || !runBtn || !resetBtn) return;
+
+    const tabRqBtn = document.getElementById('respTabRqBtn');
+    const tabTempBtn = document.getElementById('respTabTempBtn');
+    const viewApparatusBtn = document.getElementById('respViewApparatusBtn');
+    const viewGraphBtn = document.getElementById('respViewGraphBtn');
+    const viewTitleEl = document.getElementById('respViewTitle');
+    const graphCountBadge = document.getElementById('respGraphCountBadge');
+    const apparatusWrap = document.getElementById('respApparatusWrap');
+    const graphWrap = document.getElementById('respGraphWrap');
+    const graphSvg = document.getElementById('respGraphSvg');
+    const graphNote = document.getElementById('respGraphNote');
+    const bannerTag = document.getElementById('respBannerTag');
+
+    const kohField = document.getElementById('respKohField');
+    const tempActionsField = document.getElementById('respTempActionsField');
+    const runRepeatBtn = document.getElementById('respRunRepeatBtn');
+    const runAllTempsBtn = document.getElementById('respRunAllTempsBtn');
+    const rqCard = document.getElementById('respRqCard');
+    const tempTableCard = document.getElementById('respTempTableCard');
+    const tempTableBody = document.getElementById('respTempTableBody');
+    const openGraphBtn = document.getElementById('respOpenGraphBtn');
+    const clearTempBtn = document.getElementById('respClearTempBtn');
+    const tempHint = document.getElementById('respTempHint');
 
     const kohTray = document.getElementById('respKohTray');
     const kohPellets = document.getElementById('respKohPellets');
@@ -5035,21 +5058,95 @@
     const valRq = document.getElementById('respValRq');
     const statusHint = document.getElementById('respStatusHint');
 
+    const TEMPS = [15, 20, 25, 30, 35, 40, 45];
+    const REPEAT_JITTER = [-0.028, 0.032, -0.004];
+
     // Base O2 uptake rate in cm^3 per minute at 25 °C
     const ORGANISMS = {
-      peas: { name: 'germinating pea seeds', rq: 1.0, ratePerMin: 0.16 },
-      sunflower: { name: 'germinating sunflower seeds', rq: 0.7, ratePerMin: 0.19 },
-      larvae: { name: 'blowfly larvae (invertebrates)', rq: 0.85, ratePerMin: 0.22 }
+      peas: { name: 'germinating pea seeds', shortName: 'Germinating Pea Seeds', rq: 1.0, ratePerMin: 0.16, yMax: 0.35 },
+      sunflower: { name: 'germinating sunflower seeds', shortName: 'Germinating Sunflower Seeds', rq: 0.7, ratePerMin: 0.19, yMax: 0.40 },
+      larvae: { name: 'blowfly larvae (invertebrates)', shortName: 'Blowfly Larvae', rq: 0.85, ratePerMin: 0.22, yMax: 0.45 }
     };
 
-    // Enzyme Q10 ~2x from 15-35 °C, then denaturation above 40 °C (Coursebook 2 Fig 12.21)
+    // Enzyme Q10 ~2x from 15-35 °C, optimum at 35 °C, then denaturation above 35 °C
     const TEMP_FACTOR = { 15: 0.48, 20: 0.72, 25: 1.0, 30: 1.42, 35: 1.78, 40: 1.22, 45: 0.42 };
 
+    let invMode = 'rq'; // 'rq' | 'temp'
+    let leftView = 'apparatus'; // 'apparatus' | 'graph'
     let withKoh = true;
     let simAnimId = null;
+    let seriesTimerId = null;
     let lastTrialVol = 0;
     let lastTrialMm = 0;
     const records = {}; // key: `${org}_${temp}` -> { xRate, zRate }
+    const tempTrials = {}; // key: orgKey -> { [temp]: number[] }
+
+    function getOrgTempMap(orgKey) {
+      if (!tempTrials[orgKey]) tempTrials[orgKey] = {};
+      return tempTrials[orgKey];
+    }
+
+    function recordTempRepeat(orgKey, temp, baseRate) {
+      const map = getOrgTempMap(orgKey);
+      if (!map[temp]) map[temp] = [];
+      const idx = map[temp].length % 3;
+      const jitter = REPEAT_JITTER[idx] || 0;
+      const measured = +Math.max(0.01, baseRate * (1 + jitter)).toFixed(3);
+      if (map[temp].length < 3) {
+        map[temp].push(measured);
+      } else {
+        map[temp].shift();
+        map[temp].push(measured);
+      }
+      return measured;
+    }
+
+    function getMean(arr) {
+      if (!arr || !arr.length) return null;
+      return arr.reduce((a, b) => a + b, 0) / arr.length;
+    }
+
+    function setLeftView(view) {
+      leftView = view === 'graph' ? 'graph' : 'apparatus';
+      if (apparatusWrap) apparatusWrap.hidden = leftView !== 'apparatus';
+      if (graphWrap) graphWrap.hidden = leftView !== 'graph';
+      if (viewApparatusBtn) viewApparatusBtn.classList.toggle('active', leftView === 'apparatus');
+      if (viewGraphBtn) viewGraphBtn.classList.toggle('active', leftView === 'graph');
+      if (viewTitleEl) {
+        viewTitleEl.textContent =
+          leftView === 'graph'
+            ? 'Mean O\u2082 Consumption Rate vs Temperature'
+            : 'Differential Respirometer';
+      }
+      if (leftView === 'graph') renderTempGraph();
+    }
+
+    function setInvMode(mode) {
+      stopAllAnims();
+      invMode = mode === 'temp' ? 'temp' : 'rq';
+      if (invMode === 'temp') withKoh = true;
+
+      if (tabRqBtn) {
+        tabRqBtn.classList.toggle('active', invMode === 'rq');
+        tabRqBtn.setAttribute('aria-selected', invMode === 'rq' ? 'true' : 'false');
+      }
+      if (tabTempBtn) {
+        tabTempBtn.classList.toggle('active', invMode === 'temp');
+        tabTempBtn.setAttribute('aria-selected', invMode === 'temp' ? 'true' : 'false');
+      }
+      if (kohField) kohField.hidden = invMode !== 'rq';
+      if (tempActionsField) tempActionsField.hidden = invMode !== 'temp';
+      if (rqCard) rqCard.hidden = invMode !== 'rq';
+      if (tempTableCard) tempTableCard.hidden = invMode !== 'temp';
+      if (bannerTag) {
+        bannerTag.innerHTML =
+          invMode === 'temp'
+            ? '&#127777; Investigate effect of temperature (15&ndash;45 &deg;C) with KOH, take repeats &amp; plot mean O<sub>2</sub> uptake rate'
+            : '&#129514; Measure O<sub>2</sub> uptake rate (Run 1: with KOH) &amp; net change (Run 2: no KOH) to find RQ';
+      }
+      if (invMode === 'rq') setLeftView('apparatus');
+      resetTrialView();
+    }
 
     function renderOrganismVisual(orgKey) {
       if (!orgGraphicSvg) return;
@@ -5095,7 +5192,6 @@
 
     function setFluidShift(mmShift) {
       // Baseline 0 mm is at y = 282; 1.8 px per mm
-      // Positive mmShift = left meniscus rises (smaller y) & right meniscus falls (larger y)
       const px = Math.max(-24, Math.min(68, mmShift * 1.8));
       const yL = (282 - px).toFixed(1);
       const yR = (282 + px).toFixed(1);
@@ -5105,7 +5201,6 @@
     }
 
     function setSyringePlunger(volCm3) {
-      // Full 1.00 cm^3 corresponds to 54 px downward travel
       const dy = Math.max(0, Math.min(56, volCm3 * 54));
       if (syringePlunger) {
         syringePlunger.setAttribute('transform', `translate(0, ${dy.toFixed(1)})`);
@@ -5116,19 +5211,225 @@
       return durSel ? Number(durSel.value) || 2 : 2;
     }
 
+    function renderTempTable() {
+      if (!tempTableBody) return;
+      const orgKey = orgSel.value;
+      const curTemp = Number(tempSlider.value);
+      const map = getOrgTempMap(orgKey);
+      let measuredCount = 0;
+
+      tempTableBody.innerHTML = TEMPS.map((t) => {
+        const arr = map[t] || [];
+        const mean = getMean(arr);
+        if (arr.length > 0) measuredCount += 1;
+        const c1 = arr[0] != null ? arr[0].toFixed(2) : '&mdash;';
+        const c2 = arr[1] != null ? arr[1].toFixed(2) : '&mdash;';
+        const c3 = arr[2] != null ? arr[2].toFixed(2) : '&mdash;';
+        const cm = mean != null ? mean.toFixed(2) : '&mdash;';
+        const activeCls = t === curTemp ? ' class="active-temp-row"' : '';
+        return `<tr data-temp="${t}"${activeCls} title="Click to set water bath to ${t} \u00b0C">
+          <td>${t}</td>
+          <td>${c1}</td>
+          <td>${c2}</td>
+          <td>${c3}</td>
+          <td class="mean-cell">${cm}</td>
+        </tr>`;
+      }).join('');
+
+      if (graphCountBadge) graphCountBadge.textContent = `${measuredCount}/${TEMPS.length}`;
+      if (tempHint) {
+        if (measuredCount === 0) {
+          tempHint.innerHTML = 'Click any temperature row to set the water bath, run up to 3 repeats per temperature, or click <strong>Run All Temps</strong>.';
+        } else if (measuredCount < TEMPS.length) {
+          tempHint.innerHTML = `<strong>${measuredCount} of ${TEMPS.length} temperatures recorded.</strong> Add more temperatures or click <strong>View Graph</strong> to inspect the curve.`;
+        } else {
+          tempHint.innerHTML = '<strong>All 7 temperatures recorded!</strong> Optimum rate occurs at <strong>35 &deg;C</strong>; enzyme denaturation reduces O<sub>2</sub> uptake above 35 &deg;C.';
+        }
+      }
+    }
+
+    function buildSmoothPath(pts) {
+      if (pts.length < 2) return '';
+      if (pts.length === 2) {
+        return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)} L ${pts[1].x.toFixed(1)} ${pts[1].y.toFixed(1)}`;
+      }
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i === 0 ? i : i - 1];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = p2.y - (p3.y - p1.y) / 6;
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function renderTempGraph() {
+      if (!graphSvg) return;
+      const orgKey = orgSel.value;
+      const org = ORGANISMS[orgKey] || ORGANISMS.peas;
+      const curTemp = Number(tempSlider.value);
+      const map = getOrgTempMap(orgKey);
+
+      const x0 = 92;
+      const x1 = 774;
+      const y0 = 56;
+      const y1 = 354;
+      const yMax = org.yMax || 0.40;
+      const tMin = 10;
+      const tMax = 50;
+
+      const xOf = (t) => x0 + ((t - tMin) / (tMax - tMin)) * (x1 - x0);
+      const yOf = (val) => y1 - (Math.min(yMax, Math.max(0, val)) / yMax) * (y1 - y0);
+
+      const ySteps = [];
+      for (let v = 0; v <= yMax + 0.0001; v += 0.05) {
+        ySteps.push(+v.toFixed(2));
+      }
+
+      const gridLines = ySteps
+        .map((v) => {
+          const yy = yOf(v).toFixed(1);
+          return `<line x1="${x0}" y1="${yy}" x2="${x1}" y2="${yy}" stroke="${v === 0 ? '#335c75' : '#e2ecf3'}" stroke-width="${v === 0 ? '1.8' : '1'}" />
+            <text x="${x0 - 10}" y="${(+yy + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#4a6375">${v.toFixed(2)}</text>`;
+        })
+        .join('');
+
+      const xTicks = TEMPS.map((t) => {
+        const xx = xOf(t).toFixed(1);
+        return `<line x1="${xx}" y1="${y0}" x2="${xx}" y2="${y1}" stroke="#edf3f8" stroke-width="1" />
+          <line x1="${xx}" y1="${y1}" x2="${xx}" y2="${y1 + 6}" stroke="#335c75" stroke-width="1.5" />
+          <text x="${xx}" y="${y1 + 22}" text-anchor="middle" font-size="11.5" font-weight="${t === curTemp ? '800' : '700'}" fill="${t === curTemp ? '#b8296b' : '#4a6375'}">${t}</text>`;
+      }).join('');
+
+      const plottedPts = [];
+      const repeatMarks = [];
+
+      TEMPS.forEach((t) => {
+        const arr = map[t] || [];
+        if (!arr.length) return;
+        const mean = getMean(arr);
+        const xx = xOf(t);
+        const yy = yOf(mean);
+        plottedPts.push({ t, mean, x: xx, y: yy, n: arr.length });
+
+        if (arr.length > 1) {
+          const minY = yOf(Math.max(...arr));
+          const maxY = yOf(Math.min(...arr));
+          repeatMarks.push(`<line x1="${xx.toFixed(1)}" y1="${minY.toFixed(1)}" x2="${xx.toFixed(1)}" y2="${maxY.toFixed(1)}" stroke="#8ab4cf" stroke-width="2" />`);
+        }
+        arr.forEach((v, idx) => {
+          const dx = arr.length > 1 ? (idx - (arr.length - 1) / 2) * 5.5 : 0;
+          repeatMarks.push(
+            `<circle cx="${(xx + dx).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="3.4" fill="#ffffff" stroke="#20719c" stroke-width="1.5" opacity="0.88" />`
+          );
+        });
+      });
+
+      let curveSvg = '';
+      let areaSvg = '';
+      if (plottedPts.length >= 2) {
+        const pathD = buildSmoothPath(plottedPts);
+        const firstX = plottedPts[0].x.toFixed(1);
+        const lastX = plottedPts[plottedPts.length - 1].x.toFixed(1);
+        areaSvg = `<path d="${pathD} L ${lastX} ${y1} L ${firstX} ${y1} Z" fill="#20719c" fill-opacity="0.09" />`;
+        curveSvg = `<path d="${pathD}" fill="none" stroke="#20719c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />`;
+      }
+
+      const meanDots = plottedPts
+        .map((p) => {
+          const isCur = p.t === curTemp;
+          const fill = isCur ? '#b8296b' : '#20719c';
+          const labelY = Math.max(y0 + 16, p.y - 12);
+          return `<g>
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isCur ? '6.6' : '5.6'}" fill="${fill}" stroke="#ffffff" stroke-width="2" />
+            <text x="${p.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="800" fill="${fill}">${p.mean.toFixed(2)}</text>
+          </g>`;
+        })
+        .join('');
+
+      let annotationSvg = '';
+      const hasOpt = plottedPts.some((p) => p.t === 35);
+      const hasDenat = plottedPts.some((p) => p.t >= 40);
+      if (hasOpt && hasDenat) {
+        const optPt = plottedPts.find((p) => p.t === 35);
+        const optX = optPt.x.toFixed(1);
+        annotationSvg = `
+          <line x1="${optX}" y1="${y0 + 8}" x2="${optX}" y2="${y1}" stroke="#248a62" stroke-width="1.6" stroke-dasharray="5 4" />
+          <rect x="${(optPt.x - 62).toFixed(1)}" y="${y0 + 4}" width="124" height="22" rx="4" fill="#e8f7f0" stroke="#248a62" stroke-width="1.2" />
+          <text x="${optX}" y="${y0 + 18.5}" text-anchor="middle" font-size="10.2" font-weight="800" fill="#176445">Optimum (~35 &deg;C)</text>
+          <rect x="112" y="100" width="194" height="36" rx="4" fill="#f0f7fc" stroke="#b8d4e6" stroke-width="1.1" />
+          <text x="122" y="115" font-size="9.8" font-weight="800" fill="#0c354d">15&ndash;35 &deg;C: Rate rises</text>
+          <text x="122" y="129" font-size="9.2" font-weight="600" fill="#335c75">More kinetic energy &rarr; more E&ndash;S collisions</text>
+          <rect x="590" y="118" width="174" height="36" rx="4" fill="#fdf0f6" stroke="#e4b3ca" stroke-width="1.1" />
+          <text x="600" y="133" font-size="9.8" font-weight="800" fill="#8b1b4e">&gt; 35 &deg;C: Rate falls sharply</text>
+          <text x="600" y="147" font-size="9.2" font-weight="600" fill="#6b153b">Respiratory enzymes denature</text>
+        `;
+      }
+
+      const emptyPrompt =
+        plottedPts.length === 0
+          ? `<rect x="206" y="176" width="448" height="62" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+             <text x="430" y="201" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0c354d">No temperature readings plotted yet</text>
+             <text x="430" y="221" text-anchor="middle" font-size="11" font-weight="600" fill="#4a6375">Run trials at 15&ndash;45 &deg;C (with KOH) or click &ldquo;Run All Temps&rdquo; to plot the graph.</text>`
+          : '';
+
+      graphSvg.innerHTML = `
+        <rect x="6" y="6" width="808" height="418" rx="10" fill="#ffffff" stroke="#c5d9e8" stroke-width="1.6" />
+        <text x="92" y="34" font-size="13.5" font-weight="800" fill="#0c354d">Effect of Temperature on Mean Rate of O&#8322; Consumption (${org.shortName})</text>
+        <g transform="translate(566, 20)">
+          <circle cx="8" cy="9" r="5" fill="#20719c" />
+          <text x="18" y="13" font-size="10.2" font-weight="700" fill="#0c354d">Mean rate</text>
+          <circle cx="96" cy="9" r="3.6" fill="#ffffff" stroke="#20719c" stroke-width="1.6" />
+          <text x="106" y="13" font-size="10.2" font-weight="700" fill="#4a6375">Repeat trials</text>
+        </g>
+        ${gridLines}
+        ${xTicks}
+        <line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="#335c75" stroke-width="1.8" />
+        <text x="${(x0 + x1) / 2}" y="400" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0c354d">Temperature / &deg;C</text>
+        <text x="28" y="${(y0 + y1) / 2}" text-anchor="middle" font-size="12.2" font-weight="800" fill="#0c354d" transform="rotate(-90 28 ${(y0 + y1) / 2})">Mean rate of O&#8322; consumption / cm&#179; min&#8315;&#185;</text>
+        ${areaSvg}
+        ${curveSvg}
+        ${repeatMarks.join('')}
+        ${meanDots}
+        ${annotationSvg}
+        ${emptyPrompt}
+      `;
+
+      if (graphNote) {
+        if (hasOpt && hasDenat) {
+          graphNote.innerHTML =
+            '<strong>Interpretation (Practical 12.1):</strong> Between 15 &deg;C and 35 &deg;C, higher kinetic energy increases enzyme&ndash;substrate collisions in respiration, raising O<sub>2</sub> consumption. Above the optimum (~35 &deg;C), respiratory enzymes denature and the rate drops steeply.';
+        } else if (plottedPts.length > 0) {
+          graphNote.innerHTML = `<strong>${plottedPts.length} of ${TEMPS.length} temperatures plotted</strong> for ${org.name}. Measure across 15&ndash;45 &deg;C (with repeat trials at each temperature) to reveal the optimum temperature and denaturation drop.`;
+        } else {
+          graphNote.innerHTML =
+            '<strong>Practical 12.1:</strong> Take repeat measurements with KOH at each water-bath temperature (15&ndash;45 &deg;C), calculate the mean O<sub>2</sub> uptake rate, and plot mean rate against temperature.';
+        }
+      }
+    }
+
     function updateUiState() {
       const org = ORGANISMS[orgSel.value] || ORGANISMS.peas;
       const temp = Number(tempSlider.value);
       const durMin = getDurationMin();
 
-      runBtn.innerHTML = `&#9654; Run ${durMin}-Min Trial`;
+      runBtn.innerHTML = invMode === 'temp' ? `&#9654; Run ${durMin}-Min Repeat` : `&#9654; Run ${durMin}-Min Trial`;
+      if (runRepeatBtn) {
+        const curRepeats = (getOrgTempMap(orgSel.value)[temp] || []).length;
+        const nextNum = curRepeats < 3 ? curRepeats + 1 : 3;
+        runRepeatBtn.textContent = `+ Record Trial ${nextNum} (${temp} \u00b0C)`;
+      }
 
       if (tempValEl) tempValEl.textContent = `${temp} \u00b0C`;
       if (tempLabelSvg) {
         tempLabelSvg.textContent = `Thermostatic Water Bath: ${temp} \u00b0C (keeps temperature constant; equilibrate before closing clip)`;
       }
       if (thermCol) {
-        // Map 15..45 °C to y2 = 290..192
         const yTop = 290 - ((temp - 15) / 30) * 98;
         thermCol.setAttribute('y2', yTop.toFixed(1));
       }
@@ -5182,6 +5483,9 @@
             : 'Run both <strong>With KOH</strong> and <strong>No KOH</strong> at the same temperature to calculate RQ.';
         statusHint.style.color = 'var(--text-secondary)';
       }
+
+      renderTempTable();
+      if (leftView === 'graph') renderTempGraph();
     }
 
     function stopTrialAnim() {
@@ -5191,8 +5495,23 @@
       }
     }
 
-    function resetTrialView() {
+    function stopSeriesAnim() {
+      if (seriesTimerId) {
+        clearTimeout(seriesTimerId);
+        seriesTimerId = null;
+      }
+      if (runAllTempsBtn) runAllTempsBtn.disabled = false;
+    }
+
+    function stopAllAnims() {
       stopTrialAnim();
+      stopSeriesAnim();
+      runBtn.disabled = false;
+      if (runRepeatBtn) runRepeatBtn.disabled = false;
+    }
+
+    function resetTrialView() {
+      stopAllAnims();
       lastTrialVol = 0;
       lastTrialMm = 0;
       setFluidShift(0);
@@ -5207,7 +5526,8 @@
     }
 
     function runTrial() {
-      stopTrialAnim();
+      stopAllAnims();
+      if (invMode === 'temp') withKoh = true;
       setSyringePlunger(0);
       if (levelBtn) levelBtn.disabled = true;
 
@@ -5217,18 +5537,20 @@
       const durMin = getDurationMin();
       const factor = TEMP_FACTOR[temp] || 1.0;
 
-      // O2 uptake rate (cm^3 min^-1) and total volume over durMin
-      const xRate = +(org.ratePerMin * factor).toFixed(3);
-      const zRate = +(xRate * (1 - org.rq)).toFixed(3);
+      const baseXRate = +(org.ratePerMin * factor).toFixed(3);
+      const existingRepeats = (getOrgTempMap(orgKey)[temp] || []).length;
+      const jitter = withKoh && invMode === 'temp' ? (REPEAT_JITTER[existingRepeats % 3] || 0) : 0;
+      const xRate = +Math.max(0.01, baseXRate * (1 + jitter)).toFixed(3);
+      const zRate = +(baseXRate * (1 - org.rq)).toFixed(3);
 
       const targetRate = withKoh ? xRate : zRate;
       const targetVol = +(targetRate * durMin).toFixed(2);
-      // Capillary bore calibration: 1.00 cm^3 = 32.0 mm shift in each arm
       const targetMm = +(targetVol * 32.0).toFixed(1);
 
       const startMs = performance.now();
-      const durMs = 2200;
+      const durMs = leftView === 'graph' ? 700 : 2000;
       runBtn.disabled = true;
+      if (runRepeatBtn) runRepeatBtn.disabled = true;
 
       function frame(now) {
         const p = Math.min(1, (now - startMs) / durMs);
@@ -5249,14 +5571,19 @@
         } else {
           simAnimId = null;
           runBtn.disabled = false;
+          if (runRepeatBtn) runRepeatBtn.disabled = false;
           lastTrialVol = targetVol;
           lastTrialMm = targetMm;
           if (levelBtn && targetVol > 0) levelBtn.disabled = false;
 
           const k = `${orgKey}_${temp}`;
           records[k] = records[k] || {};
-          if (withKoh) records[k].xRate = xRate;
-          else records[k].zRate = zRate;
+          if (withKoh) {
+            records[k].xRate = baseXRate;
+            recordTempRepeat(orgKey, temp, baseXRate);
+          } else {
+            records[k].zRate = zRate;
+          }
 
           if (liveReadout) {
             liveReadout.textContent = `${durMin}-Min Trial Complete! Rate = ${targetRate.toFixed(2)} cm\u00b3 min\u207b\u00b9`;
@@ -5266,6 +5593,57 @@
       }
 
       simAnimId = requestAnimationFrame(frame);
+    }
+
+    function runAllTemperatures() {
+      stopAllAnims();
+      invMode = 'temp';
+      withKoh = true;
+      if (tabRqBtn) tabRqBtn.classList.remove('active');
+      if (tabTempBtn) tabTempBtn.classList.add('active');
+      if (kohField) kohField.hidden = true;
+      if (tempActionsField) tempActionsField.hidden = false;
+      if (rqCard) rqCard.hidden = true;
+      if (tempTableCard) tempTableCard.hidden = false;
+
+      const orgKey = orgSel.value;
+      const org = ORGANISMS[orgKey] || ORGANISMS.peas;
+      tempTrials[orgKey] = {};
+      setLeftView('graph');
+
+      runBtn.disabled = true;
+      if (runRepeatBtn) runRepeatBtn.disabled = true;
+      if (runAllTempsBtn) runAllTempsBtn.disabled = true;
+
+      let stepIdx = 0;
+      function stepNextTemp() {
+        if (stepIdx >= TEMPS.length) {
+          seriesTimerId = null;
+          runBtn.disabled = false;
+          if (runRepeatBtn) runRepeatBtn.disabled = false;
+          if (runAllTempsBtn) runAllTempsBtn.disabled = false;
+          updateUiState();
+          return;
+        }
+        const t = TEMPS[stepIdx];
+        tempSlider.value = String(t);
+        const baseXRate = +(org.ratePerMin * (TEMP_FACTOR[t] || 1.0)).toFixed(3);
+        const durMin = getDurationMin();
+        const vol = +(baseXRate * durMin).toFixed(2);
+        setFluidShift(vol * 32.0);
+        for (let r = 0; r < 3; r++) {
+          recordTempRepeat(orgKey, t, baseXRate);
+        }
+        const k = `${orgKey}_${t}`;
+        records[k] = records[k] || {};
+        records[k].xRate = baseXRate;
+
+        updateUiState();
+        stepIdx += 1;
+        seriesTimerId = setTimeout(stepNextTemp, 360);
+      }
+
+      stepNextTemp();
     }
 
     if (levelBtn) {
@@ -5301,6 +5679,32 @@
       });
     }
 
+    if (tabRqBtn) tabRqBtn.addEventListener('click', () => setInvMode('rq'));
+    if (tabTempBtn) tabTempBtn.addEventListener('click', () => setInvMode('temp'));
+    if (viewApparatusBtn) viewApparatusBtn.addEventListener('click', () => setLeftView('apparatus'));
+    if (viewGraphBtn) viewGraphBtn.addEventListener('click', () => setLeftView('graph'));
+    if (openGraphBtn) openGraphBtn.addEventListener('click', () => setLeftView('graph'));
+    if (runRepeatBtn) runRepeatBtn.addEventListener('click', runTrial);
+    if (runAllTempsBtn) runAllTempsBtn.addEventListener('click', runAllTemperatures);
+    if (clearTempBtn) {
+      clearTempBtn.addEventListener('click', () => {
+        stopAllAnims();
+        tempTrials[orgSel.value] = {};
+        updateUiState();
+      });
+    }
+    if (tempTableBody) {
+      tempTableBody.addEventListener('click', (e) => {
+        const row = e.target.closest('tr[data-temp]');
+        if (!row) return;
+        const t = row.getAttribute('data-temp');
+        if (t) {
+          tempSlider.value = t;
+          resetTrialView();
+        }
+      });
+    }
+
     kohBtn.addEventListener('click', () => { withKoh = true; resetTrialView(); });
     noKohBtn.addEventListener('click', () => { withKoh = false; resetTrialView(); });
     orgSel.addEventListener('change', resetTrialView);
@@ -5308,7 +5712,9 @@
     if (durSel) durSel.addEventListener('change', resetTrialView);
     runBtn.addEventListener('click', runTrial);
     resetBtn.addEventListener('click', () => {
+      stopAllAnims();
       Object.keys(records).forEach((k) => delete records[k]);
+      Object.keys(tempTrials).forEach((k) => delete tempTrials[k]);
       resetTrialView();
     });
 
