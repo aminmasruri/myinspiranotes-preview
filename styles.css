@@ -577,8 +577,14 @@ button {
   align-items: stretch;
 }
 
-.slide-grid.energy-wide-grid {
-  grid-template-columns: 1.78fr 0.88fr;
+.slide-grid.energy-wide-grid,
+.slide-grid.oxphos-wide-grid {
+  grid-template-columns: minmax(0, 1.78fr) minmax(0, 0.88fr);
+}
+
+.figure-card,
+.info-column {
+  min-width: 0;
 }
 
 .figure-card {
@@ -2077,6 +2083,7 @@ button {
 @media (max-width: 1120px) {
   .slide-grid,
   .slide-grid.energy-wide-grid,
+  .slide-grid.oxphos-wide-grid,
   .overview-layout,
   .summary-grid,
   .practice-grid,
