@@ -151,18 +151,76 @@
     if (ftrSub && b.copyrightSub != null) ftrSub.textContent = b.copyrightSub;
   }
 
-  /* ================= DYNAMIC SIDEBAR MENU BUILDER ================= */
-  function findLessonBreadcrumb(lessonId) {
+  /* ================= DYNAMIC SIDEBAR MENU & CLICKABLE BREADCRUMB ================= */
+  function findLessonTrail(lessonId) {
     for (const subj of siteData.menuTree || []) {
       for (const topic of subj.topics || []) {
         if ((topic.lessons || []).includes(lessonId)) {
           const lesson = siteData.lessons[lessonId];
-          return `${subj.title} \u2022 ${topic.title} \u2022 ${lesson ? lesson.title : lessonId}`;
+          return {
+            subjId: subj.id,
+            subjTitle: subj.title,
+            topicId: topic.id,
+            topicTitle: topic.title,
+            lessonId,
+            lessonTitle: lesson ? lesson.title : lessonId
+          };
         }
       }
     }
     const lesson = siteData.lessons[lessonId];
-    return lesson ? lesson.title : lessonId;
+    return { lessonId, lessonTitle: lesson ? lesson.title : lessonId };
+  }
+
+  function renderBreadcrumb(lessonId) {
+    if (!breadcrumbTopic) return;
+    const trail = findLessonTrail(lessonId);
+    breadcrumbTopic.innerHTML = '';
+
+    const parts = [];
+    if (trail.subjTitle) {
+      parts.push({
+        label: trail.subjTitle,
+        title: `Browse ${trail.subjTitle}`,
+        onClick: () => {
+          appShell.classList.remove('sidebar-collapsed');
+          syncSidebarLogoState();
+        }
+      });
+    }
+    if (trail.topicTitle) {
+      parts.push({
+        label: trail.topicTitle,
+        title: `Browse ${trail.topicTitle}`,
+        onClick: () => {
+          appShell.classList.remove('sidebar-collapsed');
+          syncSidebarLogoState();
+        }
+      });
+    }
+    parts.push({
+      label: trail.lessonTitle,
+      isCurrent: true,
+      title: `Go to first slide of ${trail.lessonTitle}`,
+      onClick: () => goToSlide(0)
+    });
+
+    parts.forEach((part, idx) => {
+      if (idx > 0) {
+        const sep = document.createElement('span');
+        sep.className = 'crumb-sep';
+        sep.setAttribute('aria-hidden', 'true');
+        sep.innerHTML = '&#8250;';
+        breadcrumbTopic.appendChild(sep);
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'crumb-btn' + (part.isCurrent ? ' crumb-current' : '');
+      btn.title = part.title;
+      btn.textContent = part.label;
+      btn.addEventListener('click', part.onClick);
+      breadcrumbTopic.appendChild(btn);
+    });
   }
 
   function renderSidebarMenu() {
@@ -715,7 +773,7 @@
       }
     });
 
-    if (breadcrumbTopic) breadcrumbTopic.textContent = findLessonBreadcrumb(chapterId);
+    renderBreadcrumb(chapterId);
     const siteName = (siteData.branding && siteData.branding.siteName) || 'MyInspiraNotes';
     document.title = `${lesson.title} \u2014 ${siteName}`;
 
@@ -745,7 +803,14 @@
 
     const activeSlideEl = activeSlides[target];
     if (activeSlideEl && activeSlideEl.dataset.title) {
-      topSlideTitle.innerHTML = formatChemHtml(activeSlideEl.dataset.title);
+      let canvasTitle = activeSlideEl.querySelector(':scope > .slide-canvas-title');
+      if (!canvasTitle) {
+        canvasTitle = document.createElement('h1');
+        canvasTitle.className = 'slide-canvas-title';
+        activeSlideEl.prepend(canvasTitle);
+      }
+      canvasTitle.innerHTML = formatChemHtml(activeSlideEl.dataset.title);
+      if (topSlideTitle) topSlideTitle.innerHTML = formatChemHtml(activeSlideEl.dataset.title);
     }
 
     slideCounterText.textContent = `Slide ${target + 1} of ${activeSlides.length}`;

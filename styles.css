@@ -367,28 +367,67 @@ button {
 
 .header-breadcrumb {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   min-width: 0;
+  flex: 1;
 }
 
 .breadcrumb-topic {
-  font-size: 11px;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+  font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--brand-blue);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
-.breadcrumb-slide-title {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--dark-blue);
+.crumb-btn {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 2px 5px;
+  border-radius: 5px;
+  font: inherit;
+  color: var(--brand-blue);
+  cursor: pointer;
   white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.crumb-btn:hover {
+  background: var(--brand-blue-light);
+  color: var(--dark-blue);
+}
+
+.crumb-btn.crumb-current {
+  color: var(--dark-blue);
+  font-weight: 800;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.crumb-sep {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* Slide Title Inside Canvas (Moved from Top Header) */
+.slide-canvas-title {
+  margin: 0 0 2px 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--dark-blue);
+  line-height: 1.25;
 }
 
 .header-right {
@@ -2170,12 +2209,16 @@ button {
   }
 
   .breadcrumb-topic {
-    font-size: 9.5px;
-    letter-spacing: 0.03em;
+    font-size: 10.5px;
+    gap: 2px;
   }
 
-  .breadcrumb-slide-title {
-    font-size: 13px;
+  .crumb-btn {
+    padding: 2px 3px;
+  }
+
+  .slide-canvas-title {
+    font-size: 16px;
   }
 
   .header-right {
