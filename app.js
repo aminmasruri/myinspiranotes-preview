@@ -233,7 +233,6 @@
     ]);
 
     const topics = subj.topics || [];
-    const cardAccents = ['', 'accent-green', 'accent-magenta'];
     const topicCardsHtml = topics
       .map((topic, tIdx) => {
         const publishedLessons = (topic.lessons || []).filter((lid) => {
@@ -243,21 +242,19 @@
         const subLinksHtml = publishedLessons
           .map((lid) => {
             const l = siteData.lessons[lid];
-            return `<button type="button" class="landing-sublink-pill" data-landing-lesson="${escapeHtml(lid)}">${escapeHtml(l.title)} &rarr;</button>`;
+            return `<button type="button" class="landing-sublink-pill" data-landing-lesson="${escapeHtml(lid)}">${escapeHtml(l.title)}</button>`;
           })
           .join('');
-        const accentCls = cardAccents[tIdx % cardAccents.length];
         return `
-          <article class="landing-card ${accentCls}">
+          <article class="landing-card" data-landing-topic="${escapeHtml(topic.id)}" data-landing-subj="${escapeHtml(subj.id)}">
             <div class="landing-card-top">
-              <span class="landing-card-num">Topic ${String(tIdx + 1).padStart(2, '0')}</span>
+              <span class="landing-card-num">${String(tIdx + 1).padStart(2, '0')}</span>
               <span class="landing-card-meta">${publishedLessons.length} ${publishedLessons.length === 1 ? 'lesson' : 'lessons'}</span>
             </div>
             <h2 class="landing-card-title">${escapeHtml(topic.title)}</h2>
-            <p class="landing-card-desc">Explore interactive lessons, animated diagrams, and self-check exercises for <strong>${escapeHtml(topic.title)}</strong>.</p>
             <div class="landing-sublinks">${subLinksHtml}</div>
             <div class="landing-card-footer">
-              <button type="button" class="landing-open-btn" data-landing-topic="${escapeHtml(topic.id)}" data-landing-subj="${escapeHtml(subj.id)}">Open Topic &rarr;</button>
+              <button type="button" class="landing-open-btn" data-landing-topic="${escapeHtml(topic.id)}" data-landing-subj="${escapeHtml(subj.id)}">Explore topic <span>&rarr;</span></button>
             </div>
           </article>`;
       })
@@ -306,23 +303,23 @@
       const l = siteData.lessons && siteData.lessons[lid];
       return l && l.status !== 'draft';
     });
-    const cardAccents = ['', 'accent-green', 'accent-magenta'];
     const lessonCardsHtml = publishedLessons
       .map((lid, lIdx) => {
         const l = siteData.lessons[lid];
         const slideCount = getLessonSlideCount(lid);
-        const accentCls = cardAccents[lIdx % cardAccents.length];
-        const desc = l.smartObjective || `Interactive slides and activities for ${l.title}.`;
+        const rawDesc = l.smartObjective || `Interactive slides and activities for ${l.title}.`;
+        const cleanDesc = rawDesc.replace(/^By the end of this lesson,\s*you will be able to\s*/i, '');
+        const niceDesc = cleanDesc.charAt(0).toUpperCase() + cleanDesc.slice(1);
         return `
-          <article class="landing-card ${accentCls}">
+          <article class="landing-card" data-landing-lesson="${escapeHtml(lid)}">
             <div class="landing-card-top">
-              <span class="landing-card-num">Lesson ${String(lIdx + 1).padStart(2, '0')}</span>
+              <span class="landing-card-num">${String(lIdx + 1).padStart(2, '0')}</span>
               <span class="landing-card-meta">${slideCount} ${slideCount === 1 ? 'slide' : 'slides'}</span>
             </div>
             <h2 class="landing-card-title">${escapeHtml(l.title)}</h2>
-            <p class="landing-card-desc">${escapeHtml(desc)}</p>
+            <p class="landing-card-desc">${escapeHtml(niceDesc)}</p>
             <div class="landing-card-footer">
-              <button type="button" class="landing-open-btn" data-landing-lesson="${escapeHtml(lid)}">Open Lesson &rarr;</button>
+              <button type="button" class="landing-open-btn" data-landing-lesson="${escapeHtml(lid)}">Open lesson <span>&rarr;</span></button>
             </div>
           </article>`;
       })
@@ -358,12 +355,19 @@
       subjBack.addEventListener('click', () => openSubjectLanding(subjBack.dataset.landingSubjBack));
     }
 
-    landingView.querySelectorAll('[data-landing-topic]').forEach((btn) => {
-      btn.addEventListener('click', () => openTopicLanding(btn.dataset.landingSubj, btn.dataset.landingTopic));
+    landingView.querySelectorAll('[data-landing-lesson]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToChapter(el.dataset.landingLesson, 0);
+      });
     });
 
-    landingView.querySelectorAll('[data-landing-lesson]').forEach((btn) => {
-      btn.addEventListener('click', () => goToChapter(btn.dataset.landingLesson, 0));
+    landingView.querySelectorAll('[data-landing-topic]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-landing-lesson]')) return;
+        e.stopPropagation();
+        openTopicLanding(el.dataset.landingSubj, el.dataset.landingTopic);
+      });
     });
   }
 
@@ -420,9 +424,19 @@
         <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>`;
-      subjBtn.addEventListener('click', () => {
-        const open = subjLi.classList.toggle('open');
-        subjBtn.setAttribute('aria-expanded', String(open));
+      subjBtn.addEventListener('click', (e) => {
+        if (e.target.closest('.nav-chevron')) {
+          const open = subjLi.classList.toggle('open');
+          subjBtn.setAttribute('aria-expanded', String(open));
+          return;
+        }
+        subjLi.classList.add('open');
+        subjBtn.setAttribute('aria-expanded', 'true');
+        openSubjectLanding(subj.id);
+        if (window.innerWidth <= 900) {
+          appShell.classList.add('sidebar-collapsed');
+          syncSidebarLogoState();
+        }
       });
       subjLi.appendChild(subjBtn);
 
@@ -445,9 +459,19 @@
           <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>`;
-        topicBtn.addEventListener('click', () => {
-          const open = topicLi.classList.toggle('open');
-          topicBtn.setAttribute('aria-expanded', String(open));
+        topicBtn.addEventListener('click', (e) => {
+          if (e.target.closest('.nav-chevron')) {
+            const open = topicLi.classList.toggle('open');
+            topicBtn.setAttribute('aria-expanded', String(open));
+            return;
+          }
+          topicLi.classList.add('open');
+          topicBtn.setAttribute('aria-expanded', 'true');
+          openTopicLanding(subj.id, topic.id);
+          if (window.innerWidth <= 900) {
+            appShell.classList.add('sidebar-collapsed');
+            syncSidebarLogoState();
+          }
         });
         topicLi.appendChild(topicBtn);
 
