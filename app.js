@@ -81,6 +81,13 @@
               localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
             } catch (_) {}
           }
+          if (parsed.lessons.substrates && base.lessons && base.lessons.substrates && Array.isArray(parsed.lessons.substrates.slides) && parsed.lessons.substrates.slides.length < 4) {
+            parsed.lessons.substrates.slides = base.lessons.substrates.slides;
+            parsed.lessons.substrates.indicators = base.lessons.substrates.indicators;
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            } catch (_) {}
+          }
           return parsed;
         }
       }

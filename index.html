@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261201a" />
+  <link rel="stylesheet" href="styles.css?v=20261201b" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -2397,72 +2397,54 @@
         </div>
 
         <!-- ===================================================================
-             CHAPTER 5: RESPIRATORY SUBSTRATES (3 SLIDES)
+             CHAPTER 5: RESPIRATORY SUBSTRATES (4 SLIDES)
              =================================================================== -->
         <div class="chapter-deck" data-chapter-deck="substrates">
 
-          <!-- SUBSTRATES SLIDE 0: ENERGY VALUES & RQ OVERVIEW -->
-          <section class="slide active" data-index="0" data-title="Respiratory Substrates: Energy Values &amp; RQ">
+          <!-- SUBSTRATES SLIDE 0: ENERGY DENSITY -->
+          <section class="slide active" data-index="0" data-title="Respiratory Substrates: Relative Energy Values">
             <div class="slide-banner">
               <div class="slide-title-group">
                 <span class="stage-pill blue">12.5 Respiratory Substrates</span>
-                <span class="location-tag">&#128293; Comparing carbohydrates, lipids &amp; proteins by energy density and RQ</span>
+                <span class="location-tag">&#128293; Comparing carbohydrates, lipids &amp; proteins by energy density (kJ g&#8315;&#185;)</span>
               </div>
             </div>
 
             <div class="slide-grid energy-wide-grid">
               <div class="figure-card">
                 <div class="figure-svg-wrap">
-                  <svg viewBox="0 0 820 232" id="substratesOverviewSvg" role="img" aria-label="Relative energy densities and respiratory quotients of carbohydrates, lipids, and proteins">
-                    <rect x="6" y="6" width="808" height="220" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+                  <svg viewBox="0 0 820 260" id="substratesOverviewSvg" role="img" aria-label="Relative energy densities of carbohydrates, lipids, and proteins">
+                    <rect x="6" y="6" width="808" height="248" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
 
-                    <!-- Top: Energy Density Bar Chart -->
-                    <rect x="24" y="20" width="772" height="196" rx="12" fill="#ffffff" stroke="#d8e5ee" stroke-width="1.6" />
-                    <text x="42" y="45" font-size="13" font-weight="800" fill="#0c354d">Relative Energy Values (Energy Density / kJ g&#8315;&#185;)</text>
+                    <!-- Energy Density Bar Chart -->
+                    <rect x="24" y="20" width="772" height="220" rx="12" fill="#ffffff" stroke="#d8e5ee" stroke-width="1.6" />
+                    <text x="42" y="48" font-size="14" font-weight="800" fill="#0c354d">Relative Energy Values (Energy Density / kJ g&#8315;&#185;)</text>
 
                     <!-- Lipid -->
-                    <text x="42" y="84" font-size="12.5" font-weight="800" fill="#b8296b">Lipid (Triglyceride)</text>
-                    <rect x="210" y="67" width="490" height="24" rx="8" fill="#b8296b" />
-                    <text x="712" y="84" font-size="13" font-weight="800" fill="#b8296b">39.4 kJ g&#8315;&#185;</text>
+                    <text x="42" y="92" font-size="13" font-weight="800" fill="#b8296b">Lipid (Triglyceride)</text>
+                    <rect x="210" y="73" width="490" height="28" rx="8" fill="#b8296b" />
+                    <text x="712" y="92" font-size="13.5" font-weight="800" fill="#b8296b">39.4 kJ g&#8315;&#185;</text>
 
                     <!-- Protein -->
-                    <text x="42" y="128" font-size="12.5" font-weight="800" fill="#20719c">Protein</text>
-                    <rect x="210" y="111" width="212" height="24" rx="8" fill="#20719c" />
-                    <text x="434" y="128" font-size="13" font-weight="800" fill="#20719c">17.0 kJ g&#8315;&#185;</text>
+                    <text x="42" y="140" font-size="13" font-weight="800" fill="#20719c">Protein</text>
+                    <rect x="210" y="121" width="212" height="28" rx="8" fill="#20719c" />
+                    <text x="434" y="140" font-size="13.5" font-weight="800" fill="#20719c">17.0 kJ g&#8315;&#185;</text>
 
                     <!-- Carbohydrate -->
-                    <text x="42" y="172" font-size="12.5" font-weight="800" fill="#248a62">Carbohydrate</text>
-                    <rect x="210" y="155" width="197" height="24" rx="8" fill="#248a62" />
-                    <text x="419" y="172" font-size="13" font-weight="800" fill="#248a62">15.8 kJ g&#8315;&#185;</text>
+                    <text x="42" y="188" font-size="13" font-weight="800" fill="#248a62">Carbohydrate</text>
+                    <rect x="210" y="169" width="197" height="28" rx="8" fill="#248a62" />
+                    <text x="419" y="188" font-size="13.5" font-weight="800" fill="#248a62">15.8 kJ g&#8315;&#185;</text>
 
-                    <text x="410" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6375">More hydrogen (H) atoms per gram &rarr; more reduced NAD &amp; FAD &rarr; more ATP via oxidative phosphorylation</text>
-
+                    <text x="410" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a6375">More hydrogen (H) atoms per gram &rarr; more reduced NAD &amp; FAD &rarr; more ATP via oxidative phosphorylation</text>
                   </svg>
-                </div>
-
-                <div class="rq-calc-card" id="rqCalcCard">
-                  <div class="rq-calc-head">
-                    <h3>Respiratory Quotient (RQ)</h3>
-                    <span class="rq-formula-chip">RQ = CO&#8322; produced &divide; O&#8322; taken in</span>
-                  </div>
-                  <div class="rq-calc-row">
-                    <span class="rq-ctl-label">Equation:</span>
-                    <div class="rq-eq-tabs" id="rqEqTabs"></div>
-                  </div>
-                  <div class="rq-calc-row">
-                    <button type="button" class="step-walk-btn" id="rqWalkBtn">&#9654; Step-by-Step Process</button>
-                    <div class="figure-controls" id="rqStepBtns"></div>
-                  </div>
-                  <div class="rq-calc-stage" id="rqCalcStage"></div>
-                  <div class="rq-ref-row" id="rqRefRow"></div>
                 </div>
               </div>
 
               <div class="info-column">
                 <div class="info-card highlight-magenta">
                   <h3>Why Lipids Yield &gt;2&times; Energy</h3>
-                  <p style="font-size:12px; line-height:1.45; color:var(--text-primary);">
-                    Most ATP comes from oxidising H in the ETC to form water. Triglycerides contain far more <strong>hydrogen atoms per gram</strong> (more reduced C&ndash;H bonds) than carbohydrates, producing more reduced NAD/FAD and <strong>39.4 kJ g<sup>&minus;1</sup></strong>.
+                  <p style="font-size:12.5px; line-height:1.5; color:var(--text-primary);">
+                    Most ATP comes from oxidising H in the electron transport chain to form water. Triglycerides contain far more <strong>hydrogen atoms per gram</strong> (more reduced C&ndash;H bonds) than carbohydrates, producing more reduced NAD/FAD and <strong>39.4 kJ g<sup>&minus;1</sup></strong>.
                   </p>
                 </div>
 
@@ -2483,19 +2465,77 @@
                     </li>
                   </ul>
                 </div>
+              </div>
+            </div>
+          </section>
 
+          <!-- SUBSTRATES SLIDE 1: RESPIRATORY QUOTIENT (RQ) STEP-BY-STEP -->
+          <section class="slide" data-index="1" data-title="Respiratory Quotient (RQ): Step-by-Step Calculation">
+            <div class="slide-banner">
+              <div class="slide-title-group">
+                <span class="stage-pill blue">Respiratory Quotient (RQ)</span>
+                <span class="location-tag">&#128202; Step-by-step RQ calculation from balanced respiration equations</span>
+              </div>
+            </div>
+
+            <div class="slide-grid energy-wide-grid">
+              <div class="figure-card rq-scroll-card">
+                <div class="rq-calc-card" id="rqCalcCard">
+                  <div class="rq-calc-head">
+                    <h3>Step-by-Step RQ Calculator</h3>
+                    <span class="rq-formula-chip">RQ = CO&#8322; produced &divide; O&#8322; taken in</span>
+                  </div>
+                  <div class="rq-calc-row">
+                    <span class="rq-ctl-label">Equation:</span>
+                    <div class="rq-eq-tabs" id="rqEqTabs"></div>
+                  </div>
+                  <div class="rq-calc-row">
+                    <button type="button" class="step-walk-btn" id="rqWalkBtn">&#9654; Step-by-Step Process</button>
+                    <div class="figure-controls" id="rqStepBtns"></div>
+                  </div>
+                  <div class="rq-calc-stage" id="rqCalcStage"></div>
+                  <div class="rq-ref-row" id="rqRefRow"></div>
+                </div>
+              </div>
+
+              <div class="info-column">
                 <div class="info-card highlight-yellow">
                   <h3>What RQ Tells Us</h3>
-                  <p style="font-size:12px; line-height:1.45; color:var(--text-primary);">
-                    RQ identifies which substrate is being respired (0.7 lipid, 0.9 protein, 1.0 carbohydrate). Values <strong>&gt; 1.0</strong> indicate <strong>anaerobic respiration</strong> (extra CO<sub>2</sub> without O<sub>2</sub> uptake).
+                  <p style="font-size:12.5px; line-height:1.5; color:var(--text-primary);">
+                    RQ identifies which substrate is being respired (<strong>0.7</strong> lipid, <strong>0.9</strong> protein, <strong>1.0</strong> carbohydrate). Values <strong>&gt; 1.0</strong> indicate <strong>anaerobic respiration</strong> (extra CO<sub>2</sub> released without O<sub>2</sub> uptake) or an oxygen-rich organic acid.
+                  </p>
+                </div>
+
+                <div class="info-card highlight-blue">
+                  <h3>How to Calculate RQ</h3>
+                  <ul class="step-list">
+                    <li class="step-item">
+                      <span class="step-badge">1</span>
+                      <div>Check the respiration equation is <strong>balanced</strong>.</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge magenta">2</span>
+                      <div>Read the coefficient of <strong>CO<sub>2</sub></strong> (products) and <strong>O<sub>2</sub></strong> (reactants).</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge green">3</span>
+                      <div>Divide <strong>CO<sub>2</sub> &divide; O<sub>2</sub></strong> (same ratio for molecules, moles, or gas volumes per unit time).</div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="info-card highlight-magenta">
+                  <h3>Why Lipids Have Lower RQ (~0.7)</h3>
+                  <p style="font-size:12.2px; line-height:1.48; color:var(--text-primary);">
+                    Lipids have a much higher <strong>H : O ratio</strong> than carbohydrates, so far more external <strong>O<sub>2</sub></strong> is needed to oxidise all the hydrogen to water per CO<sub>2</sub> produced.
                   </p>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- SUBSTRATES SLIDE 1: RQ CALCULATION EXERCISE -->
-          <section class="slide" data-index="1" data-title="Exercise: Calculating Respiratory Quotient (RQ)">
+          <!-- SUBSTRATES SLIDE 2: RQ CALCULATION EXERCISE -->
+          <section class="slide" data-index="2" data-title="Exercise: Calculating Respiratory Quotient (RQ)">
             <div class="slide-banner">
               <div class="slide-title-group">
                 <span class="stage-pill green">RQ Exercise</span>
@@ -2510,8 +2550,8 @@
             <div class="rq-exercise-grid" id="rqExerciseGrid"></div>
           </section>
 
-          <!-- SUBSTRATES SLIDE 2: VIRTUAL RESPIROMETER SIMULATOR -->
-          <section class="slide" data-index="2" data-title="Practical Simulator: Differential Respirometer (O&#8322; Uptake &amp; RQ)">
+          <!-- SUBSTRATES SLIDE 3: VIRTUAL RESPIROMETER SIMULATOR -->
+          <section class="slide" data-index="3" data-title="Practical Simulator: Differential Respirometer (O&#8322; Uptake &amp; RQ)">
             <div class="slide-banner">
               <div class="slide-title-group">
                 <span class="stage-pill magenta">Virtual Practical</span>
@@ -3551,7 +3591,7 @@
     </div>
   </div>
 
-  <script src="data/site-data.js"></script>
-  <script src="app.js?v=20261201a" defer></script>
+  <script src="data/site-data.js?v=20261201b"></script>
+  <script src="app.js?v=20261201b" defer></script>
 </body>
 </html>

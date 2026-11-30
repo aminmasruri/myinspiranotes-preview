@@ -761,16 +761,22 @@ window.MYIN_DEFAULT_DATA = {
           "slideIndex": 0
         },
         {
+          "dotColor": "blue",
+          "boldPrefix": "Respiratory Quotient (RQ):",
+          "text": "State RQ = CO₂ produced / O₂ taken in and follow step-by-step calculations from balanced respiration equations.",
+          "slideIndex": 1
+        },
+        {
           "dotColor": "green",
           "boldPrefix": "Calculate RQ Values:",
-          "text": "State RQ = CO₂ produced / O₂ taken in and calculate RQ from balanced respiration equations and gas volumes.",
-          "slideIndex": 1
+          "text": "Calculate RQ to 2 decimal places from balanced equations and identify the respiratory substrate.",
+          "slideIndex": 2
         },
         {
           "dotColor": "blue",
           "boldPrefix": "Respirometer Practical Simulator:",
           "text": "Measure O₂ uptake with KOH and net gas change without KOH at controlled temperatures to determine RQ of seeds and invertebrates.",
-          "slideIndex": 2
+          "slideIndex": 3
         }
       ],
       "slides": [
@@ -779,26 +785,36 @@ window.MYIN_DEFAULT_DATA = {
           "type": "builtin",
           "builtinDeck": "substrates",
           "builtinIndex": 0,
-          "title": "Respiratory Substrates: Energy Values & RQ",
+          "title": "Respiratory Substrates: Relative Energy Values",
           "pillText": "12.5 Respiratory Substrates",
           "pillColor": "blue",
-          "subtitle": "Comparing carbohydrates, lipids & proteins by energy density and RQ"
+          "subtitle": "Comparing carbohydrates, lipids & proteins by energy density (kJ g⁻¹)"
         },
         {
           "id": "sub-s1",
           "type": "builtin",
           "builtinDeck": "substrates",
           "builtinIndex": 1,
-          "title": "Exercise: Calculating Respiratory Quotient (RQ)",
-          "pillText": "RQ Exercise",
-          "pillColor": "green",
-          "subtitle": "Calculate RQ to 2 d.p. from balanced equations & identify the substrate"
+          "title": "Respiratory Quotient (RQ): Step-by-Step Calculation",
+          "pillText": "Respiratory Quotient (RQ)",
+          "pillColor": "blue",
+          "subtitle": "Step-by-step RQ calculation from balanced respiration equations"
         },
         {
           "id": "sub-s2",
           "type": "builtin",
           "builtinDeck": "substrates",
           "builtinIndex": 2,
+          "title": "Exercise: Calculating Respiratory Quotient (RQ)",
+          "pillText": "RQ Exercise",
+          "pillColor": "green",
+          "subtitle": "Calculate RQ to 2 d.p. from balanced equations & identify the substrate"
+        },
+        {
+          "id": "sub-s3",
+          "type": "builtin",
+          "builtinDeck": "substrates",
+          "builtinIndex": 3,
           "title": "Practical Simulator: Respirometer (O₂ Uptake & RQ)",
           "pillText": "Virtual Practical",
           "pillColor": "magenta",
