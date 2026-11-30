@@ -172,39 +172,29 @@
     return { lessonId, lessonTitle: lesson ? lesson.title : lessonId };
   }
 
-  function renderBreadcrumb(lessonId) {
+  const landingView = document.getElementById('landingView');
+  const slidesViewportEl = document.querySelector('.slides-viewport');
+  const bottomNavEl = document.querySelector('.bottom-nav');
+
+  function closeLandingView() {
+    if (landingView) landingView.style.display = 'none';
+    if (slidesViewportEl) slidesViewportEl.style.display = '';
+    if (bottomNavEl) bottomNavEl.style.display = '';
+  }
+
+  function showLandingView() {
+    stopAutoWalk();
+    if (slidesViewportEl) slidesViewportEl.style.display = 'none';
+    if (bottomNavEl) bottomNavEl.style.display = 'none';
+    if (landingView) {
+      landingView.style.display = 'block';
+      landingView.scrollTop = 0;
+    }
+  }
+
+  function renderBreadcrumbParts(parts) {
     if (!breadcrumbTopic) return;
-    const trail = findLessonTrail(lessonId);
     breadcrumbTopic.innerHTML = '';
-
-    const parts = [];
-    if (trail.subjTitle) {
-      parts.push({
-        label: trail.subjTitle,
-        title: `Browse ${trail.subjTitle}`,
-        onClick: () => {
-          appShell.classList.remove('sidebar-collapsed');
-          syncSidebarLogoState();
-        }
-      });
-    }
-    if (trail.topicTitle) {
-      parts.push({
-        label: trail.topicTitle,
-        title: `Browse ${trail.topicTitle}`,
-        onClick: () => {
-          appShell.classList.remove('sidebar-collapsed');
-          syncSidebarLogoState();
-        }
-      });
-    }
-    parts.push({
-      label: trail.lessonTitle,
-      isCurrent: true,
-      title: `Go to first slide of ${trail.lessonTitle}`,
-      onClick: () => goToSlide(0)
-    });
-
     parts.forEach((part, idx) => {
       if (idx > 0) {
         const sep = document.createElement('span');
@@ -221,6 +211,190 @@
       btn.addEventListener('click', part.onClick);
       breadcrumbTopic.appendChild(btn);
     });
+  }
+
+  function getLessonSlideCount(lessonId) {
+    const deck = document.querySelector(`.chapter-deck[data-chapter-deck="${lessonId}"]`);
+    return deck ? deck.querySelectorAll('.slide').length : 0;
+  }
+
+  function openSubjectLanding(subjId) {
+    const subj = (siteData.menuTree || []).find((s) => s.id === subjId);
+    if (!subj || !landingView) return;
+    showLandingView();
+
+    renderBreadcrumbParts([
+      {
+        label: subj.title,
+        isCurrent: true,
+        title: subj.title,
+        onClick: () => openSubjectLanding(subj.id)
+      }
+    ]);
+
+    const topics = subj.topics || [];
+    const cardAccents = ['', 'accent-green', 'accent-magenta'];
+    const topicCardsHtml = topics
+      .map((topic, tIdx) => {
+        const publishedLessons = (topic.lessons || []).filter((lid) => {
+          const l = siteData.lessons && siteData.lessons[lid];
+          return l && l.status !== 'draft';
+        });
+        const subLinksHtml = publishedLessons
+          .map((lid) => {
+            const l = siteData.lessons[lid];
+            return `<button type="button" class="landing-sublink-pill" data-landing-lesson="${escapeHtml(lid)}">${escapeHtml(l.title)} &rarr;</button>`;
+          })
+          .join('');
+        const accentCls = cardAccents[tIdx % cardAccents.length];
+        return `
+          <article class="landing-card ${accentCls}">
+            <div class="landing-card-top">
+              <span class="landing-card-num">Topic ${String(tIdx + 1).padStart(2, '0')}</span>
+              <span class="landing-card-meta">${publishedLessons.length} ${publishedLessons.length === 1 ? 'lesson' : 'lessons'}</span>
+            </div>
+            <h2 class="landing-card-title">${escapeHtml(topic.title)}</h2>
+            <p class="landing-card-desc">Explore interactive lessons, animated diagrams, and self-check exercises for <strong>${escapeHtml(topic.title)}</strong>.</p>
+            <div class="landing-sublinks">${subLinksHtml}</div>
+            <div class="landing-card-footer">
+              <button type="button" class="landing-open-btn" data-landing-topic="${escapeHtml(topic.id)}" data-landing-subj="${escapeHtml(subj.id)}">Open Topic &rarr;</button>
+            </div>
+          </article>`;
+      })
+      .join('');
+
+    landingView.innerHTML = `
+      <div class="landing-inner">
+        <div class="landing-hero">
+          <div>
+            <span class="landing-hero-kicker">Subject Overview</span>
+            <h1 class="landing-hero-title">${escapeHtml(subj.title)}</h1>
+            <p class="landing-hero-desc">Select a topic below or jump directly into any lesson link.</p>
+          </div>
+          <div class="landing-hero-actions">
+            <button type="button" class="ctrl-btn" id="landingResumeBtn">&larr; Back to Current Slide</button>
+          </div>
+        </div>
+        <div class="landing-section-label">Topics in ${escapeHtml(subj.title)} (${topics.length})</div>
+        <div class="landing-grid">${topicCardsHtml}</div>
+      </div>`;
+
+    bindLandingEvents();
+  }
+
+  function openTopicLanding(subjId, topicId) {
+    const subj = (siteData.menuTree || []).find((s) => s.id === subjId);
+    const topic = subj && (subj.topics || []).find((t) => t.id === topicId);
+    if (!subj || !topic || !landingView) return;
+    showLandingView();
+
+    renderBreadcrumbParts([
+      {
+        label: subj.title,
+        title: `View ${subj.title}`,
+        onClick: () => openSubjectLanding(subj.id)
+      },
+      {
+        label: topic.title,
+        isCurrent: true,
+        title: topic.title,
+        onClick: () => openTopicLanding(subj.id, topic.id)
+      }
+    ]);
+
+    const publishedLessons = (topic.lessons || []).filter((lid) => {
+      const l = siteData.lessons && siteData.lessons[lid];
+      return l && l.status !== 'draft';
+    });
+    const cardAccents = ['', 'accent-green', 'accent-magenta'];
+    const lessonCardsHtml = publishedLessons
+      .map((lid, lIdx) => {
+        const l = siteData.lessons[lid];
+        const slideCount = getLessonSlideCount(lid);
+        const accentCls = cardAccents[lIdx % cardAccents.length];
+        const desc = l.smartObjective || `Interactive slides and activities for ${l.title}.`;
+        return `
+          <article class="landing-card ${accentCls}">
+            <div class="landing-card-top">
+              <span class="landing-card-num">Lesson ${String(lIdx + 1).padStart(2, '0')}</span>
+              <span class="landing-card-meta">${slideCount} ${slideCount === 1 ? 'slide' : 'slides'}</span>
+            </div>
+            <h2 class="landing-card-title">${escapeHtml(l.title)}</h2>
+            <p class="landing-card-desc">${escapeHtml(desc)}</p>
+            <div class="landing-card-footer">
+              <button type="button" class="landing-open-btn" data-landing-lesson="${escapeHtml(lid)}">Open Lesson &rarr;</button>
+            </div>
+          </article>`;
+      })
+      .join('');
+
+    landingView.innerHTML = `
+      <div class="landing-inner">
+        <div class="landing-hero">
+          <div>
+            <span class="landing-hero-kicker">${escapeHtml(subj.title)}</span>
+            <h1 class="landing-hero-title">${escapeHtml(topic.title)}</h1>
+            <p class="landing-hero-desc">Choose any lesson below to open its interactive slides and diagrams.</p>
+          </div>
+          <div class="landing-hero-actions">
+            <button type="button" class="ctrl-btn" data-landing-subj-back="${escapeHtml(subj.id)}">&larr; ${escapeHtml(subj.title)}</button>
+            <button type="button" class="ctrl-btn" id="landingResumeBtn">Back to Current Slide</button>
+          </div>
+        </div>
+        <div class="landing-section-label">Lessons in ${escapeHtml(topic.title)} (${publishedLessons.length})</div>
+        <div class="landing-grid">${lessonCardsHtml}</div>
+      </div>`;
+
+    bindLandingEvents();
+  }
+
+  function bindLandingEvents() {
+    if (!landingView) return;
+    const resumeBtn = landingView.querySelector('#landingResumeBtn');
+    if (resumeBtn) resumeBtn.addEventListener('click', () => closeLandingView());
+
+    const subjBack = landingView.querySelector('[data-landing-subj-back]');
+    if (subjBack) {
+      subjBack.addEventListener('click', () => openSubjectLanding(subjBack.dataset.landingSubjBack));
+    }
+
+    landingView.querySelectorAll('[data-landing-topic]').forEach((btn) => {
+      btn.addEventListener('click', () => openTopicLanding(btn.dataset.landingSubj, btn.dataset.landingTopic));
+    });
+
+    landingView.querySelectorAll('[data-landing-lesson]').forEach((btn) => {
+      btn.addEventListener('click', () => goToChapter(btn.dataset.landingLesson, 0));
+    });
+  }
+
+  function renderBreadcrumb(lessonId) {
+    if (!breadcrumbTopic) return;
+    const trail = findLessonTrail(lessonId);
+    const parts = [];
+    if (trail.subjTitle) {
+      parts.push({
+        label: trail.subjTitle,
+        title: `View ${trail.subjTitle} landing page`,
+        onClick: () => openSubjectLanding(trail.subjId)
+      });
+    }
+    if (trail.topicTitle) {
+      parts.push({
+        label: trail.topicTitle,
+        title: `View ${trail.topicTitle} landing page`,
+        onClick: () => openTopicLanding(trail.subjId, trail.topicId)
+      });
+    }
+    parts.push({
+      label: trail.lessonTitle,
+      isCurrent: true,
+      title: `Go to first slide of ${trail.lessonTitle}`,
+      onClick: () => {
+        closeLandingView();
+        goToSlide(0);
+      }
+    });
+    renderBreadcrumbParts(parts);
   }
 
   function renderSidebarMenu() {
@@ -756,6 +930,7 @@
       chapterId = firstIds[0];
     }
     stopAutoWalk();
+    closeLandingView();
     currentChapter = chapterId;
     const lesson = siteData.lessons[chapterId];
 
