@@ -306,6 +306,7 @@ button {
   flex-direction: column;
   min-width: 0;
   height: 100vh;
+  height: 100dvh;
   background: var(--bg-main);
   position: relative;
 }
@@ -328,6 +329,7 @@ button {
   display: flex;
   align-items: center;
   gap: 14px;
+  flex: 1;
   min-width: 0;
 }
 
@@ -375,6 +377,9 @@ button {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--brand-blue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .breadcrumb-slide-title {
@@ -2143,12 +2148,59 @@ button {
   #toggleAnimBtn,
   .header-white-logo,
   .header-divider,
+  .cms-open-btn,
   #bottomBarLogo {
     display: none !important;
   }
 
+  .top-header {
+    padding: 6px 10px;
+    gap: 8px;
+    height: 52px;
+    min-height: 52px;
+  }
+
+  .header-left {
+    gap: 8px;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .breadcrumb-topic {
+    font-size: 9.5px;
+    letter-spacing: 0.03em;
+  }
+
+  .breadcrumb-slide-title {
+    font-size: 13px;
+  }
+
   .header-right {
     gap: 6px;
+  }
+
+  .lo-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .slide {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .slide-banner {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .slide-banner .ctrl-btn {
+    white-space: nowrap;
   }
 
   .slide-title-group {
