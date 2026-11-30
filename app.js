@@ -4774,117 +4774,230 @@
 
   /* ================= SUBSTRATES SLIDE 1: RQ CALCULATION EXERCISE ================= */
   function initRqExercise() {
-    const grid = document.getElementById('rqExerciseGrid');
+    const container = document.getElementById('rqExerciseGrid');
     const scoreEl = document.getElementById('rqExerciseScore');
     const resetBtn = document.getElementById('resetRqExerciseBtn');
-    if (!grid || !scoreEl) return;
+    if (!container || !scoreEl) return;
 
-    const problems = [
+    // 6 fresh balanced equations (NONE repeated from the Slide 2 step-by-step examples!)
+    const questions = [
       {
-        title: '1. Aerobic Respiration of Glucose',
-        eq: 'C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O',
-        ansRq: 1.0,
-        ansSub: 'Carbohydrate',
-        work: 'RQ = 6 / 6 = 1.00 (Carbohydrate)'
+        title: 'Sucrose (Disaccharide)',
+        prompt: 'Calculate the Respiratory Quotient (RQ) to 2 decimal places for the aerobic respiration of sucrose:',
+        eqHtml: 'C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + 12 O<sub>2</sub> &rarr; 12 CO<sub>2</sub> + 11 H<sub>2</sub>O',
+        options: ['0.70', '0.92', '1.00', '1.09'],
+        correctIdx: 2,
+        co2: '12',
+        o2: '12',
+        rqStr: '1.00',
+        note: 'RQ = 1.00 confirms a carbohydrate substrate (equal volumes of CO<sub>2</sub> produced and O<sub>2</sub> taken in).'
       },
       {
-        title: '2. Oleic Acid (Olive Oil Fatty Acid)',
-        eq: 'C₁₈H₃₄O₂ + 25.5 O₂ → 18 CO₂ + 17 H₂O',
-        ansRq: 0.71,
-        ansSub: 'Lipid',
-        work: 'RQ = 18 / 25.5 = 0.71 (Lipid)'
+        title: 'Stearic Acid (Saturated Fatty Acid)',
+        prompt: 'Calculate the Respiratory Quotient (RQ) to 2 decimal places for the complete oxidation of stearic acid:',
+        eqHtml: 'C<sub>18</sub>H<sub>36</sub>O<sub>2</sub> + 26 O<sub>2</sub> &rarr; 18 CO<sub>2</sub> + 18 H<sub>2</sub>O',
+        options: ['0.69', '0.78', '1.00', '1.44'],
+        correctIdx: 0,
+        co2: '18',
+        o2: '26',
+        rqStr: '0.69',
+        note: 'RQ &asymp; 0.70 is characteristic of a lipid, which has a high H : O ratio and requires much more O<sub>2</sub>.'
       },
       {
-        title: '3. Stearic Acid (Saturated Fatty Acid)',
-        eq: 'C₁₈H₃₆O₂ + 26 O₂ → 18 CO₂ + 18 H₂O',
-        ansRq: 0.69,
-        ansSub: 'Lipid',
-        work: 'RQ = 18 / 26 = 0.69 (Lipid)'
+        title: 'Tripalmitin (Triglyceride Lipid)',
+        prompt: 'Calculate the Respiratory Quotient (RQ) to 2 decimal places for the aerobic respiration of tripalmitin:',
+        eqHtml: '2 C<sub>51</sub>H<sub>98</sub>O<sub>6</sub> + 145 O<sub>2</sub> &rarr; 102 CO<sub>2</sub> + 98 H<sub>2</sub>O',
+        options: ['0.68', '0.70', '0.96', '1.42'],
+        correctIdx: 1,
+        co2: '102',
+        o2: '145',
+        rqStr: '0.70',
+        note: '102 &divide; 145 = 0.703 &rarr; 0.70 (2 d.p.), typical for a triglyceride lipid.'
       },
       {
-        title: '4. Palmitic Acid',
-        eq: 'C₁₅H₃₁COOH + 23 O₂ → 16 CO₂ + 16 H₂O',
-        ansRq: 0.7,
-        ansSub: 'Lipid',
-        work: 'RQ = 16 / 23 = 0.70 (Lipid)'
+        title: 'Alanine (Amino Acid / Protein)',
+        prompt: 'Calculate the Respiratory Quotient (RQ) to 2 decimal places when alanine is respired (forming urea, CH<sub>4</sub>N<sub>2</sub>O):',
+        eqHtml: '2 C<sub>3</sub>H<sub>7</sub>O<sub>2</sub>N + 6 O<sub>2</sub> &rarr; 5 CO<sub>2</sub> + 5 H<sub>2</sub>O + CH<sub>4</sub>N<sub>2</sub>O',
+        options: ['0.70', '0.83', '1.00', '1.20'],
+        correctIdx: 1,
+        co2: '5',
+        o2: '6',
+        rqStr: '0.83',
+        note: '5 &divide; 6 = 0.833 &rarr; 0.83 (2 d.p.), within the typical 0.8&ndash;0.9 range for proteins / amino acids.'
       },
       {
-        title: '5. Triolein (Triglyceride)',
-        eq: '2 C₅₇H₁₁₀O₆ + 163 O₂ → 114 CO₂ + 110 H₂O',
-        ansRq: 0.7,
-        ansSub: 'Lipid',
-        work: 'RQ = 114 / 163 = 0.70 (Lipid)'
+        title: 'Oxalic Acid (Organic Acid)',
+        prompt: 'Calculate the Respiratory Quotient (RQ) to 2 decimal places for the oxidation of oxalic acid:',
+        eqHtml: '2 C<sub>2</sub>H<sub>2</sub>O<sub>4</sub> + O<sub>2</sub> &rarr; 4 CO<sub>2</sub> + 2 H<sub>2</sub>O',
+        options: ['0.25', '0.50', '2.00', '4.00'],
+        correctIdx: 3,
+        co2: '4',
+        o2: '1',
+        rqStr: '4.00',
+        note: 'When no number is written in front of O<sub>2</sub>, the coefficient is 1. 4 &divide; 1 = 4.00 (oxygen-rich organic acid, RQ &gt; 1.0).'
       },
       {
-        title: '6. Germinating Peas in Low-O₂ Soil',
-        eq: 'O₂ taken in = 0.40 cm³ min⁻¹; CO₂ given out = 0.60 cm³ min⁻¹',
-        ansRq: 1.5,
-        ansSub: 'Anaerobic + Aerobic',
-        work: 'RQ = 0.60 / 0.40 = 1.50 (> 1.0 shows anaerobic respiration occurring)'
+        title: 'Germinating Seeds (Aerobic + Anaerobic)',
+        prompt: 'Calculate the Respiratory Quotient (RQ) to 2 decimal places for germinating seeds undergoing both aerobic and anaerobic respiration:',
+        eqHtml: '2 C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> &rarr; 8 CO<sub>2</sub> + 6 H<sub>2</sub>O + 2 C<sub>2</sub>H<sub>5</sub>OH',
+        options: ['0.75', '1.00', '1.33', '1.50'],
+        correctIdx: 2,
+        co2: '8',
+        o2: '6',
+        rqStr: '1.33',
+        note: '8 &divide; 6 = 1.333 &rarr; 1.33 (2 d.p.). RQ &gt; 1.0 indicates extra CO<sub>2</sub> is released by anaerobic respiration without using O<sub>2</sub>.'
       }
     ];
 
-    function render() {
-      let score = 0;
-      scoreEl.textContent = `0 / ${problems.length}`;
-      grid.innerHTML = '';
+    let curIdx = 0;
+    let state = [];
 
-      problems.forEach((p) => {
-        const card = document.createElement('div');
-        card.className = 'rq-card';
-        card.innerHTML = `
-          <div style="font-size:13px; font-weight:800; color:var(--dark-blue);">${escapeHtml(p.title)}</div>
-          <div class="rq-eq">${escapeHtml(p.eq)}</div>
-          <div class="rq-inputs-row">
-            <input type="number" step="0.01" min="0" max="10" class="rq-num-input" placeholder="RQ (e.g. 0.70)" />
-            <select class="rq-sub-select">
-              <option value="">-- Select Substrate / State --</option>
-              <option value="Carbohydrate">Carbohydrate</option>
-              <option value="Lipid">Lipid</option>
-              <option value="Protein">Protein</option>
-              <option value="Anaerobic + Aerobic">Anaerobic + Aerobic</option>
-            </select>
-            <button type="button" class="ctrl-btn active">Check</button>
-          </div>
-          <div class="rq-fb">Enter RQ (to 2 d.p.) and select substrate.</div>`;
-
-        const numInp = card.querySelector('.rq-num-input');
-        const selInp = card.querySelector('.rq-sub-select');
-        const chkBtn = card.querySelector('button');
-        const fb = card.querySelector('.rq-fb');
-
-        chkBtn.addEventListener('click', () => {
-          const val = parseFloat(numInp.value);
-          if (Number.isNaN(val) || !selInp.value) {
-            fb.textContent = 'Please enter a numeric RQ and choose a substrate.';
-            fb.style.color = 'var(--magenta)';
-            return;
-          }
-          const okNum = Math.abs(val - p.ansRq) <= 0.02;
-          const okSub = selInp.value === p.ansSub;
-          numInp.disabled = true;
-          selInp.disabled = true;
-          chkBtn.disabled = true;
-
-          if (okNum && okSub) {
-            score += 1;
-            scoreEl.textContent = `${score} / ${problems.length}`;
-            card.classList.add('solved-correct');
-            fb.textContent = `\u2713 Correct! ${p.work}`;
-            fb.style.color = 'var(--green)';
-          } else {
-            card.classList.add('solved-wrong');
-            fb.textContent = `Not quite \u2014 ${p.work}`;
-            fb.style.color = 'var(--magenta)';
-          }
-        });
-
-        grid.appendChild(card);
-      });
+    function resetState() {
+      curIdx = 0;
+      state = questions.map(() => ({ selected: null, checked: false, isCorrect: false, showCalc: false }));
+      render();
     }
 
-    if (resetBtn) resetBtn.addEventListener('click', render);
-    render();
+    function updateScore() {
+      const score = state.filter((s) => s.checked && s.isCorrect).length;
+      scoreEl.textContent = `${score} / ${questions.length}`;
+    }
+
+    function render() {
+      updateScore();
+      const q = questions[curIdx];
+      const st = state[curIdx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const dotsHtml = questions
+        .map((_, i) => {
+          const s = state[i];
+          const cls = ['rq-q-pill'];
+          if (i === curIdx) cls.push('current');
+          if (s.checked) cls.push(s.isCorrect ? 'done-ok' : 'done-bad');
+          return `<button type="button" class="${cls.join(' ')}" data-rq-jump="${i}">${i + 1}</button>`;
+        })
+        .join('');
+
+      const optsHtml = q.options
+        .map((opt, i) => {
+          const cls = ['rq-mcq-opt'];
+          if (st.selected === i) cls.push('selected');
+          if (st.checked) {
+            if (i === q.correctIdx) cls.push('correct');
+            else if (st.selected === i) cls.push('wrong');
+          }
+          return `
+            <button type="button" class="${cls.join(' ')}" data-rq-opt="${i}" ${st.checked ? 'disabled' : ''}>
+              <span class="rq-opt-letter">${letters[i]}</span>
+              <span class="rq-opt-val">RQ = ${opt}</span>
+            </button>`;
+        })
+        .join('');
+
+      const fbHtml = st.checked
+        ? st.isCorrect
+          ? `<div class="rq-mcq-fb ok">&#10003; Correct! RQ = <strong>${q.rqStr}</strong></div>`
+          : `<div class="rq-mcq-fb bad">&#10007; Not quite &mdash; the correct answer is <strong>${letters[q.correctIdx]} (RQ = ${q.rqStr})</strong>. Click &ldquo;Show Calculation&rdquo; to see the steps.</div>`
+        : `<div class="rq-mcq-fb">Select an option, then click <strong>Check Answer</strong>.</div>`;
+
+      const calcHtml = st.showCalc
+        ? `
+          <div class="rq-calc-reveal">
+            <div class="rq-calc-reveal-title">Worked Calculation</div>
+            <div class="rq-calc-reveal-steps">
+              <div><strong>1. Identify CO<sub>2</sub> produced (products):</strong> <span class="rq-val rq-val-co2">${q.co2}</span></div>
+              <div><strong>2. Identify O<sub>2</sub> taken in (reactants):</strong> <span class="rq-val rq-val-o2">${q.o2}</span></div>
+              <div><strong>3. Apply formula:</strong> <span class="rq-calc-line">RQ = CO<sub>2</sub> &divide; O<sub>2</sub> = ${q.co2} &divide; ${q.o2} = ${q.rqStr}</span></div>
+              <div class="rq-calc-note">${q.note}</div>
+            </div>
+          </div>`
+        : '';
+
+      container.innerHTML = `
+        <div class="rq-mcq-card">
+          <div class="rq-mcq-top">
+            <span class="stage-pill blue">Question ${curIdx + 1} of ${questions.length} &bull; ${escapeHtml(q.title)}</span>
+            <div class="rq-q-pills">${dotsHtml}</div>
+          </div>
+
+          <p class="rq-mcq-prompt">${q.prompt}</p>
+          <div class="rq-mcq-eq">${q.eqHtml}</div>
+
+          <div class="rq-mcq-options">${optsHtml}</div>
+
+          ${fbHtml}
+          ${calcHtml}
+
+          <div class="rq-mcq-actions">
+            <div class="rq-mcq-actions-left">
+              <button type="button" class="ctrl-btn active" id="rqCheckBtn" ${st.checked || st.selected === null ? 'disabled' : ''}>Check Answer</button>
+              <button type="button" class="ctrl-btn accent-magenta" id="rqShowCalcBtn">${st.showCalc ? 'Hide Calculation' : 'Show Calculation'}</button>
+            </div>
+            <div class="rq-mcq-actions-right">
+              <button type="button" class="ctrl-btn" id="rqPrevBtn" ${curIdx === 0 ? 'disabled' : ''}>&larr; Previous</button>
+              <button type="button" class="ctrl-btn active" id="rqNextBtn" ${curIdx === questions.length - 1 ? 'disabled' : ''}>Next Question &rarr;</button>
+            </div>
+          </div>
+        </div>`;
+
+      container.querySelectorAll('[data-rq-jump]').forEach((b) => {
+        b.addEventListener('click', () => {
+          curIdx = Number(b.dataset.rqJump);
+          render();
+        });
+      });
+
+      container.querySelectorAll('[data-rq-opt]').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (state[curIdx].checked) return;
+          state[curIdx].selected = Number(b.dataset.rqOpt);
+          render();
+        });
+      });
+
+      const checkBtn = container.querySelector('#rqCheckBtn');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', () => {
+          const s = state[curIdx];
+          if (s.selected === null || s.checked) return;
+          s.checked = true;
+          s.isCorrect = s.selected === questions[curIdx].correctIdx;
+          render();
+        });
+      }
+
+      const calcBtn = container.querySelector('#rqShowCalcBtn');
+      if (calcBtn) {
+        calcBtn.addEventListener('click', () => {
+          state[curIdx].showCalc = !state[curIdx].showCalc;
+          render();
+        });
+      }
+
+      const prevBtn = container.querySelector('#rqPrevBtn');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (curIdx > 0) {
+            curIdx -= 1;
+            render();
+          }
+        });
+      }
+
+      const nextBtn = container.querySelector('#rqNextBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (curIdx < questions.length - 1) {
+            curIdx += 1;
+            render();
+          }
+        });
+      }
+    }
+
+    if (resetBtn) resetBtn.addEventListener('click', resetState);
+    resetState();
   }
 
   /* ================= SUBSTRATES SLIDE 2: VIRTUAL RESPIROMETER SIMULATOR ================= */
