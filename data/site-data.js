@@ -1,0 +1,1006 @@
+/**
+ * MyInspiraNotes — Site & Course CMS Data Store
+ */
+window.MYIN_DEFAULT_DATA = {
+  "version": 1,
+  "updatedAt": "2026-11-28T13:10:00+07:00",
+  "theme": {
+    "sidebarBgTop": "#20719c",
+    "sidebarBgMid": "#185a7d",
+    "sidebarBgBottom": "#0c354d",
+    "sidebarText": "#ffffff",
+    "sidebarActiveBg": "rgba(255, 245, 191, 0.16)",
+    "sidebarActiveText": "#fff5bf",
+    "brandPrimary": "#20719c",
+    "brandDark": "#0c354d",
+    "accentMagenta": "#b8296b",
+    "accentGreen": "#248a62",
+    "fontFamily": "Open Sans",
+    "fontScale": 100
+  },
+  "branding": {
+    "siteName": "MyInspiraNotes",
+    "sidebarLogo": "logo_full_white.png",
+    "headerLogo": "logo_full_blue.png",
+    "footerLogo": "logo_myin.png",
+    "copyrightTitle": "© 2026 MyInspiraNotes",
+    "copyrightSub": "All rights reserved."
+  },
+  "menuTree": [
+    {
+      "id": "subj-as-a-bio",
+      "title": "AS & A Level Biology",
+      "open": true,
+      "topics": [
+        {
+          "id": "topic-energy-respiration",
+          "title": "Energy and Respiration",
+          "open": true,
+          "lessons": [
+            "energy",
+            "aerobic",
+            "mitochondrion",
+            "anaerobic",
+            "substrates"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subj-as-a-chem",
+      "title": "AS & A Level Chemistry",
+      "open": true,
+      "topics": [
+        {
+          "id": "topic-electrochemistry",
+          "title": "Electrochemistry",
+          "open": true,
+          "lessons": [
+            "electrode-potentials"
+          ]
+        }
+      ]
+    }
+  ],
+  "lessons": {
+    "energy": {
+      "id": "energy",
+      "slug": "energy",
+      "status": "published",
+      "title": "Energy",
+      "smartObjective": "By the end of this lesson, you will be able to outline why living organisms require energy, describe the molecular structure and stepwise hydrolysis of ATP, ADP, and AMP, and explain why ATP is suited as the universal energy currency of cells.",
+      "indicators": [
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Need for Energy:",
+          "text": "Outline the need for energy in living organisms, illustrated by active transport, movement, and anabolic reactions such as DNA replication and protein synthesis.",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Apply Energy Concepts:",
+          "text": "Classify real cellular scenarios into active transport, movement, or anabolic reactions and distinguish cellular respiration from combustion.",
+          "slideIndex": 1
+        },
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "ATP, ADP, AMP & Currency Features:",
+          "text": "Describe ATP as a phosphorylated nucleotide (adenine, ribose, 3 phosphates), state its stepwise hydrolysis energy (30.5, 30.5, 14.2 kJ mol⁻¹), and explain why it is the universal energy currency.",
+          "slideIndex": 2
+        },
+        {
+          "dotColor": "yellow",
+          "boldPrefix": "ATP Synthesis & Practice:",
+          "text": "State that ATP is synthesised by substrate-linked reactions and chemiosmosis (mitochondria and chloroplasts) and solve ATP structure and hydrolysis practice questions.",
+          "slideIndex": 3
+        }
+      ],
+      "slides": [
+        {
+          "id": "energy-s0",
+          "type": "builtin",
+          "builtinDeck": "energy",
+          "builtinIndex": 0,
+          "title": "The Need for Energy in Living Organisms",
+          "pillText": "12.1 Energy",
+          "pillColor": "blue",
+          "subtitle": "Source of cellular energy and what living organisms use it for"
+        },
+        {
+          "id": "energy-s1",
+          "type": "builtin",
+          "builtinDeck": "energy",
+          "builtinIndex": 1,
+          "title": "Practice: The Need for Energy",
+          "pillText": "Practice 1",
+          "pillColor": "green",
+          "subtitle": "Classify cellular processes & test your understanding of cellular energy",
+          "classifierChoices": [
+            "Active Transport",
+            "Movement",
+            "Anabolic Reaction"
+          ],
+          "classifierItems": [
+            {
+              "prompt": "Pumping mineral ions from soil into root hair cells against a concentration gradient",
+              "ans": 0,
+              "explain": "Active transport uses membrane carrier pumps and ATP to move ions against their concentration gradient."
+            },
+            {
+              "prompt": "Synthesising a new DNA strand during DNA replication before cell division",
+              "ans": 2,
+              "explain": "DNA replication joins small nucleotides into a large polymer — a classic anabolic reaction."
+            },
+            {
+              "prompt": "Transporting a newly made protein in a vesicle from a ribosome to the Golgi apparatus",
+              "ans": 1,
+              "explain": "Intracellular transport of proteins and organelles is an example of cellular movement requiring ATP."
+            },
+            {
+              "prompt": "Joining amino acids on ribosomes during protein synthesis",
+              "ans": 2,
+              "explain": "Building polypeptides from amino acids is an anabolic reaction that requires energy from ATP."
+            },
+            {
+              "prompt": "Contraction of skeletal muscle fibres during sprinting",
+              "ans": 1,
+              "explain": "Muscle contraction is whole-tissue/organ movement powered directly by ATP hydrolysis."
+            },
+            {
+              "prompt": "Sodium-potassium (Na⁺/K⁺) pump restoring ion gradients across a neurone membrane",
+              "ans": 0,
+              "explain": "Moving Na⁺ and K⁺ against their concentration gradients is active transport."
+            }
+          ],
+          "quizBank": [
+            {
+              "q": "Why does cellular respiration release energy from glucose in many small enzyme-catalysed steps rather than in one step like combustion?",
+              "options": [
+                "So energy is released in small quantities that can be trapped in ATP without damaging cells with sudden heat",
+                "Because glucose cannot react with oxygen unless temperatures exceed 100 °C",
+                "So that zero heat energy is ever lost from living organisms",
+                "Because enzymes can only catalyse catabolic reactions in plants"
+              ],
+              "ans": 0,
+              "explain": "Correct! Small controlled steps allow energy to be trapped in ATP while preventing destructive heat release."
+            },
+            {
+              "q": "Which of the following is an example of an anabolic reaction?",
+              "options": [
+                "Hydrolysis of starch into maltose",
+                "Breakdown of glucose to pyruvate in glycolysis",
+                "Synthesis of proteins from amino acids",
+                "Diffusion of oxygen across alveolar walls"
+              ],
+              "ans": 2,
+              "explain": "Correct! Anabolic reactions build large complex molecules (like proteins and DNA) from smaller ones."
+            },
+            {
+              "q": "For most living organisms, where does the energy locked in organic nutrients originally come from?",
+              "options": [
+                "Geothermal heat absorbed by roots",
+                "Sunlight captured by photosynthetic organisms",
+                "Inorganic phosphate ions in drinking water",
+                "Oxygen gas diffusing from the atmosphere"
+              ],
+              "ans": 1,
+              "explain": "Correct! Autotrophs capture sunlight in photosynthesis and transfer it to chemical potential energy in organic molecules."
+            },
+            {
+              "q": "What useful role does the small amount of heat lost during cellular respiration play in mammals and birds?",
+              "options": [
+                "It directly phosphorylates ADP to ATP",
+                "It helps maintain a constant body temperature",
+                "It replaces the need for active transport",
+                "It drives photosynthesis inside mitochondria"
+              ],
+              "ans": 1,
+              "explain": "Correct! Heat released during metabolic steps helps endothermic animals regulate their body temperature."
+            }
+          ]
+        },
+        {
+          "id": "energy-s2",
+          "type": "builtin",
+          "builtinDeck": "energy",
+          "builtinIndex": 2,
+          "title": "Structure of ATP, ADP, AMP & Universal Energy Currency",
+          "pillText": "12.1 ATP Structure",
+          "pillColor": "magenta",
+          "subtitle": "Click ATP, ADP, or AMP to compare their chemical structure & energy released per phosphate removed"
+        },
+        {
+          "id": "energy-s3",
+          "type": "builtin",
+          "builtinDeck": "energy",
+          "builtinIndex": 3,
+          "title": "Practice: Structure of ATP, ADP & AMP",
+          "pillText": "Practice 2",
+          "pillColor": "magenta",
+          "subtitle": "Match ATP / ADP / AMP components, calculate hydrolysis energy & self-check",
+          "classifierItems": [
+            {
+              "prompt": "Which three components make up one molecule of ATP?",
+              "choices": [
+                "Adenine + deoxyribose + 3 phosphates",
+                "Adenine + ribose + 3 phosphates",
+                "Thymine + ribose + 2 phosphates"
+              ],
+              "ans": 1,
+              "explain": "ATP is a phosphorylated nucleotide made of adenine (base), ribose (pentose sugar), and 3 phosphate groups."
+            },
+            {
+              "prompt": "What makes up the nucleoside 'Adenosine'?",
+              "choices": [
+                "Adenine + ribose",
+                "Adenine + 1 phosphate",
+                "Ribose + 3 phosphates"
+              ],
+              "ans": 0,
+              "explain": "Adenosine = Adenine + Ribose (without any phosphate groups attached)."
+            },
+            {
+              "prompt": "How much energy is released when 1 mole of ATP is hydrolysed to ADP + Pᵢ?",
+              "choices": [
+                "14.2 kJ mol⁻¹",
+                "30.5 kJ mol⁻¹",
+                "61.0 kJ mol⁻¹"
+              ],
+              "ans": 1,
+              "explain": "Removing the terminal phosphate from ATP to form ADP releases 30.5 kJ mol⁻¹."
+            },
+            {
+              "prompt": "Total energy released if 1 mole of ATP is hydrolysed step-by-step all the way to AMP + 2 Pᵢ?",
+              "choices": [
+                "30.5 kJ mol⁻¹",
+                "44.7 kJ mol⁻¹",
+                "61.0 kJ mol⁻¹"
+              ],
+              "ans": 2,
+              "explain": "ATP → ADP (30.5) + ADP → AMP (30.5) = 61.0 kJ mol⁻¹."
+            },
+            {
+              "prompt": "How much energy is released when the final phosphate is removed from AMP to form Adenosine?",
+              "choices": [
+                "14.2 kJ mol⁻¹",
+                "30.5 kJ mol⁻¹",
+                "75.2 kJ mol⁻¹"
+              ],
+              "ans": 0,
+              "explain": "AMP → Adenosine + Pᵢ releases only 14.2 kJ mol⁻¹ (bringing ATP → Adenosine total to 75.2 kJ mol⁻¹)."
+            }
+          ],
+          "quizBank": [
+            {
+              "q": "Which equation correctly represents the synthesis (formation) of ATP from ADP?",
+              "options": [
+                "ADP + Pᵢ + energy → ATP + H₂O",
+                "ADP + H₂O → ATP + Pᵢ + 30.5 kJ mol⁻¹",
+                "AMP + Pᵢ → ATP + H₂O",
+                "ATP + H₂O → ADP + Pᵢ"
+              ],
+              "ans": 0,
+              "explain": "Correct! Forming ATP from ADP and inorganic phosphate (Pᵢ) is a condensation reaction requiring energy."
+            },
+            {
+              "q": "Which statement best explains why ATP is stable enough to act as the universal energy currency in cells?",
+              "options": [
+                "It is insoluble in water so it stays locked in membranes",
+                "It is relatively stable at normal cellular pH and does not break down unless an enzyme such as ATPase is present",
+                "It releases all 2870 kJ mol⁻¹ of glucose energy in one burst",
+                "Cells store several kilograms of ATP in vacuoles for long-term use"
+              ],
+              "ans": 1,
+              "explain": "Correct! ATP is small, water-soluble, and stable at cellular pH until hydrolysed by ATPase where needed."
+            },
+            {
+              "q": "By which two main processes is ATP synthesised in living cells?",
+              "options": [
+                "Diffusion and osmosis",
+                "Substrate-linked reactions and chemiosmosis (in mitochondria and chloroplasts)",
+                "Hydrolysis and deamination",
+                "Active transport and endocytosis"
+              ],
+              "ans": 1,
+              "explain": "Correct! ATP is synthesised by transfer of phosphate in substrate-linked reactions and by chemiosmosis in membranes of mitochondria and chloroplasts."
+            },
+            {
+              "q": "Why must cells synthesise ATP continuously throughout the day?",
+              "options": [
+                "Cells only hold a small pool (~50–200 g in the human body) and constantly recycle over 50 kg/day via the ATP–ADP cycle",
+                "ATP is permanently excreted in urine after one hydrolysis",
+                "ATP can only be made during daylight hours in humans",
+                "ADP cannot be phosphorylated back into ATP"
+              ],
+              "ans": 0,
+              "explain": "Correct! Cells cannot build up large stores of ATP, so ADP and Pᵢ are constantly recycled back into ATP."
+            },
+            {
+              "q": "How does the structure of ATP differ from a standard RNA nucleotide (like AMP)?",
+              "options": [
+                "ATP contains thymine instead of adenine",
+                "ATP contains deoxyribose instead of ribose",
+                "ATP has three terminal phosphate groups linked in a linear sequence instead of one",
+                "ATP contains no nitrogenous base"
+              ],
+              "ans": 2,
+              "explain": "Correct! ATP is a phosphorylated nucleotide with three linear phosphate groups (AMP has 1, ADP has 2, ATP has 3)."
+            }
+          ]
+        }
+      ]
+    },
+    "aerobic": {
+      "id": "aerobic",
+      "slug": "aerobic-respiration",
+      "status": "published",
+      "title": "Aerobic Respiration",
+      "smartObjective": "By the end of this lesson, you will be able to accurately map and explain the four stages of aerobic respiration in eukaryotic cells—linking their cellular locations, carbon changes, coenzymes (NAD, FAD, CoA), and chemiosmotic ATP synthesis.",
+      "indicators": [
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Locations:",
+          "text": "State where each stage occurs — glycolysis in the cytoplasm, link reaction and Krebs cycle in the mitochondrial matrix, and oxidative phosphorylation on the inner mitochondrial membrane.",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Glycolysis:",
+          "text": "Outline phosphorylation of glucose (6C), splitting of fructose 1,6-bisphosphate (6C) into two triose phosphates (3C), and oxidation to pyruvate (3C) producing ATP and reduced NAD.",
+          "slideIndex": 1
+        },
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Link Reaction:",
+          "text": "Explain pyruvate entry into mitochondria when O₂ is available, and describe decarboxylation, dehydrogenation, and Coenzyme A transferring acetyl (2C) groups.",
+          "slideIndex": 2
+        },
+        {
+          "dotColor": "yellow",
+          "boldPrefix": "Krebs Cycle & Coenzymes:",
+          "text": "Outline citrate (6C) formation from oxaloacetate (4C) and acetyl CoA (2C), regeneration of oxaloacetate via decarboxylation and dehydrogenation, and how NAD and FAD transfer hydrogen to the inner membrane.",
+          "slideIndex": 3
+        },
+        {
+          "dotColor": "darkblue",
+          "boldPrefix": "Oxidative Phosphorylation:",
+          "text": "Explain H splitting into H⁺ and energetic e⁻, e⁻ energy pumping H⁺ across the inner membrane, H⁺ diffusing back via ATP synthase to make ATP, and O₂ forming water as final electron acceptor.",
+          "slideIndex": 4
+        },
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Mitochondria & Anaerobic Link:",
+          "text": "Relate mitochondrial structure to function and outline lactate fermentation (mammals) and ethanol fermentation (yeast) in anaerobic conditions.",
+          "slideIndex": 5
+        }
+      ],
+      "slides": [
+        {
+          "id": "aero-s0",
+          "type": "builtin",
+          "builtinDeck": "aerobic",
+          "builtinIndex": 0,
+          "title": "The Four Stages of Aerobic Respiration in a Cell",
+          "pillText": "Overview",
+          "pillColor": "blue",
+          "subtitle": "Click any stage in the cell to jump to its slide"
+        },
+        {
+          "id": "aero-s1",
+          "type": "builtin",
+          "builtinDeck": "aerobic",
+          "builtinIndex": 1,
+          "title": "Stage 1: Glycolysis (Cytoplasm)",
+          "pillText": "Stage 1",
+          "pillColor": "green",
+          "subtitle": "Cytoplasm (Cytosol)"
+        },
+        {
+          "id": "aero-s2",
+          "type": "builtin",
+          "builtinDeck": "aerobic",
+          "builtinIndex": 2,
+          "title": "Stage 2: The Link Reaction (Mitochondrial Matrix)",
+          "pillText": "Stage 2",
+          "pillColor": "magenta",
+          "subtitle": "Mitochondrial Matrix"
+        },
+        {
+          "id": "aero-s3",
+          "type": "builtin",
+          "builtinDeck": "aerobic",
+          "builtinIndex": 3,
+          "title": "Stage 3: The Krebs Cycle (Mitochondrial Matrix)",
+          "pillText": "Stage 3",
+          "pillColor": "yellow",
+          "subtitle": "Mitochondrial Matrix"
+        },
+        {
+          "id": "aero-s4",
+          "type": "builtin",
+          "builtinDeck": "aerobic",
+          "builtinIndex": 4,
+          "title": "Stage 4: Oxidative Phosphorylation (Inner Mitochondrial Membrane)",
+          "pillText": "Stage 4",
+          "pillColor": "darkblue",
+          "subtitle": "Inner Mitochondrial Membrane (Cristae)"
+        },
+        {
+          "id": "aero-s5",
+          "type": "builtin",
+          "builtinDeck": "aerobic",
+          "builtinIndex": 5,
+          "title": "Mitochondrial Structure-Function & ATP Balance Sheet",
+          "pillText": "Synthesis & Review",
+          "pillColor": "blue",
+          "subtitle": "Mitochondrial Structure, Complete ATP Balance Sheet & Self-Check",
+          "quizBank": [
+            {
+              "q": "Which stage(s) of aerobic respiration produce ATP directly by substrate-linked reactions?",
+              "options": [
+                "Glycolysis and Krebs cycle",
+                "Link reaction and Krebs cycle",
+                "Glycolysis and Link reaction",
+                "Oxidative phosphorylation only"
+              ],
+              "ans": 0,
+              "explain": "Correct! Substrate-linked ATP is made in Glycolysis (net 2) and the Krebs cycle (2 per glucose)."
+            },
+            {
+              "q": "Per molecule of glucose, how many reduced NAD and reduced FAD are oxidised in oxidative phosphorylation?",
+              "options": [
+                "2 reduced NAD and 2 reduced FAD",
+                "6 reduced NAD and 2 reduced FAD",
+                "10 reduced NAD and 2 reduced FAD (producing ~28 ATP)",
+                "10 reduced NAD and 6 reduced FAD"
+              ],
+              "ans": 2,
+              "explain": "Correct! 10 reduced NAD (25 ATP) + 2 reduced FAD (3 ATP) are oxidised, producing 28 ATP."
+            },
+            {
+              "q": "Where does a high concentration of H⁺ ions (lower pH) build up during chemiosmosis?",
+              "options": [
+                "Cell cytoplasm (cytosol)",
+                "Mitochondrial matrix",
+                "Intermembrane space of the mitochondrial envelope",
+                "Inside the nucleus"
+              ],
+              "ans": 2,
+              "explain": "Correct! Energy from electrons in the ETC pumps H⁺ from the matrix into the intermembrane space."
+            },
+            {
+              "q": "Why do both the Krebs cycle and Link reaction stop when oxygen is absent?",
+              "options": [
+                "Glucose can no longer enter the cell",
+                "Coenzyme A is denatured without oxygen",
+                "ETC stops, so reduced NAD and reduced FAD cannot be re-oxidised",
+                "ATP synthase reverses to break down pyruvate"
+              ],
+              "ans": 2,
+              "explain": "Correct! Without O₂ as final electron acceptor, the ETC halts and oxidised NAD/FAD run out in the matrix."
+            }
+          ]
+        }
+      ]
+    },
+    "mitochondrion": {
+      "id": "mitochondrion",
+      "slug": "mitochondrion",
+      "status": "published",
+      "title": "Mitochondrion",
+      "smartObjective": "By the end of this lesson, you will be able to identify the ultrastructure of a mitochondrion on a transmission electron micrograph (TEM) and relate each structure—outer membrane, cristae, intermembrane space, and matrix—to its role in aerobic respiration.",
+      "indicators": [
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Mitochondrial Ultrastructure (TEM):",
+          "text": "Identify the smooth outer membrane, folded inner membrane (cristae), intermembrane space, and granular matrix on a labelled TEM micrograph.",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Structure–Function Links:",
+          "text": "Explain how cristae surface area, 9 nm stalked ATP synthase particles, low intermembrane pH, and 70S ribosomes/circular DNA support mitochondrial function.",
+          "slideIndex": 1
+        }
+      ],
+      "slides": [
+        {
+          "id": "mito-s0",
+          "type": "builtin",
+          "builtinDeck": "mitochondrion",
+          "builtinIndex": 0,
+          "title": "Mitochondrial Structure & Function (TEM)",
+          "pillText": "12.3 Mitochondrion",
+          "pillColor": "blue",
+          "subtitle": "0.5–1.0 µm diameter • TEM ×15 000"
+        },
+        {
+          "id": "mito-s1",
+          "type": "builtin",
+          "builtinDeck": "mitochondrion",
+          "builtinIndex": 1,
+          "title": "Practice: Mitochondrial Structure & Function",
+          "pillText": "Practice",
+          "pillColor": "green",
+          "subtitle": "Match mitochondrial structures to functions & test TEM interpretation",
+          "classifierChoices": [
+            "Outer Membrane",
+            "Inner Membrane (Cristae)",
+            "Intermembrane Space",
+            "Matrix"
+          ],
+          "classifierItems": [
+            {
+              "prompt": "Site of the link reaction and Krebs cycle; contains 70S ribosomes and circular DNA",
+              "ans": 3,
+              "explain": "The mitochondrial matrix holds Krebs/link enzymes, 70S ribosomes, and circular mitochondrial DNA."
+            },
+            {
+              "prompt": "Folded into cristae to increase surface area for ETC carriers and stalked ATP synthase",
+              "ans": 1,
+              "explain": "The folded inner membrane (cristae) houses electron transport carriers and 9 nm stalked ATP synthase particles."
+            },
+            {
+              "prompt": "Smooth envelope layer that is relatively permeable to pyruvate, O₂, CO₂, ATP, and ADP",
+              "ans": 0,
+              "explain": "The smooth outer membrane is permeable to small respiratory substrates and products."
+            },
+            {
+              "prompt": "Narrow compartment that develops a high H⁺ concentration (lower pH) during chemiosmosis",
+              "ans": 2,
+              "explain": "Protons pumped from the matrix accumulate in the intermembrane space, lowering its pH."
+            },
+            {
+              "prompt": "Studded with 9 nm spherical stalked particles visible under high-power electron microscopy",
+              "ans": 1,
+              "explain": "The 9 nm stalked particles projecting from the inner membrane (cristae) into the matrix are ATP synthase."
+            }
+          ],
+          "quizBank": [
+            {
+              "q": "Why do mitochondria in active cells (such as liver or muscle cells) have longer, more densely packed cristae?",
+              "options": [
+                "To store more glycogen granules inside the organelle",
+                "To provide a larger surface area for electron transport chains and ATP synthase, enabling faster ATP synthesis",
+                "To make the outer membrane impermeable to oxygen",
+                "To increase the volume of the cytoplasm occupied by ribosomes"
+              ],
+              "ans": 1,
+              "explain": "Correct! Denser cristae maximise surface area for ETC proteins and ATP synthase, meeting high ATP demand."
+            },
+            {
+              "q": "What are the tiny ~9 nm spherical stalked particles attached to the inner mitochondrial membrane?",
+              "options": [
+                "70S ribosomes",
+                "ATP synthase enzymes",
+                "Circular DNA loops",
+                "Glycogen granules"
+              ],
+              "ans": 1,
+              "explain": "Correct! Those 9 nm stalked spheres are the enzyme ATP synthase (responsible for chemiosmotic ATP synthesis)."
+            },
+            {
+              "q": "Why does the intermembrane space usually have a lower pH than the mitochondrial matrix?",
+              "options": [
+                "CO₂ dissolves in the intermembrane space during glycolysis",
+                "H⁺ ions (protons) are actively pumped across the inner membrane into the intermembrane space",
+                "Lactate accumulates inside the intermembrane space",
+                "70S ribosomes release acidic amino acids there"
+              ],
+              "ans": 1,
+              "explain": "Correct! High [H⁺] in the intermembrane space creates high acidity (low pH) and drives chemiosmosis."
+            },
+            {
+              "q": "Which features inside the mitochondrial matrix support the endosymbiotic theory that mitochondria evolved from prokaryotes?",
+              "options": [
+                "Smooth outer membrane and linear chromosomes",
+                "70S ribosomes and circular DNA",
+                "80S ribosomes and nuclear pores",
+                "Phospholipid bilayer and cellulose cell wall"
+              ],
+              "ans": 1,
+              "explain": "Correct! Small 70S ribosomes and circular DNA match prokaryotic cells."
+            }
+          ]
+        }
+      ]
+    },
+    "anaerobic": {
+      "id": "anaerobic",
+      "slug": "anaerobic-respiration",
+      "status": "published",
+      "title": "Anaerobic Respiration",
+      "smartObjective": "By the end of this lesson, you will be able to outline lactate fermentation in mammals and ethanol fermentation in yeast, explain why anaerobic ATP yield is much lower than aerobic yield, and explain how rice is adapted to grow with submerged roots.",
+      "indicators": [
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Lactate & Ethanol Fermentation:",
+          "text": "Outline how glycolysis continues in the cytoplasm by regenerating oxidised NAD via lactate (mammals) or ethanal → ethanol + CO₂ (yeast).",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Rice Adaptations:",
+          "text": "Explain faster stem growth, aerenchyma air spaces in roots/stems, and ethanol fermentation with ethanol tolerance in submerged rice roots.",
+          "slideIndex": 1
+        },
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Compare & Apply:",
+          "text": "Distinguish lactate and ethanol pathways and explain why aerobic respiration yields far more ATP than anaerobic respiration.",
+          "slideIndex": 2
+        }
+      ],
+      "slides": [
+        {
+          "id": "anaerobic-s0",
+          "type": "builtin",
+          "builtinDeck": "anaerobic",
+          "builtinIndex": 0,
+          "title": "Anaerobic Respiration: Lactate & Ethanol Fermentation",
+          "pillText": "12.4 Anaerobic Respiration",
+          "pillColor": "magenta",
+          "subtitle": "Cytoplasmic pathways regenerating NAD when O₂ is absent"
+        },
+        {
+          "id": "anaerobic-s1",
+          "type": "builtin",
+          "builtinDeck": "anaerobic",
+          "builtinIndex": 1,
+          "title": "Adaptations of Rice to Submerged Roots",
+          "pillText": "Rice Adaptations",
+          "pillColor": "green",
+          "subtitle": "How Oryza sativa survives waterlogged, oxygen-poor paddy soils"
+        },
+        {
+          "id": "anaerobic-s2",
+          "type": "builtin",
+          "builtinDeck": "anaerobic",
+          "builtinIndex": 2,
+          "title": "Practice: Anaerobic Respiration & Rice Adaptations",
+          "pillText": "Practice",
+          "pillColor": "magenta",
+          "subtitle": "Compare fermentation pathways & test rice adaptation concepts",
+          "classifierChoices": [
+            "Lactate (Mammals)",
+            "Ethanol (Yeast/Plants)",
+            "Both Pathways"
+          ],
+          "classifierItems": [
+            {
+              "prompt": "Re-oxidises reduced NAD to NAD so glycolysis can continue without oxygen",
+              "ans": 2,
+              "explain": "Both lactate and ethanol fermentation regenerate NAD so glycolysis keeps producing net 2 ATP."
+            },
+            {
+              "prompt": "Releases CO₂ during decarboxylation of pyruvate to ethanal",
+              "ans": 1,
+              "explain": "Only ethanol fermentation removes CO₂ from pyruvate (3C → 2C ethanal) before reducing it to ethanol."
+            },
+            {
+              "prompt": "Produces a 3-carbon product that can be converted back to glucose or glycogen in the liver",
+              "ans": 0,
+              "explain": "Lactate (3C) is transported in blood to the liver and oxidised or converted to glucose/glycogen using extra O₂ (oxygen debt)."
+            },
+            {
+              "prompt": "Occurs entirely in the cytoplasm (cytosol) with a net yield of 2 ATP per glucose",
+              "ans": 2,
+              "explain": "Both anaerobic pathways take place in the cytoplasm and yield only 2 net ATP from glycolysis."
+            },
+            {
+              "prompt": "Is irreversible in the organism; product remains an energy-rich waste",
+              "ans": 1,
+              "explain": "Ethanol fermentation is irreversible in yeast/plants, leaving chemical potential energy locked in ethanol."
+            },
+            {
+              "prompt": "Uses ethanol dehydrogenase and produces tolerance in flooded rice roots",
+              "ans": 1,
+              "explain": "Submerged rice roots carry out ethanol fermentation and produce high levels of ethanol dehydrogenase."
+            }
+          ],
+          "quizBank": [
+            {
+              "q": "Why must reduced NAD be converted back to NAD during anaerobic respiration?",
+              "options": [
+                "So oxidative phosphorylation can continue on cristae",
+                "So triose phosphate can continue to be oxidised in glycolysis to yield net 2 ATP",
+                "To supply hydrogen atoms to oxygen to make metabolic water",
+                "To convert acetyl CoA into citrate in the matrix"
+              ],
+              "ans": 1,
+              "explain": "Correct! Without oxidised NAD, glycolysis halts and no ATP can be made."
+            },
+            {
+              "q": "Why is the ATP yield from anaerobic respiration (~2 ATP) much smaller than from aerobic respiration (~32 ATP)?",
+              "options": [
+                "Glucose is only partially oxidised; most energy remains locked in lactate or ethanol and the ETC/Krebs cycle cannot run",
+                "Glycolysis uses 10 ATP in anaerobic conditions",
+                "Pyruvate cannot cross the cell surface membrane",
+                "ATP synthase reverses in the cytoplasm"
+              ],
+              "ans": 0,
+              "explain": "Correct! Without O₂ as final electron acceptor, ETC and Krebs stop and most energy remains trapped in lactate/ethanol."
+            },
+            {
+              "q": "In rice (Oryza sativa), what is the main function of aerenchyma tissue in stems and roots?",
+              "options": [
+                "To store starch grains in flooded mud",
+                "To provide interconnecting air spaces allowing O₂ to diffuse from leaves down to submerged roots",
+                "To absorb ethanol directly from paddy water",
+                "To prevent water from entering xylem vessels"
+              ],
+              "ans": 1,
+              "explain": "Correct! Aerenchyma forms continuous air channels conducting O₂ down to roots in anaerobic mud."
+            },
+            {
+              "q": "What is meant by 'oxygen debt' (EPOC) after strenuous exercise in mammals?",
+              "options": [
+                "Extra oxygen required by the liver to oxidise lactate / convert it back to glucose and glycogen",
+                "Oxygen trapped inside red blood cells during sprinting",
+                "Oxygen needed to break down ethanol in skeletal muscle",
+                "Decrease in breathing rate immediately after exercise"
+              ],
+              "ans": 0,
+              "explain": "Correct! Extra O₂ is needed after exercise to metabolise accumulated lactate in the liver."
+            }
+          ]
+        }
+      ]
+    },
+    "substrates": {
+      "id": "substrates",
+      "slug": "respiratory-substrates",
+      "status": "published",
+      "title": "Respiratory Substrates",
+      "smartObjective": "By the end of this lesson, you will be able to explain the relative energy densities of carbohydrates, lipids, and proteins, calculate Respiratory Quotient (RQ) values from equations, and use a virtual respirometer to measure O₂ uptake and determine RQ.",
+      "indicators": [
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Energy Values of Substrates:",
+          "text": "Explain why lipids (39.4 kJ g⁻¹) release more than twice as much energy per gram as carbohydrates (15.8 kJ g⁻¹) and proteins (17.0 kJ g⁻¹).",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Calculate RQ Values:",
+          "text": "State RQ = CO₂ produced / O₂ taken in and calculate RQ from balanced respiration equations and gas volumes.",
+          "slideIndex": 1
+        },
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Respirometer Practical Simulator:",
+          "text": "Measure O₂ uptake with KOH and net gas change without KOH at controlled temperatures to determine RQ of seeds and invertebrates.",
+          "slideIndex": 2
+        }
+      ],
+      "slides": [
+        {
+          "id": "sub-s0",
+          "type": "builtin",
+          "builtinDeck": "substrates",
+          "builtinIndex": 0,
+          "title": "Respiratory Substrates: Energy Values & RQ",
+          "pillText": "12.5 Respiratory Substrates",
+          "pillColor": "blue",
+          "subtitle": "Comparing carbohydrates, lipids & proteins by energy density and RQ"
+        },
+        {
+          "id": "sub-s1",
+          "type": "builtin",
+          "builtinDeck": "substrates",
+          "builtinIndex": 1,
+          "title": "Exercise: Calculating Respiratory Quotient (RQ)",
+          "pillText": "RQ Exercise",
+          "pillColor": "green",
+          "subtitle": "Calculate RQ to 2 d.p. from balanced equations & identify the substrate"
+        },
+        {
+          "id": "sub-s2",
+          "type": "builtin",
+          "builtinDeck": "substrates",
+          "builtinIndex": 2,
+          "title": "Practical Simulator: Respirometer (O₂ Uptake & RQ)",
+          "pillText": "Virtual Practical",
+          "pillColor": "magenta",
+          "subtitle": "Measure O₂ uptake (Run 1: with KOH) & net gas change (Run 2: no KOH) to determine RQ"
+        }
+      ]
+    },
+    "electrode-potentials": {
+      "id": "electrode-potentials",
+      "slug": "electrode-potentials",
+      "status": "published",
+      "title": "Electrode Potentials",
+      "smartObjective": "By the end of this lesson, you will be able to define standard electrode (reduction) potential (E⦵), describe the standard hydrogen electrode (SHE) and its standard operating conditions, and describe methods used to measure E⦵ for metals or non-metals in contact with their aqueous ions and for ions of the same element in different oxidation states.",
+      "indicators": [
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Define Standard Electrode Potential:",
+          "text": "Define standard electrode (reduction) potential, E⦵, as the voltage produced when a standard half-cell (1.00 mol dm⁻³ ions, 298 K, 101 kPa gases) is connected to a standard hydrogen electrode.",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Standard Hydrogen Electrode (SHE):",
+          "text": "Describe the SHE (H₂ gas at 101 kPa / 1 atm, 1.00 mol dm⁻³ H⁺(aq), 298 K, platinum electrode coated with platinum black; E⦵ = 0.00 V) and explain why platinum black is used.",
+          "slideIndex": 1
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Measure E⦵ (Metals & Non-Metals):",
+          "text": "Describe how to measure E⦵ for metal/metal-ion half-cells (pure metal rod in 1.00 mol dm⁻³ ions) and non-metal/non-metal-ion half-cells (inert Pt electrode in contact with element and 1.00 mol dm⁻³ ions), using a high-resistance voltmeter and KNO₃(aq) salt bridge.",
+          "slideIndex": 2
+        },
+        {
+          "dotColor": "yellow",
+          "boldPrefix": "Measure E⦵ (Ion / Ion Systems):",
+          "text": "Describe how to measure E⦵ for ions of the same element in different oxidation states (e.g. Fe³⁺/Fe²⁺, MnO₄⁻/Mn²⁺, VO²⁺/V³⁺) using an inert Pt electrode with each aqueous ion (and H⁺ if required) at 1.00 mol dm⁻³.",
+          "slideIndex": 3
+        },
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Apply & Practice:",
+          "text": "Classify half-cell setups by electrode type and solve exam-style questions on SHE conditions, salt bridges, polarity, and electron flow.",
+          "slideIndex": 4
+        }
+      ],
+      "slides": [
+        {
+          "id": "ep-s0",
+          "type": "builtin",
+          "builtinDeck": "electrode-potentials",
+          "builtinIndex": 0,
+          "title": "Redox Equilibria & Standard Electrode Potential",
+          "pillText": "24.2 Electrode Potentials",
+          "pillColor": "blue",
+          "subtitle": "Electrical double layer, redox equilibria & definition of standard electrode potential (E⦵)"
+        },
+        {
+          "id": "ep-s1",
+          "type": "builtin",
+          "builtinDeck": "electrode-potentials",
+          "builtinIndex": 1,
+          "title": "The Standard Hydrogen Electrode (SHE)",
+          "pillText": "24.2 Reference Half-Cell",
+          "pillColor": "magenta",
+          "subtitle": "Animated reference half-cell (E⦵ = 0.00 V) — H₂(g) at 101 kPa, 1.00 mol dm⁻³ H⁺(aq), Pt black"
+        },
+        {
+          "id": "ep-s2",
+          "type": "builtin",
+          "builtinDeck": "electrode-potentials",
+          "builtinIndex": 2,
+          "title": "Measuring E⦵: Metal & Non-Metal Half-Cells",
+          "pillText": "24.2 Measuring E⦵ (a)",
+          "pillColor": "green",
+          "subtitle": "Metals or non-metals in contact with their ions in aqueous solution coupled to the SHE"
+        },
+        {
+          "id": "ep-s3",
+          "type": "builtin",
+          "builtinDeck": "electrode-potentials",
+          "builtinIndex": 3,
+          "title": "Measuring E⦵: Ion / Ion Half-Cells",
+          "pillText": "24.2 Measuring E⦵ (b)",
+          "pillColor": "yellow",
+          "subtitle": "Ions of the same element in different oxidation states (Fe³⁺/Fe²⁺, MnO₄⁻/Mn²⁺, VO²⁺/V³⁺)"
+        },
+        {
+          "id": "ep-s4",
+          "type": "builtin",
+          "builtinDeck": "electrode-potentials",
+          "builtinIndex": 4,
+          "title": "Practice: Electrode Potentials & Measuring E⦵",
+          "pillText": "Practice",
+          "pillColor": "magenta",
+          "subtitle": "Classify half-cell setups & test Cambridge 9701 exam concepts",
+          "classifierChoices": [
+            "Metal / Metal Ion (Metal Rod)",
+            "Non-Metal / Ion (Pt Electrode)",
+            "Ion / Ion (Pt + Both Ions)"
+          ],
+          "classifierItems": [
+            {
+              "prompt": "Pure copper rod dipped into 1.00 mol dm⁻³ CuSO₄(aq) at 298 K (Cu²⁺(aq) + 2e⁻ ⇌ Cu(s))",
+              "ans": 0,
+              "explain": "Copper is a metal in contact with its own aqueous ions, so a pure copper rod acts directly as the electrode."
+            },
+            {
+              "prompt": "Cl₂(g) at 101 kPa bubbled over platinum foil in 1.00 mol dm⁻³ Cl⁻(aq) (½Cl₂(g) + e⁻ ⇌ Cl⁻(aq))",
+              "ans": 1,
+              "explain": "Chlorine is a gaseous non-metal; an inert platinum electrode makes electrical contact between Cl₂(g) and Cl⁻(aq)."
+            },
+            {
+              "prompt": "Platinum foil immersed in a mixture of 1.00 mol dm⁻³ Fe³⁺(aq) and 1.00 mol dm⁻³ Fe²⁺(aq)",
+              "ans": 2,
+              "explain": "Both oxidised and reduced species are aqueous ions of iron, so both must be at 1.00 mol dm⁻³ with an inert Pt electrode."
+            },
+            {
+              "prompt": "Solid iodine in contact with 1.00 mol dm⁻³ I⁻(aq) and a platinum electrode (½I₂ + e⁻ ⇌ I⁻(aq))",
+              "ans": 1,
+              "explain": "Iodine is a solid non-metal element in contact with its aqueous halide ions, requiring an inert platinum electrode."
+            },
+            {
+              "prompt": "Platinum foil in 1.00 mol dm⁻³ MnO₄⁻(aq), 1.00 mol dm⁻³ Mn²⁺(aq), and 1.00 mol dm⁻³ H⁺(aq)",
+              "ans": 2,
+              "explain": "MnO₄⁻ and Mn²⁺ are ions of manganese in different oxidation states (+7 and +2); H⁺(aq) at 1.00 mol dm⁻³ is also required."
+            },
+            {
+              "prompt": "Pure zinc strip dipped into 1.00 mol dm⁻³ ZnSO₄(aq) at 298 K (Zn²⁺(aq) + 2e⁻ ⇌ Zn(s))",
+              "ans": 0,
+              "explain": "Zinc is a metal in contact with its aqueous Zn²⁺ ions, using a pure zinc rod as the electrode."
+            }
+          ],
+          "quizBank": [
+            {
+              "q": "Which set of conditions correctly defines the standard conditions for measuring a standard electrode potential, E⦵?",
+              "options": [
+                "1.00 mol dm⁻³ ions, 273 K (0 °C), gas pressure 101 kPa",
+                "1.00 mol dm⁻³ ions, 298 K (25 °C), gas pressure 101 kPa (1 atm), measured relative to the SHE",
+                "0.10 mol dm⁻³ ions, 298 K (25 °C), gas pressure 101 kPa",
+                "1.00 mol dm⁻³ ions, 298 K (25 °C), gas pressure 200 kPa, measured with an ammeter"
+              ],
+              "ans": 1,
+              "explain": "Correct! Standard conditions are 1.00 mol dm⁻³ aqueous ions, 298 K (25 °C), 101 kPa (1 atm) for gases, coupled to the standard hydrogen electrode."
+            },
+            {
+              "q": "In the Standard Hydrogen Electrode (SHE), why is the platinum electrode coated with finely divided platinum black?",
+              "options": [
+                "To react irreversibly with H⁺(aq) ions and maintain a constant pH",
+                "To increase surface area so H₂(g) and H⁺(aq) make close contact and reach redox equilibrium quickly",
+                "To prevent hydrogen gas from bubbling out of the glass bell",
+                "To dissolve into solution and act as a salt bridge"
+              ],
+              "ans": 1,
+              "explain": "Correct! Finely divided platinum black provides a huge catalytic surface area so the 2H⁺(aq) + 2e⁻ ⇌ H₂(g) equilibrium establishes rapidly while remaining chemically inert."
+            },
+            {
+              "q": "Why is saturated KNO₃(aq) used in a salt bridge rather than AgNO₃(aq) when connecting a half-cell containing Cl⁻(aq) ions?",
+              "options": [
+                "KNO₃ allows electrons to flow freely through the solution",
+                "Ag⁺ ions from AgNO₃(aq) would react with Cl⁻(aq) ions to form a precipitate of AgCl(s)",
+                "KNO₃ increases the temperature of the half-cell to 298 K",
+                "AgNO₃ cannot conduct ions between two beakers"
+              ],
+              "ans": 1,
+              "explain": "Correct! A salt bridge maintains ionic balance without reacting with either half-cell; Ag⁺ would precipitate AgCl(s) with Cl⁻ ions."
+            },
+            {
+              "q": "A standard Zn²⁺(aq) / Zn(s) half-cell (E⦵ = −0.76 V) is connected to the SHE. Which statement is correct?",
+              "options": [
+                "The zinc rod is the positive pole and electrons flow from the SHE to zinc",
+                "The zinc rod is the negative pole, Zn is oxidised to Zn²⁺, and electrons flow from zinc to the SHE",
+                "H₂ gas is oxidised at the zinc rod while Zn²⁺ ions are reduced",
+                "The voltmeter reads +0.76 V with the SHE as the negative pole"
+              ],
+              "ans": 1,
+              "explain": "Correct! Zn²⁺/Zn has a more negative E⦵ (−0.76 V) than the SHE (0.00 V), so Zn loses electrons (oxidation) at the negative pole and electrons flow externally to the SHE."
+            },
+            {
+              "q": "Which aqueous species must all be present at 1.00 mol dm⁻³ in the left-hand beaker when measuring E⦵ for MnO₄⁻(aq) + 8H⁺(aq) + 5e⁻ ⇌ Mn²⁺(aq) + 4H₂O(l)?",
+              "options": [
+                "Only MnO₄⁻(aq) and Mn²⁺(aq)",
+                "MnO₄⁻(aq), Mn²⁺(aq), and H⁺(aq)",
+                "Only MnO₄⁻(aq) and H⁺(aq) with a manganese metal rod",
+                "Mn²⁺(aq) and OH⁻(aq) with a platinum electrode"
+              ],
+              "ans": 1,
+              "explain": "Correct! Because H⁺(aq) appears in the half-equation, the half-cell must contain 1.00 mol dm⁻³ MnO₄⁻(aq), 1.00 mol dm⁻³ Mn²⁺(aq), and 1.00 mol dm⁻³ H⁺(aq) with a Pt electrode."
+            },
+            {
+              "q": "Why must a high-resistance voltmeter be used when measuring the standard electrode potential of a half-cell?",
+              "options": [
+                "To speed up the consumption of reactants in both beakers",
+                "To prevent significant current flowing so the half-cells remain at equilibrium and concentrations stay at 1.00 mol dm⁻³",
+                "To force electrons to flow through the salt bridge instead of the wire",
+                "To double the measured voltage reading"
+              ],
+              "ans": 1,
+              "explain": "Correct! A high-resistance voltmeter draws virtually zero current, measuring the true equilibrium EMF without altering the 1.00 mol dm⁻³ ion concentrations."
+            }
+          ]
+        }
+      ]
+    }
+  }
+};
