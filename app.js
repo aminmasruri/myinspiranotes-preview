@@ -213,9 +213,125 @@
     });
   }
 
-  function getLessonSlideCount(lessonId) {
-    const deck = document.querySelector(`.chapter-deck[data-chapter-deck="${lessonId}"]`);
-    return deck ? deck.querySelectorAll('.slide').length : 0;
+  function getLandingFeatureMedia(id) {
+    if (id === 'aerobic' || id === 'topic-energy-respiration') {
+      return '<img src="cell_mitochondrion_bg.png" alt="Mitochondrion — Aerobic Respiration" />';
+    }
+    if (id === 'mitochondrion') {
+      return '<img src="mitochondrion_tem.png" alt="Mitochondrion TEM micrograph" />';
+    }
+    if (id === 'energy') {
+      return `
+        <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ATP molecular structure">
+          <defs>
+            <linearGradient id="atpBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e8f4fb" />
+              <stop offset="100%" stop-color="#f4fbf7" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#atpBg)" />
+          <!-- 3 Phosphate groups (gamma, beta, alpha) -->
+          <line x1="42" y1="92" x2="150" y2="92" stroke="#9db9cc" stroke-width="4" stroke-linecap="round" />
+          <circle cx="46" cy="92" r="20" fill="#b8296b" stroke="#ffffff" stroke-width="3" />
+          <text x="46" y="97" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">P</text>
+          <circle cx="96" cy="92" r="20" fill="#20719c" stroke="#ffffff" stroke-width="3" />
+          <text x="96" y="97" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">P</text>
+          <circle cx="146" cy="92" r="20" fill="#c99700" stroke="#ffffff" stroke-width="3" />
+          <text x="146" y="97" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">P</text>
+          <!-- Ribose pentagon -->
+          <line x1="166" y1="92" x2="188" y2="114" stroke="#248a62" stroke-width="3.5" stroke-linecap="round" />
+          <polygon points="218,96 248,118 236,154 200,154 188,118" fill="#e2f5ed" stroke="#248a62" stroke-width="3" />
+          <text x="218" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#166043">Ribose</text>
+          <!-- Adenine double ring -->
+          <line x1="248" y1="118" x2="254" y2="86" stroke="#0c354d" stroke-width="3.2" stroke-linecap="round" />
+          <polygon points="254,40 282,40 296,63 282,86 254,86 240,63" fill="#d9eef9" stroke="#20719c" stroke-width="2.8" />
+          <polygon points="222,48 240,63 222,78 206,63" fill="#e6f2f8" stroke="#20719c" stroke-width="2.6" />
+          <text x="260" y="67" text-anchor="middle" font-size="11" font-weight="800" fill="#0c354d">Adenine</text>
+          <text x="96" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#0c354d">ATP</text>
+          <text x="96" y="157" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4a6375">3 Phosphates + Adenosine</text>
+        </svg>`;
+    }
+    if (id === 'anaerobic') {
+      return `
+        <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anaerobic respiration pathways">
+          <defs>
+            <linearGradient id="anaBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fdf4f8" />
+              <stop offset="100%" stop-color="#eef6fc" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#anaBg)" />
+          <rect x="108" y="22" width="104" height="34" rx="17" fill="#e6f2f8" stroke="#20719c" stroke-width="2.4" />
+          <text x="160" y="43" text-anchor="middle" font-size="12" font-weight="800" fill="#0c354d">Glucose (6C)</text>
+          <path d="M 134 58 C 110 82, 86 92, 82 118" fill="none" stroke="#b8296b" stroke-width="2.6" />
+          <path d="M 186 58 C 210 82, 234 92, 238 118" fill="none" stroke="#248a62" stroke-width="2.6" />
+          <rect x="26" y="122" width="114" height="52" rx="12" fill="#ffffff" stroke="#e2a6c3" stroke-width="2" />
+          <text x="83" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#b8296b">Lactate (3C)</text>
+          <text x="83" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b6f7e">Mammals • No O₂</text>
+          <rect x="180" y="122" width="114" height="52" rx="12" fill="#ffffff" stroke="#9ed8bf" stroke-width="2" />
+          <text x="237" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#248a62">Ethanol + CO₂</text>
+          <text x="237" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b6f7e">Yeast &amp; Plants</text>
+          <circle cx="272" cy="84" r="7" fill="#e2f5ed" stroke="#248a62" stroke-width="1.6" />
+          <circle cx="288" cy="64" r="5" fill="#e2f5ed" stroke="#248a62" stroke-width="1.5" />
+        </svg>`;
+    }
+    if (id === 'substrates') {
+      return `
+        <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Respiratory Quotient chart">
+          <defs>
+            <linearGradient id="subBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f0f9f5" />
+              <stop offset="100%" stop-color="#eaf4fb" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#subBg)" />
+          <line x1="42" y1="154" x2="284" y2="154" stroke="#8aa5b8" stroke-width="2" />
+          <rect x="64" y="54" width="46" height="100" rx="8" fill="#20719c" />
+          <text x="87" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#0c354d">1.0</text>
+          <text x="87" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#0c354d">Carbs</text>
+          <rect x="140" y="64" width="46" height="90" rx="8" fill="#248a62" />
+          <text x="163" y="55" text-anchor="middle" font-size="12" font-weight="800" fill="#0c354d">0.9</text>
+          <text x="163" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#0c354d">Protein</text>
+          <rect x="216" y="84" width="46" height="70" rx="8" fill="#b8296b" />
+          <text x="239" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#0c354d">0.7</text>
+          <text x="239" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#0c354d">Lipids</text>
+          <text x="163" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#20719c">Respiratory Quotient (RQ)</text>
+        </svg>`;
+    }
+    if (id === 'electrode-potentials' || id === 'topic-electrochemistry') {
+      return `
+        <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Electrochemical cell">
+          <defs>
+            <linearGradient id="ecBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#edf5fc" />
+              <stop offset="100%" stop-color="#f7f2fb" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#ecBg)" />
+          <rect x="44" y="92" width="84" height="82" rx="10" fill="#d9eef9" stroke="#20719c" stroke-width="2.2" />
+          <rect x="192" y="92" width="84" height="82" rx="10" fill="#fce8f2" stroke="#b8296b" stroke-width="2.2" />
+          <rect x="70" y="64" width="16" height="82" rx="4" fill="#6f8da3" stroke="#0c354d" stroke-width="1.8" />
+          <rect x="234" y="64" width="16" height="82" rx="4" fill="#d97b54" stroke="#7d340d" stroke-width="1.8" />
+          <path d="M 104 114 L 104 72 L 216 72 L 216 114" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 104 114 L 104 72 L 216 72 L 216 114" fill="none" stroke="#8aa5b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 78 64 L 78 34 L 242 34 L 242 64" fill="none" stroke="#0c354d" stroke-width="2.2" />
+          <circle cx="160" cy="34" r="18" fill="#ffffff" stroke="#20719c" stroke-width="2.4" />
+          <text x="160" y="39" text-anchor="middle" font-size="13" font-weight="800" fill="#0c354d">V</text>
+          <text x="160" y="186" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c354d">E&#730; Cell Potential</text>
+        </svg>`;
+    }
+    return `
+      <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lesson preview">
+        <defs>
+          <linearGradient id="genBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e6f2f8" />
+            <stop offset="100%" stop-color="#eef8f3" />
+          </linearGradient>
+        </defs>
+        <rect width="320" height="200" fill="url(#genBg)" />
+        <circle cx="160" cy="100" r="42" fill="#ffffff" opacity="0.85" stroke="#20719c" stroke-width="2.2" />
+        <polygon points="150,84 178,100 150,116" fill="#20719c" />
+      </svg>`;
   }
 
   function openSubjectLanding(subjId) {
@@ -234,7 +350,7 @@
 
     const topics = subj.topics || [];
     const topicCardsHtml = topics
-      .map((topic, tIdx) => {
+      .map((topic) => {
         const publishedLessons = (topic.lessons || []).filter((lid) => {
           const l = siteData.lessons && siteData.lessons[lid];
           return l && l.status !== 'draft';
@@ -247,15 +363,12 @@
           .join('');
         return `
           <article class="landing-card" data-landing-topic="${escapeHtml(topic.id)}" data-landing-subj="${escapeHtml(subj.id)}">
-            <div class="landing-card-top">
-              <span class="landing-card-num">${String(tIdx + 1).padStart(2, '0')}</span>
-              <span class="landing-card-meta">${publishedLessons.length} ${publishedLessons.length === 1 ? 'lesson' : 'lessons'}</span>
+            <div class="landing-card-media">${getLandingFeatureMedia(topic.id)}</div>
+            <div class="landing-card-body">
+              <h2 class="landing-card-title">${escapeHtml(topic.title)}</h2>
+              <span class="landing-card-arrow" aria-hidden="true">&rarr;</span>
             </div>
-            <h2 class="landing-card-title">${escapeHtml(topic.title)}</h2>
             <div class="landing-sublinks">${subLinksHtml}</div>
-            <div class="landing-card-footer">
-              <button type="button" class="landing-open-btn" data-landing-topic="${escapeHtml(topic.id)}" data-landing-subj="${escapeHtml(subj.id)}">Explore topic <span>&rarr;</span></button>
-            </div>
           </article>`;
       })
       .join('');
@@ -264,15 +377,13 @@
       <div class="landing-inner">
         <div class="landing-hero">
           <div>
-            <span class="landing-hero-kicker">Subject Overview</span>
+            <span class="landing-hero-kicker">Subject</span>
             <h1 class="landing-hero-title">${escapeHtml(subj.title)}</h1>
-            <p class="landing-hero-desc">Select a topic below or jump directly into any lesson link.</p>
           </div>
           <div class="landing-hero-actions">
-            <button type="button" class="ctrl-btn" id="landingResumeBtn">&larr; Back to Current Slide</button>
+            <button type="button" class="ctrl-btn" id="landingResumeBtn">&larr; Back to Slide</button>
           </div>
         </div>
-        <div class="landing-section-label">Topics in ${escapeHtml(subj.title)} (${topics.length})</div>
         <div class="landing-grid">${topicCardsHtml}</div>
       </div>`;
 
@@ -304,22 +415,14 @@
       return l && l.status !== 'draft';
     });
     const lessonCardsHtml = publishedLessons
-      .map((lid, lIdx) => {
+      .map((lid) => {
         const l = siteData.lessons[lid];
-        const slideCount = getLessonSlideCount(lid);
-        const rawDesc = l.smartObjective || `Interactive slides and activities for ${l.title}.`;
-        const cleanDesc = rawDesc.replace(/^By the end of this lesson,\s*you will be able to\s*/i, '');
-        const niceDesc = cleanDesc.charAt(0).toUpperCase() + cleanDesc.slice(1);
         return `
           <article class="landing-card" data-landing-lesson="${escapeHtml(lid)}">
-            <div class="landing-card-top">
-              <span class="landing-card-num">${String(lIdx + 1).padStart(2, '0')}</span>
-              <span class="landing-card-meta">${slideCount} ${slideCount === 1 ? 'slide' : 'slides'}</span>
-            </div>
-            <h2 class="landing-card-title">${escapeHtml(l.title)}</h2>
-            <p class="landing-card-desc">${escapeHtml(niceDesc)}</p>
-            <div class="landing-card-footer">
-              <button type="button" class="landing-open-btn" data-landing-lesson="${escapeHtml(lid)}">Open lesson <span>&rarr;</span></button>
+            <div class="landing-card-media">${getLandingFeatureMedia(lid)}</div>
+            <div class="landing-card-body">
+              <h2 class="landing-card-title">${escapeHtml(l.title)}</h2>
+              <span class="landing-card-arrow" aria-hidden="true">&rarr;</span>
             </div>
           </article>`;
       })
@@ -331,14 +434,12 @@
           <div>
             <span class="landing-hero-kicker">${escapeHtml(subj.title)}</span>
             <h1 class="landing-hero-title">${escapeHtml(topic.title)}</h1>
-            <p class="landing-hero-desc">Choose any lesson below to open its interactive slides and diagrams.</p>
           </div>
           <div class="landing-hero-actions">
             <button type="button" class="ctrl-btn" data-landing-subj-back="${escapeHtml(subj.id)}">&larr; ${escapeHtml(subj.title)}</button>
-            <button type="button" class="ctrl-btn" id="landingResumeBtn">Back to Current Slide</button>
+            <button type="button" class="ctrl-btn" id="landingResumeBtn">Back to Slide</button>
           </div>
         </div>
-        <div class="landing-section-label">Lessons in ${escapeHtml(topic.title)} (${publishedLessons.length})</div>
         <div class="landing-grid">${lessonCardsHtml}</div>
       </div>`;
 
