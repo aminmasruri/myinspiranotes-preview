@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261130" />
+  <link rel="stylesheet" href="styles.css?v=20261130b" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -23,6 +23,13 @@
       </nav>
 
       <div class="sidebar-footer">
+        <button type="button" class="sidebar-lo-btn" id="sidebarLoBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          Learning Objectives
+        </button>
         <div class="sidebar-copyright">
           <img src="logo_myin.png" alt="MyInspiraNotes" class="copyright-logo" id="footerCopyrightLogo" />
           <div class="copyright-text">
@@ -65,12 +72,13 @@
           <button class="ctrl-btn" id="toggleAnimBtn" title="Pause or Play Diagram Animations">
             &#9646;&#9646; Pause Animations
           </button>
-          <button class="lo-btn" id="openLoBtn" aria-haspopup="dialog" aria-controls="loModal">
+          <button class="lo-btn" id="openLoBtn" aria-haspopup="dialog" aria-controls="loModal" title="Learning Objectives">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
             </svg>
-            Learning Objectives
+            <span class="lo-btn-label">Learning Objectives</span>
+            <span class="lo-btn-short">LO</span>
           </button>
         </div>
       </header>
@@ -3560,6 +3568,6 @@
   </div>
 
   <script src="data/site-data.js"></script>
-  <script src="app.js?v=20261130" defer></script>
+  <script src="app.js?v=20261130b" defer></script>
 </body>
 </html>

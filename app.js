@@ -3605,6 +3605,16 @@
     loModal.classList.remove('open');
   }
 
+  const sidebarLoBtn = document.getElementById('sidebarLoBtn');
+  if (sidebarLoBtn) {
+    sidebarLoBtn.addEventListener('click', () => {
+      if (window.innerWidth <= 900) {
+        appShell.classList.add('sidebar-collapsed');
+        syncSidebarLogoState();
+      }
+      openLoModal();
+    });
+  }
   openLoBtn.addEventListener('click', openLoModal);
   closeLoBtn.addEventListener('click', closeLoModal);
   closeLoFooterBtn.addEventListener('click', closeLoModal);
