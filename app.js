@@ -931,7 +931,7 @@
     if (anaerobicLesson && Array.isArray(anaerobicLesson.slides)) {
       const as2 = anaerobicLesson.slides.find((s) => s.id === 'anaerobic-s2');
       if (as2) {
-        const ra = buildClassifier({
+        const ra = buildDragSorter({
           containerId: 'anaerobicClassifierList',
           scoreId: 'anaerobicClassifierScore',
           choices: as2.classifierChoices || ['Lactate (Mammals)', 'Ethanol (Yeast/Plants)', 'Both Pathways'],
