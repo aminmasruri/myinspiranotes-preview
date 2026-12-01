@@ -49,7 +49,8 @@ window.MYIN_DEFAULT_DATA = {
           "title": "Inheritance",
           "open": true,
           "lessons": [
-            "reproduction"
+            "reproduction",
+            "meiosis"
           ]
         }
       ]
@@ -1243,6 +1244,192 @@ window.MYIN_DEFAULT_DATA = {
               ],
               "ans": 2,
               "explain": "Correct! The diploid zygote (2n) divides repeatedly by mitosis so every new body cell receives a complete diploid (2n) set of chromosomes."
+            }
+          ]
+        }
+      ]
+    },
+    "meiosis": {
+      "id": "meiosis",
+      "slug": "meiosis",
+      "status": "published",
+      "title": "Meiosis",
+      "smartObjective": "By the end of this lesson, you will be able to describe the behaviour of chromosomes, the nuclear envelope, the cell surface membrane, and the spindle through all eight stages of meiosis I and II, distinguish meiosis from mitosis, and explain how crossing over, independent assortment, and random fertilisation generate genetic variation.",
+      "indicators": [
+        {
+          "dotColor": "blue",
+          "boldPrefix": "All 8 Stages of Meiosis:",
+          "text": "Describe the behaviour of chromosomes, nuclear envelope, cell surface membrane, and spindle in prophase I, metaphase I, anaphase I, telophase I, prophase II, metaphase II, anaphase II, and telophase II in plant and animal cells.",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Meiosis I, Meiosis II & Mitosis:",
+          "text": "Compare the outcomes of meiosis I (reduction division), meiosis II, and mitosis, and interpret diagrams of cells in different stages of meiosis.",
+          "slideIndex": 1
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Genetic Variation:",
+          "text": "Explain how crossing over (prophase I), random orientation / independent assortment (metaphase I & II), and random fusion of gametes at fertilisation produce genetically different gametes and individuals.",
+          "slideIndex": 2
+        },
+        {
+          "dotColor": "yellow",
+          "boldPrefix": "Stage Identification & Exam Practice:",
+          "text": "Identify the main stages of meiosis from cell events and diagrams and apply meiosis concepts to exam-style questions.",
+          "slideIndex": 3
+        }
+      ],
+      "slides": [
+        {
+          "id": "meiosis-s0",
+          "type": "builtin",
+          "builtinDeck": "meiosis",
+          "builtinIndex": 0,
+          "title": "Meiosis: All 8 Stages Animated (Meiosis I & II)",
+          "pillText": "16.1 Meiosis",
+          "pillColor": "blue",
+          "subtitle": "Watch chromosomes, nuclear envelope, spindle fibres, and cell membrane move step-by-step through Meiosis I and Meiosis II"
+        },
+        {
+          "id": "meiosis-s1",
+          "type": "builtin",
+          "builtinDeck": "meiosis",
+          "builtinIndex": 1,
+          "title": "Meiosis I vs Meiosis II & Comparison with Mitosis",
+          "pillText": "16.1 Comparison",
+          "pillColor": "magenta",
+          "subtitle": "Contrast reduction division (Meiosis I), chromatid separation (Meiosis II), and mitotic division across species"
+        },
+        {
+          "id": "meiosis-s2",
+          "type": "builtin",
+          "builtinDeck": "meiosis",
+          "builtinIndex": 2,
+          "title": "Sources of Genetic Variation in Sexual Reproduction",
+          "pillText": "16.2 Variation",
+          "pillColor": "green",
+          "subtitle": "Explore crossing over in prophase I, independent assortment in metaphase I, and random fusion of gametes"
+        },
+        {
+          "id": "meiosis-s3",
+          "type": "builtin",
+          "builtinDeck": "meiosis",
+          "builtinIndex": 3,
+          "title": "Practice: Identify Meiosis Stages & Exam Check",
+          "pillText": "Practice",
+          "pillColor": "yellow",
+          "subtitle": "Classify key meiotic events into the correct stage & test your exam mastery",
+          "classifierChoices": [
+            "Prophase I / Metaphase I",
+            "Anaphase I / Telophase I",
+            "Prophase II / Metaphase II",
+            "Anaphase II / Telophase II"
+          ],
+          "classifierItems": [
+            {
+              "prompt": "Homologous chromosomes pair up side-by-side to form bivalents and crossing over occurs at chiasmata",
+              "ans": 0,
+              "explain": "Synapsis (pairing into bivalents) and crossing over between non-sister chromatids happen in Prophase I."
+            },
+            {
+              "prompt": "Centromeres stay intact while whole homologous chromosomes are pulled to opposite poles",
+              "ans": 1,
+              "explain": "In Anaphase I, whole chromosomes (each still 2 chromatids) separate; centromeres do NOT divide."
+            },
+            {
+              "prompt": "Bivalents line up randomly across the equator of the spindle while held together at chiasmata",
+              "ans": 0,
+              "explain": "In Metaphase I, pairs of homologous chromosomes (bivalents) align independently on the equator."
+            },
+            {
+              "prompt": "Haploid nuclei are first formed, completing the reduction division from 2n to n",
+              "ans": 1,
+              "explain": "At Telophase I, each pole has one chromosome from each homologous pair — forming the first haploid nuclei."
+            },
+            {
+              "prompt": "Individual chromosomes (each with two chromatids) line up separately along the equator of each haploid cell",
+              "ans": 2,
+              "explain": "In Metaphase II, single chromosomes align separately on the equator of the new spindle (like mitosis)."
+            },
+            {
+              "prompt": "Centromeres divide and spindle microtubules pull sister chromatids to opposite poles",
+              "ans": 3,
+              "explain": "In Anaphase II, centromeres split and sister chromatids separate toward opposite poles."
+            },
+            {
+              "prompt": "Four genetically different haploid (n) daughter cells are formed as nuclear envelopes reform",
+              "ans": 3,
+              "explain": "Telophase II and cytokinesis complete meiosis, yielding four genetically unique haploid cells."
+            }
+          ],
+          "quizBank": [
+            {
+              "q": "Which key event distinguishes Anaphase I of meiosis from Anaphase of mitosis?",
+              "options": [
+                "Spindle fibres do not attach to centromeres in Anaphase I",
+                "Whole homologous chromosomes are pulled to opposite poles while centromeres remain intact",
+                "Sister chromatids are pulled apart after centromeres split",
+                "The nuclear envelope reforms before chromosomes begin moving"
+              ],
+              "ans": 1,
+              "explain": "Correct! In Anaphase I, centromeres do not divide; spindle fibres pull whole homologous chromosomes to opposite poles."
+            },
+            {
+              "q": "What is a chiasma (plural: chiasmata) observed during Prophase I of meiosis?",
+              "options": [
+                "The point where a spindle fibre attaches to the cell surface membrane",
+                "The crossing point where non-sister chromatids of homologous chromosomes intertwine and may exchange alleles",
+                "The region where sister chromatids split apart during Anaphase II",
+                "The cell plate that forms between two plant daughter cells"
+              ],
+              "ans": 1,
+              "explain": "Correct! A chiasma is the point where non-sister chromatids of a bivalent cross over each other, allowing exchange of alleles (crossing over)."
+            },
+            {
+              "q": "How do many plant cells differ from animal cells between Telophase I and Prophase II?",
+              "options": [
+                "Plant cells skip Meiosis II completely and produce only two gametes",
+                "Many plant cells go straight into Meiosis II without reforming nuclear envelopes or nucleoli, and lack centrioles",
+                "Plant cells double their chromosome number during Telophase I",
+                "Plant cells form a cleavage furrow by pinching the cell wall inward"
+              ],
+              "ans": 1,
+              "explain": "Correct! Animal cells usually reform nuclear envelopes and divide by cytokinesis before Meiosis II, whereas many plant cells pass straight into Meiosis II (and do not have centrioles)."
+            },
+            {
+              "q": "A fruit fly (Drosophila) has a diploid chromosome number of 2n = 8. After a single cell completes meiosis, how many daughter cells are formed and how many chromosomes are in each nucleus?",
+              "options": [
+                "2 daughter cells, each with 8 chromosomes",
+                "4 daughter cells, each with 8 chromosomes",
+                "4 daughter cells, each with 4 chromosomes",
+                "2 daughter cells, each with 4 chromosomes"
+              ],
+              "ans": 2,
+              "explain": "Correct! Meiosis consists of two divisions producing 4 haploid daughter cells, each with n = 4 chromosomes."
+            },
+            {
+              "q": "Which combination correctly pairs a source of genetic variation with the stage at which it occurs?",
+              "options": [
+                "Crossing over — Metaphase II; Independent assortment — Telophase I",
+                "Crossing over — Prophase I; Independent assortment of bivalents — Metaphase I",
+                "Crossing over — Anaphase I; Independent assortment — Prophase II",
+                "Crossing over — Telophase II; Random fertilisation — Metaphase I"
+              ],
+              "ans": 1,
+              "explain": "Correct! Crossing over occurs during Prophase I, and random orientation (independent assortment) of bivalents occurs on the equator during Metaphase I."
+            },
+            {
+              "q": "Could normal meiosis successfully produce balanced haploid gametes in a triploid (3n) cell compared with a tetraploid (4n) cell?",
+              "options": [
+                "Yes in 3n, because three sets divide evenly into two gametes",
+                "No in 3n, because odd sets of chromosomes cannot pair up evenly into homologous bivalents; yes in 4n because pairs can form evenly",
+                "No in either 3n or 4n, because only 2n cells have DNA",
+                "Yes in both 3n and 4n without any chromosome imbalance"
+              ],
+              "ans": 1,
+              "explain": "Correct! In a 3n cell, three homologues cannot pair evenly into bivalents (leading to unbalanced gametes and sterility), whereas in a 4n cell homologous pairs can separate evenly into 2n gametes."
             }
           ]
         }

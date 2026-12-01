@@ -996,6 +996,34 @@
         if (btnRepro) btnRepro.onclick = () => { rfc(); qrepro(); };
       }
     }
+
+    const meiosisLesson = siteData.lessons && siteData.lessons.meiosis;
+    if (meiosisLesson && Array.isArray(meiosisLesson.slides)) {
+      const ms3 = meiosisLesson.slides.find((s) => s.id === 'meiosis-s3');
+      if (ms3) {
+        const rmeio = buildClassifier({
+          containerId: 'meiosisClassifierList',
+          scoreId: 'meiosisClassifierScore',
+          choices: ms3.classifierChoices || [
+            'Prophase I / Metaphase I',
+            'Anaphase I / Telophase I',
+            'Prophase II / Metaphase II',
+            'Anaphase II / Telophase II'
+          ],
+          items: ms3.classifierItems || []
+        });
+        const qmeio = buildMcqQuiz({
+          counterId: 'meiosisQuizCounter',
+          questionId: 'meiosisQuizQuestion',
+          optionsId: 'meiosisQuizOptions',
+          feedbackId: 'meiosisQuizFeedback',
+          nextBtnId: 'nextMeiosisQuizBtn',
+          bank: ms3.quizBank || []
+        });
+        const btnMeio = document.getElementById('resetMeiosisPracticeBtn');
+        if (btnMeio) btnMeio.onclick = () => { rmeio(); qmeio(); };
+      }
+    }
   }
 
   function renderLearningObjectives(lessonId) {
@@ -1283,7 +1311,9 @@
     'anaerobic-paths': 3,
     'rice-adapt': 3,
     'chem-ep-def': 4,
-    'chem-she': 4
+    'chem-she': 4,
+    'repro-cycle': 4,
+    'meiosis-all': 8
   };
 
   const OVERVIEW_STEP_KEYS = { 1: 'glycolysis', 2: 'link', 3: 'krebs', 4: 'oxphos' };
@@ -1299,7 +1329,9 @@
     'anaerobic-paths': 'all',
     'rice-adapt': 'all',
     'chem-ep-def': 'all',
-    'chem-she': 'all'
+    'chem-she': 'all',
+    'repro-cycle': 'all',
+    'meiosis-all': 'all'
   };
 
   let oxSimClock = 0;
@@ -1308,6 +1340,16 @@
   let linkMult = 1;
   let krebsSimClock = 0;
   let krebsTurns = 1;
+  let meioSimClock = 0;
+
+  function syncMeiosisView(stepNorm) {
+    const staticSvg = document.getElementById('meiosisOverviewSvg');
+    const animSvg = document.getElementById('meiosisAnimSvg');
+    if (!staticSvg || !animSvg) return;
+    const isAll = stepNorm === 'all';
+    staticSvg.style.display = isAll ? 'block' : 'none';
+    animSvg.style.display = isAll ? 'none' : 'block';
+  }
 
   function syncGlycolysisView(stepNorm) {
     const staticSvg = document.getElementById('glycolysisSvg');
@@ -1358,6 +1400,10 @@
     if (stageId === 'krebs') {
       krebsSimClock = 0;
       syncKrebsView(normalized);
+    }
+    if (stageId === 'meiosis-all') {
+      meioSimClock = 0;
+      syncMeiosisView(normalized);
     }
 
     // 1. Update toolbar buttons
@@ -1435,7 +1481,7 @@
           setStageStep(stageId, 'all', true);
           stopAutoWalk();
         }
-      }, stageId === 'glycolysis' || stageId === 'link' || stageId === 'krebs' ? 4800 : 4000);
+      }, stageId === 'meiosis-all' ? 5200 : stageId === 'glycolysis' || stageId === 'link' || stageId === 'krebs' ? 4800 : 4000);
       return;
     }
 
@@ -7175,11 +7221,888 @@
     }
   }
 
+  /* ==========================================================================
+     INHERITANCE — 16.1 & 16.2 MEIOSIS INTERACTIVES & LIVE 8-STAGE ANIMATION
+     ========================================================================== */
+  function initMeiosisInteractives() {
+    const ovSvg = document.getElementById('meiosisOverviewSvg');
+    const animStage = document.getElementById('meioAnimStage');
+    const headerBg = document.getElementById('meioAnimHeaderBg');
+    const headerText = document.getElementById('meioAnimHeaderText');
+    const footerBg = document.getElementById('meioAnimFooterBg');
+    const footerText = document.getElementById('meioAnimFooterText');
+    const cellTypeControls = document.getElementById('meiosisCellTypeControls');
+    const cellFootnote = document.getElementById('meiosisCellFootnote');
+
+    let cellType = 'animal'; // 'animal' | 'plant'
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const ease = (t) => {
+      const c = clamp01(t);
+      return c < 0.5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2;
+    };
+
+    const MAG = '#b8296b';
+    const BLU = '#20719c';
+    const GRN = '#248a62';
+    const DRK = '#0c354d';
+
+    // Crisp replicated chromosome (2 sister chromatids joined at centromere), optional recombinant tip on right chromatid bottom
+    function chrX(x, y, halfLen, col, recCol, rotDeg, scale) {
+      const sc = scale == null ? 1 : scale;
+      const rot = rotDeg || 0;
+      const dx = halfLen * 0.34;
+      const tipY = halfLen * 0.48;
+      const recSeg = recCol
+        ? `<line x1="${(dx * 0.55).toFixed(1)}" y1="${tipY.toFixed(1)}" x2="${dx.toFixed(1)}" y2="${halfLen.toFixed(1)}" stroke="${recCol}" stroke-width="5.2" stroke-linecap="round" />`
+        : '';
+      return `
+        <g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(2)})">
+          <path d="M ${(-dx).toFixed(1)} ${(-halfLen).toFixed(1)} Q ${(-dx * 0.2).toFixed(1)} 0 ${(-dx).toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="5.2" stroke-linecap="round" />
+          <path d="M ${dx.toFixed(1)} ${(-halfLen).toFixed(1)} Q ${(dx * 0.2).toFixed(1)} 0 ${dx.toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="5.2" stroke-linecap="round" />
+          ${recSeg}
+          <circle cx="0" cy="0" r="4.2" fill="#ffffff" stroke="${DRK}" stroke-width="2" />
+        </g>`;
+    }
+
+    // Single separated chromatid (Anaphase II / Telophase II)
+    function chrI(x, y, halfLen, col, recCol, rotDeg, bendDir) {
+      const rot = rotDeg || 0;
+      const b = (bendDir || 0) * 6;
+      const recSeg = recCol
+        ? `<line x1="${(b * 0.4).toFixed(1)}" y1="${(halfLen * 0.45).toFixed(1)}" x2="${b.toFixed(1)}" y2="${halfLen.toFixed(1)}" stroke="${recCol}" stroke-width="5" stroke-linecap="round" />`
+        : '';
+      return `
+        <g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)})">
+          <path d="M ${b.toFixed(1)} ${(-halfLen).toFixed(1)} Q 0 0 ${b.toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" />
+          ${recSeg}
+          <circle cx="0" cy="0" r="3.6" fill="#ffffff" stroke="${DRK}" stroke-width="1.8" />
+        </g>`;
+    }
+
+    function cellOutline(cx, cy, rx, ry, isPlant, pinch) {
+      if (isPlant) {
+        const x = cx - rx;
+        const y = cy - ry;
+        return `
+          <rect x="${(x - 6).toFixed(1)}" y="${(y - 6).toFixed(1)}" width="${(rx * 2 + 12).toFixed(1)}" height="${(ry * 2 + 12).toFixed(1)}" rx="18" fill="#e2f5ed" stroke="${GRN}" stroke-width="3.2" />
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(rx * 2).toFixed(1)}" height="${(ry * 2).toFixed(1)}" rx="12" fill="#fffdf5" stroke="#7fd1b0" stroke-width="1.8" />`;
+      }
+      if (pinch && pinch > 0.02) {
+        const p = pinch * ry * 0.78;
+        const topY = cy - ry;
+        const botY = cy + ry;
+        const leftX = cx - rx;
+        const rightX = cx + rx;
+        return `
+          <path d="M ${cx} ${(topY + p).toFixed(1)}
+                   C ${(cx - rx * 0.45).toFixed(1)} ${topY.toFixed(1)}, ${leftX.toFixed(1)} ${(cy - ry * 0.75).toFixed(1)}, ${leftX.toFixed(1)} ${cy.toFixed(1)}
+                   C ${leftX.toFixed(1)} ${(cy + ry * 0.75).toFixed(1)}, ${(cx - rx * 0.45).toFixed(1)} ${botY.toFixed(1)}, ${cx} ${(botY - p).toFixed(1)}
+                   C ${(cx + rx * 0.45).toFixed(1)} ${botY.toFixed(1)}, ${rightX.toFixed(1)} ${(cy + ry * 0.75).toFixed(1)}, ${rightX.toFixed(1)} ${cy.toFixed(1)}
+                   C ${rightX.toFixed(1)} ${(cy - ry * 0.75).toFixed(1)}, ${(cx + rx * 0.45).toFixed(1)} ${topY.toFixed(1)}, ${cx} ${(topY + p).toFixed(1)} Z"
+                fill="#fffdf5" stroke="${DRK}" stroke-width="2.4" />`;
+      }
+      return `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="#fffdf5" stroke="${DRK}" stroke-width="2.4" />`;
+    }
+
+    function renderOverviewStoryboard() {
+      if (!ovSvg) return;
+      const cards = [
+        { step: 1, title: '1. Prophase I', sub: 'Bivalents & crossing over', row: 0, col: 0, accent: BLU },
+        { step: 2, title: '2. Metaphase I', sub: 'Bivalents on equator', row: 0, col: 1, accent: BLU },
+        { step: 3, title: '3. Anaphase I', sub: 'Homologues separate', row: 0, col: 2, accent: BLU },
+        { step: 4, title: '4. Telophase I', sub: '2 haploid cells (n)', row: 0, col: 3, accent: GRN },
+        { step: 5, title: '5. Prophase II', sub: 'New spindles form', row: 1, col: 0, accent: MAG },
+        { step: 6, title: '6. Metaphase II', sub: 'Chromosomes line up', row: 1, col: 1, accent: MAG },
+        { step: 7, title: '7. Anaphase II', sub: 'Chromatids separate', row: 1, col: 2, accent: MAG },
+        { step: 8, title: '8. Telophase II', sub: '4 unique haploid cells', row: 1, col: 3, accent: GRN }
+      ];
+
+      const miniDiag = (step, cx, cy) => {
+        if (step === 1) {
+          return `
+            <circle cx="${cx}" cy="${cy}" r="36" fill="#fffdf5" stroke="${DRK}" stroke-width="1.8" />
+            <circle cx="${cx}" cy="${cy}" r="24" fill="none" stroke="#8aa8bc" stroke-width="1.4" stroke-dasharray="4 3" />
+            ${chrX(cx - 10, cy - 6, 13, MAG, BLU, -10, 0.75)}
+            ${chrX(cx + 2, cy - 6, 13, BLU, MAG, 10, 0.75)}
+            ${chrX(cx - 8, cy + 12, 9, MAG, null, 8, 0.75)}
+            ${chrX(cx + 6, cy + 12, 9, BLU, null, -8, 0.75)}`;
+        }
+        if (step === 2) {
+          return `
+            <ellipse cx="${cx}" cy="${cy}" rx="42" ry="34" fill="#fffdf5" stroke="${DRK}" stroke-width="1.8" />
+            <line x1="${cx}" y1="${cy - 30}" x2="${cx}" y2="${cy + 30}" stroke="#cbd8e2" stroke-dasharray="3 3" stroke-width="1.2" />
+            <line x1="${cx - 34}" y1="${cy}" x2="${cx - 8}" y2="${cy - 11}" stroke="#9db9cc" stroke-width="1.2" />
+            <line x1="${cx + 34}" y1="${cy}" x2="${cx + 8}" y2="${cy - 11}" stroke="#9db9cc" stroke-width="1.2" />
+            <line x1="${cx - 34}" y1="${cy}" x2="${cx - 8}" y2="${cy + 12}" stroke="#9db9cc" stroke-width="1.2" />
+            <line x1="${cx + 34}" y1="${cy}" x2="${cx + 8}" y2="${cy + 12}" stroke="#9db9cc" stroke-width="1.2" />
+            ${chrX(cx - 9, cy - 11, 12, MAG, BLU, 0, 0.72)}
+            ${chrX(cx + 9, cy - 11, 12, BLU, MAG, 0, 0.72)}
+            ${chrX(cx - 9, cy + 12, 9, BLU, null, 0, 0.72)}
+            ${chrX(cx + 9, cy + 12, 9, MAG, null, 0, 0.72)}`;
+        }
+        if (step === 3) {
+          return `
+            <ellipse cx="${cx}" cy="${cy}" rx="44" ry="34" fill="#fffdf5" stroke="${DRK}" stroke-width="1.8" />
+            <line x1="${cx - 36}" y1="${cy}" x2="${cx - 21}" y2="${cy - 11}" stroke="#9db9cc" stroke-width="1.2" />
+            <line x1="${cx + 36}" y1="${cy}" x2="${cx + 21}" y2="${cy - 11}" stroke="#9db9cc" stroke-width="1.2" />
+            ${chrX(cx - 21, cy - 11, 12, MAG, BLU, 15, 0.7)}
+            ${chrX(cx + 21, cy - 11, 12, BLU, MAG, -15, 0.7)}
+            ${chrX(cx - 21, cy + 12, 9, BLU, null, -15, 0.7)}
+            ${chrX(cx + 21, cy + 12, 9, MAG, null, 15, 0.7)}`;
+        }
+        if (step === 4) {
+          return `
+            <circle cx="${cx - 24}" cy="${cy}" r="25" fill="#fffdf5" stroke="${GRN}" stroke-width="2" />
+            <circle cx="${cx + 24}" cy="${cy}" r="25" fill="#fffdf5" stroke="${GRN}" stroke-width="2" />
+            ${chrX(cx - 28, cy - 5, 11, MAG, BLU, 0, 0.65)}
+            ${chrX(cx - 18, cy + 8, 8, BLU, null, 0, 0.65)}
+            ${chrX(cx + 19, cy - 5, 11, BLU, MAG, 0, 0.65)}
+            ${chrX(cx + 30, cy + 8, 8, MAG, null, 0, 0.65)}`;
+        }
+        if (step === 5) {
+          return `
+            <circle cx="${cx - 24}" cy="${cy}" r="24" fill="#fffdf5" stroke="${MAG}" stroke-width="1.8" />
+            <circle cx="${cx + 24}" cy="${cy}" r="24" fill="#fffdf5" stroke="${MAG}" stroke-width="1.8" />
+            <circle cx="${cx - 24}" cy="${cy}" r="16" fill="none" stroke="#c09bb0" stroke-dasharray="3 2" stroke-width="1.2" />
+            <circle cx="${cx + 24}" cy="${cy}" r="16" fill="none" stroke="#c09bb0" stroke-dasharray="3 2" stroke-width="1.2" />
+            ${chrX(cx - 29, cy - 4, 10, MAG, BLU, 90, 0.6)}
+            ${chrX(cx - 19, cy + 7, 8, BLU, null, 90, 0.6)}
+            ${chrX(cx + 19, cy - 4, 10, BLU, MAG, 90, 0.6)}
+            ${chrX(cx + 29, cy + 7, 8, MAG, null, 90, 0.6)}`;
+        }
+        if (step === 6) {
+          return `
+            <circle cx="${cx - 24}" cy="${cy}" r="24" fill="#fffdf5" stroke="${MAG}" stroke-width="1.8" />
+            <circle cx="${cx + 24}" cy="${cy}" r="24" fill="#fffdf5" stroke="${MAG}" stroke-width="1.8" />
+            <line x1="${cx - 44}" y1="${cy}" x2="${cx - 4}" y2="${cy}" stroke="#cbd8e2" stroke-dasharray="3 2" stroke-width="1.1" />
+            <line x1="${cx + 4}" y1="${cy}" x2="${cx + 44}" y2="${cy}" stroke="#cbd8e2" stroke-dasharray="3 2" stroke-width="1.1" />
+            ${chrX(cx - 31, cy, 10, MAG, BLU, 90, 0.6)}
+            ${chrX(cx - 16, cy, 8, BLU, null, 90, 0.6)}
+            ${chrX(cx + 17, cy, 10, BLU, MAG, 90, 0.6)}
+            ${chrX(cx + 32, cy, 8, MAG, null, 90, 0.6)}`;
+        }
+        if (step === 7) {
+          return `
+            <ellipse cx="${cx - 24}" cy="${cy}" rx="22" ry="27" fill="#fffdf5" stroke="${MAG}" stroke-width="1.8" />
+            <ellipse cx="${cx + 24}" cy="${cy}" rx="22" ry="27" fill="#fffdf5" stroke="${MAG}" stroke-width="1.8" />
+            ${chrI(cx - 30, cy - 12, 8, MAG, null, 90, 0)}
+            ${chrI(cx - 30, cy + 12, 8, MAG, BLU, 90, 0)}
+            ${chrI(cx - 17, cy - 12, 6, BLU, null, 90, 0)}
+            ${chrI(cx - 17, cy + 12, 6, BLU, null, 90, 0)}
+            ${chrI(cx + 18, cy - 12, 8, BLU, MAG, 90, 0)}
+            ${chrI(cx + 18, cy + 12, 8, BLU, null, 90, 0)}
+            ${chrI(cx + 31, cy - 12, 6, MAG, null, 90, 0)}
+            ${chrI(cx + 31, cy + 12, 6, MAG, null, 90, 0)}`;
+        }
+        return `
+          <circle cx="${cx - 22}" cy="${cy - 17}" r="16" fill="#e2f5ed" stroke="${GRN}" stroke-width="1.8" />
+          <circle cx="${cx - 22}" cy="${cy + 17}" r="16" fill="#e2f5ed" stroke="${GRN}" stroke-width="1.8" />
+          <circle cx="${cx + 22}" cy="${cy - 17}" r="16" fill="#e2f5ed" stroke="${GRN}" stroke-width="1.8" />
+          <circle cx="${cx + 22}" cy="${cy + 17}" r="16" fill="#e2f5ed" stroke="${GRN}" stroke-width="1.8" />
+          ${chrI(cx - 26, cy - 17, 7, MAG, null, 0, 0)}${chrI(cx - 17, cy - 17, 5, BLU, null, 0, 0)}
+          ${chrI(cx - 26, cy + 17, 7, MAG, BLU, 0, 0)}${chrI(cx - 17, cy + 17, 5, BLU, null, 0, 0)}
+          ${chrI(cx + 18, cy - 17, 7, BLU, MAG, 0, 0)}${chrI(cx + 27, cy - 17, 5, MAG, null, 0, 0)}
+          ${chrI(cx + 18, cy + 17, 7, BLU, null, 0, 0)}${chrI(cx + 27, cy + 17, 5, MAG, null, 0, 0)}`;
+      };
+
+      const cardsHtml = cards
+        .map((c) => {
+          const x = 18 + c.col * 172;
+          const y = 46 + c.row * 182;
+          return `
+            <g class="meio-ov-card" data-stage-id="meiosis-all" data-step-idx="${c.step}">
+              <rect class="meio-ov-bg" x="${x}" y="${y}" width="160" height="156" rx="12" fill="#ffffff" stroke="#c5d9e8" stroke-width="1.6" />
+              <rect x="${x}" y="${y}" width="160" height="24" rx="12" fill="${c.accent}" />
+              <rect x="${x}" y="${y + 12}" width="160" height="12" fill="${c.accent}" />
+              <text x="${x + 80}" y="${y + 16}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#ffffff">${c.title}</text>
+              ${miniDiag(c.step, x + 80, y + 84)}
+              <text x="${x + 80}" y="${y + 145}" text-anchor="middle" font-size="9.6" font-weight="700" fill="#4a6375">${c.sub}</text>
+            </g>`;
+        })
+        .join('');
+
+      ovSvg.innerHTML = `
+        <rect x="6" y="6" width="708" height="398" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+        <text x="20" y="34" font-size="11.5" font-weight="800" letter-spacing="0.04em" fill="${BLU}">MEIOSIS I &mdash; REDUCTION DIVISION (2n = 4 &rarr; 2 haploid cells, n = 2)</text>
+        <text x="20" y="216" font-size="11.5" font-weight="800" letter-spacing="0.04em" fill="${MAG}">MEIOSIS II &mdash; SISTER CHROMATIDS SEPARATE (2 cells &rarr; 4 genetically different haploid cells, n = 2)</text>
+        ${cardsHtml}`;
+    }
+
+    function renderAnimatedFrame(step, u) {
+      if (!animStage) return;
+      const isPlant = cellType === 'plant';
+      let svg = '';
+
+      if (step === '1') {
+        // PROPHASE I: Condense -> Pair into bivalents -> Chiasma & Crossing Over -> Nuclear envelope dissolves & spindle forms
+        headerBg.setAttribute('fill', '#0c354d');
+        headerText.textContent = '1. Prophase I — Bivalents Form, Crossing Over at Chiasmata & Nuclear Envelope Breaks Down';
+        footerText.textContent = 'Homologous chromosomes pair up (bivalents); non-sister chromatids exchange alleles at chiasmata; spindle forms';
+
+        const pairT = ease(clamp01(u / 0.42));
+        const crossDone = u >= 0.56;
+        const envOp = clamp01(1 - (u - 0.55) / 0.4);
+        const spOp = clamp01((u - 0.35) / 0.45);
+        const centSep = ease(clamp01((u - 0.15) / 0.6));
+
+        svg += cellOutline(360, 202, 185, 130, isPlant, 0);
+
+        // Spindle fibres forming from poles
+        if (spOp > 0.02) {
+          const lx = lerp(320, 198, centSep);
+          const rx = lerp(400, 522, centSep);
+          svg += `<g opacity="${spOp.toFixed(2)}">
+            <line x1="${lx.toFixed(1)}" y1="202" x2="340" y2="162" stroke="#8fb8d0" stroke-width="1.6" stroke-dasharray="4 3" />
+            <line x1="${lx.toFixed(1)}" y1="202" x2="340" y2="242" stroke="#8fb8d0" stroke-width="1.6" stroke-dasharray="4 3" />
+            <line x1="${rx.toFixed(1)}" y1="202" x2="380" y2="162" stroke="#8fb8d0" stroke-width="1.6" stroke-dasharray="4 3" />
+            <line x1="${rx.toFixed(1)}" y1="202" x2="380" y2="242" stroke="#8fb8d0" stroke-width="1.6" stroke-dasharray="4 3" />
+            ${!isPlant ? `<circle cx="${lx.toFixed(1)}" cy="202" r="7" fill="#dfb228" stroke="${DRK}" stroke-width="1.6" />
+            <circle cx="${rx.toFixed(1)}" cy="202" r="7" fill="#dfb228" stroke="${DRK}" stroke-width="1.6" />` : ''}
+          </g>`;
+        }
+
+        // Nuclear envelope fading
+        if (envOp > 0.02) {
+          svg += `<ellipse cx="360" cy="202" rx="112" ry="86" fill="none" stroke="#5b849e" stroke-width="2.2" stroke-dasharray="${u > 0.4 ? '7 5' : 'none'}" opacity="${envOp.toFixed(2)}" />`;
+        }
+
+        // Long bivalent (top)
+        const lmX = lerp(296, 344, pairT);
+        const lbX = lerp(424, 376, pairT);
+        svg += chrX(lmX, 162, 30, MAG, crossDone ? BLU : null, lerp(-18, -4, pairT), 1);
+        svg += chrX(lbX, 162, 30, BLU, crossDone ? MAG : null, lerp(16, 4, pairT), 1);
+
+        // Chiasma highlight glow right during crossing over
+        if (u >= 0.42 && u <= 0.78) {
+          const pulse = Math.sin(((u - 0.42) / 0.36) * Math.PI);
+          svg += `<circle cx="360" cy="184" r="${(10 + pulse * 6).toFixed(1)}" fill="rgba(223,178,40,${(0.35 * pulse).toFixed(2)})" stroke="#dfb228" stroke-width="2" />`;
+          svg += `<text x="454" y="142" font-size="11" font-weight="800" fill="#b8296b">Chiasma (crossing over!)</text>`;
+        }
+
+        // Short bivalent (bottom)
+        const smX = lerp(418, 376, pairT);
+        const sbX = lerp(302, 344, pairT);
+        svg += chrX(sbX, 244, 21, BLU, null, lerp(14, 0, pairT), 1);
+        svg += chrX(smX, 244, 21, MAG, null, lerp(-14, 0, pairT), 1);
+
+        // Side callout badge
+        svg += `<text x="58" y="88" font-size="10.5" font-weight="800" fill="${BLU}">Diploid (2n = 4)</text>`;
+        svg += `<text x="58" y="104" font-size="9.5" font-weight="700" fill="#4a6375">2 bivalents formed</text>`;
+      } else if (step === '2') {
+        // METAPHASE I: Bivalents align randomly along the equator
+        headerBg.setAttribute('fill', '#0c354d');
+        headerText.textContent = '2. Metaphase I — Bivalents Line Up Randomly Along the Equator of the Spindle';
+        footerText.textContent = 'Spindle fibres attach to centromeres and position pairs of homologous chromosomes across the equator';
+
+        const alignT = ease(clamp01(u / 0.65));
+        svg += cellOutline(360, 202, 195, 130, isPlant, 0);
+
+        // Equator line
+        svg += `<line x1="360" y1="78" x2="360" y2="326" stroke="#b8296b" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.65" />`;
+        svg += `<text x="360" y="70" text-anchor="middle" font-size="10" font-weight="800" fill="${MAG}">EQUATOR</text>`;
+
+        const lTopX = lerp(318, 344, alignT);
+        const rTopX = lerp(398, 376, alignT);
+        const lBotX = lerp(328, 344, alignT);
+        const rBotX = lerp(406, 376, alignT);
+
+        // Spindle fibres from poles (x=185, x=535) to centromeres
+        svg += `<line x1="185" y1="202" x2="${lTopX.toFixed(1)}" y2="160" stroke="#7eaac4" stroke-width="1.8" />`;
+        svg += `<line x1="535" y1="202" x2="${rTopX.toFixed(1)}" y2="160" stroke="#7eaac4" stroke-width="1.8" />`;
+        svg += `<line x1="185" y1="202" x2="${lBotX.toFixed(1)}" y2="246" stroke="#7eaac4" stroke-width="1.8" />`;
+        svg += `<line x1="535" y1="202" x2="${rBotX.toFixed(1)}" y2="246" stroke="#7eaac4" stroke-width="1.8" />`;
+        if (!isPlant) {
+          svg += `<circle cx="185" cy="202" r="7.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.6" />`;
+          svg += `<circle cx="535" cy="202" r="7.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.6" />`;
+        }
+
+        svg += chrX(lTopX, 160, 30, MAG, BLU, 0, 1);
+        svg += chrX(rTopX, 160, 30, BLU, MAG, 0, 1);
+        svg += chrX(lBotX, 246, 21, BLU, null, 0, 1);
+        svg += chrX(rBotX, 246, 21, MAG, null, 0, 1);
+
+        svg += `<text x="58" y="88" font-size="10.5" font-weight="800" fill="${BLU}">Random Orientation</text>`;
+        svg += `<text x="58" y="104" font-size="9.5" font-weight="700" fill="#4a6375">Independent assortment</text>`;
+      } else if (step === '3') {
+        // ANAPHASE I: Whole homologous chromosomes pulled to opposite poles; centromeres DO NOT divide!
+        headerBg.setAttribute('fill', '#0c354d');
+        headerText.textContent = '3. Anaphase I — Whole Homologous Chromosomes Pulled to Opposite Poles';
+        footerText.textContent = 'Centromeres remain INTACT! Spindle fibres shorten and separate whole chromosomes (each still 2 chromatids)';
+
+        const pullT = ease(clamp01(u / 0.8));
+        svg += cellOutline(360, 202, 208, 128, isPlant, 0);
+
+        const lx = lerp(342, 240, pullT);
+        const rx = lerp(378, 480, pullT);
+
+        // Shortening spindle fibres
+        svg += `<line x1="172" y1="202" x2="${lx.toFixed(1)}" y2="160" stroke="#7eaac4" stroke-width="2" />`;
+        svg += `<line x1="172" y1="202" x2="${lx.toFixed(1)}" y2="246" stroke="#7eaac4" stroke-width="2" />`;
+        svg += `<line x1="548" y1="202" x2="${rx.toFixed(1)}" y2="160" stroke="#7eaac4" stroke-width="2" />`;
+        svg += `<line x1="548" y1="202" x2="${rx.toFixed(1)}" y2="246" stroke="#7eaac4" stroke-width="2" />`;
+        if (!isPlant) {
+          svg += `<circle cx="172" cy="202" r="7.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.6" />`;
+          svg += `<circle cx="548" cy="202" r="7.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.6" />`;
+        }
+
+        svg += chrX(lx, 160, 30, MAG, BLU, lerp(0, 14, pullT), 1);
+        svg += chrX(rx, 160, 30, BLU, MAG, lerp(0, -14, pullT), 1);
+        svg += chrX(lx, 246, 21, BLU, null, lerp(0, -14, pullT), 1);
+        svg += chrX(rx, 246, 21, MAG, null, lerp(0, 14, pullT), 1);
+
+        // Callout in center
+        svg += `<rect x="294" y="186" width="132" height="32" rx="8" fill="#fffbeb" stroke="#dfb228" stroke-width="1.5" />`;
+        svg += `<text x="360" y="206" text-anchor="middle" font-size="10" font-weight="800" fill="#6e5200">Centromeres stay intact</text>`;
+      } else if (step === '4') {
+        // TELOPHASE I & CYTOKINESIS: Reduction division complete -> 2 haploid (n=2) cells!
+        headerBg.setAttribute('fill', '#196b4b');
+        headerText.textContent = '4. Telophase I & Cytokinesis — Reduction Division Complete (2 Haploid Cells, n = 2)';
+        footerText.textContent = isPlant
+          ? 'Plant cell: cell plate forms (many plant cells pass directly into Meiosis II without reforming nuclear envelopes)'
+          : 'Animal cell: nuclear envelopes reform & cell surface membrane pinches inward (cytokinesis) → 2 haploid (n = 2) cells';
+
+        const pinchT = ease(clamp01(u / 0.78));
+        const envOp = ease(clamp01((u - 0.35) / 0.5));
+
+        svg += cellOutline(360, 202, 215, 126, isPlant, isPlant ? 0 : pinchT);
+        if (isPlant) {
+          // Growing cell plate down the center
+          const plateH = lerp(10, 240, pinchT);
+          svg += `<line x1="360" y1="${(202 - plateH / 2).toFixed(1)}" x2="360" y2="${(202 + plateH / 2).toFixed(1)}" stroke="${GRN}" stroke-width="5" stroke-dasharray="6 3" />`;
+        }
+
+        const lx = lerp(240, 232, pinchT);
+        const rx = lerp(480, 488, pinchT);
+
+        if (envOp > 0.02 && !isPlant) {
+          svg += `<ellipse cx="${lx.toFixed(1)}" cy="202" rx="76" ry="74" fill="none" stroke="${GRN}" stroke-width="2" stroke-dasharray="5 3" opacity="${envOp.toFixed(2)}" />`;
+          svg += `<ellipse cx="${rx.toFixed(1)}" cy="202" rx="76" ry="74" fill="none" stroke="${GRN}" stroke-width="2" stroke-dasharray="5 3" opacity="${envOp.toFixed(2)}" />`;
+        }
+
+        svg += chrX(lx - 14, 178, 26, MAG, BLU, 0, 0.92);
+        svg += chrX(lx + 20, 224, 19, BLU, null, 0, 0.92);
+        svg += chrX(rx - 14, 178, 26, BLU, MAG, 0, 0.92);
+        svg += chrX(rx + 20, 224, 19, MAG, null, 0, 0.92);
+
+        svg += `<rect x="172" y="310" width="120" height="24" rx="7" fill="#e2f5ed" stroke="${GRN}" stroke-width="1.4" />`;
+        svg += `<text x="232" y="326" text-anchor="middle" font-size="10.5" font-weight="800" fill="${GRN}">Haploid (n = 2)</text>`;
+        svg += `<rect x="428" y="310" width="120" height="24" rx="7" fill="#e2f5ed" stroke="${GRN}" stroke-width="1.4" />`;
+        svg += `<text x="488" y="326" text-anchor="middle" font-size="10.5" font-weight="800" fill="${GRN}">Haploid (n = 2)</text>`;
+      } else if (step === '5') {
+        // PROPHASE II: Both haploid cells form new perpendicular spindles (vertical)
+        headerBg.setAttribute('fill', '#8e1c51');
+        headerText.textContent = '5. Prophase II — New Spindles Form at 90° in Both Haploid Cells';
+        footerText.textContent = 'Nuclear envelopes break down again; centrosomes replicate and move to opposite poles in each haploid cell';
+
+        const envOp = clamp01(1 - u / 0.55);
+        const spOp = ease(clamp01((u - 0.25) / 0.6));
+        const rot = lerp(0, 90, ease(clamp01(u / 0.7)));
+
+        [210, 510].forEach((cx, ci) => {
+          svg += cellOutline(cx, 202, 126, 118, isPlant, 0);
+          if (envOp > 0.02) {
+            svg += `<circle cx="${cx}" cy="202" r="76" fill="none" stroke="#b8296b" stroke-width="2" stroke-dasharray="6 4" opacity="${envOp.toFixed(2)}" />`;
+          }
+          if (spOp > 0.02) {
+            const topY = lerp(160, 102, spOp);
+            const botY = lerp(244, 302, spOp);
+            svg += `<g opacity="${spOp.toFixed(2)}">
+              <line x1="${cx}" y1="${topY.toFixed(1)}" x2="${cx - 32}" y2="202" stroke="#c98aaa" stroke-width="1.6" stroke-dasharray="4 3" />
+              <line x1="${cx}" y1="${topY.toFixed(1)}" x2="${cx + 32}" y2="202" stroke="#c98aaa" stroke-width="1.6" stroke-dasharray="4 3" />
+              <line x1="${cx}" y1="${botY.toFixed(1)}" x2="${cx - 32}" y2="202" stroke="#c98aaa" stroke-width="1.6" stroke-dasharray="4 3" />
+              <line x1="${cx}" y1="${botY.toFixed(1)}" x2="${cx + 32}" y2="202" stroke="#c98aaa" stroke-width="1.6" stroke-dasharray="4 3" />
+              ${!isPlant ? `<circle cx="${cx}" cy="${topY.toFixed(1)}" r="6" fill="#dfb228" stroke="${DRK}" stroke-width="1.4" />
+              <circle cx="${cx}" cy="${botY.toFixed(1)}" r="6" fill="#dfb228" stroke="${DRK}" stroke-width="1.4" />` : ''}
+            </g>`;
+          }
+          if (ci === 0) {
+            svg += chrX(cx - 32, 194, 24, MAG, BLU, rot, 0.9);
+            svg += chrX(cx + 32, 210, 18, BLU, null, rot, 0.9);
+          } else {
+            svg += chrX(cx - 32, 194, 24, BLU, MAG, rot, 0.9);
+            svg += chrX(cx + 32, 210, 18, MAG, null, rot, 0.9);
+          }
+        });
+      } else if (step === '6') {
+        // METAPHASE II: Individual chromosomes line up separately along each cell's equator
+        headerBg.setAttribute('fill', '#8e1c51');
+        headerText.textContent = '6. Metaphase II — Individual Chromosomes Line Up Separately on Each Equator';
+        footerText.textContent = 'Like mitosis, single chromosomes (each with 2 chromatids) align along the equator attached at centromeres';
+
+        const alignT = ease(clamp01(u / 0.65));
+        [210, 510].forEach((cx, ci) => {
+          svg += cellOutline(cx, 202, 126, 118, isPlant, 0);
+          svg += `<line x1="${cx - 108}" y1="202" x2="${cx + 108}" y2="202" stroke="#b8296b" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.6" />`;
+
+          const y1 = lerp(180, 202, alignT);
+          const y2 = lerp(224, 202, alignT);
+
+          svg += `<line x1="${cx}" y1="100" x2="${cx - 34}" y2="${y1.toFixed(1)}" stroke="#c98aaa" stroke-width="1.7" />`;
+          svg += `<line x1="${cx}" y1="304" x2="${cx - 34}" y2="${y1.toFixed(1)}" stroke="#c98aaa" stroke-width="1.7" />`;
+          svg += `<line x1="${cx}" y1="100" x2="${cx + 36}" y2="${y2.toFixed(1)}" stroke="#c98aaa" stroke-width="1.7" />`;
+          svg += `<line x1="${cx}" y1="304" x2="${cx + 36}" y2="${y2.toFixed(1)}" stroke="#c98aaa" stroke-width="1.7" />`;
+          if (!isPlant) {
+            svg += `<circle cx="${cx}" cy="100" r="6.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.5" />`;
+            svg += `<circle cx="${cx}" cy="304" r="6.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.5" />`;
+          }
+
+          if (ci === 0) {
+            svg += chrX(cx - 34, y1, 24, MAG, BLU, 90, 0.9);
+            svg += chrX(cx + 36, y2, 18, BLU, null, 90, 0.9);
+          } else {
+            svg += chrX(cx - 34, y1, 24, BLU, MAG, 90, 0.9);
+            svg += chrX(cx + 36, y2, 18, MAG, null, 90, 0.9);
+          }
+        });
+      } else if (step === '7') {
+        // ANAPHASE II: Centromeres DIVIDE! Sister chromatids pulled to opposite poles!
+        headerBg.setAttribute('fill', '#8e1c51');
+        headerText.textContent = '7. Anaphase II — Centromeres Divide & Sister Chromatids Separate to Opposite Poles';
+        footerText.textContent = 'Centromeres split! Spindle microtubules shorten and pull genetically different sister chromatids apart';
+
+        const pullT = ease(clamp01(u / 0.8));
+        const topY = lerp(196, 138, pullT);
+        const botY = lerp(208, 266, pullT);
+
+        [210, 510].forEach((cx, ci) => {
+          svg += cellOutline(cx, 202, 126, 124, isPlant, 0);
+          svg += `<line x1="${cx}" y1="94" x2="${cx - 34}" y2="${topY.toFixed(1)}" stroke="#c98aaa" stroke-width="1.8" />`;
+          svg += `<line x1="${cx}" y1="94" x2="${cx + 36}" y2="${topY.toFixed(1)}" stroke="#c98aaa" stroke-width="1.8" />`;
+          svg += `<line x1="${cx}" y1="310" x2="${cx - 34}" y2="${botY.toFixed(1)}" stroke="#c98aaa" stroke-width="1.8" />`;
+          svg += `<line x1="${cx}" y1="310" x2="${cx + 36}" y2="${botY.toFixed(1)}" stroke="#c98aaa" stroke-width="1.8" />`;
+          if (!isPlant) {
+            svg += `<circle cx="${cx}" cy="94" r="6.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.5" />`;
+            svg += `<circle cx="${cx}" cy="310" r="6.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.5" />`;
+          }
+
+          if (ci === 0) {
+            // Left cell: long chromosome splits into pure MAG (top) + recombinant MAG-with-BLU-tip (bottom)
+            svg += chrI(cx - 34, topY, 22, MAG, null, 90, 1);
+            svg += chrI(cx - 34, botY, 22, MAG, BLU, 90, -1);
+            svg += chrI(cx + 36, topY, 16, BLU, null, 90, 1);
+            svg += chrI(cx + 36, botY, 16, BLU, null, 90, -1);
+          } else {
+            // Right cell: long chromosome splits into recombinant BLU-with-MAG-tip (top) + pure BLU (bottom)
+            svg += chrI(cx - 34, topY, 22, BLU, MAG, 90, 1);
+            svg += chrI(cx - 34, botY, 22, BLU, null, 90, -1);
+            svg += chrI(cx + 36, topY, 16, MAG, null, 90, 1);
+            svg += chrI(cx + 36, botY, 16, MAG, null, 90, -1);
+          }
+        });
+
+        svg += `<rect x="302" y="186" width="116" height="32" rx="8" fill="#fce8f2" stroke="${MAG}" stroke-width="1.6" />`;
+        svg += `<text x="360" y="206" text-anchor="middle" font-size="10" font-weight="800" fill="${MAG}">Centromeres divide!</text>`;
+      } else if (step === '8') {
+        // TELOPHASE II & CYTOKINESIS: 4 genetically different haploid (n=2) daughter cells!
+        headerBg.setAttribute('fill', '#196b4b');
+        headerText.textContent = '8. Telophase II & Cytokinesis — 4 Genetically Different Haploid (n = 2) Gametes Formed!';
+        footerText.textContent = 'Nuclear envelopes reform & cytoplasm divides → 4 genetically unique haploid cells (each with 1 complete set, n = 2)';
+
+        const t = ease(clamp01(u / 0.72));
+        const sep = lerp(52, 68, t);
+        const cells = [
+          { cx: 210, cy: 202 - sep, lbl: 'Gamete 1 (n=2)', c1: MAG, r1: null, c2: BLU },
+          { cx: 210, cy: 202 + sep, lbl: 'Gamete 2 (n=2, rec.)', c1: MAG, r1: BLU, c2: BLU },
+          { cx: 510, cy: 202 - sep, lbl: 'Gamete 3 (n=2, rec.)', c1: BLU, r1: MAG, c2: MAG },
+          { cx: 510, cy: 202 + sep, lbl: 'Gamete 4 (n=2)', c1: BLU, r1: null, c2: MAG }
+        ];
+
+        cells.forEach((cell) => {
+          svg += cellOutline(cell.cx, cell.cy, 114, 54, isPlant, 0);
+          svg += `<ellipse cx="${cell.cx}" cy="${cell.cy}" rx="68" ry="36" fill="none" stroke="${GRN}" stroke-width="1.8" stroke-dasharray="4 3" opacity="${t.toFixed(2)}" />`;
+          svg += chrI(cell.cx - 22, cell.cy, 18, cell.c1, cell.r1, 0, 0);
+          svg += chrI(cell.cx + 18, cell.cy, 13, cell.c2, null, 0, 0);
+          svg += `<text x="${cell.cx}" y="${(cell.cy + 47).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${GRN}">${cell.lbl}</text>`;
+        });
+
+        svg += `<rect x="304" y="182" width="112" height="40" rx="10" fill="#e2f5ed" stroke="${GRN}" stroke-width="1.8" />`;
+        svg += `<text x="360" y="199" text-anchor="middle" font-size="10.5" font-weight="800" fill="${GRN}">4 Unique Cells</text>`;
+        svg += `<text x="360" y="214" text-anchor="middle" font-size="9.5" font-weight="700" fill="${DRK}">All haploid (n)</text>`;
+      }
+
+      animStage.innerHTML = svg;
+    }
+
+    if (cellTypeControls) {
+      cellTypeControls.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-meiosis-cell]');
+        if (!btn) return;
+        cellType = btn.dataset.meiosisCell;
+        cellTypeControls.querySelectorAll('[data-meiosis-cell]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.meiosisCell === cellType);
+        });
+        if (cellFootnote) {
+          cellFootnote.innerHTML =
+            cellType === 'plant'
+              ? '<span><strong>Plant Cell Mode:</strong> Rigid cellulose cell wall, <strong>no centrioles</strong>, and cytokinesis forms a central <strong>cell plate</strong> (many plant cells enter Meiosis II directly without reforming nuclear envelopes).</span>'
+              : '<span><strong>Animal Cell Mode:</strong> <strong>Centrioles</strong> migrate to poles to form the spindle, nuclear envelopes reform at Telophase I, and the cell surface membrane pinches inward (cleavage furrow).</span>';
+        }
+        const cur = activeStageStep['meiosis-all'];
+        if (cur !== 'all') renderAnimatedFrame(cur, (meioSimClock / 5.0) % 1);
+      });
+    }
+
+    renderOverviewStoryboard();
+
+    // 60fps requestAnimationFrame loop matching Respiration animations!
+    let meioLastTs = performance.now();
+    function tickMeiosis(now) {
+      const dt = Math.min(0.05, (now - meioLastTs) / 1000);
+      meioLastTs = now;
+      const step = activeStageStep['meiosis-all'];
+      if (!animationsPaused && currentChapter === 'meiosis' && currentSlide === 0 && step !== 'all') {
+        meioSimClock += dt;
+        const u = (meioSimClock / 5.0) % 1;
+        renderAnimatedFrame(step, u);
+      }
+      requestAnimationFrame(tickMeiosis);
+    }
+    requestAnimationFrame(tickMeiosis);
+
+    /* ----- SLIDE 1: Mitosis vs Meiosis Visual Species Comparator ----- */
+    const compSvg = document.getElementById('meioCompSvg');
+    const compBar = document.getElementById('meioCompSpeciesBar');
+    if (compSvg && compBar) {
+      const COMP_SP = {
+        drosophila: { name: 'Drosophila (Fruit Fly)', twoN: 8, n: 4 },
+        human: { name: 'Human', twoN: 46, n: 23 },
+        maize: { name: 'Maize Plant', twoN: 20, n: 10 }
+      };
+
+      function renderComp(key) {
+        const sp = COMP_SP[key] || COMP_SP.drosophila;
+        compBar.querySelectorAll('[data-comp-sp]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.compSp === key);
+        });
+
+        compSvg.innerHTML = `
+          <defs>
+            <marker id="mc-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${BLU}" />
+            </marker>
+            <marker id="mc-arr-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${MAG}" />
+            </marker>
+            <marker id="mc-arr-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${GRN}" />
+            </marker>
+          </defs>
+          <rect x="6" y="6" width="748" height="398" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+          <rect x="20" y="16" width="720" height="30" rx="8" fill="${DRK}" />
+          <text x="380" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#fff5bf">
+            Outcome Comparison &mdash; ${sp.name}: Diploid (2n = ${sp.twoN}) vs Haploid (n = ${sp.n})
+          </text>
+
+          <!-- LEFT PANEL: MITOSIS -->
+          <rect x="20" y="60" width="330" height="330" rx="12" fill="#ffffff" stroke="${BLU}" stroke-width="2" />
+          <rect x="20" y="60" width="330" height="30" rx="12" fill="${BLU}" />
+          <rect x="20" y="76" width="330" height="14" fill="${BLU}" />
+          <text x="185" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">MITOSIS (1 Division Cycle)</text>
+
+          <circle cx="185" cy="138" r="32" fill="#e6f2f8" stroke="${BLU}" stroke-width="2.2" />
+          <text x="185" y="134" text-anchor="middle" font-size="11" font-weight="800" fill="${DRK}">Parent Cell</text>
+          <text x="185" y="150" text-anchor="middle" font-size="12" font-weight="800" fill="${BLU}">2n = ${sp.twoN}</text>
+
+          <line x1="168" y1="170" x2="112" y2="246" stroke="${BLU}" stroke-width="2.4" marker-end="url(#mc-arr-blue)" />
+          <line x1="202" y1="170" x2="258" y2="246" stroke="${BLU}" stroke-width="2.4" marker-end="url(#mc-arr-blue)" />
+          <rect x="115" y="192" width="140" height="24" rx="6" fill="#e6f2f8" />
+          <text x="185" y="208" text-anchor="middle" font-size="10" font-weight="800" fill="${BLU}">Sister chromatids split</text>
+
+          <circle cx="105" cy="284" r="32" fill="#e6f2f8" stroke="${BLU}" stroke-width="2.2" />
+          <text x="105" y="280" text-anchor="middle" font-size="10.5" font-weight="800" fill="${DRK}">Daughter 1</text>
+          <text x="105" y="296" text-anchor="middle" font-size="12" font-weight="800" fill="${BLU}">2n = ${sp.twoN}</text>
+
+          <circle cx="265" cy="284" r="32" fill="#e6f2f8" stroke="${BLU}" stroke-width="2.2" />
+          <text x="265" y="280" text-anchor="middle" font-size="10.5" font-weight="800" fill="${DRK}">Daughter 2</text>
+          <text x="265" y="296" text-anchor="middle" font-size="12" font-weight="800" fill="${BLU}">2n = ${sp.twoN}</text>
+
+          <rect x="38" y="336" width="294" height="40" rx="8" fill="#f4f8fb" stroke="#c5d9e8" stroke-width="1.2" />
+          <text x="185" y="353" text-anchor="middle" font-size="10.5" font-weight="800" fill="${DRK}">Result: 2 genetically IDENTICAL diploid cells</text>
+          <text x="185" y="368" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4a6375">Used for growth, repair &amp; asexual reproduction</text>
+
+          <!-- RIGHT PANEL: MEIOSIS -->
+          <rect x="370" y="60" width="370" height="330" rx="12" fill="#ffffff" stroke="${MAG}" stroke-width="2" />
+          <rect x="370" y="60" width="370" height="30" rx="12" fill="${MAG}" />
+          <rect x="370" y="76" width="370" height="14" fill="${MAG}" />
+          <text x="555" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">MEIOSIS (2 Division Cycles: I &amp; II)</text>
+
+          <circle cx="555" cy="130" r="28" fill="#fce8f2" stroke="${MAG}" stroke-width="2.2" />
+          <text x="555" y="127" text-anchor="middle" font-size="10" font-weight="800" fill="${DRK}">Parent</text>
+          <text x="555" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="${MAG}">2n = ${sp.twoN}</text>
+
+          <!-- Meiosis I arrows -->
+          <line x1="534" y1="152" x2="474" y2="188" stroke="${GRN}" stroke-width="2.2" marker-end="url(#mc-arr-grn)" />
+          <line x1="576" y1="152" x2="636" y2="188" stroke="${GRN}" stroke-width="2.2" marker-end="url(#mc-arr-grn)" />
+          <rect x="490" y="159" width="130" height="20" rx="6" fill="#e2f5ed" />
+          <text x="555" y="172.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="${GRN}">Meiosis I (Reduction)</text>
+
+          <circle cx="465" cy="216" r="25" fill="#e2f5ed" stroke="${GRN}" stroke-width="2" />
+          <text x="465" y="220" text-anchor="middle" font-size="11" font-weight="800" fill="${GRN}">n = ${sp.n}</text>
+          <circle cx="645" cy="216" r="25" fill="#e2f5ed" stroke="${GRN}" stroke-width="2" />
+          <text x="645" y="220" text-anchor="middle" font-size="11" font-weight="800" fill="${GRN}">n = ${sp.n}</text>
+
+          <!-- Meiosis II arrows -->
+          <line x1="452" y1="239" x2="424" y2="274" stroke="${MAG}" stroke-width="2" marker-end="url(#mc-arr-mag)" />
+          <line x1="478" y1="239" x2="506" y2="274" stroke="${MAG}" stroke-width="2" marker-end="url(#mc-arr-mag)" />
+          <line x1="632" y1="239" x2="604" y2="274" stroke="${MAG}" stroke-width="2" marker-end="url(#mc-arr-mag)" />
+          <line x1="658" y1="239" x2="686" y2="274" stroke="${MAG}" stroke-width="2" marker-end="url(#mc-arr-mag)" />
+          <text x="555" y="256" text-anchor="middle" font-size="9.2" font-weight="800" fill="${MAG}">Meiosis II (chromatids split)</text>
+
+          ${[418, 510, 600, 692]
+            .map(
+              (gx, idx) => `
+            <circle cx="${gx}" cy="300" r="22" fill="#e2f5ed" stroke="${GRN}" stroke-width="2" />
+            <text x="${gx}" y="297" text-anchor="middle" font-size="8.8" font-weight="800" fill="${DRK}">Cell ${idx + 1}</text>
+            <text x="${gx}" y="310" text-anchor="middle" font-size="10.2" font-weight="800" fill="${GRN}">n = ${sp.n}</text>`
+            )
+            .join('')}
+
+          <rect x="388" y="336" width="334" height="40" rx="8" fill="#fdf4f8" stroke="#e38ab3" stroke-width="1.2" />
+          <text x="555" y="353" text-anchor="middle" font-size="10.5" font-weight="800" fill="${MAG}">Result: 4 genetically DIFFERENT haploid cells</text>
+          <text x="555" y="368" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4a6375">Used for gamete production &amp; genetic variation</text>`;
+      }
+
+      compBar.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-comp-sp]');
+        if (b) renderComp(b.dataset.compSp);
+      });
+      renderComp('drosophila');
+    }
+
+    /* ----- SLIDE 2: Interactive Sources of Genetic Variation Visualizer ----- */
+    const varTabControls = document.getElementById('varTabControls');
+    const varSubControls = document.getElementById('varSubControls');
+    const varSimSvg = document.getElementById('varSimSvg');
+    const varFootnote = document.getElementById('varFootnote');
+    if (varTabControls && varSubControls && varSimSvg) {
+      let varTab = 'crossover';
+      let crossState = 'with'; // 'without' | 'with'
+      let orientState = 'o1'; // 'o1' | 'o2'
+
+      function renderVariation() {
+        varTabControls.querySelectorAll('[data-var-tab]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.varTab === varTab);
+        });
+
+        if (varTab === 'crossover') {
+          varSubControls.innerHTML = `
+            <span class="repro-species-label">Prophase I Bivalent (Alleles E/e &amp; A/a):</span>
+            <button type="button" class="ctrl-btn${crossState === 'without' ? ' active' : ''}" data-sub-cross="without">Without Crossing Over (2 Gamete Types)</button>
+            <button type="button" class="ctrl-btn accent-magenta${crossState === 'with' ? ' active' : ''}" data-sub-cross="with">With Crossing Over (4 Gamete Types!)</button>`;
+
+          const isWith = crossState === 'with';
+          const gametes = isWith
+            ? [
+                { t: 'E', b: 'A', cT: MAG, cB: MAG, tag: 'Parental' },
+                { t: 'E', b: 'a', cT: MAG, cB: BLU, tag: 'Recombinant!' },
+                { t: 'e', b: 'A', cT: BLU, cB: MAG, tag: 'Recombinant!' },
+                { t: 'e', b: 'a', cT: BLU, cB: BLU, tag: 'Parental' }
+              ]
+            : [
+                { t: 'E', b: 'A', cT: MAG, cB: MAG, tag: 'Parental' },
+                { t: 'E', b: 'A', cT: MAG, cB: MAG, tag: 'Parental' },
+                { t: 'e', b: 'a', cT: BLU, cB: BLU, tag: 'Parental' },
+                { t: 'e', b: 'a', cT: BLU, cB: BLU, tag: 'Parental' }
+              ];
+
+          varSimSvg.innerHTML = `
+            <rect x="6" y="6" width="748" height="378" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+            <rect x="20" y="16" width="720" height="30" rx="8" fill="${DRK}" />
+            <text x="380" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#fff5bf">
+              Crossing Over in Prophase I &mdash; ${isWith ? 'Non-Sister Chromatids Exchange Alleles at a Chiasma' : 'No Chiasma Between Loci E and A'}
+            </text>
+
+            <!-- Bivalent Box -->
+            <rect x="28" y="64" width="248" height="296" rx="12" fill="#ffffff" stroke="${MAG}" stroke-width="1.8" />
+            <text x="152" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="${DRK}">Homologous Pair (Bivalent)</text>
+            <text x="152" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#4a6375">E = long antennae, A = red eyes</text>
+
+            <!-- Left chromosome (maternal, MAG) -->
+            <line x1="104" y1="128" x2="104" y2="296" stroke="${MAG}" stroke-width="7" stroke-linecap="round" />
+            <line x1="128" y1="128" x2="128" y2="${isWith ? '216' : '296'}" stroke="${MAG}" stroke-width="7" stroke-linecap="round" />
+            ${isWith ? `<path d="M 128 216 Q 152 238 176 260 L 176 296" fill="none" stroke="${MAG}" stroke-width="7" stroke-linecap="round" />` : ''}
+
+            <!-- Right chromosome (paternal, BLU) -->
+            <line x1="200" y1="128" x2="200" y2="296" stroke="${BLU}" stroke-width="7" stroke-linecap="round" />
+            <line x1="176" y1="128" x2="176" y2="${isWith ? '216' : '296'}" stroke="${BLU}" stroke-width="7" stroke-linecap="round" />
+            ${isWith ? `<path d="M 176 216 Q 152 238 128 260 L 128 296" fill="none" stroke="${BLU}" stroke-width="7" stroke-linecap="round" />` : ''}
+
+            <!-- Centromeres -->
+            <circle cx="116" cy="186" r="7" fill="#ffffff" stroke="${DRK}" stroke-width="2" />
+            <circle cx="188" cy="186" r="7" fill="#ffffff" stroke="${DRK}" stroke-width="2" />
+
+            <!-- Allele labels -->
+            <text x="86" y="152" font-size="12" font-weight="800" fill="${MAG}">E</text>
+            <text x="136" y="152" font-size="12" font-weight="800" fill="${MAG}">E</text>
+            <text x="160" y="152" font-size="12" font-weight="800" fill="${BLU}">e</text>
+            <text x="212" y="152" font-size="12" font-weight="800" fill="${BLU}">e</text>
+
+            <text x="86" y="286" font-size="12" font-weight="800" fill="${MAG}">A</text>
+            <text x="136" y="286" font-size="12" font-weight="800" fill="${isWith ? BLU : MAG}">${isWith ? 'a' : 'A'}</text>
+            <text x="160" y="286" font-size="12" font-weight="800" fill="${isWith ? MAG : BLU}">${isWith ? 'A' : 'a'}</text>
+            <text x="212" y="286" font-size="12" font-weight="800" fill="${BLU}">a</text>
+
+            ${isWith ? `<circle cx="152" cy="238" r="14" fill="rgba(223,178,40,0.28)" stroke="#dfb228" stroke-width="2" />
+            <text x="152" y="332" text-anchor="middle" font-size="11" font-weight="800" fill="${MAG}">Chiasma swaps A and a!</text>` : `<text x="152" y="332" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6375">No swap: alleles stay linked</text>`}
+
+            <!-- Arrow -->
+            <text x="304" y="216" text-anchor="middle" font-size="24" font-weight="800" fill="${GRN}">&rarr;</text>
+
+            <!-- 4 Resulting Gametes -->
+            <rect x="334" y="64" width="398" height="296" rx="12" fill="#ffffff" stroke="${GRN}" stroke-width="1.8" />
+            <text x="533" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="${DRK}">Resulting Haploid Gametes After Meiosis II</text>
+            ${gametes
+              .map((g, i) => {
+                const gx = 386 + i * 98;
+                const isRec = g.tag === 'Recombinant!';
+                return `
+                  <rect x="${gx - 38}" y="108" width="76" height="226" rx="10" fill="${isRec ? '#fce8f2' : '#f4f8fb'}" stroke="${isRec ? MAG : '#c5d9e8'}" stroke-width="1.6" />
+                  <line x1="${gx}" y1="134" x2="${gx}" y2="210" stroke="${g.cT}" stroke-width="7" stroke-linecap="round" />
+                  <line x1="${gx}" y1="210" x2="${gx}" y2="274" stroke="${g.cB}" stroke-width="7" stroke-linecap="round" />
+                  <circle cx="${gx}" cy="184" r="5" fill="#ffffff" stroke="${DRK}" stroke-width="1.8" />
+                  <text x="${gx + 16}" y="156" font-size="12" font-weight="800" fill="${g.cT}">${g.t}</text>
+                  <text x="${gx + 16}" y="264" font-size="12" font-weight="800" fill="${g.cB}">${g.b}</text>
+                  <text x="${gx}" y="302" text-anchor="middle" font-size="12" font-weight="800" fill="${DRK}">${g.t}${g.b}</text>
+                  <text x="${gx}" y="320" text-anchor="middle" font-size="9.2" font-weight="800" fill="${isRec ? MAG : '#4a6375'}">${g.tag}</text>`;
+              })
+              .join('')}`;
+
+          if (varFootnote) {
+            varFootnote.innerHTML = isWith
+              ? '<span><strong>With Crossing Over:</strong> Swapping non-sister chromatid segments at a chiasma creates <strong>4 different gamete combinations</strong> (EA, Ea, eA, ea) instead of 2!</span>'
+              : '<span><strong>Without Crossing Over:</strong> Only parental combinations (<strong>EA</strong> and <strong>ea</strong>) are formed. Switch to <strong>With Crossing Over</strong> to see new allele combinations!</span>';
+          }
+        } else if (varTab === 'assortment') {
+          varSubControls.innerHTML = `
+            <span class="repro-species-label">Metaphase I Random Orientation (2 Bivalents: A/a &amp; D/d):</span>
+            <button type="button" class="ctrl-btn${orientState === 'o1' ? ' active' : ''}" data-sub-orient="o1">Orientation 1 (A+D | a+d)</button>
+            <button type="button" class="ctrl-btn accent-magenta${orientState === 'o2' ? ' active' : ''}" data-sub-orient="o2">Orientation 2 (A+d | a+D)</button>`;
+
+          const isO1 = orientState === 'o1';
+          const topL = { a: 'A', c: MAG };
+          const topR = { a: 'a', c: BLU };
+          const botL = isO1 ? { a: 'D', c: MAG } : { a: 'd', c: BLU };
+          const botR = isO1 ? { a: 'd', c: BLU } : { a: 'D', c: MAG };
+
+          varSimSvg.innerHTML = `
+            <rect x="6" y="6" width="748" height="378" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+            <rect x="20" y="16" width="720" height="30" rx="8" fill="${DRK}" />
+            <text x="380" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#fff5bf">
+              Independent Assortment in Metaphase I &mdash; ${isO1 ? 'Orientation 1 Produces AD and ad Gametes' : 'Orientation 2 Produces Ad and aD Gametes'}
+            </text>
+
+            <!-- Metaphase I Cell -->
+            <ellipse cx="195" cy="210" rx="150" ry="122" fill="#ffffff" stroke="${DRK}" stroke-width="2.2" />
+            <line x1="195" y1="96" x2="195" y2="324" stroke="${MAG}" stroke-width="1.5" stroke-dasharray="5 4" />
+            <text x="195" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="${DRK}">Metaphase I Equator</text>
+
+            ${chrX(174, 162, 26, topL.c, null, 0, 1)}
+            <text x="142" y="166" font-size="14" font-weight="800" fill="${topL.c}">${topL.a}</text>
+            ${chrX(216, 162, 26, topR.c, null, 0, 1)}
+            <text x="242" y="166" font-size="14" font-weight="800" fill="${topR.c}">${topR.a}</text>
+
+            ${chrX(174, 256, 19, botL.c, null, 0, 1)}
+            <text x="142" y="260" font-size="14" font-weight="800" fill="${botL.c}">${botL.a}</text>
+            ${chrX(216, 256, 19, botR.c, null, 0, 1)}
+            <text x="242" y="260" font-size="14" font-weight="800" fill="${botR.c}">${botR.a}</text>
+
+            <text x="382" y="216" text-anchor="middle" font-size="24" font-weight="800" fill="${BLU}">&rarr;</text>
+
+            <!-- Resulting Gametes -->
+            <rect x="416" y="72" width="314" height="276" rx="12" fill="#ffffff" stroke="${BLU}" stroke-width="1.8" />
+            <text x="573" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="${DRK}">Gametes Formed From This Orientation</text>
+
+            <circle cx="496" cy="186" r="46" fill="#e2f5ed" stroke="${GRN}" stroke-width="2.2" />
+            <text x="496" y="180" text-anchor="middle" font-size="20" font-weight="800" fill="${DRK}">${topL.a}${botL.a}</text>
+            <text x="496" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="${GRN}">50% of gametes</text>
+
+            <circle cx="650" cy="186" r="46" fill="#fce8f2" stroke="${MAG}" stroke-width="2.2" />
+            <text x="650" y="180" text-anchor="middle" font-size="20" font-weight="800" fill="${DRK}">${topR.a}${botR.a}</text>
+            <text x="650" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="${MAG}">50% of gametes</text>
+
+            <rect x="436" y="256" width="274" height="72" rx="10" fill="#fffbeb" stroke="#dfb228" stroke-width="1.6" />
+            <text x="573" y="278" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6e5200">Formula: 2&#8319; Combinations</text>
+            <text x="573" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="${DRK}">For n = 2 pairs &rarr; 2&sup2; = 4 gamete types</text>
+            <text x="573" y="314" text-anchor="middle" font-size="10.5" font-weight="800" fill="${BLU}">In Humans (n = 23) &rarr; 2&sup2;&sup3; = 8,388,608!</text>`;
+
+          if (varFootnote) {
+            varFootnote.innerHTML = '<span><strong>Independent Assortment (Metaphase I):</strong> The alignment of each bivalent on the equator is completely random and independent of every other pair, creating <strong>2<sup><em>n</em></sup></strong> chromosome combinations!</span>';
+          }
+        } else {
+          varSubControls.innerHTML = `<span class="repro-species-label">Random Fusion of Gametes at Fertilisation (Humans, n = 23):</span>`;
+          varSimSvg.innerHTML = `
+            <rect x="6" y="6" width="748" height="378" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+            <rect x="20" y="16" width="720" height="30" rx="8" fill="#196b4b" />
+            <text x="380" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#fff5bf">
+              Random Fertilisation &mdash; Multiplying Variation Between Individuals
+            </text>
+
+            <rect x="34" y="84" width="210" height="150" rx="14" fill="#e6f2f8" stroke="${BLU}" stroke-width="2.2" />
+            <text x="139" y="114" text-anchor="middle" font-size="13.5" font-weight="800" fill="${DRK}">Male Gametes (Sperm)</text>
+            <text x="139" y="146" text-anchor="middle" font-size="22" font-weight="800" fill="${BLU}">2&#178;&#179;</text>
+            <text x="139" y="170" text-anchor="middle" font-size="11.5" font-weight="800" fill="${DRK}">~8.4 million combinations</text>
+            <text x="139" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#4a6375">(before crossing over!)</text>
+
+            <text x="278" y="168" text-anchor="middle" font-size="28" font-weight="800" fill="${MAG}">&times;</text>
+
+            <rect x="312" y="84" width="210" height="150" rx="14" fill="#fce8f2" stroke="${MAG}" stroke-width="2.2" />
+            <text x="417" y="114" text-anchor="middle" font-size="13.5" font-weight="800" fill="${DRK}">Female Gametes (Eggs)</text>
+            <text x="417" y="146" text-anchor="middle" font-size="22" font-weight="800" fill="${MAG}">2&#178;&#179;</text>
+            <text x="417" y="170" text-anchor="middle" font-size="11.5" font-weight="800" fill="${DRK}">~8.4 million combinations</text>
+            <text x="417" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#4a6375">(before crossing over!)</text>
+
+            <text x="556" y="168" text-anchor="middle" font-size="28" font-weight="800" fill="${GRN}">=</text>
+
+            <rect x="588" y="84" width="144" height="150" rx="14" fill="${GRN}" />
+            <text x="660" y="116" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">Possible Zygotes</text>
+            <text x="660" y="152" text-anchor="middle" font-size="20" font-weight="800" fill="#fff5bf">&gt; 7 &times; 10&#185;&#179;</text>
+            <text x="660" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">70+ trillion</text>
+            <text x="660" y="194" text-anchor="middle" font-size="9.5" font-weight="600" fill="#e2f5ed">unique offspring!</text>
+
+            <rect x="34" y="264" width="698" height="86" rx="12" fill="#fffbeb" stroke="#dfb228" stroke-width="1.8" />
+            <text x="383" y="292" text-anchor="middle" font-size="13" font-weight="800" fill="#6e5200">Why Every Sibling (Except Identical Twins) is Genetically Unique</text>
+            <text x="383" y="315" text-anchor="middle" font-size="11.2" font-weight="700" fill="${DRK}">Any male gamete can fuse with any female gamete at random during fertilisation.</text>
+            <text x="383" y="334" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4a6375">Combined with crossing over in Prophase I, the possible allele combinations are virtually limitless!</text>`;
+
+          if (varFootnote) {
+            varFootnote.innerHTML = '<span><strong>Random Fertilisation:</strong> Random fusion of any genetically unique male gamete with any genetically unique female gamete generates genetic variation between <strong>individuals</strong>.</span>';
+          }
+        }
+      }
+
+      varTabControls.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-var-tab]');
+        if (!b) return;
+        varTab = b.dataset.varTab;
+        renderVariation();
+      });
+
+      varSubControls.addEventListener('click', (e) => {
+        const cb = e.target.closest('[data-sub-cross]');
+        if (cb) {
+          crossState = cb.dataset.subCross;
+          renderVariation();
+          return;
+        }
+        const ob = e.target.closest('[data-sub-orient]');
+        if (ob) {
+          orientState = ob.dataset.subOrient;
+          renderVariation();
+        }
+      });
+
+      renderVariation();
+    }
+  }
+
   setAtpState('ATP');
   initRqExercise();
   initRqStepCalculator();
   initRespirometerSim();
   initElectrochemistryInteractives();
   initReproductionInteractives();
+  initMeiosisInteractives();
   refreshSiteFromData(false);
 })();

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261201f" />
+  <link rel="stylesheet" href="styles.css?v=20261201g" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -3971,6 +3971,323 @@
 
         </div>
 
+        <!-- ===================================================================
+             CHAPTER: INHERITANCE — 16.1 & 16.2 MEIOSIS (4 SLIDES)
+             =================================================================== -->
+        <div class="chapter-deck" data-chapter-deck="meiosis">
+
+          <!-- ===============================================================
+               MEIOSIS SLIDE 0: ALL 8 STAGES ANIMATED (MEIOSIS I & II)
+               =============================================================== -->
+          <section class="slide active" data-index="0" data-title="Meiosis: All 8 Stages Animated (Meiosis I &amp; II)">
+            <div class="slide-banner">
+              <div class="slide-title-group">
+                <span class="stage-pill blue">16.1 Meiosis</span>
+                <span class="location-tag">Watch chromosomes, nuclear envelope, spindle fibres, and cell membrane move step-by-step through Meiosis I &amp; II</span>
+              </div>
+              <div class="figure-controls" id="meiosisCellTypeControls">
+                <button type="button" class="ctrl-btn active" data-meiosis-cell="animal">Animal Cell</button>
+                <button type="button" class="ctrl-btn accent-green" data-meiosis-cell="plant">Plant Cell</button>
+              </div>
+            </div>
+
+            <div class="slide-grid energy-wide-grid">
+              <!-- Left Wide Animated Stage -->
+              <div class="figure-card">
+                <div class="figure-toolbar" style="flex-wrap:wrap; gap:6px;">
+                  <div class="figure-controls" data-step-bar="meiosis-all" style="flex-wrap:wrap;">
+                    <button class="step-walk-btn" data-walk-stage="meiosis-all">&#9654; Step-by-Step Process</button>
+                    <button class="ctrl-btn active" data-stage-id="meiosis-all" data-step-idx="all">All</button>
+                    <button class="ctrl-btn" data-stage-id="meiosis-all" data-step-idx="1" title="Prophase I">P I</button>
+                    <button class="ctrl-btn" data-stage-id="meiosis-all" data-step-idx="2" title="Metaphase I">M I</button>
+                    <button class="ctrl-btn" data-stage-id="meiosis-all" data-step-idx="3" title="Anaphase I">A I</button>
+                    <button class="ctrl-btn" data-stage-id="meiosis-all" data-step-idx="4" title="Telophase I">T I</button>
+                    <button class="ctrl-btn accent-magenta" data-stage-id="meiosis-all" data-step-idx="5" title="Prophase II">P II</button>
+                    <button class="ctrl-btn accent-magenta" data-stage-id="meiosis-all" data-step-idx="6" title="Metaphase II">M II</button>
+                    <button class="ctrl-btn accent-magenta" data-stage-id="meiosis-all" data-step-idx="7" title="Anaphase II">A II</button>
+                    <button class="ctrl-btn accent-magenta" data-stage-id="meiosis-all" data-step-idx="8" title="Telophase II">T II</button>
+                  </div>
+                </div>
+
+                <div class="figure-canvas" style="flex:1; min-height:0;">
+                  <!-- INITIAL OVERVIEW ('All'): Interactive 8-Stage Storyboard -->
+                  <svg viewBox="0 0 720 410" id="meiosisOverviewSvg" role="img" aria-label="Overview of all 8 stages of meiosis I and meiosis II"></svg>
+
+                  <!-- LIVE REAL-TIME ANIMATED STAGE VIEW (Steps 1..8) -->
+                  <svg viewBox="0 0 720 410" id="meiosisAnimSvg" style="display:none;" role="img" aria-label="Real-time animation of the selected stage of meiosis">
+                    <rect x="6" y="6" width="708" height="398" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+                    <rect x="18" y="16" width="684" height="34" rx="9" fill="#0c354d" id="meioAnimHeaderBg" />
+                    <text x="360" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff5bf" id="meioAnimHeaderText">Prophase I &mdash; Homologous Chromosomes Pair &amp; Cross Over</text>
+
+                    <g id="meioAnimStage"></g>
+
+                    <rect x="18" y="356" width="684" height="38" rx="9" fill="#ffffff" stroke="#c5d9e8" stroke-width="1.4" id="meioAnimFooterBg" />
+                    <text x="360" y="379" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c354d" id="meioAnimFooterText">Starting diploid parent cell (2n = 4): 2 homologous pairs (magenta = maternal, blue = paternal)</text>
+                  </svg>
+                </div>
+
+                <div class="figure-footnote" id="meiosisCellFootnote">
+                  <span><strong>Colour Key:</strong> <span style="color:#b8296b; font-weight:800;">Magenta</span> = maternal chromosome, <span style="color:#20719c; font-weight:800;">Blue</span> = paternal chromosome. Click <strong>&#9654; Step-by-Step Process</strong> or any stage (<strong>P I &ndash; T II</strong>) to watch the live animation!</span>
+                </div>
+              </div>
+
+              <!-- Right Explanation Column (All 8 Stages synced with Step-by-Step!) -->
+              <div class="info-column">
+                <div class="info-card highlight-blue" style="flex:1; min-height:0; display:flex; flex-direction:column;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; flex-shrink:0;">
+                    <h3 style="margin:0;">Stages of Meiosis (Click to Animate)</h3>
+                    <span class="stage-pill green" style="font-size:10px;">2n = 4 &rarr; 4 &times; (n = 2)</span>
+                  </div>
+                  <ul class="step-list meiosis-step-scroll" data-bullet-list="meiosis-all">
+                    <li class="step-item" data-stage-id="meiosis-all" data-step-idx="1" style="cursor:pointer;">
+                      <span class="step-badge">P I</span>
+                      <div>
+                        <strong>Prophase I:</strong> Chromosomes condense; homologous pairs form <strong>bivalents</strong>; crossing over occurs at <strong>chiasmata</strong>; spindle forms &amp; nuclear envelope breaks down.
+                      </div>
+                    </li>
+                    <li class="step-item" data-stage-id="meiosis-all" data-step-idx="2" style="cursor:pointer;">
+                      <span class="step-badge">M I</span>
+                      <div>
+                        <strong>Metaphase I:</strong> Spindle fibres attach to centromeres and align <strong>bivalents randomly</strong> along the equator (held at chiasmata).
+                      </div>
+                    </li>
+                    <li class="step-item" data-stage-id="meiosis-all" data-step-idx="3" style="cursor:pointer;">
+                      <span class="step-badge">A I</span>
+                      <div>
+                        <strong>Anaphase I:</strong> <strong>Whole homologous chromosomes</strong> are pulled to opposite poles; <strong>centromeres stay intact</strong>.
+                      </div>
+                    </li>
+                    <li class="step-item" data-stage-id="meiosis-all" data-step-idx="4" style="cursor:pointer;">
+                      <span class="step-badge green">T I</span>
+                      <div>
+                        <strong>Telophase I &amp; Cytokinesis:</strong> Reduction division completes &rarr; <strong>2 haploid (<em>n</em>) cells</strong>. Animal cells pinch inward; many plant cells go straight to Meiosis II.
+                      </div>
+                    </li>
+                    <li class="step-item" data-stage-id="meiosis-all" data-step-idx="5" style="cursor:pointer;">
+                      <span class="step-badge magenta">P II</span>
+                      <div>
+                        <strong>Prophase II:</strong> Nuclear envelopes break down again; new spindles form in both haploid cells (at 90&deg; to Meiosis I).
+                      </div>
+                    </li>
+                    <li class="step-item" data-stage-id="meiosis-all" data-step-idx="6" style="cursor:pointer;">
+                      <span class="step-badge magenta">M II</span>
+                      <div>
+                        <strong>Metaphase II:</strong> Individual chromosomes (2 chromatids each) line up <strong>separately</strong> along the equator of each spindle.
+                      </div>
+                    </li>
+                    <li class="step-item" data-stage-id="meiosis-all" data-step-idx="7" style="cursor:pointer;">
+                      <span class="step-badge magenta">A II</span>
+                      <div>
+                        <strong>Anaphase II:</strong> <strong>Centromeres divide</strong> and spindle microtubules pull <strong>sister chromatids</strong> to opposite poles.
+                      </div>
+                    </li>
+                    <li class="step-item" data-stage-id="meiosis-all" data-step-idx="8" style="cursor:pointer;">
+                      <span class="step-badge green">T II</span>
+                      <div>
+                        <strong>Telophase II &amp; Cytokinesis:</strong> Nuclear envelopes reform; cytoplasm divides &rarr; <strong>4 genetically different haploid (<em>n</em>) cells</strong>.
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               MEIOSIS SLIDE 1: MEIOSIS I vs MEIOSIS II & MITOSIS COMPARISON
+               =============================================================== -->
+          <section class="slide" data-index="1" data-title="Meiosis I vs Meiosis II &amp; Comparison with Mitosis">
+            <div class="slide-banner">
+              <div class="slide-title-group">
+                <span class="stage-pill magenta">16.1 Comparison</span>
+                <span class="location-tag">Contrast reduction division (Meiosis I), chromatid separation (Meiosis II), and mitotic division across species</span>
+              </div>
+              <div class="figure-controls" id="meioCompSpeciesBar">
+                <button type="button" class="ctrl-btn active" data-comp-sp="drosophila">Drosophila (2n = 8)</button>
+                <button type="button" class="ctrl-btn" data-comp-sp="human">Human (2n = 46)</button>
+                <button type="button" class="ctrl-btn accent-green" data-comp-sp="maize">Maize (2n = 20)</button>
+              </div>
+            </div>
+
+            <div class="slide-grid energy-wide-grid">
+              <!-- Left Wide Visual Comparison SVG -->
+              <div class="figure-card">
+                <div class="figure-svg-wrap">
+                  <svg viewBox="0 0 760 410" id="meioCompSvg" role="img" aria-label="Visual comparison of Mitosis vs Meiosis I and Meiosis II outcomes"></svg>
+                </div>
+                <div class="figure-footnote">
+                  <span><strong>Key Distinction:</strong> Meiosis I is a <strong>reduction division</strong> (separates homologous chromosomes; centromeres do NOT split). Meiosis II is similar to mitosis (centromeres split; sister chromatids separate).</span>
+                </div>
+              </div>
+
+              <!-- Right Summary Table & Plant vs Animal Card -->
+              <div class="info-column">
+                <div class="info-card highlight-magenta">
+                  <h3>Mitosis vs Meiosis (Exam Summary)</h3>
+                  <table class="meio-comp-table">
+                    <thead>
+                      <tr>
+                        <th>Feature</th>
+                        <th>Mitosis</th>
+                        <th>Meiosis</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Divisions</strong></td>
+                        <td>1 cycle</td>
+                        <td>2 cycles (I &amp; II)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Daughter cells</strong></td>
+                        <td>2</td>
+                        <td>4</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Ploidy</strong></td>
+                        <td>Diploid (2<em>n</em>)</td>
+                        <td>Haploid (<em>n</em>)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Genetic identity</strong></td>
+                        <td>Identical</td>
+                        <td>Genetically different</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Bivalents / Crossing over</strong></td>
+                        <td>No</td>
+                        <td>Yes (Prophase I)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="info-card highlight-green">
+                  <h3>Animal vs Plant Cells in Meiosis</h3>
+                  <ul class="step-list">
+                    <li class="step-item">
+                      <span class="step-badge">A</span>
+                      <div><strong>Animal cells:</strong> Centrioles migrate to form spindle; nuclear envelope reforms and cytoplasm pinches inward (cytokinesis) before Meiosis II.</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge green">P</span>
+                      <div><strong>Plant cells:</strong> No centrioles; many go straight into Meiosis II without reforming nuclear envelopes; cell wall/plate forms between cells.</div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="info-card highlight-yellow">
+                  <h3>Why Can't a Triploid (3<em>n</em>) Cell Complete Meiosis?</h3>
+                  <p style="font-size:11.8px; line-height:1.45; color:var(--text-primary);">
+                    In a 3<em>n</em> cell, chromosomes cannot pair evenly into homologous <strong>bivalents</strong> during Prophase I, causing uneven separation and sterile gametes. A 4<em>n</em> cell <em>can</em> pair evenly!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               MEIOSIS SLIDE 2: SOURCES OF GENETIC VARIATION
+               =============================================================== -->
+          <section class="slide" data-index="2" data-title="Sources of Genetic Variation in Sexual Reproduction">
+            <div class="slide-banner">
+              <div class="slide-title-group">
+                <span class="stage-pill green">16.2 Variation</span>
+                <span class="location-tag">Explore crossing over in prophase I, independent assortment in metaphase I, and random fusion of gametes</span>
+              </div>
+              <div class="figure-controls" id="varTabControls">
+                <button type="button" class="ctrl-btn accent-magenta active" data-var-tab="crossover">1. Crossing Over</button>
+                <button type="button" class="ctrl-btn" data-var-tab="assortment">2. Independent Assortment</button>
+                <button type="button" class="ctrl-btn accent-green" data-var-tab="fertilisation">3. Random Fertilisation</button>
+              </div>
+            </div>
+
+            <div class="slide-grid energy-wide-grid">
+              <!-- Left Interactive Genetic Variation Visualizer -->
+              <div class="figure-card">
+                <div class="repro-species-bar" id="varSubControls"></div>
+                <div class="figure-svg-wrap">
+                  <svg viewBox="0 0 760 390" id="varSimSvg" role="img" aria-label="Interactive visualizer for crossing over, independent assortment, and random fertilisation"></svg>
+                </div>
+                <div class="figure-footnote" id="varFootnote">
+                  <span><strong>Crossing Over (Prophase I):</strong> Exchange of alleles between non-sister chromatids at a <strong>chiasma</strong> creates new recombinant allele combinations (<strong>Ea</strong> and <strong>eA</strong>).</span>
+                </div>
+              </div>
+
+              <!-- Right Structured Summary Column (Table 16.2) -->
+              <div class="info-column">
+                <div class="info-card highlight-green">
+                  <h3>Three Sources of Genetic Variation</h3>
+                  <ul class="step-list">
+                    <li class="step-item">
+                      <span class="step-badge magenta">1</span>
+                      <div><strong>Crossing Over (Prophase I):</strong> Non-sister chromatids swap equivalent DNA segments at chiasmata, producing <strong>new combinations of alleles</strong> on chromosomes.</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge">2</span>
+                      <div><strong>Independent Assortment (Metaphase I):</strong> Random orientation of bivalents on the equator produces <strong>2<sup><em>n</em></sup></strong> chromosome combinations in gametes (humans: 2<sup>23</sup> = <strong>8,388,608</strong>!).</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge green">3</span>
+                      <div><strong>Random Fertilisation:</strong> Any genetically unique male gamete can fuse with any genetically unique female gamete, producing genetically different offspring.</div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="info-card highlight-yellow">
+                  <h3>Exam Precision: Gametes vs Individuals</h3>
+                  <p style="font-size:12px; line-height:1.48; color:var(--text-primary);">
+                    &bull; Crossing over &amp; independent assortment &rarr; variation between <strong>gametes</strong>.<br />
+                    &bull; Random fusion of gametes at fertilisation &rarr; variation between <strong>resulting individuals</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               MEIOSIS SLIDE 3: PRACTICE — STAGE CLASSIFIER & EXAM CHECK
+               =============================================================== -->
+          <section class="slide" data-index="3" data-title="Practice: Identify Meiosis Stages &amp; Exam Check">
+            <div class="slide-banner">
+              <div class="slide-title-group">
+                <span class="stage-pill yellow">Practice</span>
+                <span class="location-tag">Classify key meiotic events into the correct stage &amp; test your exam mastery</span>
+              </div>
+              <button class="ctrl-btn" id="resetMeiosisPracticeBtn">&#8635; Reset Practice</button>
+            </div>
+
+            <div class="practice-grid">
+              <!-- Activity 1: Stage Classifier -->
+              <div class="info-card highlight-green practice-card">
+                <div class="practice-head">
+                  <div>
+                    <h3 style="margin-bottom:2px;">Activity 1: Meiosis Stage Classifier</h3>
+                    <p style="font-size:12px; color:var(--text-secondary);">Identify which stage pair of Meiosis I or Meiosis II each chromosome event belongs to.</p>
+                  </div>
+                  <span class="stage-pill green" id="meiosisClassifierScore">0 / 7</span>
+                </div>
+                <div class="classifier-list" id="meiosisClassifierList"></div>
+              </div>
+
+              <!-- Activity 2: Exam-Style Quick Check -->
+              <div class="info-card highlight-magenta practice-card">
+                <div class="practice-head">
+                  <h3 style="margin:0;">Activity 2: Exam-Style Quick Check</h3>
+                  <span class="stage-pill magenta" id="meiosisQuizCounter">Q1 / 6</span>
+                </div>
+                <p class="practice-quiz-q" id="meiosisQuizQuestion"></p>
+                <div class="quiz-options" id="meiosisQuizOptions"></div>
+                <div class="practice-quiz-footer">
+                  <span class="practice-quiz-fb" id="meiosisQuizFeedback">Select an answer to check!</span>
+                  <button class="ctrl-btn accent-magenta" id="nextMeiosisQuizBtn">Next Question &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
       </main>
 
       <div class="progress-track">
@@ -4014,7 +4331,7 @@
     </div>
   </div>
 
-  <script src="data/site-data.js?v=20261201f"></script>
-  <script src="app.js?v=20261201f" defer></script>
+  <script src="data/site-data.js?v=20261201g"></script>
+  <script src="app.js?v=20261201g" defer></script>
 </body>
 </html>
