@@ -4015,3 +4015,299 @@ sup.ep-std {
 .mito-ex-slot.pos-inner  { right: 2.5%; top: 3.5%;    width: 35%; border-color: #b8296b; }
 .mito-ex-slot.pos-ims    { left: 3%;    bottom: 3.5%; width: 35%; border-color: #20719c; }
 .mito-ex-slot.pos-matrix { left: 46%;   bottom: 3.5%; width: 36%; border-color: #c99700; }
+
+/* ==========================================================================
+   CHAPTER 16: INHERITANCE — REPRODUCTION, KARYOGRAM & 3D FLASHCARDS
+   ========================================================================== */
+
+.repro-species-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.repro-species-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--dark-blue);
+  margin-right: 4px;
+}
+
+/* Interactive Real Human Karyogram Stage */
+.karyo-stage-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1.6px solid #c5d9e8;
+  border-radius: 12px;
+  padding: 8px 12px;
+  overflow: hidden;
+}
+
+.karyo-canvas-box {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 600 / 470;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.karyo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.karyo-overlay-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.karyo-pair-group {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.karyo-pair-group .karyo-box {
+  transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+}
+
+.karyo-pair-group:hover .karyo-box {
+  fill: rgba(32, 113, 156, 0.12);
+  stroke: #20719c;
+  stroke-width: 2;
+}
+
+.karyo-pair-group.is-dimmed {
+  opacity: 0.28;
+}
+
+.karyo-pair-group.is-selected .karyo-box {
+  fill: rgba(184, 41, 107, 0.14);
+  stroke: #b8296b;
+  stroke-width: 2.5;
+}
+
+.karyo-pair-group.is-haploid-hl .karyo-box {
+  fill: rgba(36, 138, 98, 0.08);
+  stroke: #248a62;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 2;
+}
+
+/* Interactive 3D Flip Flashcards */
+.flashcard-app {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+}
+
+.flashcard-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flashcard-progress-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--dark-blue);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.flashcard-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flashcard-scene {
+  perspective: 1100px;
+  flex: 1;
+  min-height: 195px;
+  display: flex;
+  align-items: stretch;
+  cursor: pointer;
+}
+
+.flashcard-card {
+  position: relative;
+  width: 100%;
+  min-height: 195px;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 14px;
+}
+
+.flashcard-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+}
+
+.flashcard-front {
+  background: linear-gradient(145deg, #f7fbfe 0%, #e6f2f8 100%);
+  border: 2px solid var(--brand-blue);
+}
+
+.flashcard-front.cat-magenta {
+  background: linear-gradient(145deg, #fdf6f9 0%, #fce8f2 100%);
+  border-color: var(--magenta);
+}
+
+.flashcard-front.cat-green {
+  background: linear-gradient(145deg, #f5fbf8 0%, #e2f5ed 100%);
+  border-color: var(--green);
+}
+
+.flashcard-front.cat-yellow {
+  background: linear-gradient(145deg, #fffdf2 0%, #fff5bf 100%);
+  border-color: var(--yellow-border);
+}
+
+.flashcard-back {
+  background: #ffffff;
+  border: 2px solid var(--dark-blue);
+  transform: rotateY(180deg);
+}
+
+.flashcard-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.flashcard-status-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.flashcard-status-tag.mastered {
+  background: var(--green-light);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+}
+
+.flashcard-status-tag.learning {
+  background: var(--yellow-soft);
+  color: var(--yellow-text);
+  border: 1px solid var(--yellow-border);
+}
+
+.flashcard-term {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--dark-blue);
+  text-align: center;
+  line-height: 1.25;
+  margin: auto 0;
+}
+
+.flashcard-tap-hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.flashcard-def {
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: var(--text-primary);
+  font-weight: 600;
+  margin: auto 0;
+}
+
+.flashcard-example {
+  font-size: 11.8px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--brand-blue);
+  padding: 7px 10px;
+  border-radius: 0 6px 6px 0;
+}
+
+.flashcard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flashcard-nav-btns,
+.flashcard-rate-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flashcard-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.flashcard-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #cbd8e2;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.flashcard-dot.active {
+  transform: scale(1.3);
+  background: var(--brand-blue);
+}
+
+.flashcard-dot.is-mastered {
+  background: var(--green);
+}
+
+.flashcard-dot.is-learning {
+  background: var(--yellow-border);
+}

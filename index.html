@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261201e" />
+  <link rel="stylesheet" href="styles.css?v=20261201f" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -3609,6 +3609,368 @@
 
         </div>
 
+        <!-- ===================================================================
+             CHAPTER: INHERITANCE — 16.1 REPRODUCTION (4 SLIDES)
+             =================================================================== -->
+        <div class="chapter-deck" data-chapter-deck="reproduction">
+
+          <!-- ===============================================================
+               REPRODUCTION SLIDE 0: SEXUAL REPRODUCTION, GAMETES & PLOIDY
+               =============================================================== -->
+          <section class="slide active" data-index="0" data-title="Sexual Reproduction, Gametes &amp; Ploidy (n vs 2n)">
+            <div class="slide-banner">
+              <div class="slide-title-group">
+                <span class="stage-pill blue">16.1 Reproduction</span>
+                <span class="location-tag">How gametes, fertilisation, and zygote formation connect haploid (<em>n</em>) and diploid (2<em>n</em>) cells</span>
+              </div>
+              <div class="figure-controls" data-step-bar="repro-cycle">
+                <button class="step-walk-btn" data-walk-stage="repro-cycle">&#9654; Step-by-Step</button>
+                <button class="ctrl-btn active" data-stage-id="repro-cycle" data-step-idx="all">All</button>
+                <button class="ctrl-btn" data-stage-id="repro-cycle" data-step-idx="1">1</button>
+                <button class="ctrl-btn accent-green" data-stage-id="repro-cycle" data-step-idx="2">2</button>
+                <button class="ctrl-btn accent-magenta" data-stage-id="repro-cycle" data-step-idx="3">3</button>
+                <button class="ctrl-btn" data-stage-id="repro-cycle" data-step-idx="4">4</button>
+              </div>
+            </div>
+
+            <div class="slide-grid energy-wide-grid">
+              <!-- Left Wide Figure: Mammalian Life Cycle + Species Ploidy Switcher -->
+              <div class="figure-card">
+                <div class="repro-species-bar" id="reproSpeciesBar">
+                  <span class="repro-species-label">Compare Species Chromosome Sets:</span>
+                  <button type="button" class="ctrl-btn active" data-species="human">Human (n = 23)</button>
+                  <button type="button" class="ctrl-btn" data-species="mosquito">Mosquito (n = 3)</button>
+                  <button type="button" class="ctrl-btn" data-species="avocado">Avocado Tree (n = 12)</button>
+                </div>
+
+                <div class="figure-svg-wrap">
+                  <svg viewBox="0 0 760 410" id="reproCycleSvg" role="img" aria-label="Outline of sexual reproduction life cycle showing diploid adult 2n, production of haploid gametes n, fertilisation, diploid zygote 2n, and growth by mitosis">
+                    <defs>
+                      <marker id="rep-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#20719c" />
+                      </marker>
+                      <marker id="rep-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#248a62" />
+                      </marker>
+                      <marker id="rep-arr-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#b8296b" />
+                      </marker>
+                    </defs>
+
+                    <rect x="6" y="6" width="748" height="398" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+
+                    <!-- Top Title Ribbon -->
+                    <rect x="20" y="16" width="720" height="30" rx="8" fill="#0c354d" />
+                    <text x="380" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#fff5bf" id="reproSpeciesBanner">
+                      Sexual Reproduction Life Cycle &mdash; Human: Haploid (n = 23) &bull; Diploid (2n = 46)
+                    </text>
+
+                    <!-- STEP 1: DIPLOID ADULT (2n) -->
+                    <g class="svg-step-node" data-stage-group="repro-cycle" data-step="1">
+                      <rect x="255" y="62" width="250" height="72" rx="14" fill="#e6f2f8" stroke="#20719c" stroke-width="2.4" />
+                      <circle cx="275" cy="82" r="11" fill="#20719c" />
+                      <text x="275" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text>
+                      <text x="390" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#0c354d">Adult Organism (Diploid)</text>
+                      <text x="390" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#20719c" id="repAdultPloidy">Body cells: 2n = 46 chromosomes</text>
+                      <text x="390" y="123" text-anchor="middle" font-size="10" font-weight="600" fill="#4a6375">Two complete sets of chromosomes in each nucleus</text>
+                    </g>
+
+                    <!-- Arrow 1 -> 2 (Production of Gametes) -->
+                    <path d="M 505 98 Q 612 98 612 162" fill="none" stroke="#248a62" stroke-width="2.8" class="flow-path" marker-end="url(#rep-arr-green)" />
+                    <rect x="526" y="70" width="176" height="36" rx="8" fill="#e2f5ed" stroke="#7fd1b0" stroke-width="1.4" />
+                    <text x="614" y="85" text-anchor="middle" font-size="10.5" font-weight="800" fill="#248a62">Production of Gametes</text>
+                    <text x="614" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0c354d">Reduction division (2n &rarr; n)</text>
+
+                    <!-- STEP 2: HAPLOID GAMETES (n) -->
+                    <g class="svg-step-node" data-stage-group="repro-cycle" data-step="2">
+                      <rect x="470" y="168" width="264" height="92" rx="14" fill="#ffffff" stroke="#248a62" stroke-width="2.4" />
+                      <circle cx="490" cy="188" r="11" fill="#248a62" />
+                      <text x="490" y="192" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text>
+                      <text x="612" y="191" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0c354d">Gametes (Haploid Sex Cells)</text>
+
+                      <!-- Male gamete -->
+                      <circle cx="534" cy="227" r="23" fill="#e2f5ed" stroke="#248a62" stroke-width="2" />
+                      <text x="534" y="224" text-anchor="middle" font-size="10" font-weight="800" fill="#0c354d">Male</text>
+                      <text x="534" y="238" text-anchor="middle" font-size="10.5" font-weight="800" fill="#248a62" id="repMaleGamete">n = 23</text>
+
+                      <text x="602" y="232" text-anchor="middle" font-size="18" font-weight="800" fill="#b8296b">+</text>
+
+                      <!-- Female gamete -->
+                      <circle cx="670" cy="227" r="23" fill="#fce8f2" stroke="#b8296b" stroke-width="2" />
+                      <text x="670" y="224" text-anchor="middle" font-size="10" font-weight="800" fill="#0c354d">Female</text>
+                      <text x="670" y="238" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b8296b" id="repFemaleGamete">n = 23</text>
+                    </g>
+
+                    <!-- Arrow 2 -> 3 (Fertilisation) -->
+                    <path d="M 602 260 Q 602 332 508 332" fill="none" stroke="#b8296b" stroke-width="2.8" class="flow-path" marker-end="url(#rep-arr-mag)" />
+                    <rect x="526" y="302" width="176" height="36" rx="8" fill="#fce8f2" stroke="#e38ab3" stroke-width="1.4" />
+                    <text x="614" y="317" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b8296b">Fertilisation</text>
+                    <text x="614" y="331" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0c354d">Nuclei fuse (n + n &rarr; 2n)</text>
+
+                    <!-- STEP 3: DIPLOID ZYGOTE (2n) -->
+                    <g class="svg-step-node" data-stage-group="repro-cycle" data-step="3">
+                      <rect x="255" y="294" width="246" height="78" rx="14" fill="#fce8f2" stroke="#b8296b" stroke-width="2.4" />
+                      <circle cx="275" cy="314" r="11" fill="#b8296b" />
+                      <text x="275" y="318" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text>
+                      <text x="388" y="318" text-anchor="middle" font-size="14" font-weight="800" fill="#0c354d">Zygote (Diploid)</text>
+                      <text x="388" y="338" text-anchor="middle" font-size="12" font-weight="800" fill="#b8296b" id="repZygotePloidy">Single cell: 2n = 46 chromosomes</text>
+                      <text x="388" y="356" text-anchor="middle" font-size="10" font-weight="600" fill="#4a6375">1 set from father + 1 set from mother</text>
+                    </g>
+
+                    <!-- STEP 4: GROWTH BY MITOSIS (Arrow 3 -> 1) -->
+                    <g class="svg-step-node" data-stage-group="repro-cycle" data-step="4">
+                      <path d="M 255 332 Q 116 332 116 216 Q 116 98 250 98" fill="none" stroke="#20719c" stroke-width="3" class="flow-path" marker-end="url(#rep-arr-blue)" />
+                      <rect x="24" y="168" width="206" height="92" rx="14" fill="#ffffff" stroke="#20719c" stroke-width="2.4" />
+                      <circle cx="44" cy="188" r="11" fill="#20719c" />
+                      <text x="44" y="192" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text>
+                      <text x="136" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#0c354d">Growth &amp; Development</text>
+                      <text x="136" y="213" text-anchor="middle" font-size="11" font-weight="800" fill="#20719c">Repeated Mitosis (2n &rarr; 2n)</text>
+                      <text x="136" y="232" text-anchor="middle" font-size="10" font-weight="600" fill="#4a6375">Every daughter cell receives</text>
+                      <text x="136" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#0c354d" id="repMitosisPloidy">all 46 chromosomes (2n)</text>
+                    </g>
+
+                    <!-- Center Badge -->
+                    <rect x="292" y="185" width="152" height="58" rx="12" fill="#fffbeb" stroke="#dfb228" stroke-width="1.8" />
+                    <text x="368" y="208" text-anchor="middle" font-size="11" font-weight="800" fill="#6e5200">CONSTANT PLOIDY</text>
+                    <text x="368" y="226" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0c354d" id="repCenterNote">2n &rarr; n + n &rarr; 2n</text>
+                  </svg>
+                </div>
+                <div class="figure-footnote">
+                  <span><strong>Note:</strong> Chromosomes carry DNA coded into <strong>genes</strong> (each gene codes for a polypeptide/protein). Most human body cells are diploid (2<em>n</em> = 46); mature <strong>red blood cells</strong> are an exception because they have no nucleus.</span>
+                </div>
+              </div>
+
+              <!-- Right Explanation Column -->
+              <div class="info-column">
+                <div class="info-card highlight-blue">
+                  <h3>Haploid (<em>n</em>) vs Diploid (2<em>n</em>)</h3>
+                  <div class="yield-grid" style="grid-template-columns:1fr 1fr; margin-top:6px;">
+                    <div class="yield-box green">
+                      <span class="val"><em>n</em></span>
+                      <span class="lbl"><strong>Haploid</strong><br />1 complete set of chromosomes<br />(e.g. gametes)</span>
+                    </div>
+                    <div class="yield-box">
+                      <span class="val">2<em>n</em></span>
+                      <span class="lbl"><strong>Diploid</strong><br />2 complete sets of chromosomes<br />(body cells &amp; zygote)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="info-card highlight-magenta">
+                  <h3>Key Terms in Sexual Reproduction</h3>
+                  <ul class="step-list">
+                    <li class="step-item">
+                      <span class="step-badge">1</span>
+                      <div><strong>Sexual reproduction:</strong> Reproduction involving the fusion of gametes (fertilisation) to produce a zygote.</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge green">2</span>
+                      <div><strong>Gametes:</strong> Specialised haploid (<em>n</em>) sex cells (sperm &amp; egg) formed during the <strong>production of gametes</strong>.</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge magenta">3</span>
+                      <div><strong>Fertilisation &amp; Zygote:</strong> Fusion of two haploid gamete nuclei forms one diploid (2<em>n</em>) <strong>zygote</strong>.</div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="info-card highlight-yellow">
+                  <h3>Chromosomes Vary by Species</h3>
+                  <p style="font-size:12px; line-height:1.48; color:var(--text-primary);">
+                    The letter <strong><em>n</em></strong> represents the number of chromosomes in <strong>one complete set</strong>:<br />
+                    &bull; <strong>Human:</strong> <em>n</em> = 23 &rarr; 2<em>n</em> = 46<br />
+                    &bull; <strong>Mosquito:</strong> <em>n</em> = 3 &rarr; 2<em>n</em> = 6<br />
+                    &bull; <strong>Avocado tree:</strong> <em>n</em> = 12 &rarr; 2<em>n</em> = 24
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               REPRODUCTION SLIDE 1: KARYOGRAM & HOMOLOGOUS CHROMOSOMES
+               =============================================================== -->
+          <section class="slide" data-index="1" data-title="Karyogram &amp; Homologous Pairs of Chromosomes">
+            <div class="slide-banner">
+              <div class="slide-title-group">
+                <span class="stage-pill magenta">16.1 Karyogram</span>
+                <span class="location-tag">Explore a real human male karyogram (2<em>n</em> = 46) to see homologous pairs and single chromosome sets</span>
+              </div>
+              <div class="figure-controls" id="karyoModeControls">
+                <button type="button" class="ctrl-btn active" data-karyo-mode="overview">All 23 Pairs (2n)</button>
+                <button type="button" class="ctrl-btn accent-magenta" data-karyo-mode="homologous">Homologous Pair</button>
+                <button type="button" class="ctrl-btn accent-green" data-karyo-mode="haploid">1 Set (n = 23)</button>
+                <button type="button" class="ctrl-btn" data-karyo-mode="sex">Sex Pair (XY)</button>
+              </div>
+            </div>
+
+            <div class="slide-grid energy-wide-grid">
+              <!-- Left Wide Card: Interactive Real Human Karyogram -->
+              <div class="figure-card">
+                <div class="karyo-stage-wrap">
+                  <div class="karyo-canvas-box">
+                    <img src="karyogram_human.png" alt="Real G-banded human male karyogram showing 22 pairs of autosomes and XY sex chromosomes" class="karyo-img" />
+                    <svg viewBox="0 0 600 470" class="karyo-overlay-svg" id="karyoOverlaySvg" aria-label="Interactive karyogram pair labels and highlights"></svg>
+                  </div>
+                </div>
+                <div class="figure-footnote" id="karyoDetailBar">
+                  <span><strong>Human Male Karyogram (2<em>n</em> = 46):</strong> Click any numbered pair above to inspect it. Chromosomes 1&ndash;22 are arranged in descending order of size, followed by the sex chromosomes (X and Y). <em>Image: NHGRI (Public Domain).</em></span>
+                </div>
+              </div>
+
+              <!-- Right Explanation Column -->
+              <div class="info-column">
+                <div class="info-card highlight-magenta">
+                  <h3>Homologous Pairs of Chromosomes</h3>
+                  <ul class="step-list">
+                    <li class="step-item">
+                      <span class="step-badge magenta">1</span>
+                      <div><strong>Matching Pairs:</strong> Two chromosomes with the same number (e.g. the two chromosome 1s) have the <strong>same length</strong>, centromere position, and banding pattern.</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge">2</span>
+                      <div><strong>Same Genes, Same Positions:</strong> Both chromosomes in a homologous pair carry the <strong>same genes in the same positions (loci)</strong>.</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge green">3</span>
+                      <div><strong>One Maternal, One Paternal:</strong> One chromosome came from the mother's egg and its matching partner came from the father's sperm.</div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="info-card highlight-blue">
+                  <h3>How is a Karyogram Made?</h3>
+                  <p style="font-size:12px; line-height:1.5; color:var(--text-primary);">
+                    Chromosomes do <em>not</em> actually line up neatly in numbered pairs inside a living nucleus. Scientists photograph chromosomes from a dividing cell and digitally arrange the individual photographs into matching pairs from <strong>largest (Pair 1)</strong> to <strong>smallest (Pair 22)</strong>, plus the sex chromosomes (<strong>XX</strong> or <strong>XY</strong>).
+                  </p>
+                </div>
+
+                <div class="info-card highlight-yellow">
+                  <h3>Exam Tip: Which Stage is Photographed?</h3>
+                  <p style="font-size:12px; line-height:1.48; color:var(--text-primary);">
+                    Photographs for a karyogram are taken during <strong>metaphase of mitosis</strong> &mdash; at this stage chromosomes are <strong>maximally condensed</strong>, thick, and clearly visible under a light microscope.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               REPRODUCTION SLIDE 2: NEED FOR A REDUCTION DIVISION
+               =============================================================== -->
+          <section class="slide" data-index="2" data-title="The Need for a Reduction Division">
+            <div class="slide-banner">
+              <div class="slide-title-group">
+                <span class="stage-pill green">16.1 Reduction Division</span>
+                <span class="location-tag">Compare generations with and without a reduction division in the production of gametes</span>
+              </div>
+              <div class="figure-controls" id="reductModeControls">
+                <button type="button" class="ctrl-btn accent-green active" data-reduct-mode="with">With Reduction Division</button>
+                <button type="button" class="ctrl-btn accent-magenta" data-reduct-mode="without">Without Reduction Division</button>
+              </div>
+            </div>
+
+            <div class="slide-grid energy-wide-grid">
+              <!-- Left Wide Card: Interactive Generation Ploidy Simulator -->
+              <div class="figure-card">
+                <div class="repro-species-bar" id="reductGenBar">
+                  <span class="repro-species-label">Trace Across Generations (Humans, 2<em>n</em> = 46):</span>
+                  <button type="button" class="ctrl-btn active" data-reduct-gen="1">Gen 1</button>
+                  <button type="button" class="ctrl-btn" data-reduct-gen="2">Gen 2</button>
+                  <button type="button" class="ctrl-btn" data-reduct-gen="3">Gen 3</button>
+                  <button type="button" class="ctrl-btn" data-reduct-gen="all">Show All 3</button>
+                </div>
+
+                <div class="figure-svg-wrap">
+                  <svg viewBox="0 0 760 400" id="reductSimSvg" role="img" aria-label="Comparison of chromosome numbers across generations with and without reduction division"></svg>
+                </div>
+
+                <div class="figure-footnote" id="reductFootnote">
+                  <span><strong>With Reduction Division:</strong> Each parent halves its chromosomes (2<em>n</em> &rarr; <em>n</em>) during the production of gametes, so fertilisation (<em>n</em> + <em>n</em>) always restores 2<em>n</em> = 46.</span>
+                </div>
+              </div>
+
+              <!-- Right Explanation Column -->
+              <div class="info-column">
+                <div class="info-card highlight-green">
+                  <h3>Why Reduction Division is Needed</h3>
+                  <ul class="step-list">
+                    <li class="step-item">
+                      <span class="step-badge green">1</span>
+                      <div><strong>Halves Chromosome Number:</strong> During the <strong>production of gametes</strong>, a reduction division halves the chromosome number from diploid (2<em>n</em>) to <strong>haploid (<em>n</em>)</strong>.</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge magenta">2</span>
+                      <div><strong>Restores Diploid Number:</strong> When two haploid gametes fuse at <strong>fertilisation</strong>, the resulting <strong>zygote</strong> has the full diploid number (<em>n</em> + <em>n</em> = 2<em>n</em>).</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge">3</span>
+                      <div><strong>Prevents Doubling:</strong> Without a reduction division, chromosome numbers would <strong>double every generation</strong> (2<em>n</em> &rarr; 4<em>n</em> &rarr; 8<em>n</em> &rarr; 16<em>n</em>), keeping the species chromosome number from staying constant.</div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="info-card highlight-blue">
+                  <h3>Two Different Roles of Nuclear Division</h3>
+                  <p style="font-size:12px; line-height:1.5; color:var(--text-primary);">
+                    &bull; <strong>Mitosis (2<em>n</em> &rarr; 2<em>n</em>):</strong> Maintains the diploid number when the zygote grows into a multicellular organism.<br />
+                    &bull; <strong>Reduction division (2<em>n</em> &rarr; <em>n</em>):</strong> Halves the chromosome number specifically for the <strong>production of gametes</strong>.
+                  </p>
+                </div>
+
+                <div class="info-card highlight-yellow">
+                  <h3>Check Your Understanding</h3>
+                  <p style="font-size:12px; line-height:1.48; color:var(--text-primary);">
+                    Switch to <strong>Without Reduction Division</strong> on the left and step to <strong>Gen 3</strong>. Notice how a human cell would reach <strong>368 chromosomes (16<em>n</em>)</strong> in just three generations!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               REPRODUCTION SLIDE 3: PRACTICE — FLASHCARDS & PLOIDY CHECK
+               =============================================================== -->
+          <section class="slide" data-index="3" data-title="Practice: Key Terms Flashcards &amp; Ploidy Check">
+            <div class="slide-banner">
+              <div class="slide-title-group">
+                <span class="stage-pill yellow">Practice</span>
+                <span class="location-tag">Flip flashcards to master key terms &amp; test your understanding of haploid, diploid, and homologous pairs</span>
+              </div>
+              <button class="ctrl-btn" id="resetReproPracticeBtn">&#8635; Reset Practice</button>
+            </div>
+
+            <div class="practice-grid">
+              <!-- Activity 1: Interactive 3D Flip Flashcards -->
+              <div class="info-card highlight-blue practice-card">
+                <div class="practice-head">
+                  <div>
+                    <h3 style="margin-bottom:2px;">Activity 1: Key Terms Flashcards</h3>
+                    <p style="font-size:12px; color:var(--text-secondary);">Click the card to flip and reveal its definition. Mark each term as <strong>Got It</strong> or <strong>Still Learning</strong>.</p>
+                  </div>
+                  <span class="stage-pill green" id="reproFlashMastery">0 / 11 Mastered</span>
+                </div>
+                <div class="flashcard-app" id="reproFlashcardApp"></div>
+              </div>
+
+              <!-- Activity 2: Exam-Style Quick Check -->
+              <div class="info-card highlight-magenta practice-card">
+                <div class="practice-head">
+                  <h3 style="margin:0;">Activity 2: Exam-Style Quick Check</h3>
+                  <span class="stage-pill magenta" id="reproQuizCounter">Q1 / 6</span>
+                </div>
+                <p class="practice-quiz-q" id="reproQuizQuestion"></p>
+                <div class="quiz-options" id="reproQuizOptions"></div>
+                <div class="practice-quiz-footer">
+                  <span class="practice-quiz-fb" id="reproQuizFeedback">Select an answer to check!</span>
+                  <button class="ctrl-btn accent-magenta" id="nextReproQuizBtn">Next Question &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
       </main>
 
       <div class="progress-track">
@@ -3652,7 +4014,7 @@
     </div>
   </div>
 
-  <script src="data/site-data.js?v=20261201e"></script>
-  <script src="app.js?v=20261201e" defer></script>
+  <script src="data/site-data.js?v=20261201f"></script>
+  <script src="app.js?v=20261201f" defer></script>
 </body>
 </html>

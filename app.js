@@ -974,6 +974,28 @@
         if (btnEp) btnEp.onclick = () => { rep(); qep(); };
       }
     }
+
+    const reproLesson = siteData.lessons && siteData.lessons.reproduction;
+    if (reproLesson && Array.isArray(reproLesson.slides)) {
+      const rs3 = reproLesson.slides.find((s) => s.id === 'reproduction-s3');
+      if (rs3) {
+        const rfc = buildFlashcardDeck({
+          containerId: 'reproFlashcardApp',
+          masteryId: 'reproFlashMastery',
+          cards: rs3.flashcards || []
+        });
+        const qrepro = buildMcqQuiz({
+          counterId: 'reproQuizCounter',
+          questionId: 'reproQuizQuestion',
+          optionsId: 'reproQuizOptions',
+          feedbackId: 'reproQuizFeedback',
+          nextBtnId: 'nextReproQuizBtn',
+          bank: rs3.quizBank || []
+        });
+        const btnRepro = document.getElementById('resetReproPracticeBtn');
+        if (btnRepro) btnRepro.onclick = () => { rfc(); qrepro(); };
+      }
+    }
   }
 
   function renderLearningObjectives(lessonId) {
@@ -6642,10 +6664,522 @@
     render();
   }
 
+  /* ==========================================================================
+     INHERITANCE — 16.1 REPRODUCTION INTERACTIVES & 3D FLASHCARDS
+     ========================================================================== */
+  function buildFlashcardDeck(cfg) {
+    const container = document.getElementById(cfg.containerId);
+    const masteryEl = document.getElementById(cfg.masteryId);
+    const allCards = Array.isArray(cfg.cards) ? cfg.cards : [];
+    if (!container || !allCards.length) return () => {};
+
+    let order = allCards.map((_, i) => i);
+    let statuses = {}; // idx -> 'mastered' | 'learning'
+    let filterLearningOnly = false;
+    let cursor = 0;
+    let flipped = false;
+
+    function getVisibleOrder() {
+      if (!filterLearningOnly) return order;
+      const filtered = order.filter((idx) => statuses[idx] !== 'mastered');
+      return filtered.length ? filtered : order;
+    }
+
+    function updateMasteryPill() {
+      const count = Object.values(statuses).filter((s) => s === 'mastered').length;
+      if (masteryEl) masteryEl.textContent = `${count} / ${allCards.length} Mastered`;
+    }
+
+    function render() {
+      const visible = getVisibleOrder();
+      if (cursor >= visible.length) cursor = 0;
+      if (cursor < 0) cursor = visible.length - 1;
+      const cardIdx = visible[cursor];
+      const card = allCards[cardIdx];
+      const st = statuses[cardIdx] || '';
+      const unmasteredCount = order.filter((i) => statuses[i] !== 'mastered').length;
+      const catColor = card.color || 'blue';
+
+      const statusTag =
+        st === 'mastered'
+          ? '<span class="flashcard-status-tag mastered">&#10003; Got It</span>'
+          : st === 'learning'
+            ? '<span class="flashcard-status-tag learning">&#8635; Still Learning</span>'
+            : '<span class="flashcard-status-tag" style="color:var(--text-muted);">Unreviewed</span>';
+
+      const dotsHtml = visible
+        .map((origIdx, vIdx) => {
+          const dSt = statuses[origIdx];
+          const cls =
+            'flashcard-dot' +
+            (vIdx === cursor ? ' active' : '') +
+            (dSt === 'mastered' ? ' is-mastered' : dSt === 'learning' ? ' is-learning' : '');
+          return `<button type="button" class="${cls}" data-fc-dot="${vIdx}" title="${escapeHtml(allCards[origIdx].term)}" aria-label="Jump to card ${vIdx + 1}"></button>`;
+        })
+        .join('');
+
+      container.innerHTML = `
+        <div class="flashcard-toolbar">
+          <span class="flashcard-progress-pill">Card ${cursor + 1} of ${visible.length}</span>
+          <div class="flashcard-filter-group">
+            <button type="button" class="ctrl-btn${filterLearningOnly ? ' accent-magenta active' : ''}" data-fc-act="filter">
+              ${filterLearningOnly ? 'Showing Unmastered' : `Review Unmastered (${unmasteredCount})`}
+            </button>
+            <button type="button" class="ctrl-btn" data-fc-act="shuffle">&#128256; Shuffle</button>
+          </div>
+        </div>
+
+        <div class="flashcard-scene" data-fc-act="flip" role="button" tabindex="0" aria-label="Flip flashcard for ${escapeHtml(card.term)}">
+          <div class="flashcard-card${flipped ? ' is-flipped' : ''}">
+            <div class="flashcard-face flashcard-front cat-${escapeHtml(catColor)}">
+              <div class="flashcard-top-row">
+                <span class="stage-pill ${escapeHtml(catColor)}">${escapeHtml(card.category || 'Key Term')}</span>
+                ${statusTag}
+              </div>
+              <div class="flashcard-term">${escapeHtml(card.term)}</div>
+              <div class="flashcard-tap-hint">&#128070; Click card to flip &amp; reveal definition</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="flashcard-top-row">
+                <span class="stage-pill blue">${escapeHtml(card.term)}</span>
+                ${statusTag}
+              </div>
+              <div class="flashcard-def">${escapeHtml(card.definition)}</div>
+              ${card.example ? `<div class="flashcard-example"><strong>Example:</strong> ${escapeHtml(card.example)}</div>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-actions">
+          <div class="flashcard-nav-btns">
+            <button type="button" class="ctrl-btn" data-fc-act="prev">&larr; Prev</button>
+            <button type="button" class="ctrl-btn active" data-fc-act="flip">Flip</button>
+            <button type="button" class="ctrl-btn" data-fc-act="next">Next &rarr;</button>
+          </div>
+          <div class="flashcard-rate-btns">
+            <button type="button" class="ctrl-btn${st === 'learning' ? ' accent-magenta active' : ''}" data-fc-act="learning">Still Learning</button>
+            <button type="button" class="ctrl-btn accent-green${st === 'mastered' ? ' active' : ''}" data-fc-act="mastered">&#10003; Got It</button>
+          </div>
+        </div>
+
+        <div class="flashcard-dots">${dotsHtml}</div>`;
+
+      updateMasteryPill();
+    }
+
+    container.onclick = (e) => {
+      const dot = e.target.closest('[data-fc-dot]');
+      if (dot) {
+        cursor = Number(dot.dataset.fcDot);
+        flipped = false;
+        render();
+        return;
+      }
+      const actEl = e.target.closest('[data-fc-act]');
+      if (!actEl) return;
+      const act = actEl.dataset.fcAct;
+      const visible = getVisibleOrder();
+      const cardIdx = visible[cursor];
+
+      if (act === 'flip') {
+        flipped = !flipped;
+        const cardEl = container.querySelector('.flashcard-card');
+        if (cardEl) cardEl.classList.toggle('is-flipped', flipped);
+        return;
+      }
+      if (act === 'prev') {
+        cursor = (cursor - 1 + visible.length) % visible.length;
+        flipped = false;
+        render();
+        return;
+      }
+      if (act === 'next') {
+        cursor = (cursor + 1) % visible.length;
+        flipped = false;
+        render();
+        return;
+      }
+      if (act === 'shuffle') {
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        cursor = 0;
+        flipped = false;
+        render();
+        return;
+      }
+      if (act === 'filter') {
+        const unmastered = order.filter((i) => statuses[i] !== 'mastered');
+        if (!filterLearningOnly && !unmastered.length) return;
+        filterLearningOnly = !filterLearningOnly;
+        cursor = 0;
+        flipped = false;
+        render();
+        return;
+      }
+      if (act === 'mastered') {
+        statuses[cardIdx] = 'mastered';
+        flipped = false;
+        const nextVis = getVisibleOrder();
+        if (filterLearningOnly && nextVis.length && !nextVis.includes(cardIdx)) {
+          cursor = cursor % nextVis.length;
+        } else {
+          cursor = (cursor + 1) % visible.length;
+        }
+        render();
+        return;
+      }
+      if (act === 'learning') {
+        statuses[cardIdx] = 'learning';
+        flipped = false;
+        cursor = (cursor + 1) % visible.length;
+        render();
+      }
+    };
+
+    container.onkeydown = (e) => {
+      if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('.flashcard-scene')) {
+        e.preventDefault();
+        flipped = !flipped;
+        const cardEl = container.querySelector('.flashcard-card');
+        if (cardEl) cardEl.classList.toggle('is-flipped', flipped);
+      }
+    };
+
+    render();
+
+    return function resetFlashcards() {
+      order = allCards.map((_, i) => i);
+      statuses = {};
+      filterLearningOnly = false;
+      cursor = 0;
+      flipped = false;
+      render();
+    };
+  }
+
+  function initReproductionInteractives() {
+    /* ----- SLIDE 0: Species Ploidy Switcher on Life Cycle Diagram ----- */
+    const speciesBar = document.getElementById('reproSpeciesBar');
+    if (speciesBar) {
+      const SPECIES = {
+        human: { name: 'Human', n: 23, twoN: 46 },
+        mosquito: { name: 'Mosquito', n: 3, twoN: 6 },
+        avocado: { name: 'Avocado Tree', n: 12, twoN: 24 }
+      };
+      const bannerEl = document.getElementById('reproSpeciesBanner');
+      const adultEl = document.getElementById('repAdultPloidy');
+      const maleEl = document.getElementById('repMaleGamete');
+      const femaleEl = document.getElementById('repFemaleGamete');
+      const zygoteEl = document.getElementById('repZygotePloidy');
+      const mitosisEl = document.getElementById('repMitosisPloidy');
+      const centerEl = document.getElementById('repCenterNote');
+
+      function setSpecies(key) {
+        const sp = SPECIES[key] || SPECIES.human;
+        speciesBar.querySelectorAll('[data-species]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.species === key);
+        });
+        if (bannerEl) bannerEl.textContent = `Sexual Reproduction Life Cycle — ${sp.name}: Haploid (n = ${sp.n}) • Diploid (2n = ${sp.twoN})`;
+        if (adultEl) adultEl.textContent = `Body cells: 2n = ${sp.twoN} chromosomes`;
+        if (maleEl) maleEl.textContent = `n = ${sp.n}`;
+        if (femaleEl) femaleEl.textContent = `n = ${sp.n}`;
+        if (zygoteEl) zygoteEl.textContent = `Single cell: 2n = ${sp.twoN} chromosomes`;
+        if (mitosisEl) mitosisEl.textContent = `all ${sp.twoN} chromosomes (2n)`;
+        if (centerEl) centerEl.textContent = `${sp.twoN} → ${sp.n} + ${sp.n} → ${sp.twoN}`;
+      }
+
+      speciesBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-species]');
+        if (btn) setSpecies(btn.dataset.species);
+      });
+      setSpecies('human');
+    }
+
+    /* ----- SLIDE 1: Interactive Real Human Karyogram Overlay ----- */
+    const karyoSvg = document.getElementById('karyoOverlaySvg');
+    const karyoModeControls = document.getElementById('karyoModeControls');
+    const karyoDetailBar = document.getElementById('karyoDetailBar');
+    if (karyoSvg && karyoModeControls) {
+      // Exact bounding boxes measured on karyogram_human.png scaled to 600x470 viewBox
+      const PAIRS = [
+        // Row 1 (1..5)
+        { id: '1', x0: 20, x1: 74, y0: 18, y1: 112, note: 'Largest human homologous pair. Both copies carry the same genes at the same positions — one maternal, one paternal.' },
+        { id: '2', x0: 105, x1: 151, y0: 18, y1: 112, note: 'Second largest homologous pair; matching length, centromere position, and G-banding pattern.' },
+        { id: '3', x0: 190, x1: 243, y0: 18, y1: 112, note: 'Homologous pair 3: two matching chromosomes carrying the same set of genes at identical loci.' },
+        { id: '4', x0: 402, x1: 445, y0: 18, y1: 112, note: 'Homologous pair 4: one inherited from the mother, one from the father.' },
+        { id: '5', x0: 489, x1: 529, y0: 18, y1: 112, note: 'Homologous pair 5: arranged in descending order of chromosome size.' },
+        // Row 2 (6..12)
+        { id: '6', x0: 26, x1: 65, y0: 142, y1: 211, note: 'Homologous pair 6: medium-sized autosomes carrying matching genes in matching positions.' },
+        { id: '7', x0: 116, x1: 148, y0: 142, y1: 211, note: 'Homologous pair 7: both members have identical banding patterns and gene loci.' },
+        { id: '8', x0: 194, x1: 238, y0: 142, y1: 211, note: 'Homologous pair 8: one chromosome belongs to the maternal set (n), one to the paternal set (n).' },
+        { id: '9', x0: 277, x1: 315, y0: 142, y1: 211, note: 'Homologous pair 9: carries genes such as the ABO blood group locus.' },
+        { id: '10', x0: 368, x1: 399, y0: 142, y1: 211, note: 'Homologous pair 10: part of the 22 pairs of autosomes in every human diploid cell.' },
+        { id: '11', x0: 449, x1: 488, y0: 142, y1: 211, note: 'Homologous pair 11: carries important genes including the β-globin (HBB) and tyrosinase (TYR) genes.' },
+        { id: '12', x0: 535, x1: 577, y0: 142, y1: 211, note: 'Homologous pair 12: matching pair with the same genes in the same positions.' },
+        // Row 3 (13..18)
+        { id: '13', x0: 22, x1: 71, y0: 277, y1: 322, note: 'Homologous pair 13: smaller autosomes arranged by length and centromere position.' },
+        { id: '14', x0: 111, x1: 157, y0: 277, y1: 322, note: 'Homologous pair 14: two matching chromosomes in a diploid (2n = 46) nucleus.' },
+        { id: '15', x0: 198, x1: 227, y0: 277, y1: 322, note: 'Homologous pair 15: one chromosome is passed into each haploid (n = 23) gamete.' },
+        { id: '16', x0: 367, x1: 398, y0: 277, y1: 322, note: 'Homologous pair 16: same length, same centromere position, same gene loci.' },
+        { id: '17', x0: 450, x1: 489, y0: 277, y1: 322, note: 'Homologous pair 17: carries matching genes on both maternal and paternal chromosomes.' },
+        { id: '18', x0: 543, x1: 572, y0: 277, y1: 322, note: 'Homologous pair 18: part of the two complete sets of chromosomes in a diploid cell.' },
+        // Row 4 (19..22, XY)
+        { id: '19', x0: 117, x1: 144, y0: 378, y1: 432, note: 'Homologous pair 19: short chromosomes with matching gene positions.' },
+        { id: '20', x0: 198, x1: 226, y0: 378, y1: 432, note: 'Homologous pair 20: arranged near the end because they are among the smallest chromosomes.' },
+        { id: '21', x0: 367, x1: 397, y0: 378, y1: 432, note: 'Homologous pair 21: the smallest human autosome pair.' },
+        { id: '22', x0: 456, x1: 485, y0: 378, y1: 432, note: 'Homologous pair 22: the 22nd pair of autosomes.' },
+        { id: 'XY', x0: 538, x1: 575, y0: 376, y1: 434, isSex: true, note: 'Sex chromosomes (XY — human male). Unlike pairs 1–22, X is much longer than Y and carries many genes not present on Y. Females have XX.' }
+      ];
+
+      let activeMode = 'overview';
+      let selectedId = null;
+
+      function renderKaryogram() {
+        const parts = [];
+        PAIRS.forEach((p) => {
+          const w = p.x1 - p.x0;
+          const h = p.y1 - p.y0;
+          const cx = (p.x0 + p.x1) / 2;
+          const labelY = p.y1 + 15;
+
+          let dimmed = false;
+          let selected = selectedId === p.id;
+          let haploidHl = false;
+
+          if (activeMode === 'homologous') {
+            if (!selectedId) selected = p.id === '1';
+            dimmed = !selected;
+          } else if (activeMode === 'sex') {
+            selected = p.id === 'XY';
+            dimmed = !selected;
+          } else if (activeMode === 'haploid') {
+            haploidHl = true;
+          }
+
+          const cls =
+            'karyo-pair-group' +
+            (dimmed ? ' is-dimmed' : '') +
+            (selected ? ' is-selected' : '') +
+            (haploidHl ? ' is-haploid-hl' : '');
+
+          // In haploid mode, highlight ONLY the left chromosome of each pair in green (1 set = 23!)
+          const haploidOverlay = haploidHl
+            ? `<rect x="${p.x0 - 1}" y="${p.y0 - 1}" width="${(w / 2).toFixed(1)}" height="${h + 2}" rx="4" fill="rgba(36, 138, 98, 0.24)" stroke="#248a62" stroke-width="1.8" />`
+            : '';
+
+          const labelFill = selected ? '#b8296b' : haploidHl ? '#248a62' : p.isSex ? '#20719c' : '#0c354d';
+
+          parts.push(`
+            <g class="${cls}" data-karyo-id="${p.id}">
+              <rect class="karyo-box" x="${p.x0 - 3}" y="${p.y0 - 3}" width="${w + 6}" height="${h + 6}" rx="6" fill="transparent" stroke="transparent" stroke-width="1.5" />
+              ${haploidOverlay}
+              <text x="${cx}" y="${labelY}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${labelFill}">${p.id}</text>
+            </g>`);
+        });
+
+        // Add subtle legend callout in the empty space of Row 1 (between pair 3 and pair 4: x=255..392)
+        if (activeMode === 'homologous') {
+          parts.push(`
+            <rect x="254" y="22" width="136" height="84" rx="10" fill="#fce8f2" stroke="#b8296b" stroke-width="1.6" />
+            <text x="322" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b8296b">Homologous Pair</text>
+            <text x="322" y="58" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0c354d">&bull; Same length &amp; bands</text>
+            <text x="322" y="73" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0c354d">&bull; Same genes &amp; loci</text>
+            <text x="322" y="88" text-anchor="middle" font-size="9.2" font-weight="700" fill="#248a62">&bull; 1 maternal + 1 paternal</text>`);
+        } else if (activeMode === 'haploid') {
+          parts.push(`
+            <rect x="254" y="22" width="136" height="84" rx="10" fill="#e2f5ed" stroke="#248a62" stroke-width="1.6" />
+            <text x="322" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#248a62">1 Complete Set (n)</text>
+            <text x="322" y="59" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0c354d">Green = 1 from each</text>
+            <text x="322" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0c354d">pair &rarr; 23 chromosomes</text>
+            <text x="322" y="91" text-anchor="middle" font-size="9.2" font-weight="800" fill="#248a62">Haploid gamete (n = 23)</text>`);
+        } else if (activeMode === 'sex') {
+          parts.push(`
+            <rect x="254" y="22" width="136" height="84" rx="10" fill="#e6f2f8" stroke="#20719c" stroke-width="1.6" />
+            <text x="322" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#20719c">Sex Chromosomes</text>
+            <text x="322" y="59" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0c354d">X = long, many genes</text>
+            <text x="322" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0c354d">Y = short, few genes</text>
+            <text x="322" y="91" text-anchor="middle" font-size="9.2" font-weight="800" fill="#b8296b">XY = Male &bull; XX = Female</text>`);
+        } else {
+          parts.push(`
+            <rect x="254" y="26" width="136" height="74" rx="10" fill="#f4f8fb" stroke="#c5d9e8" stroke-width="1.4" />
+            <text x="322" y="47" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c354d">Diploid Cell (2n = 46)</text>
+            <text x="322" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#20719c">22 autosome pairs</text>
+            <text x="322" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b8296b">+ 1 sex pair (XY)</text>
+            <text x="322" y="93" text-anchor="middle" font-size="8.8" font-weight="600" fill="#4a6375">Click any pair to inspect</text>`);
+        }
+
+        karyoSvg.innerHTML = parts.join('');
+      }
+
+      function updateDetailBar() {
+        if (!karyoDetailBar) return;
+        if (selectedId) {
+          const p = PAIRS.find((x) => x.id === selectedId);
+          if (p) {
+            karyoDetailBar.innerHTML = `<span><strong>${p.isSex ? 'Sex Chromosomes (Pair 23: XY)' : 'Chromosome Pair ' + p.id}:</strong> ${escapeHtml(p.note)}</span>`;
+            return;
+          }
+        }
+        if (activeMode === 'homologous') {
+          karyoDetailBar.innerHTML = '<span><strong>Homologous Pair Highlighted (Pair 1):</strong> Two chromosomes with the same length and structure that carry the <strong>same genes in the same positions</strong>. Click any other numbered pair to inspect it!</span>';
+        } else if (activeMode === 'haploid') {
+          karyoDetailBar.innerHTML = '<span><strong>Haploid Set (<em>n</em> = 23):</strong> Taking <strong>one chromosome from each of the 23 pairs</strong> (highlighted in green) gives one complete set of genes &mdash; exactly what a human gamete carries!</span>';
+        } else if (activeMode === 'sex') {
+          karyoDetailBar.innerHTML = '<span><strong>Sex Chromosomes (XY):</strong> This karyogram is from a human male. The X and Y chromosomes do not match in size, unlike the 22 homologous pairs of autosomes.</span>';
+        } else {
+          karyoDetailBar.innerHTML = '<span><strong>Human Male Karyogram (2<em>n</em> = 46):</strong> Click any numbered pair above to inspect it. Chromosomes 1&ndash;22 are arranged in descending order of size, followed by X and Y. <em>Image: NHGRI (Public Domain).</em></span>';
+        }
+      }
+
+      karyoModeControls.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-karyo-mode]');
+        if (!btn) return;
+        activeMode = btn.dataset.karyoMode;
+        selectedId = null;
+        karyoModeControls.querySelectorAll('[data-karyo-mode]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.karyoMode === activeMode);
+        });
+        renderKaryogram();
+        updateDetailBar();
+      });
+
+      karyoSvg.addEventListener('click', (e) => {
+        const grp = e.target.closest('[data-karyo-id]');
+        if (!grp) return;
+        selectedId = grp.dataset.karyoId;
+        renderKaryogram();
+        updateDetailBar();
+      });
+
+      renderKaryogram();
+      updateDetailBar();
+    }
+
+    /* ----- SLIDE 2: Interactive Reduction Division Generation Simulator ----- */
+    const reductSvg = document.getElementById('reductSimSvg');
+    const reductModeControls = document.getElementById('reductModeControls');
+    const reductGenBar = document.getElementById('reductGenBar');
+    const reductFootnote = document.getElementById('reductFootnote');
+    if (reductSvg && reductModeControls && reductGenBar) {
+      let mode = 'with'; // 'with' | 'without'
+      let genSel = '1'; // '1' | '2' | '3' | 'all'
+
+      function renderReductSim() {
+        const isWith = mode === 'with';
+        const showUpTo = genSel === 'all' ? 3 : Number(genSel);
+        const accent = isWith ? '#248a62' : '#b8296b';
+        const softBg = isWith ? '#e2f5ed' : '#fce8f2';
+        const borderCol = isWith ? '#7fd1b0' : '#e38ab3';
+
+        const gens = isWith
+          ? [
+              { g: 1, pLabel: '2n = 46', gLabel: 'n = 23', zLabel: '2n = 46', status: 'Normal diploid' },
+              { g: 2, pLabel: '2n = 46', gLabel: 'n = 23', zLabel: '2n = 46', status: 'Constant 2n' },
+              { g: 3, pLabel: '2n = 46', gLabel: 'n = 23', zLabel: '2n = 46', status: 'Constant 2n' }
+            ]
+          : [
+              { g: 1, pLabel: '2n = 46', gLabel: '2n = 46', zLabel: '4n = 92', status: 'Doubled!' },
+              { g: 2, pLabel: '4n = 92', gLabel: '4n = 92', zLabel: '8n = 184', status: 'Doubled again!' },
+              { g: 3, pLabel: '8n = 184', gLabel: '8n = 184', zLabel: '16n = 368', status: 'Unsustainable!' }
+            ];
+
+        const bannerTitle = isWith
+          ? 'WITH Reduction Division (2n → n in Gametes): Chromosome Number Stays Constant Across Generations'
+          : 'WITHOUT Reduction Division (No Halving in Gametes): Chromosome Number Doubles Every Generation!';
+
+        const rowsHtml = gens
+          .map((row, idx) => {
+            const y = 68 + idx * 104;
+            const visible = row.g <= showUpTo;
+            const op = visible ? 1 : 0.18;
+            const badgeBg = isWith ? '#248a62' : '#b8296b';
+            return `
+              <g opacity="${op}" style="transition:opacity 0.25s ease;">
+                <rect x="20" y="${y}" width="720" height="88" rx="12" fill="#ffffff" stroke="${visible ? borderCol : '#d8e5ee'}" stroke-width="1.8" />
+                <rect x="20" y="${y}" width="72" height="88" rx="12" fill="${softBg}" />
+                <text x="56" y="${y + 40}" text-anchor="middle" font-size="11" font-weight="800" fill="${accent}">GEN ${row.g}</text>
+                <text x="56" y="${y + 58}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4a6375">${row.status}</text>
+
+                <!-- Parents -->
+                <rect x="108" y="${y + 18}" width="118" height="52" rx="10" fill="#e6f2f8" stroke="#20719c" stroke-width="1.8" />
+                <text x="167" y="${y + 38}" text-anchor="middle" font-size="10" font-weight="800" fill="#0c354d">Parent Cells</text>
+                <text x="167" y="${y + 56}" text-anchor="middle" font-size="12" font-weight="800" fill="#20719c">${row.pLabel}</text>
+
+                <!-- Arrow 1 -->
+                <line x1="226" y1="${y + 44}" x2="296" y2="${y + 44}" stroke="${accent}" stroke-width="2.4" marker-end="url(#rd-arr)" />
+                <text x="261" y="${y + 34}" text-anchor="middle" font-size="9" font-weight="800" fill="${accent}">${isWith ? 'Reduction' : 'No halving'}</text>
+                <text x="261" y="${y + 58}" text-anchor="middle" font-size="8.8" font-weight="700" fill="#4a6375">${isWith ? '(&divide; 2)' : '(&times; 1)'}</text>
+
+                <!-- Gametes -->
+                <rect x="302" y="${y + 16}" width="176" height="56" rx="10" fill="${softBg}" stroke="${accent}" stroke-width="1.8" />
+                <text x="390" y="${y + 35}" text-anchor="middle" font-size="10" font-weight="800" fill="#0c354d">Sperm + Egg Gametes</text>
+                <text x="390" y="${y + 56}" text-anchor="middle" font-size="12" font-weight="800" fill="${accent}">${row.gLabel}  +  ${row.gLabel}</text>
+
+                <!-- Arrow 2 -->
+                <line x1="478" y1="${y + 44}" x2="554" y2="${y + 44}" stroke="#b8296b" stroke-width="2.4" marker-end="url(#rd-arr-mag)" />
+                <text x="516" y="${y + 34}" text-anchor="middle" font-size="9" font-weight="800" fill="#b8296b">Fertilisation</text>
+                <text x="516" y="${y + 58}" text-anchor="middle" font-size="8.8" font-weight="700" fill="#4a6375">(nuclei fuse)</text>
+
+                <!-- Zygote -->
+                <rect x="560" y="${y + 16}" width="166" height="56" rx="10" fill="${badgeBg}" />
+                <text x="643" y="${y + 36}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">New Zygote</text>
+                <text x="643" y="${y + 58}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff5bf">${row.zLabel}</text>
+              </g>`;
+          })
+          .join('');
+
+        reductSvg.innerHTML = `
+          <defs>
+            <marker id="rd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${accent}" />
+            </marker>
+            <marker id="rd-arr-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b8296b" />
+            </marker>
+          </defs>
+          <rect x="6" y="6" width="748" height="388" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+          <rect x="20" y="18" width="720" height="32" rx="8" fill="${isWith ? '#0c354d' : '#7a1945'}" />
+          <text x="380" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff5bf">${bannerTitle}</text>
+          ${rowsHtml}`;
+
+        if (reductFootnote) {
+          reductFootnote.innerHTML = isWith
+            ? '<span><strong>With Reduction Division:</strong> Each parent halves its chromosomes (2<em>n</em> &rarr; <em>n</em>) during the production of gametes, so fertilisation (<em>n</em> + <em>n</em>) always restores 2<em>n</em> = 46 and keeps the species chromosome number constant.</span>'
+            : '<span><strong>Without Reduction Division:</strong> If gametes remained diploid (2<em>n</em> = 46), fertilisation would produce a 4<em>n</em> (92) zygote, then 8<em>n</em> (184), then 16<em>n</em> (368) &mdash; doubling every generation!</span>';
+        }
+      }
+
+      reductModeControls.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-reduct-mode]');
+        if (!btn) return;
+        mode = btn.dataset.reductMode;
+        reductModeControls.querySelectorAll('[data-reduct-mode]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.reductMode === mode);
+        });
+        renderReductSim();
+      });
+
+      reductGenBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-reduct-gen]');
+        if (!btn) return;
+        genSel = btn.dataset.reductGen;
+        reductGenBar.querySelectorAll('[data-reduct-gen]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.reductGen === genSel);
+        });
+        renderReductSim();
+      });
+
+      renderReductSim();
+    }
+  }
+
   setAtpState('ATP');
   initRqExercise();
   initRqStepCalculator();
   initRespirometerSim();
   initElectrochemistryInteractives();
+  initReproductionInteractives();
   refreshSiteFromData(false);
 })();

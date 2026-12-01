@@ -40,6 +40,14 @@
             "anaerobic",
             "substrates"
           ]
+        },
+        {
+          "id": "topic-inheritance",
+          "title": "Inheritance",
+          "open": true,
+          "lessons": [
+            "reproduction"
+          ]
         }
       ]
     },
@@ -1010,6 +1018,228 @@
               ],
               "ans": 1,
               "explain": "Correct! A high-resistance voltmeter draws virtually zero current, measuring the true equilibrium EMF without altering the 1.00 mol dm⁻³ ion concentrations."
+            }
+          ]
+        }
+      ]
+    },
+    "reproduction": {
+      "id": "reproduction",
+      "slug": "reproduction",
+      "status": "published",
+      "title": "Reproduction",
+      "smartObjective": "By the end of this lesson, you will be able to explain the meanings of haploid (n) and diploid (2n), describe homologous pairs of chromosomes using a human karyogram, and explain why a reduction division is essential in the production of gametes during sexual reproduction.",
+      "indicators": [
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Haploid (n) & Diploid (2n):",
+          "text": "Explain the meanings of the terms haploid (n) and diploid (2n) in the context of sexual reproduction, gametes, fertilisation, and zygote formation.",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Homologous Pairs & Karyogram:",
+          "text": "Explain what is meant by homologous pairs of chromosomes and interpret a human karyogram.",
+          "slideIndex": 1
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Need for Reduction Division:",
+          "text": "Explain the need for a reduction division in the production of gametes so that the diploid number (2n) is restored at fertilisation and kept constant across generations.",
+          "slideIndex": 2
+        },
+        {
+          "dotColor": "yellow",
+          "boldPrefix": "Key Terms Flashcards & Check:",
+          "text": "Master key inheritance vocabulary with interactive flashcards and apply ploidy and karyogram concepts to exam-style questions.",
+          "slideIndex": 3
+        }
+      ],
+      "slides": [
+        {
+          "id": "reproduction-s0",
+          "type": "builtin",
+          "builtinDeck": "reproduction",
+          "builtinIndex": 0,
+          "title": "Sexual Reproduction, Gametes & Ploidy (n vs 2n)",
+          "pillText": "16.1 Reproduction",
+          "pillColor": "blue",
+          "subtitle": "How gametes, fertilisation, and zygote formation connect haploid (n) and diploid (2n) cells"
+        },
+        {
+          "id": "reproduction-s1",
+          "type": "builtin",
+          "builtinDeck": "reproduction",
+          "builtinIndex": 1,
+          "title": "Karyogram & Homologous Pairs of Chromosomes",
+          "pillText": "16.1 Karyogram",
+          "pillColor": "magenta",
+          "subtitle": "Explore a real human male karyogram (2n = 46) to see homologous pairs and single chromosome sets"
+        },
+        {
+          "id": "reproduction-s2",
+          "type": "builtin",
+          "builtinDeck": "reproduction",
+          "builtinIndex": 2,
+          "title": "The Need for a Reduction Division",
+          "pillText": "16.1 Reduction Division",
+          "pillColor": "green",
+          "subtitle": "Compare generations with and without a reduction division in the production of gametes"
+        },
+        {
+          "id": "reproduction-s3",
+          "type": "builtin",
+          "builtinDeck": "reproduction",
+          "builtinIndex": 3,
+          "title": "Practice: Key Terms Flashcards & Ploidy Check",
+          "pillText": "Practice",
+          "pillColor": "yellow",
+          "subtitle": "Flip flashcards to master key terms & test your understanding of haploid, diploid, and homologous pairs",
+          "flashcards": [
+            {
+              "term": "Sexual reproduction",
+              "category": "Core Process",
+              "color": "blue",
+              "definition": "Reproduction involving the fusion of two gametes (fertilisation) to produce a zygote.",
+              "example": "Animals (such as humans and cats) and many plants reproduce by sexual reproduction."
+            },
+            {
+              "term": "Gametes",
+              "category": "Sex Cells",
+              "color": "magenta",
+              "definition": "Specialised sex cells (such as sperm and egg cells) that fuse together during sexual reproduction to form a zygote; gametes are haploid (n).",
+              "example": "In humans, a sperm cell (n = 23) and an egg cell (n = 23) are gametes."
+            },
+            {
+              "term": "Production of gametes",
+              "category": "Cell Division",
+              "color": "green",
+              "definition": "The formation of haploid (n) sex cells from diploid (2n) parent cells via a reduction division that halves the chromosome number.",
+              "example": "Halving 2n = 46 to n = 23 ensures each gamete contributes one complete set of chromosomes."
+            },
+            {
+              "term": "Fertilisation",
+              "category": "Core Process",
+              "color": "blue",
+              "definition": "The fusing of the nuclei of two haploid (n) gametes to form a diploid (2n) zygote.",
+              "example": "A sperm nucleus (23 chromosomes) fuses with an egg nucleus (23 chromosomes) to restore 46 chromosomes."
+            },
+            {
+              "term": "Zygote",
+              "category": "First Cell",
+              "color": "magenta",
+              "definition": "The single diploid (2n) cell formed by the fusion of the nuclei of two gametes; it divides repeatedly by mitosis to grow into a multicellular organism.",
+              "example": "Every human began life as a single diploid zygote containing 46 chromosomes."
+            },
+            {
+              "term": "Chromosomes",
+              "category": "Genetic Material",
+              "color": "blue",
+              "definition": "Thread-like structures in the nucleus made of DNA (and histone proteins) that carry genes — the coded instructions for making polypeptides/proteins.",
+              "example": "Each human body cell nucleus contains 46 chromosomes arranged in 23 pairs."
+            },
+            {
+              "term": "Haploid (n)",
+              "category": "Ploidy",
+              "color": "green",
+              "definition": "A cell or nucleus containing one complete set of chromosomes (one copy of each gene), represented by the symbol n.",
+              "example": "Human gametes: n = 23; mosquito gametes: n = 3; avocado tree gametes: n = 12."
+            },
+            {
+              "term": "Diploid (2n)",
+              "category": "Ploidy",
+              "color": "blue",
+              "definition": "A cell or nucleus containing two complete sets of chromosomes (two copies of each gene — one set from each parent), represented by the symbol 2n.",
+              "example": "Most human body cells are diploid with 2n = 46 (mature red blood cells are an exception with no nucleus)."
+            },
+            {
+              "term": "Homologous chromosomes",
+              "category": "Chromosome Pairs",
+              "color": "magenta",
+              "definition": "A matching pair of chromosomes in a diploid cell that have the same length and structure and carry the same genes at the same positions (loci) — one maternal, one paternal.",
+              "example": "The two copies of chromosome 1 in a human karyogram form a homologous pair."
+            },
+            {
+              "term": "Karyogram",
+              "category": "Visualisation",
+              "color": "yellow",
+              "definition": "An organised photograph or diagram of the condensed chromosomes from a single nucleus, arranged in matching homologous pairs in descending order of size.",
+              "example": "Photographed at metaphase of mitosis when chromosomes are most condensed and clearly visible."
+            },
+            {
+              "term": "Reduction division",
+              "category": "Cell Division",
+              "color": "green",
+              "definition": "A type of nuclear division that halves the chromosome number from diploid (2n) to haploid (n) so that fertilisation restores 2n instead of doubling it every generation.",
+              "example": "Without a reduction division, human chromosome number would double: 46 → 92 → 184."
+            }
+          ],
+          "quizBank": [
+            {
+              "q": "Which statement accurately defines a haploid (n) cell?",
+              "options": [
+                "A cell containing two complete sets of chromosomes in its nucleus",
+                "A cell containing one complete set of chromosomes in its nucleus",
+                "A cell with no nucleus, such as a mature mammalian red blood cell",
+                "A cell formed immediately after the fusion of two gamete nuclei"
+              ],
+              "ans": 1,
+              "explain": "Correct! A haploid (n) cell contains one complete set of chromosomes (one complete set of genes), as found in gametes."
+            },
+            {
+              "q": "An avocado tree has a haploid chromosome number of n = 12. How many chromosomes are present in a diploid leaf cell and in a zygote of an avocado tree?",
+              "options": [
+                "Leaf cell: 12; Zygote: 12",
+                "Leaf cell: 24; Zygote: 12",
+                "Leaf cell: 24; Zygote: 24",
+                "Leaf cell: 48; Zygote: 24"
+              ],
+              "ans": 2,
+              "explain": "Correct! Both body (leaf) cells and the zygote are diploid (2n), so both contain 2 × 12 = 24 chromosomes."
+            },
+            {
+              "q": "What defines a pair of homologous chromosomes in a diploid cell?",
+              "options": [
+                "Two chromosomes that are always genetically identical in every DNA base",
+                "Two chromosomes that carry the same genes in the same positions (one from each parent)",
+                "Any two chromosomes taken from different species with the same length",
+                "Two chromosomes joined permanently together inside a gamete"
+              ],
+              "ans": 1,
+              "explain": "Correct! Homologous chromosomes match in size and structure and carry the same genes at the same positions — one inherited from the mother and one from the father."
+            },
+            {
+              "q": "At which stage of the cell cycle are chromosomes photographed to construct a karyogram, and why?",
+              "options": [
+                "Interphase, because DNA is uncoiled and easiest to stain",
+                "Metaphase of mitosis, because chromosomes are maximally condensed, thick, and clearly visible",
+                "Telophase, because the nuclear envelope has already completely reformed around thin threads",
+                "Cytokinesis, because chromosomes have dissolved into the cytoplasm"
+              ],
+              "ans": 1,
+              "explain": "Correct! During metaphase, chromosomes are supercoiled (maximally condensed), making individual chromosomes clearly visible and easy to photograph and pair up."
+            },
+            {
+              "q": "Why is a reduction division essential during the production of gametes in sexual reproduction?",
+              "options": [
+                "So that gametes have double the number of genes needed for growth",
+                "So that haploid (n) gametes are produced, ensuring fertilisation restores the diploid (2n) number and keeps it constant across generations",
+                "So that body cells can divide by mitosis without replicating their DNA",
+                "So that red blood cells can lose their nuclei before entering the bloodstream"
+              ],
+              "ans": 1,
+              "explain": "Correct! Halving 2n → n in gamete production ensures that when two gamete nuclei fuse at fertilisation, the diploid number (2n) is restored rather than doubling every generation."
+            },
+            {
+              "q": "In the mammalian life cycle, which process produces a multicellular adult from a single diploid zygote?",
+              "options": [
+                "Repeated fertilisation",
+                "Repeated reduction division",
+                "Repeated nuclear division by mitosis",
+                "Loss of one set of homologous chromosomes"
+              ],
+              "ans": 2,
+              "explain": "Correct! The diploid zygote (2n) divides repeatedly by mitosis so every new body cell receives a complete diploid (2n) set of chromosomes."
             }
           ]
         }
