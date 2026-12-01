@@ -908,11 +908,9 @@
     if (mitoLesson && Array.isArray(mitoLesson.slides)) {
       const ms1 = mitoLesson.slides.find((s) => s.id === 'mito-s1');
       if (ms1) {
-        const rm = buildClassifier({
+        const rm = buildMitoDiagramLabeler({
           containerId: 'mitoClassifierList',
-          scoreId: 'mitoClassifierScore',
-          choices: ms1.classifierChoices || ['Outer Membrane', 'Inner Membrane (Cristae)', 'Intermembrane Space', 'Matrix'],
-          items: ms1.classifierItems || []
+          scoreId: 'mitoClassifierScore'
         });
         const qm = buildMcqQuiz({
           counterId: 'mitoQuizCounter',
@@ -4439,6 +4437,288 @@
       }
 
       syncDom();
+    }
+
+    render();
+    return render;
+  }
+
+  /* ================= HELPER: MITOCHONDRION TEM DIAGRAM LABELLER ================= */
+  function buildMitoDiagramLabeler({ containerId, scoreId }) {
+    const container = document.getElementById(containerId);
+    const scoreEl = document.getElementById(scoreId);
+    if (!container || !scoreEl) return () => {};
+
+    const slotsDef = [
+      {
+        id: 'outer',
+        num: 1,
+        accept: 'outer',
+        correctLabel: 'Outer Membrane (smooth)',
+        explain: 'Smooth outer envelope, permeable to small molecules (pyruvate, O₂, CO₂, ATP).'
+      },
+      {
+        id: 'inner',
+        num: 2,
+        accept: 'inner',
+        correctLabel: 'Inner Membrane (cristae)',
+        explain: 'Deeply folded cristae giving large surface area for ETC carriers & ATP synthase.'
+      },
+      {
+        id: 'ims',
+        num: 3,
+        accept: 'ims',
+        correctLabel: 'Intermembrane Space',
+        explain: 'Narrow space between membranes where pumped H⁺ ions accumulate (low pH).'
+      },
+      {
+        id: 'matrix',
+        num: 4,
+        accept: 'matrix',
+        correctLabel: 'Mitochondrial Matrix',
+        explain: 'Fluid interior containing Krebs/link enzymes, 70S ribosomes, and circular DNA.'
+      }
+    ];
+
+    const baseTiles = [
+      { id: 'mito-outer', text: 'Outer Membrane (smooth)', type: 'outer', kind: 'mol' },
+      { id: 'mito-inner', text: 'Inner Membrane (cristae)', type: 'inner', kind: 'eng' },
+      { id: 'mito-ims', text: 'Intermembrane Space', type: 'ims', kind: 'mol' },
+      { id: 'mito-matrix', text: 'Mitochondrial Matrix', type: 'matrix', kind: 'eng' },
+      { id: 'mito-dist1', text: 'Cytoplasm (Cytosol)', type: 'dist1', kind: 'mol' },
+      { id: 'mito-dist2', text: 'Cell Surface Membrane', type: 'dist2', kind: 'eng' }
+    ];
+
+    function render() {
+      let draggedId = null;
+      let selectedId = null;
+      let checked = false;
+      const placed = {};
+      slotsDef.forEach((s) => { placed[s.id] = null; });
+      const tiles = [...baseTiles].sort(() => Math.random() - 0.5);
+
+      scoreEl.textContent = `0 / ${slotsDef.length}`;
+      container.innerHTML = '';
+
+      const bank = document.createElement('div');
+      bank.className = 'atp-tile-bank';
+      bank.addEventListener('dragover', (e) => {
+        if (!checked) {
+          e.preventDefault();
+          bank.classList.add('drag-over');
+        }
+      });
+      bank.addEventListener('dragleave', () => bank.classList.remove('drag-over'));
+      bank.addEventListener('drop', (e) => {
+        e.preventDefault();
+        bank.classList.remove('drag-over');
+        if (checked || !draggedId) return;
+        Object.keys(placed).forEach((k) => { if (placed[k] === draggedId) placed[k] = null; });
+        draggedId = null;
+        selectedId = null;
+        sync();
+      });
+      bank.addEventListener('click', (e) => {
+        if (checked || !selectedId || e.target.closest('.atp-tile')) return;
+        Object.keys(placed).forEach((k) => { if (placed[k] === selectedId) placed[k] = null; });
+        selectedId = null;
+        sync();
+      });
+
+      const canvas = document.createElement('div');
+      canvas.className = 'mito-ex-canvas';
+      canvas.innerHTML = `
+        <svg viewBox="0 0 820 450" role="img" aria-label="Unlabelled transmission electron micrograph of a mitochondrion with four numbered target pointers">
+          <defs>
+            <clipPath id="mitoPracticeTemClip">
+              <rect x="6" y="6" width="808" height="438" rx="12" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#mitoPracticeTemClip)">
+            <image href="mitochondrion_tem.png" x="6" y="6" width="808" height="438" preserveAspectRatio="xMidYMid slice" />
+          </g>
+          <rect x="6" y="6" width="808" height="438" rx="12" fill="none" stroke="#c5d9e8" stroke-width="2" />
+
+          <!-- Pointer 1: Outer Membrane -->
+          <line x1="205" y1="68" x2="300" y2="134" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+          <line x1="205" y1="68" x2="300" y2="134" stroke="#248a62" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="300" cy="134" r="5" fill="#248a62" stroke="#ffffff" stroke-width="1.8" />
+
+          <!-- Pointer 2: Inner Membrane (Cristae) -->
+          <line x1="600" y1="68" x2="480" y2="152" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+          <line x1="600" y1="68" x2="480" y2="152" stroke="#b8296b" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="480" cy="152" r="5" fill="#b8296b" stroke="#ffffff" stroke-width="1.8" />
+
+          <!-- Pointer 3: Intermembrane Space -->
+          <line x1="255" y1="388" x2="378" y2="345" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+          <line x1="255" y1="388" x2="378" y2="345" stroke="#20719c" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="378" cy="345" r="5" fill="#20719c" stroke="#ffffff" stroke-width="1.8" />
+
+          <!-- Pointer 4: Mitochondrial Matrix -->
+          <line x1="560" y1="388" x2="496" y2="252" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+          <line x1="560" y1="388" x2="496" y2="252" stroke="#c99700" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="496" cy="252" r="5" fill="#c99700" stroke="#ffffff" stroke-width="1.8" />
+
+          <!-- Scale bar & TEM magnification badge -->
+          <rect x="692" y="388" width="104" height="38" rx="8" fill="#0c354d" opacity="0.92" />
+          <line x1="708" y1="403" x2="780" y2="403" stroke="#ffffff" stroke-width="2.6" />
+          <line x1="708" y1="399" x2="708" y2="407" stroke="#ffffff" stroke-width="2" />
+          <line x1="780" y1="399" x2="780" y2="407" stroke="#ffffff" stroke-width="2" />
+          <text x="744" y="419" text-anchor="middle" font-size="10" font-weight="800" fill="#fff5bf">0.5 &mu;m &bull; &times;15 000</text>
+        </svg>
+      `;
+
+      const slotEls = {};
+      slotsDef.forEach((s) => {
+        const el = document.createElement('div');
+        el.className = `mito-ex-slot pos-${s.id}`;
+        el.addEventListener('dragover', (e) => {
+          if (!checked) {
+            e.preventDefault();
+            el.classList.add('drag-over');
+          }
+        });
+        el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+        el.addEventListener('drop', (e) => {
+          e.preventDefault();
+          el.classList.remove('drag-over');
+          if (checked || !draggedId) return;
+          Object.keys(placed).forEach((k) => { if (placed[k] === draggedId) placed[k] = null; });
+          placed[s.id] = draggedId;
+          draggedId = null;
+          selectedId = null;
+          sync();
+        });
+        el.addEventListener('click', (e) => {
+          if (checked || !selectedId) return;
+          if (e.target.closest('.atp-tile') && placed[s.id] === selectedId) return;
+          Object.keys(placed).forEach((k) => { if (placed[k] === selectedId) placed[k] = null; });
+          placed[s.id] = selectedId;
+          selectedId = null;
+          sync();
+        });
+        slotEls[s.id] = el;
+        canvas.appendChild(el);
+      });
+
+      const bar = document.createElement('div');
+      bar.className = 'drag-check-bar';
+      const status = document.createElement('span');
+      status.className = 'drag-status-text';
+      const actions = document.createElement('div');
+      actions.className = 'drag-actions-group';
+
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'drag-retry-btn';
+      retryBtn.innerHTML = '&#8635; Retry';
+      retryBtn.addEventListener('click', () => render());
+
+      const checkBtn = document.createElement('button');
+      checkBtn.type = 'button';
+      checkBtn.className = 'drag-check-btn';
+      checkBtn.textContent = 'Check';
+      checkBtn.disabled = true;
+      checkBtn.addEventListener('click', () => {
+        if (checked || slotsDef.some((s) => !placed[s.id])) return;
+        checked = true;
+        selectedId = null;
+        let sc = 0;
+        slotsDef.forEach((s) => {
+          const tile = tiles.find((t) => t.id === placed[s.id]);
+          if (tile && tile.type === s.accept) sc += 1;
+        });
+        scoreEl.textContent = `${sc} / ${slotsDef.length}`;
+        status.textContent =
+          sc === slotsDef.length
+            ? `All ${slotsDef.length} mitochondrion labels correct! Great job.`
+            : `Score: ${sc} / ${slotsDef.length}. Review the highlighted labels or press Retry.`;
+        status.style.color = sc === slotsDef.length ? 'var(--green)' : 'var(--magenta)';
+        checkBtn.disabled = true;
+        sync();
+      });
+
+      actions.appendChild(retryBtn);
+      actions.appendChild(checkBtn);
+      bar.appendChild(status);
+      bar.appendChild(actions);
+
+      container.appendChild(bank);
+      container.appendChild(canvas);
+      container.appendChild(bar);
+
+      function makeTile(tile) {
+        const el = document.createElement('div');
+        el.className = `atp-tile kind-${tile.kind}`;
+        el.style.fontSize = '10.6px';
+        el.style.padding = '3.5px 8px';
+        el.textContent = tile.text;
+        el.draggable = !checked;
+        if (selectedId === tile.id && !checked) el.classList.add('selected');
+        if (!checked) {
+          el.addEventListener('dragstart', () => { draggedId = tile.id; el.classList.add('dragging'); });
+          el.addEventListener('dragend', () => el.classList.remove('dragging'));
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectedId = selectedId === tile.id ? null : tile.id;
+            sync();
+          });
+        }
+        return el;
+      }
+
+      function sync() {
+        bank.innerHTML = '';
+        const used = new Set(Object.values(placed).filter(Boolean));
+        tiles.forEach((t) => { if (!used.has(t.id)) bank.appendChild(makeTile(t)); });
+
+        let count = 0;
+        slotsDef.forEach((s) => {
+          const el = slotEls[s.id];
+          el.innerHTML = '';
+          el.classList.remove('graded-correct', 'graded-wrong');
+
+          const head = document.createElement('div');
+          head.className = 'mito-slot-head';
+          const badge = document.createElement('span');
+          badge.className = `mito-slot-num num-${s.num}`;
+          badge.textContent = String(s.num);
+          head.appendChild(badge);
+          const cap = document.createElement('span');
+          cap.textContent = placed[s.id] ? `Structure ${s.num}` : `Drop label ${s.num}`;
+          head.appendChild(cap);
+          el.appendChild(head);
+
+          const tid = placed[s.id];
+          if (tid) {
+            count += 1;
+            const tile = tiles.find((t) => t.id === tid);
+            el.appendChild(makeTile(tile));
+            if (checked) {
+              const ok = tile.type === s.accept;
+              el.classList.add(ok ? 'graded-correct' : 'graded-wrong');
+              const fb = document.createElement('div');
+              fb.className = 'atp-slot-fb';
+              fb.style.fontSize = '9.2px';
+              fb.textContent = ok
+                ? `\u2713 ${s.explain}`
+                : `\u2717 Answer: ${s.correctLabel}`;
+              el.appendChild(fb);
+            }
+          }
+        });
+
+        if (!checked) {
+          const ready = count === slotsDef.length;
+          checkBtn.disabled = !ready;
+          status.style.color = 'var(--text-secondary)';
+          status.textContent = ready
+            ? 'All 4 targets filled \u2014 press Check!'
+            : `Placed ${count} of ${slotsDef.length} labels on the micrograph.`;
+        }
+      }
+
+      sync();
     }
 
     render();

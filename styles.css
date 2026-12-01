@@ -3923,3 +3923,95 @@ sup.ep-std {
 .ox-ex-slot.pos-atpase { left: 66%; top: 28%; width: 31%; }
 .ox-ex-slot.pos-water  { left: 36%; top: 76%; width: 27%; }
 .ox-ex-slot.pos-atp    { left: 68%; top: 74%; width: 29%; }
+
+/* Mitochondrion TEM Drag-and-Drop Diagram Labelling Exercise */
+.mito-ex-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mito-ex-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 820 / 450;
+  min-height: 240px;
+  background: #f7fbfe;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mito-ex-canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mito-ex-slot {
+  position: absolute;
+  min-height: 38px;
+  border: 2px dashed #7ba6c2;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(2px);
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(12, 53, 77, 0.14);
+}
+
+.mito-ex-slot.drag-over {
+  background: var(--yellow-soft);
+  border-color: var(--brand-blue);
+  border-style: solid;
+  transform: scale(1.02);
+}
+
+.mito-ex-slot.graded-correct {
+  background: var(--green-light);
+  border: 2px solid var(--green);
+}
+
+.mito-ex-slot.graded-wrong {
+  background: var(--magenta-light);
+  border: 2px solid var(--magenta);
+}
+
+.mito-slot-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.8px;
+  font-weight: 800;
+  color: var(--dark-blue);
+}
+
+.mito-slot-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.mito-slot-num.num-1 { background: #248a62; }
+.mito-slot-num.num-2 { background: #b8296b; }
+.mito-slot-num.num-3 { background: #20719c; }
+.mito-slot-num.num-4 { background: #c99700; }
+
+.mito-ex-slot.pos-outer  { left: 2.5%;  top: 3.5%;    width: 34%; border-color: #248a62; }
+.mito-ex-slot.pos-inner  { right: 2.5%; top: 3.5%;    width: 35%; border-color: #b8296b; }
+.mito-ex-slot.pos-ims    { left: 3%;    bottom: 3.5%; width: 35%; border-color: #20719c; }
+.mito-ex-slot.pos-matrix { left: 46%;   bottom: 3.5%; width: 36%; border-color: #c99700; }
