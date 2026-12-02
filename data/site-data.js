@@ -1281,10 +1281,16 @@ window.MYIN_DEFAULT_DATA = {
           "slideIndex": 3
         },
         {
+          "dotColor": "blue",
+          "boldPrefix": "Cell Diagram Stage Identification:",
+          "text": "Interpret biological diagrams of cells across all 8 stages of meiosis I and II and identify each stage from chromosome, spindle, and nuclear envelope behaviour.",
+          "slideIndex": 4
+        },
+        {
           "dotColor": "magenta",
           "boldPrefix": "Exam-Style Quick Check:",
           "text": "Apply meiosis, chiasmata, crossing over, independent assortment, and ploidy concepts to exam-style questions.",
-          "slideIndex": 4
+          "slideIndex": 5
         }
       ],
       "slides": [
@@ -1377,8 +1383,68 @@ window.MYIN_DEFAULT_DATA = {
           "type": "builtin",
           "builtinDeck": "meiosis",
           "builtinIndex": 4,
-          "title": "Practice 2: Meiosis Exam-Style Quick Check",
+          "title": "Practice 2: Identify Meiosis Stages from Cell Diagrams",
           "pillText": "Practice 2",
+          "pillColor": "blue",
+          "subtitle": "Interpret biological cell diagrams (2n = 4) and identify all 8 main stages of meiosis I and II",
+          "diagrams": [
+            {
+              "stageKey": "M1",
+              "stage": "Metaphase I",
+              "clue": "1 cell; homologous pairs (bivalents) are lined up side-by-side along the central equator of the spindle.",
+              "explain": "Metaphase I: Paired homologous chromosomes (bivalents) are aligned across the equator, attached to spindle fibres at their centromeres."
+            },
+            {
+              "stageKey": "A2",
+              "stage": "Anaphase II",
+              "clue": "2 haploid daughter cells; single chromatids (not X-shaped whole chromosomes) are being pulled to opposite poles.",
+              "explain": "Anaphase II: Centromeres have divided in both haploid cells, and spindle microtubules pull individual sister chromatids to opposite poles."
+            },
+            {
+              "stageKey": "P1",
+              "stage": "Prophase I",
+              "clue": "1 cell; the nuclear envelope is breaking down (dashed) and homologous chromosomes have paired into bivalents with crossing over.",
+              "explain": "Prophase I: Chromosomes condense, homologous pairs form bivalents with chiasmata (crossing over), and the nuclear envelope breaks down."
+            },
+            {
+              "stageKey": "T1",
+              "stage": "Telophase I",
+              "clue": "The cell is pinching into 2 haploid cells, each containing whole X-shaped chromosomes (2 chromatids each) with nuclear envelopes reforming.",
+              "explain": "Telophase I: Whole chromosomes have reached opposite poles and the cell divides into 2 haploid (n = 2) cells, completing the reduction division."
+            },
+            {
+              "stageKey": "M2",
+              "stage": "Metaphase II",
+              "clue": "2 haploid cells; individual X-shaped chromosomes (NOT paired bivalents) line up separately along each cell's equator.",
+              "explain": "Metaphase II: In both haploid daughter cells, individual chromosomes align separately along the equator of the new spindle."
+            },
+            {
+              "stageKey": "A1",
+              "stage": "Anaphase I",
+              "clue": "1 cell; whole X-shaped chromosomes (centromeres still intact!) are being pulled to opposite poles.",
+              "explain": "Anaphase I: Homologous chromosomes separate to opposite poles while centromeres remain intact so sister chromatids stay joined."
+            },
+            {
+              "stageKey": "P2",
+              "stage": "Prophase II",
+              "clue": "2 haploid cells; nuclear envelopes are breaking down again and new spindles are forming at 90° to Meiosis I.",
+              "explain": "Prophase II: Nuclear envelopes disperse in both haploid cells and new spindles form perpendicular to the first meiotic spindle."
+            },
+            {
+              "stageKey": "T2",
+              "stage": "Telophase II",
+              "clue": "4 genetically different haploid daughter cells are forming, each with single un-replicated chromatids inside reformed nuclear envelopes.",
+              "explain": "Telophase II: Nuclear envelopes reform around single chromatids and cytokinesis yields 4 genetically different haploid (n = 2) cells."
+            }
+          ]
+        },
+        {
+          "id": "meiosis-s5",
+          "type": "builtin",
+          "builtinDeck": "meiosis",
+          "builtinIndex": 5,
+          "title": "Practice 3: Meiosis Exam-Style Quick Check",
+          "pillText": "Practice 3",
           "pillColor": "magenta",
           "subtitle": "Test your understanding of meiosis stages, chiasmata, genetic variation, and ploidy",
           "quizBank": [

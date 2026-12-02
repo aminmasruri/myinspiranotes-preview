@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261203b" />
+  <link rel="stylesheet" href="styles.css?v=20261203c" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -4264,12 +4264,30 @@
           </section>
 
           <!-- ===============================================================
-               MEIOSIS SLIDE 4: PRACTICE 2 — EXAM-STYLE QUICK CHECK
+               MEIOSIS SLIDE 4: PRACTICE 2 — CELL DIAGRAM STAGE IDENTIFIER
                =============================================================== -->
-          <section class="slide" data-index="4" data-title="Practice 2: Meiosis Exam-Style Quick Check">
+          <section class="slide" data-index="4" data-title="Practice 2: Identify Meiosis Stages from Cell Diagrams">
             <div class="slide-banner">
               <div class="slide-title-group">
-                <span class="stage-pill magenta">Practice 2</span>
+                <span class="stage-pill blue">Practice 2</span>
+                <span class="location-tag">Interpret biological cell diagrams (2<em>n</em> = 4) and identify all 8 main stages of meiosis I and II</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="stage-pill blue" id="meiosisDiagramScore">0 / 8</span>
+                <button class="ctrl-btn" id="resetMeiosisDiagramBtn">&#8635; Reset Diagrams</button>
+              </div>
+            </div>
+
+            <div class="micrograph-split-host" id="meiosisDiagramApp"></div>
+          </section>
+
+          <!-- ===============================================================
+               MEIOSIS SLIDE 5: PRACTICE 3 — EXAM-STYLE QUICK CHECK
+               =============================================================== -->
+          <section class="slide" data-index="5" data-title="Practice 3: Meiosis Exam-Style Quick Check">
+            <div class="slide-banner">
+              <div class="slide-title-group">
+                <span class="stage-pill magenta">Practice 3</span>
                 <span class="location-tag">Test your understanding of meiosis stages, chiasmata, genetic variation, and ploidy</span>
               </div>
               <button class="ctrl-btn" id="resetMeiosisQuizBtn">&#8635; Reset Quiz</button>
@@ -4367,7 +4385,7 @@
     </div>
   </div>
 
-  <script src="data/site-data.js?v=20261203b"></script>
-  <script src="app.js?v=20261203b" defer></script>
+  <script src="data/site-data.js?v=20261203c"></script>
+  <script src="app.js?v=20261203c" defer></script>
 </body>
 </html>

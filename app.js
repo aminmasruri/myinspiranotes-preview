@@ -89,7 +89,7 @@
             } catch (_) {}
           }
           if (parsed.lessons.meiosis && base.lessons && base.lessons.meiosis) {
-            if (!Array.isArray(parsed.lessons.meiosis.slides) || parsed.lessons.meiosis.slides.length < 5) {
+            if (!Array.isArray(parsed.lessons.meiosis.slides) || parsed.lessons.meiosis.slides.length < 6) {
               parsed.lessons.meiosis.slides = base.lessons.meiosis.slides;
               parsed.lessons.meiosis.indicators = base.lessons.meiosis.indicators;
               try {
@@ -1020,13 +1020,23 @@
       }
       const ms4 = meiosisLesson.slides.find((s) => s.id === 'meiosis-s4');
       if (ms4) {
+        const rdiag = buildDiagramIdentifier({
+          containerId: 'meiosisDiagramApp',
+          scoreId: 'meiosisDiagramScore',
+          items: ms4.diagrams || []
+        });
+        const btnDiag = document.getElementById('resetMeiosisDiagramBtn');
+        if (btnDiag) btnDiag.onclick = () => { rdiag(); };
+      }
+      const ms5 = meiosisLesson.slides.find((s) => s.id === 'meiosis-s5');
+      if (ms5) {
         const qmeio = buildMcqQuiz({
           counterId: 'meiosisQuizCounter',
           questionId: 'meiosisQuizQuestion',
           optionsId: 'meiosisQuizOptions',
           feedbackId: 'meiosisQuizFeedback',
           nextBtnId: 'nextMeiosisQuizBtn',
-          bank: ms4.quizBank || []
+          bank: ms5.quizBank || []
         });
         const btnQuiz = document.getElementById('resetMeiosisQuizBtn');
         if (btnQuiz) btnQuiz.onclick = () => { qmeio(); };
@@ -7383,6 +7393,317 @@
     };
   }
 
+  function buildDiagramIdentifier(cfg) {
+    const container = document.getElementById(cfg.containerId);
+    const scoreEl = document.getElementById(cfg.scoreId);
+    const allItems = Array.isArray(cfg.items) ? cfg.items : [];
+    if (!container || !allItems.length) return () => {};
+
+    const STAGES_I = ['Prophase I', 'Metaphase I', 'Anaphase I', 'Telophase I'];
+    const STAGES_II = ['Prophase II', 'Metaphase II', 'Anaphase II', 'Telophase II'];
+    const MAG = '#b8296b';
+    const BLU = '#20719c';
+    const GRN = '#248a62';
+    const DRK = '#0c354d';
+
+    function dChrX(x, y, halfLen, col, recCol, rotDeg) {
+      const rot = rotDeg || 0;
+      const dx = halfLen * 0.32;
+      const tipY = halfLen * 0.48;
+      const sw = Math.max(3.8, Math.min(5.4, halfLen * 0.2));
+      const cR = Math.max(1.5, Math.min(2.3, halfLen * 0.085));
+      const recSeg = recCol
+        ? `<line x1="${(dx * 0.52).toFixed(1)}" y1="${tipY.toFixed(1)}" x2="${dx.toFixed(1)}" y2="${halfLen.toFixed(1)}" stroke="${recCol}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" />`
+        : '';
+      return `
+        <g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)})">
+          <path d="M ${(-dx).toFixed(1)} ${(-halfLen).toFixed(1)} Q ${(-dx * 0.12).toFixed(1)} 0 ${(-dx).toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" />
+          <path d="M ${dx.toFixed(1)} ${(-halfLen).toFixed(1)} Q ${(dx * 0.12).toFixed(1)} 0 ${dx.toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" />
+          ${recSeg}
+          <circle cx="0" cy="0" r="${cR.toFixed(1)}" fill="${DRK}" stroke="#ffffff" stroke-width="0.9" />
+        </g>`;
+    }
+
+    function dChrI(x, y, halfLen, col, recCol, rotDeg, bendDir) {
+      const rot = rotDeg || 0;
+      const b = (bendDir || 0) * 6;
+      const sw = Math.max(3.6, Math.min(5.0, halfLen * 0.22));
+      const cR = Math.max(1.3, Math.min(2.0, halfLen * 0.08));
+      const recSeg = recCol
+        ? `<line x1="${(b * 0.4).toFixed(1)}" y1="${(halfLen * 0.45).toFixed(1)}" x2="${b.toFixed(1)}" y2="${halfLen.toFixed(1)}" stroke="${recCol}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" />`
+        : '';
+      return `
+        <g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)})">
+          <path d="M ${b.toFixed(1)} ${(-halfLen).toFixed(1)} Q 0 0 ${b.toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" />
+          ${recSeg}
+          <circle cx="0" cy="0" r="${cR.toFixed(1)}" fill="${DRK}" stroke="#ffffff" stroke-width="0.8" />
+        </g>`;
+    }
+
+    function drawStageDiagram(stageKey) {
+      let inner = '';
+      if (stageKey === 'P1') {
+        inner = `
+          <ellipse cx="260" cy="170" rx="158" ry="126" fill="#fffdf5" stroke="${DRK}" stroke-width="2.6" />
+          <circle cx="118" cy="170" r="6.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.5" />
+          <circle cx="402" cy="170" r="6.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.5" />
+          <line x1="118" y1="170" x2="215" y2="128" stroke="#9db9cc" stroke-width="1.5" stroke-dasharray="4 3" />
+          <line x1="402" y1="170" x2="305" y2="128" stroke="#9db9cc" stroke-width="1.5" stroke-dasharray="4 3" />
+          <ellipse cx="260" cy="170" rx="98" ry="82" fill="none" stroke="#6c8fa6" stroke-width="2.2" stroke-dasharray="7 5" />
+          ${dChrX(244, 134, 28, MAG, BLU, -6)}
+          ${dChrX(276, 134, 28, BLU, MAG, 6)}
+          <circle cx="260" cy="154" r="9" fill="rgba(223,178,40,0.3)" stroke="#dfb228" stroke-width="1.6" />
+          ${dChrX(244, 212, 20, BLU, null, 5)}
+          ${dChrX(276, 212, 20, MAG, null, -5)}`;
+      } else if (stageKey === 'M1') {
+        inner = `
+          <ellipse cx="260" cy="170" rx="168" ry="126" fill="#fffdf5" stroke="${DRK}" stroke-width="2.6" />
+          <line x1="260" y1="54" x2="260" y2="286" stroke="#c5d9e8" stroke-width="1.5" stroke-dasharray="5 4" />
+          <line x1="108" y1="170" x2="244" y2="132" stroke="#7eaac4" stroke-width="1.8" />
+          <line x1="412" y1="170" x2="276" y2="132" stroke="#7eaac4" stroke-width="1.8" />
+          <line x1="108" y1="170" x2="244" y2="210" stroke="#7eaac4" stroke-width="1.8" />
+          <line x1="412" y1="170" x2="276" y2="210" stroke="#7eaac4" stroke-width="1.8" />
+          <circle cx="108" cy="170" r="6.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.5" />
+          <circle cx="412" cy="170" r="6.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.5" />
+          ${dChrX(244, 132, 28, MAG, BLU, 0)}
+          ${dChrX(276, 132, 28, BLU, MAG, 0)}
+          ${dChrX(244, 210, 20, BLU, null, 0)}
+          ${dChrX(276, 210, 20, MAG, null, 0)}`;
+      } else if (stageKey === 'A1') {
+        inner = `
+          <ellipse cx="260" cy="170" rx="182" ry="122" fill="#fffdf5" stroke="${DRK}" stroke-width="2.6" />
+          <line x1="96" y1="170" x2="168" y2="130" stroke="#7eaac4" stroke-width="1.9" />
+          <line x1="96" y1="170" x2="168" y2="212" stroke="#7eaac4" stroke-width="1.9" />
+          <line x1="424" y1="170" x2="352" y2="130" stroke="#7eaac4" stroke-width="1.9" />
+          <line x1="424" y1="170" x2="352" y2="212" stroke="#7eaac4" stroke-width="1.9" />
+          <circle cx="96" cy="170" r="6.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.5" />
+          <circle cx="424" cy="170" r="6.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.5" />
+          ${dChrX(168, 130, 28, MAG, BLU, 16)}
+          ${dChrX(168, 212, 20, BLU, null, -16)}
+          ${dChrX(352, 130, 28, BLU, MAG, -16)}
+          ${dChrX(352, 212, 20, MAG, null, 16)}`;
+      } else if (stageKey === 'T1') {
+        inner = `
+          <path d="M 260 118 C 206 54, 72 68, 72 170 C 72 272, 206 286, 260 222 C 314 286, 448 272, 448 170 C 448 68, 314 54, 260 118 Z" fill="#fffdf5" stroke="${DRK}" stroke-width="2.6" />
+          <ellipse cx="164" cy="170" rx="64" ry="64" fill="none" stroke="${GRN}" stroke-width="2" stroke-dasharray="5 3" />
+          <ellipse cx="356" cy="170" rx="64" ry="64" fill="none" stroke="${GRN}" stroke-width="2" stroke-dasharray="5 3" />
+          ${dChrX(150, 150, 25, MAG, BLU, 0)}
+          ${dChrX(182, 192, 18, BLU, null, 0)}
+          ${dChrX(342, 150, 25, BLU, MAG, 0)}
+          ${dChrX(374, 192, 18, MAG, null, 0)}`;
+      } else if (stageKey === 'P2') {
+        inner = [148, 372]
+          .map(
+            (cx, i) => `
+          <circle cx="${cx}" cy="170" r="102" fill="#fffdf5" stroke="${DRK}" stroke-width="2.4" />
+          <circle cx="${cx}" cy="170" r="66" fill="none" stroke="${MAG}" stroke-width="2" stroke-dasharray="6 4" />
+          <circle cx="${cx}" cy="84" r="5.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.4" />
+          <circle cx="${cx}" cy="256" r="5.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.4" />
+          <line x1="${cx}" y1="84" x2="${cx - 26}" y2="170" stroke="#c98aaa" stroke-width="1.5" stroke-dasharray="4 3" />
+          <line x1="${cx}" y1="256" x2="${cx + 26}" y2="170" stroke="#c98aaa" stroke-width="1.5" stroke-dasharray="4 3" />
+          ${dChrX(cx - 26, 162, 23, i === 0 ? MAG : BLU, i === 0 ? BLU : MAG, 75)}
+          ${dChrX(cx + 28, 178, 17, i === 0 ? BLU : MAG, null, 105)}`
+          )
+          .join('');
+      } else if (stageKey === 'M2') {
+        inner = [148, 372]
+          .map(
+            (cx, i) => `
+          <circle cx="${cx}" cy="170" r="102" fill="#fffdf5" stroke="${DRK}" stroke-width="2.4" />
+          <line x1="${cx - 88}" y1="170" x2="${cx + 88}" y2="170" stroke="#e3b6cb" stroke-width="1.5" stroke-dasharray="5 4" />
+          <line x1="${cx}" y1="82" x2="${cx - 28}" y2="170" stroke="#c98aaa" stroke-width="1.7" />
+          <line x1="${cx}" y1="258" x2="${cx - 28}" y2="170" stroke="#c98aaa" stroke-width="1.7" />
+          <line x1="${cx}" y1="82" x2="${cx + 30}" y2="170" stroke="#c98aaa" stroke-width="1.7" />
+          <line x1="${cx}" y1="258" x2="${cx + 30}" y2="170" stroke="#c98aaa" stroke-width="1.7" />
+          <circle cx="${cx}" cy="82" r="5.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.4" />
+          <circle cx="${cx}" cy="258" r="5.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.4" />
+          ${dChrX(cx - 28, 170, 23, i === 0 ? MAG : BLU, i === 0 ? BLU : MAG, 90)}
+          ${dChrX(cx + 30, 170, 17, i === 0 ? BLU : MAG, null, 90)}`
+          )
+          .join('');
+      } else if (stageKey === 'A2') {
+        inner = [148, 372]
+          .map(
+            (cx, i) => `
+          <ellipse cx="${cx}" cy="170" rx="98" ry="114" fill="#fffdf5" stroke="${DRK}" stroke-width="2.4" />
+          <line x1="${cx}" y1="74" x2="${cx - 28}" y2="118" stroke="#c98aaa" stroke-width="1.8" />
+          <line x1="${cx}" y1="74" x2="${cx + 28}" y2="118" stroke="#c98aaa" stroke-width="1.8" />
+          <line x1="${cx}" y1="266" x2="${cx - 28}" y2="222" stroke="#c98aaa" stroke-width="1.8" />
+          <line x1="${cx}" y1="266" x2="${cx + 28}" y2="222" stroke="#c98aaa" stroke-width="1.8" />
+          <circle cx="${cx}" cy="74" r="5.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.4" />
+          <circle cx="${cx}" cy="266" r="5.5" fill="#dfb228" stroke="${DRK}" stroke-width="1.4" />
+          ${dChrI(cx - 28, 118, 21, i === 0 ? MAG : BLU, i === 0 ? null : MAG, 90, 1)}
+          ${dChrI(cx - 28, 222, 21, i === 0 ? MAG : BLU, i === 0 ? BLU : null, 90, -1)}
+          ${dChrI(cx + 28, 118, 15, i === 0 ? BLU : MAG, null, 90, 1)}
+          ${dChrI(cx + 28, 222, 15, i === 0 ? BLU : MAG, null, 90, -1)}`
+          )
+          .join('');
+      } else {
+        // T2
+        const cells = [
+          { cx: 148, cy: 102, c1: MAG, r1: null, c2: BLU },
+          { cx: 148, cy: 238, c1: MAG, r1: BLU, c2: BLU },
+          { cx: 372, cy: 102, c1: BLU, r1: MAG, c2: MAG },
+          { cx: 372, cy: 238, c1: BLU, r1: null, c2: MAG }
+        ];
+        inner = cells
+          .map(
+            (c) => `
+          <ellipse cx="${c.cx}" cy="${c.cy}" rx="94" ry="56" fill="#fffdf5" stroke="${GRN}" stroke-width="2.4" />
+          <ellipse cx="${c.cx}" cy="${c.cy}" rx="58" ry="38" fill="none" stroke="${GRN}" stroke-width="1.8" stroke-dasharray="4 3" />
+          ${dChrI(c.cx - 18, c.cy, 20, c.c1, c.r1, 0, 0)}
+          ${dChrI(c.cx + 18, c.cy, 14, c.c2, null, 0, 0)}`
+          )
+          .join('');
+      }
+      return `<svg viewBox="0 0 520 340" style="width:100%; height:100%; max-height:340px;" role="img" aria-label="Cell diagram showing an unidentified stage of meiosis">
+        <rect x="4" y="4" width="512" height="332" rx="12" fill="#f4f8fb" stroke="#d8e5ee" stroke-width="1.5" />
+        ${inner}
+      </svg>`;
+    }
+
+    let order = allItems.map((_, i) => i);
+    let answers = {};
+    let cursor = 0;
+    let showClue = false;
+
+    function updateScore() {
+      const nCorrect = Object.values(answers).filter((a) => a && a.correct).length;
+      if (scoreEl) scoreEl.textContent = `${nCorrect} / ${allItems.length}`;
+    }
+
+    function render() {
+      const origIdx = order[cursor];
+      const item = allItems[origIdx];
+      const ans = answers[origIdx] || null;
+
+      const mkBtn = (stageName) => {
+        let cls = 'micro-stage-btn';
+        if (ans) {
+          if (stageName === item.stage) cls += ' is-correct';
+          else if (stageName === ans.picked && !ans.correct) cls += ' is-wrong';
+        }
+        return `<button type="button" class="${cls}" data-diag-pick="${escapeHtml(stageName)}"${ans ? ' disabled' : ''}>${escapeHtml(stageName)}</button>`;
+      };
+
+      const dotsHtml = order
+        .map((oIdx, vIdx) => {
+          const a = answers[oIdx];
+          const cls =
+            'flashcard-dot' +
+            (vIdx === cursor ? ' active' : '') +
+            (a ? (a.correct ? ' is-mastered' : ' is-learning') : '');
+          return `<button type="button" class="${cls}" data-diag-dot="${vIdx}" aria-label="Diagram ${vIdx + 1}"></button>`;
+        })
+        .join('');
+
+      const fbHtml = ans
+        ? `<div class="micro-fb ${ans.correct ? 'ok' : 'bad'}"><strong>${ans.correct ? '&#10003; Correct!' : '&#10007; Not quite (Answer: ' + escapeHtml(item.stage) + ').'}</strong> ${escapeHtml(item.explain)}</div>`
+        : '<div class="micro-fb">Examine the number of cells, chromosome pairing, spindle fibres, and nuclear envelope, then pick the stage!</div>';
+
+      container.innerHTML = `
+        <div class="figure-card micro-left-card">
+          <div class="micro-toolbar">
+            <span class="flashcard-progress-pill">Diagram ${cursor + 1} of ${order.length}</span>
+            <div class="flashcard-filter-group">
+              <button type="button" class="ctrl-btn${showClue ? ' active' : ''}" data-diag-act="clue">${showClue ? 'Hide Clue' : '&#128161; Visual Clue'}</button>
+              <button type="button" class="ctrl-btn" data-diag-act="shuffle">&#128256; Shuffle</button>
+            </div>
+          </div>
+
+          <div class="micro-viewport" style="background:#ffffff; padding:8px;">
+            ${drawStageDiagram(item.stageKey)}
+          </div>
+
+          <div class="micro-credit">Parent cell: 2<em>n</em> = 4 (<span style="color:#b8296b; font-weight:700;">magenta</span> = maternal, <span style="color:#20719c; font-weight:700;">blue</span> = paternal)</div>
+        </div>
+
+        <div class="info-card highlight-blue micro-right-card">
+          <div>
+            <h3 style="margin-bottom:4px;">Identify the Stage from This Diagram</h3>
+            <p style="font-size:12px; color:var(--text-secondary);">Choose from all <strong>8 main stages</strong> of Meiosis I and Meiosis II.</p>
+          </div>
+
+          ${showClue && !ans ? `<div class="micro-clue-box"><strong>Visual Clue:</strong> ${escapeHtml(item.clue)}</div>` : ''}
+
+          <div>
+            <div class="micro-section-lbl">Meiosis I (Reduction Division)</div>
+            <div class="micro-stage-grid">${STAGES_I.map(mkBtn).join('')}</div>
+          </div>
+
+          <div>
+            <div class="micro-section-lbl">Meiosis II (Chromatid Separation)</div>
+            <div class="micro-stage-grid">${STAGES_II.map(mkBtn).join('')}</div>
+          </div>
+
+          ${fbHtml}
+
+          <div class="flashcard-actions" style="margin-top:auto;">
+            <div class="flashcard-nav-btns">
+              <button type="button" class="ctrl-btn" data-diag-act="prev">&larr; Prev</button>
+              <button type="button" class="ctrl-btn active" data-diag-act="next">Next Diagram &rarr;</button>
+            </div>
+            <div class="flashcard-dots">${dotsHtml}</div>
+          </div>
+        </div>`;
+
+      updateScore();
+    }
+
+    container.onclick = (e) => {
+      const dot = e.target.closest('[data-diag-dot]');
+      if (dot) {
+        cursor = Number(dot.dataset.diagDot);
+        showClue = false;
+        render();
+        return;
+      }
+      const pick = e.target.closest('[data-diag-pick]');
+      if (pick) {
+        const origIdx = order[cursor];
+        if (answers[origIdx]) return;
+        const chosen = pick.dataset.diagPick;
+        answers[origIdx] = { picked: chosen, correct: chosen === allItems[origIdx].stage };
+        showClue = false;
+        render();
+        return;
+      }
+      const actEl = e.target.closest('[data-diag-act]');
+      if (!actEl) return;
+      const act = actEl.dataset.diagAct;
+      if (act === 'clue') {
+        showClue = !showClue;
+        render();
+      } else if (act === 'prev') {
+        cursor = (cursor - 1 + order.length) % order.length;
+        showClue = false;
+        render();
+      } else if (act === 'next') {
+        cursor = (cursor + 1) % order.length;
+        showClue = false;
+        render();
+      } else if (act === 'shuffle') {
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        cursor = 0;
+        showClue = false;
+        render();
+      }
+    };
+
+    render();
+
+    return function resetDiagrams() {
+      order = allItems.map((_, i) => i);
+      answers = {};
+      cursor = 0;
+      showClue = false;
+      render();
+    };
+  }
+
   function initMeiosisInteractives() {
     const ovSvg = document.getElementById('meiosisOverviewSvg');
     const animStage = document.getElementById('meioAnimStage');
@@ -7407,36 +7728,40 @@
     const GRN = '#248a62';
     const DRK = '#0c354d';
 
-    // Crisp replicated chromosome (2 sister chromatids joined at centromere), optional recombinant tip on right chromatid bottom
+    // Natural replicated chromosome (2 sister chromatids pinched at a subtle centromere waist)
     function chrX(x, y, halfLen, col, recCol, rotDeg, scale) {
       const sc = scale == null ? 1 : scale;
       const rot = rotDeg || 0;
-      const dx = halfLen * 0.34;
+      const dx = halfLen * 0.32;
       const tipY = halfLen * 0.48;
+      const sw = Math.max(3.6, Math.min(5.2, halfLen * 0.2));
+      const cR = Math.max(1.4, Math.min(2.3, halfLen * 0.085));
       const recSeg = recCol
-        ? `<line x1="${(dx * 0.55).toFixed(1)}" y1="${tipY.toFixed(1)}" x2="${dx.toFixed(1)}" y2="${halfLen.toFixed(1)}" stroke="${recCol}" stroke-width="5.2" stroke-linecap="round" />`
+        ? `<line x1="${(dx * 0.52).toFixed(1)}" y1="${tipY.toFixed(1)}" x2="${dx.toFixed(1)}" y2="${halfLen.toFixed(1)}" stroke="${recCol}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" />`
         : '';
       return `
         <g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(2)})">
-          <path d="M ${(-dx).toFixed(1)} ${(-halfLen).toFixed(1)} Q ${(-dx * 0.2).toFixed(1)} 0 ${(-dx).toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="5.2" stroke-linecap="round" />
-          <path d="M ${dx.toFixed(1)} ${(-halfLen).toFixed(1)} Q ${(dx * 0.2).toFixed(1)} 0 ${dx.toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="5.2" stroke-linecap="round" />
+          <path d="M ${(-dx).toFixed(1)} ${(-halfLen).toFixed(1)} Q ${(-dx * 0.12).toFixed(1)} 0 ${(-dx).toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" />
+          <path d="M ${dx.toFixed(1)} ${(-halfLen).toFixed(1)} Q ${(dx * 0.12).toFixed(1)} 0 ${dx.toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" />
           ${recSeg}
-          <circle cx="0" cy="0" r="4.2" fill="#ffffff" stroke="${DRK}" stroke-width="2" />
+          <circle cx="0" cy="0" r="${cR.toFixed(1)}" fill="${DRK}" stroke="#ffffff" stroke-width="0.9" />
         </g>`;
     }
 
-    // Single separated chromatid (Anaphase II / Telophase II)
+    // Single separated chromatid (Anaphase II / Telophase II) with subtle centromere dot
     function chrI(x, y, halfLen, col, recCol, rotDeg, bendDir) {
       const rot = rotDeg || 0;
       const b = (bendDir || 0) * 6;
+      const sw = Math.max(3.4, Math.min(4.8, halfLen * 0.22));
+      const cR = Math.max(1.2, Math.min(2.0, halfLen * 0.08));
       const recSeg = recCol
-        ? `<line x1="${(b * 0.4).toFixed(1)}" y1="${(halfLen * 0.45).toFixed(1)}" x2="${b.toFixed(1)}" y2="${halfLen.toFixed(1)}" stroke="${recCol}" stroke-width="5" stroke-linecap="round" />`
+        ? `<line x1="${(b * 0.4).toFixed(1)}" y1="${(halfLen * 0.45).toFixed(1)}" x2="${b.toFixed(1)}" y2="${halfLen.toFixed(1)}" stroke="${recCol}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" />`
         : '';
       return `
         <g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)})">
-          <path d="M ${b.toFixed(1)} ${(-halfLen).toFixed(1)} Q 0 0 ${b.toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" />
+          <path d="M ${b.toFixed(1)} ${(-halfLen).toFixed(1)} Q 0 0 ${b.toFixed(1)} ${halfLen.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" />
           ${recSeg}
-          <circle cx="0" cy="0" r="3.6" fill="#ffffff" stroke="${DRK}" stroke-width="1.8" />
+          <circle cx="0" cy="0" r="${cR.toFixed(1)}" fill="${DRK}" stroke="#ffffff" stroke-width="0.8" />
         </g>`;
     }
 
@@ -8089,8 +8414,8 @@
             ${isWith ? `<path d="M 176 216 Q 152 238 128 260 L 128 296" fill="none" stroke="${BLU}" stroke-width="7" stroke-linecap="round" />` : ''}
 
             <!-- Centromeres -->
-            <circle cx="116" cy="186" r="7" fill="#ffffff" stroke="${DRK}" stroke-width="2" />
-            <circle cx="188" cy="186" r="7" fill="#ffffff" stroke="${DRK}" stroke-width="2" />
+            <circle cx="116" cy="186" r="3.8" fill="${DRK}" stroke="#ffffff" stroke-width="1.2" />
+            <circle cx="188" cy="186" r="3.8" fill="${DRK}" stroke="#ffffff" stroke-width="1.2" />
 
             <!-- Allele labels -->
             <text x="86" y="152" font-size="12" font-weight="800" fill="${MAG}">E</text>
@@ -8120,7 +8445,7 @@
                   <rect x="${gx - 38}" y="108" width="76" height="226" rx="10" fill="${isRec ? '#fce8f2' : '#f4f8fb'}" stroke="${isRec ? MAG : '#c5d9e8'}" stroke-width="1.6" />
                   <line x1="${gx}" y1="134" x2="${gx}" y2="210" stroke="${g.cT}" stroke-width="7" stroke-linecap="round" />
                   <line x1="${gx}" y1="210" x2="${gx}" y2="274" stroke="${g.cB}" stroke-width="7" stroke-linecap="round" />
-                  <circle cx="${gx}" cy="184" r="5" fill="#ffffff" stroke="${DRK}" stroke-width="1.8" />
+                  <circle cx="${gx}" cy="184" r="3.2" fill="${DRK}" stroke="#ffffff" stroke-width="1.1" />
                   <text x="${gx + 16}" y="156" font-size="12" font-weight="800" fill="${g.cT}">${g.t}</text>
                   <text x="${gx + 16}" y="264" font-size="12" font-weight="800" fill="${g.cB}">${g.b}</text>
                   <text x="${gx}" y="302" text-anchor="middle" font-size="12" font-weight="800" fill="${DRK}">${g.t}${g.b}</text>
