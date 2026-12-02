@@ -89,9 +89,9 @@
             } catch (_) {}
           }
           if (parsed.lessons.meiosis && base.lessons && base.lessons.meiosis) {
-            const ms3 = (parsed.lessons.meiosis.slides || []).find((s) => s.id === 'meiosis-s3');
-            if (!ms3 || !Array.isArray(ms3.micrographs)) {
+            if (!Array.isArray(parsed.lessons.meiosis.slides) || parsed.lessons.meiosis.slides.length < 5) {
               parsed.lessons.meiosis.slides = base.lessons.meiosis.slides;
+              parsed.lessons.meiosis.indicators = base.lessons.meiosis.indicators;
               try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
               } catch (_) {}
@@ -1015,16 +1015,21 @@
           scoreId: 'meiosisMicroScore',
           items: ms3.micrographs || []
         });
+        const btnMicro = document.getElementById('resetMeiosisMicroBtn');
+        if (btnMicro) btnMicro.onclick = () => { rmeio(); };
+      }
+      const ms4 = meiosisLesson.slides.find((s) => s.id === 'meiosis-s4');
+      if (ms4) {
         const qmeio = buildMcqQuiz({
           counterId: 'meiosisQuizCounter',
           questionId: 'meiosisQuizQuestion',
           optionsId: 'meiosisQuizOptions',
           feedbackId: 'meiosisQuizFeedback',
           nextBtnId: 'nextMeiosisQuizBtn',
-          bank: ms3.quizBank || []
+          bank: ms4.quizBank || []
         });
-        const btnMeio = document.getElementById('resetMeiosisPracticeBtn');
-        if (btnMeio) btnMeio.onclick = () => { rmeio(); qmeio(); };
+        const btnQuiz = document.getElementById('resetMeiosisQuizBtn');
+        if (btnQuiz) btnQuiz.onclick = () => { qmeio(); };
       }
     }
   }
@@ -7276,42 +7281,50 @@
         : '<div class="micro-fb">Choose the correct stage of meiosis shown in this photomicrograph (or click <strong>Visual Clue</strong> for a hint).</div>';
 
       container.innerHTML = `
-        <div class="micro-toolbar">
-          <span class="flashcard-progress-pill">Specimen ${cursor + 1} of ${order.length}</span>
-          <div class="flashcard-filter-group">
-            <button type="button" class="ctrl-btn${showClue ? ' active' : ''}" data-micro-act="clue">${showClue ? 'Hide Clue' : '&#128161; Visual Clue'}</button>
-            <button type="button" class="ctrl-btn" data-micro-act="shuffle">&#128256; Shuffle</button>
+        <div class="figure-card micro-left-card">
+          <div class="micro-toolbar">
+            <span class="flashcard-progress-pill">Specimen ${cursor + 1} of ${order.length}</span>
+            <div class="flashcard-filter-group">
+              <button type="button" class="ctrl-btn${showClue ? ' active' : ''}" data-micro-act="clue">${showClue ? 'Hide Clue' : '&#128161; Visual Clue'}</button>
+              <button type="button" class="ctrl-btn" data-micro-act="shuffle">&#128256; Shuffle</button>
+            </div>
           </div>
+
+          <div class="micro-viewport">
+            <img src="${escapeHtml(item.img)}" alt="Light photomicrograph of Lilium pollen mother cell during meiosis" class="micro-img" />
+          </div>
+
+          <div class="micro-credit">Photomicrographs: <em>Lilium</em> pollen mother cells &mdash; Doc. RNDr. Josef Reischig (CC BY-SA 3.0)</div>
         </div>
 
-        <div class="micro-viewport">
-          <img src="${escapeHtml(item.img)}" alt="Light photomicrograph of Lilium pollen mother cell during meiosis" class="micro-img" />
-        </div>
-
-        ${showClue && !ans ? `<div class="micro-clue-box"><strong>Visual Clue:</strong> ${escapeHtml(item.clue)}</div>` : ''}
-
-        <div class="micro-btn-rows">
-          <div class="micro-btn-row">
-            <span class="micro-row-lbl">Meiosis I:</span>
-            ${STAGES_I.map(mkBtn).join('')}
+        <div class="info-card highlight-green micro-right-card">
+          <div>
+            <h3 style="margin-bottom:4px;">Which Stage of Meiosis Is Shown?</h3>
+            <p style="font-size:12px; color:var(--text-secondary);">First check if there is <strong>1 dividing cell</strong> (Meiosis I) or <strong>2 daughter cells</strong> (Meiosis II), then observe the chromosomes.</p>
           </div>
-          <div class="micro-btn-row">
-            <span class="micro-row-lbl">Meiosis II:</span>
-            ${STAGES_II.map(mkBtn).join('')}
+
+          ${showClue && !ans ? `<div class="micro-clue-box"><strong>Visual Clue:</strong> ${escapeHtml(item.clue)}</div>` : ''}
+
+          <div>
+            <div class="micro-section-lbl">Meiosis I (1 Dividing Cell)</div>
+            <div class="micro-stage-grid">${STAGES_I.map(mkBtn).join('')}</div>
           </div>
-        </div>
 
-        ${fbHtml}
-
-        <div class="flashcard-actions">
-          <div class="flashcard-nav-btns">
-            <button type="button" class="ctrl-btn" data-micro-act="prev">&larr; Prev</button>
-            <button type="button" class="ctrl-btn accent-green" data-micro-act="next">Next Specimen &rarr;</button>
+          <div>
+            <div class="micro-section-lbl">Meiosis II (2 Daughter Cells / Dyad)</div>
+            <div class="micro-stage-grid cols-3">${STAGES_II.map(mkBtn).join('')}</div>
           </div>
-          <div class="flashcard-dots">${dotsHtml}</div>
-        </div>
 
-        <div class="micro-credit">Photomicrographs: <em>Lilium</em> pollen mother cells &mdash; Doc. RNDr. Josef Reischig (CC BY-SA 3.0)</div>`;
+          ${fbHtml}
+
+          <div class="flashcard-actions" style="margin-top:auto;">
+            <div class="flashcard-nav-btns">
+              <button type="button" class="ctrl-btn" data-micro-act="prev">&larr; Prev</button>
+              <button type="button" class="ctrl-btn accent-green" data-micro-act="next">Next Specimen &rarr;</button>
+            </div>
+            <div class="flashcard-dots">${dotsHtml}</div>
+          </div>
+        </div>`;
 
       updateScore();
     }

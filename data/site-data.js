@@ -1276,9 +1276,15 @@ window.MYIN_DEFAULT_DATA = {
         },
         {
           "dotColor": "yellow",
-          "boldPrefix": "Stage Identification & Exam Practice:",
-          "text": "Identify the main stages of meiosis from cell events and diagrams and apply meiosis concepts to exam-style questions.",
+          "boldPrefix": "Photomicrograph Stage Identification:",
+          "text": "Interpret real Lilium photomicrographs of cells in different stages of meiosis and identify the main stages.",
           "slideIndex": 3
+        },
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Exam-Style Quick Check:",
+          "text": "Apply meiosis, chiasmata, crossing over, independent assortment, and ploidy concepts to exam-style questions.",
+          "slideIndex": 4
         }
       ],
       "slides": [
@@ -1317,10 +1323,10 @@ window.MYIN_DEFAULT_DATA = {
           "type": "builtin",
           "builtinDeck": "meiosis",
           "builtinIndex": 3,
-          "title": "Practice: Identify Meiosis Stages & Exam Check",
-          "pillText": "Practice",
-          "pillColor": "yellow",
-          "subtitle": "Identify stages of meiosis from real Lilium photomicrographs & test your exam mastery",
+          "title": "Practice 1: Identify Meiosis Stages from Photomicrographs",
+          "pillText": "Practice 1",
+          "pillColor": "green",
+          "subtitle": "Examine real Lilium pollen mother cell light micrographs and identify the stage of meiosis",
           "micrographs": [
             {
               "img": "meiosis_micrographs/metaphase1.jpg",
@@ -1364,7 +1370,17 @@ window.MYIN_DEFAULT_DATA = {
               "clue": "2 daughter cells are already separated; look at the lower cell where sister chromatids are pulling apart toward opposite poles!",
               "explain": "Anaphase II: Inside the paired haploid cells (dyad), centromeres have divided and sister chromatids are being pulled to opposite poles."
             }
-          ],
+          ]
+        },
+        {
+          "id": "meiosis-s4",
+          "type": "builtin",
+          "builtinDeck": "meiosis",
+          "builtinIndex": 4,
+          "title": "Practice 2: Meiosis Exam-Style Quick Check",
+          "pillText": "Practice 2",
+          "pillColor": "magenta",
+          "subtitle": "Test your understanding of meiosis stages, chiasmata, genetic variation, and ploidy",
           "quizBank": [
             {
               "q": "Which key event distinguishes Anaphase I of meiosis from Anaphase of mitosis?",

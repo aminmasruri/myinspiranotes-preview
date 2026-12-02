@@ -4373,16 +4373,23 @@ sup.ep-std {
 }
 
 /* ==========================================================================
-   MEIOSIS PHOTOMICROGRAPH STAGE IDENTIFIER
+   MEIOSIS PHOTOMICROGRAPH STAGE IDENTIFIER (DEDICATED FULL-SLIDE SPLIT)
    ========================================================================== */
 
-.micrograph-app {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.micrograph-split-host {
   flex: 1;
   min-height: 0;
-  margin-top: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  gap: 16px;
+}
+
+.micro-left-card,
+.micro-right-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
 }
 
 .micro-toolbar {
@@ -4390,14 +4397,13 @@ sup.ep-std {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .micro-viewport {
   position: relative;
   flex: 1;
-  min-height: 155px;
-  max-height: 215px;
+  min-height: 240px;
   background: #0c2231;
   border: 2px solid var(--border-subtle);
   border-radius: 12px;
@@ -4405,7 +4411,7 @@ sup.ep-std {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 6px;
+  padding: 12px;
 }
 
 .micro-img {
@@ -4413,46 +4419,43 @@ sup.ep-std {
   max-height: 100%;
   object-fit: contain;
   border-radius: 8px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
 }
 
 .micro-clue-box {
-  font-size: 11.4px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: 1.45;
   color: var(--yellow-text);
   background: var(--yellow-soft);
-  border: 1px solid var(--yellow-border);
-  border-radius: 8px;
-  padding: 6px 10px;
+  border: 1.4px solid var(--yellow-border);
+  border-radius: 9px;
+  padding: 8px 12px;
 }
 
-.micro-btn-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.micro-btn-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.micro-row-lbl {
-  font-size: 10.5px;
+.micro-section-lbl {
+  font-size: 11px;
   font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--text-muted);
-  min-width: 62px;
+  margin-bottom: 4px;
+}
+
+.micro-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.micro-stage-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .micro-stage-btn {
-  flex: 1;
-  min-width: 78px;
-  padding: 6px 8px;
-  font-size: 11.5px;
+  padding: 9px 10px;
+  font-size: 12.2px;
   font-weight: 700;
-  border-radius: 8px;
+  border-radius: 9px;
   border: 1.6px solid var(--border-subtle);
   background: #ffffff;
   color: var(--dark-blue);
@@ -4478,12 +4481,12 @@ sup.ep-std {
 }
 
 .micro-fb {
-  font-size: 11.5px;
-  line-height: 1.42;
-  padding: 7px 10px;
-  border-radius: 8px;
+  font-size: 12.2px;
+  line-height: 1.48;
+  padding: 10px 12px;
+  border-radius: 9px;
   background: var(--bg-subtle);
-  border: 1px solid var(--border-subtle);
+  border: 1.4px solid var(--border-subtle);
   color: var(--text-secondary);
 }
 
@@ -4500,7 +4503,14 @@ sup.ep-std {
 }
 
 .micro-credit {
-  font-size: 10px;
+  font-size: 10.5px;
   color: var(--text-muted);
   text-align: right;
+}
+
+@media (max-width: 900px) {
+  .micrograph-split-host {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
 }

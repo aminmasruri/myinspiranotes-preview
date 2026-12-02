@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261203a" />
+  <link rel="stylesheet" href="styles.css?v=20261203b" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -4246,34 +4246,40 @@
           </section>
 
           <!-- ===============================================================
-               MEIOSIS SLIDE 3: PRACTICE — PHOTOMICROGRAPH IDENTIFIER & EXAM CHECK
+               MEIOSIS SLIDE 3: PRACTICE 1 — PHOTOMICROGRAPH STAGE IDENTIFIER
                =============================================================== -->
-          <section class="slide" data-index="3" data-title="Practice: Identify Meiosis Stages &amp; Exam Check">
+          <section class="slide" data-index="3" data-title="Practice 1: Identify Meiosis Stages from Photomicrographs">
             <div class="slide-banner">
               <div class="slide-title-group">
-                <span class="stage-pill yellow">Practice</span>
-                <span class="location-tag">Identify stages of meiosis from real <em>Lilium</em> photomicrographs &amp; test your exam mastery</span>
+                <span class="stage-pill green">Practice 1</span>
+                <span class="location-tag">Examine real <em>Lilium</em> pollen mother cell light micrographs and identify the stage of meiosis</span>
               </div>
-              <button class="ctrl-btn" id="resetMeiosisPracticeBtn">&#8635; Reset Practice</button>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="stage-pill green" id="meiosisMicroScore">0 / 7</span>
+                <button class="ctrl-btn" id="resetMeiosisMicroBtn">&#8635; Reset Specimens</button>
+              </div>
             </div>
 
-            <div class="practice-grid">
-              <!-- Activity 1: Real Photomicrograph Stage Identifier -->
-              <div class="info-card highlight-green practice-card">
-                <div class="practice-head">
-                  <div>
-                    <h3 style="margin-bottom:2px;">Activity 1: Identify the Stage from a Photomicrograph</h3>
-                    <p style="font-size:12px; color:var(--text-secondary);">Examine each real <em>Lilium</em> pollen mother cell micrograph and select the correct stage of meiosis.</p>
-                  </div>
-                  <span class="stage-pill green" id="meiosisMicroScore">0 / 7</span>
-                </div>
-                <div class="micrograph-app" id="meiosisMicrographApp"></div>
-              </div>
+            <div class="micrograph-split-host" id="meiosisMicrographApp"></div>
+          </section>
 
-              <!-- Activity 2: Exam-Style Quick Check -->
+          <!-- ===============================================================
+               MEIOSIS SLIDE 4: PRACTICE 2 — EXAM-STYLE QUICK CHECK
+               =============================================================== -->
+          <section class="slide" data-index="4" data-title="Practice 2: Meiosis Exam-Style Quick Check">
+            <div class="slide-banner">
+              <div class="slide-title-group">
+                <span class="stage-pill magenta">Practice 2</span>
+                <span class="location-tag">Test your understanding of meiosis stages, chiasmata, genetic variation, and ploidy</span>
+              </div>
+              <button class="ctrl-btn" id="resetMeiosisQuizBtn">&#8635; Reset Quiz</button>
+            </div>
+
+            <div class="slide-grid energy-wide-grid">
+              <!-- Left Wide Quiz Card -->
               <div class="info-card highlight-magenta practice-card">
                 <div class="practice-head">
-                  <h3 style="margin:0;">Activity 2: Exam-Style Quick Check</h3>
+                  <h3 style="margin:0;">Exam-Style Quick Check</h3>
                   <span class="stage-pill magenta" id="meiosisQuizCounter">Q1 / 6</span>
                 </div>
                 <p class="practice-quiz-q" id="meiosisQuizQuestion"></p>
@@ -4281,6 +4287,36 @@
                 <div class="practice-quiz-footer">
                   <span class="practice-quiz-fb" id="meiosisQuizFeedback">Select an answer to check!</span>
                   <button class="ctrl-btn accent-magenta" id="nextMeiosisQuizBtn">Next Question &rarr;</button>
+                </div>
+              </div>
+
+              <!-- Right Quick Reference Card -->
+              <div class="info-column">
+                <div class="info-card highlight-blue">
+                  <h3>Quick Stage Identification Cues</h3>
+                  <ul class="step-list">
+                    <li class="step-item">
+                      <span class="step-badge">1</span>
+                      <div><strong>Count the cells first:</strong> 1 dividing cell = <strong>Meiosis I</strong>; 2 side-by-side daughter cells (dyad) = <strong>Meiosis II</strong>.</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge magenta">2</span>
+                      <div><strong>Check chromosome position:</strong> Tangled threads = <strong>Prophase</strong>; lined on equator = <strong>Metaphase</strong>; pulling apart = <strong>Anaphase</strong>; clusters/nuclei at poles = <strong>Telophase</strong>.</div>
+                    </li>
+                    <li class="step-item">
+                      <span class="step-badge green">3</span>
+                      <div><strong>Centromere rule:</strong> Anaphase I keeps centromeres <strong>intact</strong> (whole chromosomes move); Anaphase II <strong>splits centromeres</strong> (chromatids separate).</div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="info-card highlight-yellow">
+                  <h3>Key Numbers to Remember</h3>
+                  <p style="font-size:12px; line-height:1.5; color:var(--text-primary);">
+                    &bull; 1 diploid parent (2<em>n</em>) &rarr; <strong>4 haploid gametes (<em>n</em>)</strong>.<br />
+                    &bull; Independent assortment alone creates <strong>2<sup><em>n</em></sup></strong> combinations.<br />
+                    &bull; Crossing over (Prophase I) &amp; independent assortment (Metaphase I) create variation between <strong>gametes</strong>; random fertilisation creates variation between <strong>individuals</strong>.
+                  </p>
                 </div>
               </div>
             </div>
@@ -4331,7 +4367,7 @@
     </div>
   </div>
 
-  <script src="data/site-data.js?v=20261203a"></script>
-  <script src="app.js?v=20261203a" defer></script>
+  <script src="data/site-data.js?v=20261203b"></script>
+  <script src="app.js?v=20261203b" defer></script>
 </body>
 </html>
