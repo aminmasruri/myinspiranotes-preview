@@ -88,6 +88,15 @@
               localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
             } catch (_) {}
           }
+          if (parsed.lessons.meiosis && base.lessons && base.lessons.meiosis) {
+            const ms3 = (parsed.lessons.meiosis.slides || []).find((s) => s.id === 'meiosis-s3');
+            if (!ms3 || !Array.isArray(ms3.micrographs)) {
+              parsed.lessons.meiosis.slides = base.lessons.meiosis.slides;
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+              } catch (_) {}
+            }
+          }
           return parsed;
         }
       }
@@ -1001,16 +1010,10 @@
     if (meiosisLesson && Array.isArray(meiosisLesson.slides)) {
       const ms3 = meiosisLesson.slides.find((s) => s.id === 'meiosis-s3');
       if (ms3) {
-        const rmeio = buildClassifier({
-          containerId: 'meiosisClassifierList',
-          scoreId: 'meiosisClassifierScore',
-          choices: ms3.classifierChoices || [
-            'Prophase I / Metaphase I',
-            'Anaphase I / Telophase I',
-            'Prophase II / Metaphase II',
-            'Anaphase II / Telophase II'
-          ],
-          items: ms3.classifierItems || []
+        const rmeio = buildMicrographIdentifier({
+          containerId: 'meiosisMicrographApp',
+          scoreId: 'meiosisMicroScore',
+          items: ms3.micrographs || []
         });
         const qmeio = buildMcqQuiz({
           counterId: 'meiosisQuizCounter',
@@ -7224,6 +7227,149 @@
   /* ==========================================================================
      INHERITANCE — 16.1 & 16.2 MEIOSIS INTERACTIVES & LIVE 8-STAGE ANIMATION
      ========================================================================== */
+  function buildMicrographIdentifier(cfg) {
+    const container = document.getElementById(cfg.containerId);
+    const scoreEl = document.getElementById(cfg.scoreId);
+    const allItems = Array.isArray(cfg.items) ? cfg.items : [];
+    if (!container || !allItems.length) return () => {};
+
+    const STAGES_I = ['Prophase I', 'Metaphase I', 'Anaphase I', 'Telophase I'];
+    const STAGES_II = ['Metaphase II', 'Anaphase II', 'Telophase II'];
+
+    let order = allItems.map((_, i) => i);
+    let answers = {}; // origIdx -> { picked, correct }
+    let cursor = 0;
+    let showClue = false;
+
+    function updateScore() {
+      const nCorrect = Object.values(answers).filter((a) => a && a.correct).length;
+      if (scoreEl) scoreEl.textContent = `${nCorrect} / ${allItems.length}`;
+    }
+
+    function render() {
+      const origIdx = order[cursor];
+      const item = allItems[origIdx];
+      const ans = answers[origIdx] || null;
+
+      const mkBtn = (stageName) => {
+        let cls = 'micro-stage-btn';
+        if (ans) {
+          if (stageName === item.stage) cls += ' is-correct';
+          else if (stageName === ans.picked && !ans.correct) cls += ' is-wrong';
+        }
+        return `<button type="button" class="${cls}" data-micro-pick="${escapeHtml(stageName)}"${ans ? ' disabled' : ''}>${escapeHtml(stageName)}</button>`;
+      };
+
+      const dotsHtml = order
+        .map((oIdx, vIdx) => {
+          const a = answers[oIdx];
+          const cls =
+            'flashcard-dot' +
+            (vIdx === cursor ? ' active' : '') +
+            (a ? (a.correct ? ' is-mastered' : ' is-learning') : '');
+          return `<button type="button" class="${cls}" data-micro-dot="${vIdx}" aria-label="Specimen ${vIdx + 1}"></button>`;
+        })
+        .join('');
+
+      const fbHtml = ans
+        ? `<div class="micro-fb ${ans.correct ? 'ok' : 'bad'}"><strong>${ans.correct ? '&#10003; Correct!' : '&#10007; Not quite (Answer: ' + escapeHtml(item.stage) + ').'}</strong> ${escapeHtml(item.explain)}</div>`
+        : '<div class="micro-fb">Choose the correct stage of meiosis shown in this photomicrograph (or click <strong>Visual Clue</strong> for a hint).</div>';
+
+      container.innerHTML = `
+        <div class="micro-toolbar">
+          <span class="flashcard-progress-pill">Specimen ${cursor + 1} of ${order.length}</span>
+          <div class="flashcard-filter-group">
+            <button type="button" class="ctrl-btn${showClue ? ' active' : ''}" data-micro-act="clue">${showClue ? 'Hide Clue' : '&#128161; Visual Clue'}</button>
+            <button type="button" class="ctrl-btn" data-micro-act="shuffle">&#128256; Shuffle</button>
+          </div>
+        </div>
+
+        <div class="micro-viewport">
+          <img src="${escapeHtml(item.img)}" alt="Light photomicrograph of Lilium pollen mother cell during meiosis" class="micro-img" />
+        </div>
+
+        ${showClue && !ans ? `<div class="micro-clue-box"><strong>Visual Clue:</strong> ${escapeHtml(item.clue)}</div>` : ''}
+
+        <div class="micro-btn-rows">
+          <div class="micro-btn-row">
+            <span class="micro-row-lbl">Meiosis I:</span>
+            ${STAGES_I.map(mkBtn).join('')}
+          </div>
+          <div class="micro-btn-row">
+            <span class="micro-row-lbl">Meiosis II:</span>
+            ${STAGES_II.map(mkBtn).join('')}
+          </div>
+        </div>
+
+        ${fbHtml}
+
+        <div class="flashcard-actions">
+          <div class="flashcard-nav-btns">
+            <button type="button" class="ctrl-btn" data-micro-act="prev">&larr; Prev</button>
+            <button type="button" class="ctrl-btn accent-green" data-micro-act="next">Next Specimen &rarr;</button>
+          </div>
+          <div class="flashcard-dots">${dotsHtml}</div>
+        </div>
+
+        <div class="micro-credit">Photomicrographs: <em>Lilium</em> pollen mother cells &mdash; Doc. RNDr. Josef Reischig (CC BY-SA 3.0)</div>`;
+
+      updateScore();
+    }
+
+    container.onclick = (e) => {
+      const dot = e.target.closest('[data-micro-dot]');
+      if (dot) {
+        cursor = Number(dot.dataset.microDot);
+        showClue = false;
+        render();
+        return;
+      }
+      const pick = e.target.closest('[data-micro-pick]');
+      if (pick) {
+        const origIdx = order[cursor];
+        if (answers[origIdx]) return;
+        const chosen = pick.dataset.microPick;
+        answers[origIdx] = { picked: chosen, correct: chosen === allItems[origIdx].stage };
+        showClue = false;
+        render();
+        return;
+      }
+      const actEl = e.target.closest('[data-micro-act]');
+      if (!actEl) return;
+      const act = actEl.dataset.microAct;
+      if (act === 'clue') {
+        showClue = !showClue;
+        render();
+      } else if (act === 'prev') {
+        cursor = (cursor - 1 + order.length) % order.length;
+        showClue = false;
+        render();
+      } else if (act === 'next') {
+        cursor = (cursor + 1) % order.length;
+        showClue = false;
+        render();
+      } else if (act === 'shuffle') {
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        cursor = 0;
+        showClue = false;
+        render();
+      }
+    };
+
+    render();
+
+    return function resetMicrographs() {
+      order = allItems.map((_, i) => i);
+      answers = {};
+      cursor = 0;
+      showClue = false;
+      render();
+    };
+  }
+
   function initMeiosisInteractives() {
     const ovSvg = document.getElementById('meiosisOverviewSvg');
     const animStage = document.getElementById('meioAnimStage');

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261201g" />
+  <link rel="stylesheet" href="styles.css?v=20261203a" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -4246,28 +4246,28 @@
           </section>
 
           <!-- ===============================================================
-               MEIOSIS SLIDE 3: PRACTICE — STAGE CLASSIFIER & EXAM CHECK
+               MEIOSIS SLIDE 3: PRACTICE — PHOTOMICROGRAPH IDENTIFIER & EXAM CHECK
                =============================================================== -->
           <section class="slide" data-index="3" data-title="Practice: Identify Meiosis Stages &amp; Exam Check">
             <div class="slide-banner">
               <div class="slide-title-group">
                 <span class="stage-pill yellow">Practice</span>
-                <span class="location-tag">Classify key meiotic events into the correct stage &amp; test your exam mastery</span>
+                <span class="location-tag">Identify stages of meiosis from real <em>Lilium</em> photomicrographs &amp; test your exam mastery</span>
               </div>
               <button class="ctrl-btn" id="resetMeiosisPracticeBtn">&#8635; Reset Practice</button>
             </div>
 
             <div class="practice-grid">
-              <!-- Activity 1: Stage Classifier -->
+              <!-- Activity 1: Real Photomicrograph Stage Identifier -->
               <div class="info-card highlight-green practice-card">
                 <div class="practice-head">
                   <div>
-                    <h3 style="margin-bottom:2px;">Activity 1: Meiosis Stage Classifier</h3>
-                    <p style="font-size:12px; color:var(--text-secondary);">Identify which stage pair of Meiosis I or Meiosis II each chromosome event belongs to.</p>
+                    <h3 style="margin-bottom:2px;">Activity 1: Identify the Stage from a Photomicrograph</h3>
+                    <p style="font-size:12px; color:var(--text-secondary);">Examine each real <em>Lilium</em> pollen mother cell micrograph and select the correct stage of meiosis.</p>
                   </div>
-                  <span class="stage-pill green" id="meiosisClassifierScore">0 / 7</span>
+                  <span class="stage-pill green" id="meiosisMicroScore">0 / 7</span>
                 </div>
-                <div class="classifier-list" id="meiosisClassifierList"></div>
+                <div class="micrograph-app" id="meiosisMicrographApp"></div>
               </div>
 
               <!-- Activity 2: Exam-Style Quick Check -->
@@ -4331,7 +4331,7 @@
     </div>
   </div>
 
-  <script src="data/site-data.js?v=20261201g"></script>
-  <script src="app.js?v=20261201g" defer></script>
+  <script src="data/site-data.js?v=20261203a"></script>
+  <script src="app.js?v=20261203a" defer></script>
 </body>
 </html>

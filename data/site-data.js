@@ -1320,48 +1320,49 @@ window.MYIN_DEFAULT_DATA = {
           "title": "Practice: Identify Meiosis Stages & Exam Check",
           "pillText": "Practice",
           "pillColor": "yellow",
-          "subtitle": "Classify key meiotic events into the correct stage & test your exam mastery",
-          "classifierChoices": [
-            "Prophase I / Metaphase I",
-            "Anaphase I / Telophase I",
-            "Prophase II / Metaphase II",
-            "Anaphase II / Telophase II"
-          ],
-          "classifierItems": [
+          "subtitle": "Identify stages of meiosis from real Lilium photomicrographs & test your exam mastery",
+          "micrographs": [
             {
-              "prompt": "Homologous chromosomes pair up side-by-side to form bivalents and crossing over occurs at chiasmata",
-              "ans": 0,
-              "explain": "Synapsis (pairing into bivalents) and crossing over between non-sister chromatids happen in Prophase I."
+              "img": "meiosis_micrographs/metaphase1.jpg",
+              "stage": "Metaphase I",
+              "clue": "Count the cells: there is 1 dividing cell, and thick paired chromosomes (bivalents) are lined up across the middle.",
+              "explain": "Metaphase I: A single dividing cell with thick homologous chromosome pairs (bivalents) aligned cleanly along the equator of the spindle."
             },
             {
-              "prompt": "Centromeres stay intact while whole homologous chromosomes are pulled to opposite poles",
-              "ans": 1,
-              "explain": "In Anaphase I, whole chromosomes (each still 2 chromatids) separate; centromeres do NOT divide."
+              "img": "meiosis_micrographs/anaphase1.jpg",
+              "stage": "Anaphase I",
+              "clue": "1 dividing cell with two distinct groups of chromosomes actively moving away from the equator toward opposite poles.",
+              "explain": "Anaphase I: Inside a single cell, whole homologous chromosomes are being pulled apart toward opposite poles while centromeres remain intact."
             },
             {
-              "prompt": "Bivalents line up randomly across the equator of the spindle while held together at chiasmata",
-              "ans": 0,
-              "explain": "In Metaphase I, pairs of homologous chromosomes (bivalents) align independently on the equator."
+              "img": "meiosis_micrographs/telophase2.jpg",
+              "stage": "Telophase II",
+              "clue": "Look at the cell wall down the middle (2 daughter cells already formed) and count the dark magenta nuclei at the poles!",
+              "explain": "Telophase II: Two daughter cells from Meiosis I each have two reformed nuclei at opposite poles — 4 haploid nuclei (a tetrad) in total."
             },
             {
-              "prompt": "Haploid nuclei are first formed, completing the reduction division from 2n to n",
-              "ans": 1,
-              "explain": "At Telophase I, each pole has one chromosome from each homologous pair — forming the first haploid nuclei."
+              "img": "meiosis_micrographs/prophase1.jpg",
+              "stage": "Prophase I",
+              "clue": "1 single cell where long, tangled condensed chromosome threads are visible inside the central region, not yet lined up.",
+              "explain": "Prophase I: Chromosomes have condensed into visible tangled threads as homologous chromosomes pair up (synapsis) inside a single parent cell."
             },
             {
-              "prompt": "Individual chromosomes (each with two chromatids) line up separately along the equator of each haploid cell",
-              "ans": 2,
-              "explain": "In Metaphase II, single chromosomes align separately on the equator of the new spindle (like mitosis)."
+              "img": "meiosis_micrographs/telophase1.jpg",
+              "stage": "Telophase I",
+              "clue": "1 parent cell with two dense, reformed nuclei sitting at opposite poles before Meiosis II begins.",
+              "explain": "Telophase I: Whole homologous chromosomes have arrived at opposite poles of a single cell, forming two haploid nuclei (completing the reduction division)."
             },
             {
-              "prompt": "Centromeres divide and spindle microtubules pull sister chromatids to opposite poles",
-              "ans": 3,
-              "explain": "In Anaphase II, centromeres split and sister chromatids separate toward opposite poles."
+              "img": "meiosis_micrographs/metaphase2.jpg",
+              "stage": "Metaphase II",
+              "clue": "Notice there are already 2 side-by-side daughter cells (a dyad), and chromosomes are aligned along the equator of each cell.",
+              "explain": "Metaphase II: Two haploid daughter cells separated after Meiosis I each have individual chromosomes lined up along their equators."
             },
             {
-              "prompt": "Four genetically different haploid (n) daughter cells are formed as nuclear envelopes reform",
-              "ans": 3,
-              "explain": "Telophase II and cytokinesis complete meiosis, yielding four genetically unique haploid cells."
+              "img": "meiosis_micrographs/anaphase2.jpg",
+              "stage": "Anaphase II",
+              "clue": "2 daughter cells are already separated; look at the lower cell where sister chromatids are pulling apart toward opposite poles!",
+              "explain": "Anaphase II: Inside the paired haploid cells (dyad), centromeres have divided and sister chromatids are being pulled to opposite poles."
             }
           ],
           "quizBank": [
