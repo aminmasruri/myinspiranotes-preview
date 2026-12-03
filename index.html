@@ -3862,31 +3862,32 @@
             <div class="slide-banner">
               <div class="slide-title-group">
                 <span class="stage-pill green">16.1 Reduction Division</span>
-                <span class="location-tag">Compare generations with and without a reduction division in the production of gametes</span>
+                <span class="location-tag">Step through generations side-by-side to compare WITH vs WITHOUT reduction division</span>
               </div>
-              <div class="figure-controls" id="reductModeControls">
-                <button type="button" class="ctrl-btn accent-green active" data-reduct-mode="with">With Reduction Division</button>
-                <button type="button" class="ctrl-btn accent-magenta" data-reduct-mode="without">Without Reduction Division</button>
+              <div class="figure-controls" id="reductSpeciesControls">
+                <button type="button" class="ctrl-btn active" data-reduct-sp="human">Human (2n = 46)</button>
+                <button type="button" class="ctrl-btn" data-reduct-sp="drosophila">Drosophila (2n = 8)</button>
+                <button type="button" class="ctrl-btn accent-green" data-reduct-sp="maize">Maize (2n = 20)</button>
               </div>
             </div>
 
             <div class="slide-grid energy-wide-grid">
-              <!-- Left Wide Card: Interactive Generation Ploidy Simulator -->
+              <!-- Left Wide Card: Interactive Step-by-Step Side-by-Side Comparison -->
               <div class="figure-card">
                 <div class="repro-species-bar" id="reductGenBar">
-                  <span class="repro-species-label">Trace Across Generations (Humans, 2<em>n</em> = 46):</span>
-                  <button type="button" class="ctrl-btn active" data-reduct-gen="1">Gen 1</button>
-                  <button type="button" class="ctrl-btn" data-reduct-gen="2">Gen 2</button>
-                  <button type="button" class="ctrl-btn" data-reduct-gen="3">Gen 3</button>
-                  <button type="button" class="ctrl-btn" data-reduct-gen="all">Show All 3</button>
+                  <button type="button" class="step-walk-btn" id="reductPlayBtn">&#9654; Step-by-Step</button>
+                  <button type="button" class="ctrl-btn active" data-reduct-gen="1">Gen 1: Parents</button>
+                  <button type="button" class="ctrl-btn" data-reduct-gen="2">Gen 2: Children</button>
+                  <button type="button" class="ctrl-btn" data-reduct-gen="3">Gen 3: Grandchildren</button>
+                  <button type="button" class="ctrl-btn accent-magenta" data-reduct-gen="all">All 3</button>
                 </div>
 
                 <div class="figure-svg-wrap">
-                  <svg viewBox="0 0 760 400" id="reductSimSvg" role="img" aria-label="Comparison of chromosome numbers across generations with and without reduction division"></svg>
+                  <svg viewBox="0 0 760 430" id="reductSimSvg" role="img" aria-label="Family lineage and chromosome growth curve comparing generations with and without reduction division"></svg>
                 </div>
 
                 <div class="figure-footnote" id="reductFootnote">
-                  <span><strong>With Reduction Division:</strong> Each parent halves its chromosomes (2<em>n</em> &rarr; <em>n</em>) during the production of gametes, so fertilisation (<em>n</em> + <em>n</em>) always restores 2<em>n</em> = 46.</span>
+                  <span><strong>Gen 1 (Grandparents &rarr; Parents):</strong> With reduction division, gametes halve to <em>n</em> = 23 so parents stay <strong>2<em>n</em> = 46</strong>. Without it, diploid gametes fuse into <strong>4<em>n</em> = 92</strong> (2&times;).</span>
                 </div>
               </div>
 
@@ -3921,7 +3922,7 @@
                 <div class="info-card highlight-yellow">
                   <h3>Check Your Understanding</h3>
                   <p style="font-size:12px; line-height:1.48; color:var(--text-primary);">
-                    Switch to <strong>Without Reduction Division</strong> on the left and step to <strong>Gen 3</strong>. Notice how a human cell would reach <strong>368 chromosomes (16<em>n</em>)</strong> in just three generations!
+                    Click <strong>&#9654; Step-by-Step</strong> to trace the family lineage from <strong>Grandparents &rarr; Parents &rarr; Children &rarr; Grandchildren</strong>. Watch the green line stay flat at <strong>2<em>n</em></strong> while the magenta curve skyrockets to <strong>16<em>n</em></strong>!
                   </p>
                 </div>
               </div>
@@ -4385,7 +4386,7 @@
     </div>
   </div>
 
-  <script src="data/site-data.js?v=20261203c"></script>
-  <script src="app.js?v=20261203c" defer></script>
+  <script src="data/site-data.js?v=20261204b"></script>
+  <script src="app.js?v=20261204b" defer></script>
 </body>
 </html>

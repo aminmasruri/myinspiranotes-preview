@@ -7123,104 +7123,280 @@
 
     /* ----- SLIDE 2: Interactive Reduction Division Generation Simulator ----- */
     const reductSvg = document.getElementById('reductSimSvg');
-    const reductModeControls = document.getElementById('reductModeControls');
+    const reductSpeciesControls = document.getElementById('reductSpeciesControls');
     const reductGenBar = document.getElementById('reductGenBar');
+    const reductPlayBtn = document.getElementById('reductPlayBtn');
     const reductFootnote = document.getElementById('reductFootnote');
-    if (reductSvg && reductModeControls && reductGenBar) {
-      let mode = 'with'; // 'with' | 'without'
+    if (reductSvg && reductSpeciesControls && reductGenBar) {
+      const REDUCT_SP = {
+        human: { name: 'Human', twoN: 46, n: 23 },
+        drosophila: { name: 'Drosophila', twoN: 8, n: 4 },
+        maize: { name: 'Maize Plant', twoN: 20, n: 10 }
+      };
+
+      let spKey = 'human';
       let genSel = '1'; // '1' | '2' | '3' | 'all'
+      let stepTimer = null;
+
+      function stopReductPlay() {
+        if (stepTimer) {
+          clearInterval(stepTimer);
+          stepTimer = null;
+        }
+        if (reductPlayBtn) {
+          reductPlayBtn.classList.remove('active');
+          reductPlayBtn.innerHTML = '&#9654; Step-by-Step';
+        }
+      }
+
+      function syncGenButtons() {
+        reductGenBar.querySelectorAll('[data-reduct-gen]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.reductGen === genSel);
+        });
+      }
 
       function renderReductSim() {
-        const isWith = mode === 'with';
+        const sp = REDUCT_SP[spKey] || REDUCT_SP.human;
         const showUpTo = genSel === 'all' ? 3 : Number(genSel);
-        const accent = isWith ? '#248a62' : '#b8296b';
-        const softBg = isWith ? '#e2f5ed' : '#fce8f2';
-        const borderCol = isWith ? '#7fd1b0' : '#e38ab3';
+        const focusGen = genSel === 'all' ? 3 : Number(genSel);
+        const maxChr = sp.twoN * 8; // 16n
 
-        const gens = isWith
-          ? [
-              { g: 1, pLabel: '2n = 46', gLabel: 'n = 23', zLabel: '2n = 46', status: 'Normal diploid' },
-              { g: 2, pLabel: '2n = 46', gLabel: 'n = 23', zLabel: '2n = 46', status: 'Constant 2n' },
-              { g: 3, pLabel: '2n = 46', gLabel: 'n = 23', zLabel: '2n = 46', status: 'Constant 2n' }
-            ]
-          : [
-              { g: 1, pLabel: '2n = 46', gLabel: '2n = 46', zLabel: '4n = 92', status: 'Doubled!' },
-              { g: 2, pLabel: '4n = 92', gLabel: '4n = 92', zLabel: '8n = 184', status: 'Doubled again!' },
-              { g: 3, pLabel: '8n = 184', gLabel: '8n = 184', zLabel: '16n = 368', status: 'Unsustainable!' }
-            ];
+        const xs = [156, 328, 500, 672];
+        const stageNames = ['Grandparents', 'Gen 1: Parents', 'Gen 2: Children', 'Gen 3: Grandchildren'];
+        const shortNames = ['Grandparents', 'Parents', 'Children', 'Grandchildren'];
 
-        const bannerTitle = isWith
-          ? 'WITH Reduction Division (2n → n in Gametes): Chromosome Number Stays Constant Across Generations'
-          : 'WITHOUT Reduction Division (No Halving in Gametes): Chromosome Number Doubles Every Generation!';
+        const withNodes = [
+          { g: 0, nLbl: '2n', c: sp.twoN, tag: 'Start (2n)' },
+          { g: 1, nLbl: '2n', c: sp.twoN, tag: '1× Constant' },
+          { g: 2, nLbl: '2n', c: sp.twoN, tag: '1× Constant' },
+          { g: 3, nLbl: '2n', c: sp.twoN, tag: '1× Constant' }
+        ];
 
-        const rowsHtml = gens
-          .map((row, idx) => {
-            const y = 68 + idx * 104;
-            const visible = row.g <= showUpTo;
-            const op = visible ? 1 : 0.18;
-            const badgeBg = isWith ? '#248a62' : '#b8296b';
+        const withoutNodes = [
+          { g: 0, nLbl: '2n', c: sp.twoN, mult: 1, tag: 'Start (2n)', fill: '#20719c' },
+          { g: 1, nLbl: '4n', c: sp.twoN * 2, mult: 2, tag: '2× Doubled!', fill: '#b8296b' },
+          { g: 2, nLbl: '8n', c: sp.twoN * 4, mult: 4, tag: '4× Quadrupled!', fill: '#981b56' },
+          { g: 3, nLbl: '16n', c: sp.twoN * 8, mult: 8, tag: '8× Unsustainable!', fill: '#781040' }
+        ];
+
+        // Vertical focus band + subtle column guide lines
+        const focusBand =
+          genSel !== 'all'
+            ? `<rect x="${xs[focusGen] - 50}" y="42" width="100" height="352" rx="10" fill="rgba(255, 245, 191, 0.42)" stroke="#dfb228" stroke-width="1.2" stroke-dasharray="4 3" />`
+            : '';
+
+        const colHeaders = xs
+          .map((x, i) => {
+            const active = i <= showUpTo;
+            const isFocus = genSel !== 'all' && i === focusGen;
             return `
+              <line x1="${x}" y1="60" x2="${x}" y2="386" stroke="${isFocus ? '#dfb228' : '#d5e4ee'}" stroke-width="1.2" stroke-dasharray="3 3" opacity="${active ? 0.75 : 0.3}" />
+              <text x="${x}" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="${
+                isFocus ? '#0c354d' : active ? '#20719c' : '#8aa2b5'
+              }">${stageNames[i]}</text>`;
+          })
+          .join('');
+
+        // Swimlane 1: WITH Reduction Division (Green)
+        const withLaneHtml = withNodes
+          .map((node, i) => {
+            const x = xs[i];
+            const visible = i <= showUpTo;
+            const op = visible ? 1 : 0.16;
+            const isStart = i === 0;
+            const boxFill = isStart ? '#e6f2f8' : '#248a62';
+            const boxStroke = isStart ? '#20719c' : '#1b6e4e';
+            const topTxtFill = isStart ? '#20719c' : '#e2f5ed';
+            const mainTxtFill = isStart ? '#0c354d' : '#fff5bf';
+
+            const arrow =
+              i > 0
+                ? `<g opacity="${op}" style="transition:opacity 0.25s ease;">
+                     <line x1="${xs[i - 1] + 45}" y1="99" x2="${x - 47}" y2="99" stroke="#248a62" stroke-width="2.2" marker-end="url(#rd-arr-grn)" />
+                     <text x="${(xs[i - 1] + x) / 2}" y="91" text-anchor="middle" font-size="9.2" font-weight="800" fill="#248a62">${sp.n} + ${sp.n}</text>
+                     <text x="${(xs[i - 1] + x) / 2}" y="113" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4a6375">&divide;2 (n + n)</text>
+                   </g>`
+                : '';
+
+            return `
+              ${arrow}
               <g opacity="${op}" style="transition:opacity 0.25s ease;">
-                <rect x="20" y="${y}" width="720" height="88" rx="12" fill="#ffffff" stroke="${visible ? borderCol : '#d8e5ee'}" stroke-width="1.8" />
-                <rect x="20" y="${y}" width="72" height="88" rx="12" fill="${softBg}" />
-                <text x="56" y="${y + 40}" text-anchor="middle" font-size="11" font-weight="800" fill="${accent}">GEN ${row.g}</text>
-                <text x="56" y="${y + 58}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4a6375">${row.status}</text>
-
-                <!-- Parents -->
-                <rect x="108" y="${y + 18}" width="118" height="52" rx="10" fill="#e6f2f8" stroke="#20719c" stroke-width="1.8" />
-                <text x="167" y="${y + 38}" text-anchor="middle" font-size="10" font-weight="800" fill="#0c354d">Parent Cells</text>
-                <text x="167" y="${y + 56}" text-anchor="middle" font-size="12" font-weight="800" fill="#20719c">${row.pLabel}</text>
-
-                <!-- Arrow 1 -->
-                <line x1="226" y1="${y + 44}" x2="296" y2="${y + 44}" stroke="${accent}" stroke-width="2.4" marker-end="url(#rd-arr)" />
-                <text x="261" y="${y + 34}" text-anchor="middle" font-size="9" font-weight="800" fill="${accent}">${isWith ? 'Reduction' : 'No halving'}</text>
-                <text x="261" y="${y + 58}" text-anchor="middle" font-size="8.8" font-weight="700" fill="#4a6375">${isWith ? '(&divide; 2)' : '(&times; 1)'}</text>
-
-                <!-- Gametes -->
-                <rect x="302" y="${y + 16}" width="176" height="56" rx="10" fill="${softBg}" stroke="${accent}" stroke-width="1.8" />
-                <text x="390" y="${y + 35}" text-anchor="middle" font-size="10" font-weight="800" fill="#0c354d">Sperm + Egg Gametes</text>
-                <text x="390" y="${y + 56}" text-anchor="middle" font-size="12" font-weight="800" fill="${accent}">${row.gLabel}  +  ${row.gLabel}</text>
-
-                <!-- Arrow 2 -->
-                <line x1="478" y1="${y + 44}" x2="554" y2="${y + 44}" stroke="#b8296b" stroke-width="2.4" marker-end="url(#rd-arr-mag)" />
-                <text x="516" y="${y + 34}" text-anchor="middle" font-size="9" font-weight="800" fill="#b8296b">Fertilisation</text>
-                <text x="516" y="${y + 58}" text-anchor="middle" font-size="8.8" font-weight="700" fill="#4a6375">(nuclei fuse)</text>
-
-                <!-- Zygote -->
-                <rect x="560" y="${y + 16}" width="166" height="56" rx="10" fill="${badgeBg}" />
-                <text x="643" y="${y + 36}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">New Zygote</text>
-                <text x="643" y="${y + 58}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff5bf">${row.zLabel}</text>
+                <rect x="${x - 43}" y="76" width="86" height="46" rx="9" fill="${boxFill}" stroke="${boxStroke}" stroke-width="1.6" />
+                <text x="${x}" y="92" text-anchor="middle" font-size="8.4" font-weight="700" fill="${topTxtFill}">${node.tag}</text>
+                <text x="${x}" y="111" text-anchor="middle" font-size="12" font-weight="800" fill="${mainTxtFill}">${node.nLbl} = ${node.c}</text>
               </g>`;
           })
           .join('');
 
+        // Swimlane 2: WITHOUT Reduction Division (Magenta)
+        const withoutLaneHtml = withoutNodes
+          .map((node, i) => {
+            const x = xs[i];
+            const visible = i <= showUpTo;
+            const op = visible ? 1 : 0.16;
+            const isStart = i === 0;
+            const boxFill = isStart ? '#e6f2f8' : node.fill;
+            const boxStroke = isStart ? '#20719c' : '#630c34';
+            const topTxtFill = isStart ? '#20719c' : '#fce8f2';
+            const mainTxtFill = isStart ? '#0c354d' : '#fff5bf';
+            const prevC = i > 0 ? withoutNodes[i - 1].c : sp.twoN;
+
+            const arrow =
+              i > 0
+                ? `<g opacity="${op}" style="transition:opacity 0.25s ease;">
+                     <line x1="${xs[i - 1] + 45}" y1="173" x2="${x - 47}" y2="173" stroke="#b8296b" stroke-width="2.2" marker-end="url(#rd-arr-mag)" />
+                     <text x="${(xs[i - 1] + x) / 2}" y="165" text-anchor="middle" font-size="9.2" font-weight="800" fill="#b8296b">${prevC} + ${prevC}</text>
+                     <text x="${(xs[i - 1] + x) / 2}" y="187" text-anchor="middle" font-size="8.2" font-weight="700" fill="#8c2352">no &divide;2!</text>
+                   </g>`
+                : '';
+
+            return `
+              ${arrow}
+              <g opacity="${op}" style="transition:opacity 0.25s ease;">
+                <rect x="${x - 43}" y="150" width="86" height="46" rx="9" fill="${boxFill}" stroke="${boxStroke}" stroke-width="1.6" />
+                <text x="${x}" y="166" text-anchor="middle" font-size="8.4" font-weight="700" fill="${topTxtFill}">${node.tag}</text>
+                <text x="${x}" y="185" text-anchor="middle" font-size="12" font-weight="800" fill="${mainTxtFill}">${node.nLbl} = ${node.c}</text>
+              </g>`;
+          })
+          .join('');
+
+        // Lower Chart: Chromosome Number vs Generation Growth Curve
+        const yTop = 270;
+        const yBottom = 386;
+        const plotH = yBottom - yTop;
+        const yOf = (c) => Number((yBottom - (c / maxChr) * plotH).toFixed(1));
+
+        const yTicks = [0, sp.twoN * 2, sp.twoN * 4, sp.twoN * 8];
+        const yGridHtml = yTicks
+          .map((val) => {
+            const yy = yOf(val);
+            return `
+              <line x1="104" y1="${yy}" x2="718" y2="${yy}" stroke="${val === 0 ? '#7fa0b8' : '#e4eef5'}" stroke-width="${val === 0 ? 1.5 : 1}" />
+              <text x="96" y="${yy + 3.5}" text-anchor="end" font-size="9.2" font-weight="700" fill="#4a6375">${val}</text>`;
+          })
+          .join('');
+
+        const fullWithoutPts = withoutNodes.map((n, i) => `${xs[i]},${yOf(n.c)}`).join(' ');
+        const visWithPts = withNodes.slice(0, showUpTo + 1).map((n, i) => `${xs[i]},${yOf(n.c)}`).join(' ');
+        const visWithoutPts = withoutNodes.slice(0, showUpTo + 1).map((n, i) => `${xs[i]},${yOf(n.c)}`).join(' ');
+        const areaPts = `${xs[0]},${yBottom} ${visWithoutPts} ${xs[showUpTo]},${yBottom}`;
+
+        const dotsHtml = xs
+          .map((x, i) => {
+            const visible = i <= showUpTo;
+            if (!visible) {
+              return `
+                <circle cx="${x}" cy="${yOf(withNodes[i].c)}" r="3.5" fill="#248a62" opacity="0.2" />
+                <circle cx="${x}" cy="${yOf(withoutNodes[i].c)}" r="3.5" fill="#b8296b" opacity="0.2" />`;
+            }
+            const yG = yOf(withNodes[i].c);
+            const yM = yOf(withoutNodes[i].c);
+            if (i === 0) {
+              return `
+                <circle cx="${x}" cy="${yG}" r="5.5" fill="#20719c" stroke="#ffffff" stroke-width="1.8" />
+                <text x="${x - 10}" y="${yG + 3.5}" text-anchor="end" font-size="9.5" font-weight="800" fill="#0c354d">2n=${sp.twoN}</text>`;
+            }
+            return `
+              <circle cx="${x}" cy="${yG}" r="5" fill="#248a62" stroke="#ffffff" stroke-width="1.6" />
+              <text x="${x}" y="${yG + 13.5}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#248a62">${withNodes[i].c} (1&times;)</text>
+              <circle cx="${x}" cy="${yM}" r="5.5" fill="${withoutNodes[i].fill}" stroke="#ffffff" stroke-width="1.6" />
+              <rect x="${x - 34}" y="${yM - 24}" width="68" height="16" rx="8" fill="${withoutNodes[i].fill}" />
+              <text x="${x}" y="${yM - 13}" text-anchor="middle" font-size="8.8" font-weight="800" fill="#fff5bf">${withoutNodes[i].c} (${withoutNodes[i].mult}&times;)</text>`;
+          })
+          .join('');
+
+        const xAxisLabels = xs
+          .map(
+            (x, i) =>
+              `<text x="${x}" y="403" text-anchor="middle" font-size="9.5" font-weight="${
+                i <= showUpTo ? '800' : '600'
+              }" fill="${i <= showUpTo ? '#0c354d' : '#8aa2b5'}">${shortNames[i]}</text>`
+          )
+          .join('');
+
         reductSvg.innerHTML = `
           <defs>
-            <marker id="rd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="${accent}" />
+            <marker id="rd-arr-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#248a62" />
             </marker>
-            <marker id="rd-arr-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <marker id="rd-arr-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#b8296b" />
             </marker>
           </defs>
-          <rect x="6" y="6" width="748" height="388" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
-          <rect x="20" y="18" width="720" height="32" rx="8" fill="${isWith ? '#0c354d' : '#7a1945'}" />
-          <text x="380" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff5bf">${bannerTitle}</text>
-          ${rowsHtml}`;
+          <rect x="6" y="6" width="748" height="418" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+          <rect x="18" y="12" width="724" height="26" rx="8" fill="#0c354d" />
+          <text x="380" y="29" text-anchor="middle" font-size="11.4" font-weight="800" fill="#fff5bf">
+            Family Lineage &amp; Growth Curve &mdash; ${sp.name}: Diploid (2n = ${sp.twoN}) &bull; Haploid Gamete (n = ${sp.n})
+          </text>
+
+          ${focusBand}
+          ${colHeaders}
+
+          <!-- Swimlane 1: WITH Reduction -->
+          <rect x="18" y="66" width="724" height="66" rx="10" fill="#ffffff" fill-opacity="0.82" stroke="#7fd1b0" stroke-width="1.6" />
+          <rect x="18" y="66" width="84" height="66" rx="10" fill="#248a62" />
+          <rect x="92" y="66" width="10" height="66" fill="#248a62" />
+          <text x="60" y="88" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">WITH</text>
+          <text x="60" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e2f5ed">Reduction</text>
+          <text x="60" y="117" text-anchor="middle" font-size="8.4" font-weight="800" fill="#fff5bf">(Meiosis &divide;2)</text>
+          ${withLaneHtml}
+
+          <!-- Swimlane 2: WITHOUT Reduction -->
+          <rect x="18" y="140" width="724" height="66" rx="10" fill="#ffffff" fill-opacity="0.82" stroke="#e38ab3" stroke-width="1.6" />
+          <rect x="18" y="140" width="84" height="66" rx="10" fill="#b8296b" />
+          <rect x="92" y="140" width="10" height="66" fill="#b8296b" />
+          <text x="60" y="162" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">WITHOUT</text>
+          <text x="60" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fce8f2">Reduction</text>
+          <text x="60" y="191" text-anchor="middle" font-size="8.4" font-weight="800" fill="#fff5bf">(No halving!)</text>
+          ${withoutLaneHtml}
+
+          <!-- Lower Growth Curve Card -->
+          <rect x="18" y="218" width="724" height="196" rx="12" fill="#ffffff" stroke="#c5d9e8" stroke-width="1.6" />
+          <text x="32" y="238" font-size="10.8" font-weight="800" fill="#0c354d">Chromosome Count per Cell Across Generations</text>
+
+          <!-- Legend -->
+          <line x1="406" y1="234" x2="424" y2="234" stroke="#248a62" stroke-width="3" />
+          <circle cx="415" cy="234" r="3.5" fill="#248a62" />
+          <text x="430" y="238" font-size="9.4" font-weight="800" fill="#248a62">With Reduction (flat 2n)</text>
+
+          <line x1="566" y1="234" x2="584" y2="234" stroke="#b8296b" stroke-width="3" />
+          <circle cx="575" cy="234" r="3.5" fill="#b8296b" />
+          <text x="590" y="238" font-size="9.4" font-weight="800" fill="#b8296b">Without Reduction (doubles!)</text>
+
+          <!-- Axes & Grid -->
+          <line x1="104" y1="${yTop - 6}" x2="104" y2="${yBottom}" stroke="#7fa0b8" stroke-width="1.5" />
+          <text x="40" y="324" text-anchor="middle" transform="rotate(-90 40 324)" font-size="9.2" font-weight="800" fill="#4a6375">Chromosomes</text>
+          ${yGridHtml}
+
+          <!-- Faint future preview lines -->
+          <line x1="${xs[0]}" y1="${yOf(sp.twoN)}" x2="${xs[3]}" y2="${yOf(sp.twoN)}" stroke="#248a62" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.22" />
+          <polyline points="${fullWithoutPts}" fill="none" stroke="#b8296b" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.22" />
+
+          <!-- Active shaded area + solid lines -->
+          <polygon points="${areaPts}" fill="rgba(184, 41, 107, 0.09)" />
+          <polyline points="${visWithPts}" fill="none" stroke="#248a62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="${visWithoutPts}" fill="none" stroke="#b8296b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+          ${dotsHtml}
+          ${xAxisLabels}`;
 
         if (reductFootnote) {
-          reductFootnote.innerHTML = isWith
-            ? '<span><strong>With Reduction Division:</strong> Each parent halves its chromosomes (2<em>n</em> &rarr; <em>n</em>) during the production of gametes, so fertilisation (<em>n</em> + <em>n</em>) always restores 2<em>n</em> = 46 and keeps the species chromosome number constant.</span>'
-            : '<span><strong>Without Reduction Division:</strong> If gametes remained diploid (2<em>n</em> = 46), fertilisation would produce a 4<em>n</em> (92) zygote, then 8<em>n</em> (184), then 16<em>n</em> (368) &mdash; doubling every generation!</span>';
+          const w = withoutNodes[focusGen];
+          if (genSel === 'all') {
+            reductFootnote.innerHTML = `<span><strong>Full 3-Generation Lineage (${sp.name}):</strong> With reduction division, Grandparents &rarr; Parents &rarr; Children &rarr; Grandchildren stay flat at <strong>2<em>n</em> = ${sp.twoN}</strong>. Without it, each zygote becomes the next parent and doubles exponentially: <strong>${sp.twoN} &rarr; ${sp.twoN * 2} &rarr; ${sp.twoN * 4} &rarr; ${sp.twoN * 8}</strong> (16<em>n</em>)!</span>`;
+          } else {
+            reductFootnote.innerHTML = `<span><strong>${stageNames[focusGen]} (${sp.name}):</strong> With reduction division, halving gametes keeps cells constant at <strong>2<em>n</em> = ${sp.twoN}</strong> (flat green line). Without it, fusing unhalved gametes produces <strong>${w.nLbl} = ${w.c}</strong> chromosomes (<strong>${w.mult}&times;</strong> normal)!</span>`;
+          }
         }
       }
 
-      reductModeControls.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-reduct-mode]');
+      reductSpeciesControls.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-reduct-sp]');
         if (!btn) return;
-        mode = btn.dataset.reductMode;
-        reductModeControls.querySelectorAll('[data-reduct-mode]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.reductMode === mode);
+        stopReductPlay();
+        spKey = btn.dataset.reductSp;
+        reductSpeciesControls.querySelectorAll('[data-reduct-sp]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.reductSp === spKey);
         });
         renderReductSim();
       });
@@ -7228,12 +7404,39 @@
       reductGenBar.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-reduct-gen]');
         if (!btn) return;
+        stopReductPlay();
         genSel = btn.dataset.reductGen;
-        reductGenBar.querySelectorAll('[data-reduct-gen]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.reductGen === genSel);
-        });
+        syncGenButtons();
         renderReductSim();
       });
+
+      if (reductPlayBtn) {
+        reductPlayBtn.addEventListener('click', () => {
+          if (stepTimer) {
+            stopReductPlay();
+            return;
+          }
+          const sequence = ['1', '2', '3', 'all'];
+          let idx = 0;
+          genSel = sequence[0];
+          syncGenButtons();
+          renderReductSim();
+          reductPlayBtn.classList.add('active');
+          reductPlayBtn.innerHTML = '&#9632; Stop Steps';
+
+          stepTimer = setInterval(() => {
+            if (animationsPaused) return;
+            idx += 1;
+            if (idx >= sequence.length) {
+              stopReductPlay();
+              return;
+            }
+            genSel = sequence[idx];
+            syncGenButtons();
+            renderReductSim();
+          }, 2200);
+        });
+      }
 
       renderReductSim();
     }
