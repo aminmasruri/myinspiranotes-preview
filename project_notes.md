@@ -30,7 +30,7 @@
 
 ## 2. Recent Completed Work (Latest Commits on `main`)
 
-- **Latest** — Redesigned Reproduction Slide 3 (*The Need for a Reduction Division*) into a step-by-step Family Lineage swimlane + aligned Chromosome Growth Curve comparison (with species switcher and auto-stepper).
+- **`806c81f`** — Redesigned Reproduction Slide 3 (*The Need for a Reduction Division*) into a step-by-step Family Lineage swimlane + aligned Chromosome Growth Curve comparison (with species switcher and auto-stepper).
 - **`e58e5d5`** — Added `AGENTS.md` and `project_notes.md` for multi-tool workflow.
 - **`ad4c89a`** — Refined chromosome centromeres and added 8-stage cell diagram identifier activity.
 - **`d40af49`** — Split Meiosis micrograph identifier and exam quiz onto dedicated slides.

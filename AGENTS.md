@@ -55,4 +55,5 @@ For recent history and current status, also read `project_notes.md`.
 - **Git & Multi-Tool Hygiene:**
   - Remote: `origin` → `https://github.com/aminmasruri/myinspiranotes-preview.git` (`main` branch).
   - Run `git status` before and after edits.
-  - Never edit files with two AI tools simultaneously; commit clean, descriptive commits between milestones or before switching tools.
+  - **Auto-commit & push:** After every completed change, automatically stage, commit with a clear descriptive message, and `git push origin main` so GitHub stays in sync. Update `project_notes.md` whenever the change is a notable feature, redesign, or milestone.
+  - Never edit files with two AI tools simultaneously.
