@@ -30,6 +30,8 @@
 
 ## 2. Recent Completed Work (Latest Commits on `main`)
 
+- **Latest** — Fixed slide figure & footnote truncation across desktop, laptop, tablet, and mobile screens by making `.figure-svg-wrap` and `.figure-canvas` flex-scale proportionally to fit without scrollbars or clipping.
+- **`3434141`** — Documented auto-commit and push workflow in `AGENTS.md`.
 - **`806c81f`** — Redesigned Reproduction Slide 3 (*The Need for a Reduction Division*) into a step-by-step Family Lineage swimlane + aligned Chromosome Growth Curve comparison (with species switcher and auto-stepper).
 - **`e58e5d5`** — Added `AGENTS.md` and `project_notes.md` for multi-tool workflow.
 - **`ad4c89a`** — Refined chromosome centromeres and added 8-stage cell diagram identifier activity.
