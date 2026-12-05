@@ -2,8 +2,8 @@
  * MyInspiraNotes — Site & Course CMS Data Store
  */
 window.MYIN_DEFAULT_DATA = {
-  "version": 2,
-  "updatedAt": "2026-12-05T13:45:00+07:00",
+  "version": 3,
+  "updatedAt": "2026-12-05T15:02:00+07:00",
   "theme": {
     "sidebarBgTop": "#20719c",
     "sidebarBgMid": "#185a7d",
@@ -54,7 +54,8 @@ window.MYIN_DEFAULT_DATA = {
           ]
         }
       ],
-      "qualification": "alevel"
+      "qualification": "ial",
+      "board": "cambridge"
     },
     {
       "id": "subj-as-a-chem",
@@ -70,28 +71,32 @@ window.MYIN_DEFAULT_DATA = {
           ]
         }
       ],
-      "qualification": "alevel"
+      "qualification": "ial",
+      "board": "cambridge"
     },
     {
       "id": "subj-as-a-phys",
       "title": "AS & A Level Physics",
-      "qualification": "alevel",
+      "qualification": "ial",
       "open": false,
-      "topics": []
+      "topics": [],
+      "board": "cambridge"
     },
     {
       "id": "subj-igcse-bio",
       "title": "IGCSE Biology",
       "qualification": "igcse",
       "open": false,
-      "topics": []
+      "topics": [],
+      "board": "cambridge"
     },
     {
       "id": "subj-igcse-chem",
       "title": "IGCSE Chemistry",
       "qualification": "igcse",
       "open": false,
-      "topics": []
+      "topics": [],
+      "board": "cambridge"
     },
     {
       "id": "subj-igcse-phys",
@@ -107,7 +112,8 @@ window.MYIN_DEFAULT_DATA = {
             "wave-properties"
           ]
         }
-      ]
+      ],
+      "board": "cambridge"
     }
   ],
   "lessons": {

@@ -38,7 +38,10 @@
   let animationsPaused = false;
   let autoWalkTimer = null;
   let autoWalkStage = null;
-  let activeQualFilter = sessionStorage.getItem('myin_qual_filter') || 'all';
+  let isHomeMode = true;
+  let selectedHomeBoard = null;
+  let activeBoardFilter = 'all';
+  let activeQualFilter = 'all';
   let sidebarSearchQuery = '';
   const loadedPackageLessons = new Set();
   const loadedCssHrefs = new Set();
@@ -48,13 +51,110 @@
 
   window.MYIN_LESSON_MODULES = window.MYIN_LESSON_MODULES || {};
 
+  const EXAM_BOARDS = [
+    {
+      id: 'cambridge',
+      title: 'Cambridge International',
+      monogram: 'CAIE',
+      accent: 'blue',
+      desc: 'Cambridge IGCSE, International AS Level, and International A Level Sciences.',
+      qualifications: [
+        { id: 'igcse', label: 'IGCSE', sub: 'Cambridge IGCSE Sciences' },
+        { id: 'ias', label: 'International AS Level', sub: 'Cambridge International AS Level' },
+        { id: 'ial', label: 'International A Level', sub: 'Cambridge International A Level' }
+      ]
+    },
+    {
+      id: 'oxfordaqa',
+      title: 'OxfordAQA International',
+      monogram: 'OAQA',
+      accent: 'green',
+      desc: 'OxfordAQA International GCSE, International AS Level, and International A Level Sciences.',
+      qualifications: [
+        { id: 'igcse', label: 'International GCSE', sub: 'OxfordAQA International GCSE' },
+        { id: 'ias', label: 'International AS Level', sub: 'OxfordAQA International AS Level' },
+        { id: 'ial', label: 'International A Level', sub: 'OxfordAQA International A Level' }
+      ]
+    },
+    {
+      id: 'edexcel',
+      title: 'Pearson Edexcel International',
+      monogram: 'EDEX',
+      accent: 'magenta',
+      desc: 'Pearson Edexcel International GCSE, International AS Level, and International A Level Sciences.',
+      qualifications: [
+        { id: 'igcse', label: 'International GCSE', sub: 'Pearson Edexcel International GCSE' },
+        { id: 'ias', label: 'International AS Level', sub: 'Pearson Edexcel International AS Level' },
+        { id: 'ial', label: 'International A Level', sub: 'Pearson Edexcel International A Level' }
+      ]
+    }
+  ];
+
+  const CORE_SCIENCES = ['Biology', 'Chemistry', 'Physics'];
+
+  function inferBoard(subj) {
+    if (!subj) return 'cambridge';
+    if (subj.board === 'cambridge' || subj.board === 'oxfordaqa' || subj.board === 'edexcel') {
+      return subj.board;
+    }
+    const probe = `${subj.id || ''} ${subj.title || ''}`.toLowerCase();
+    if (probe.includes('oxford') || probe.includes('aqa')) return 'oxfordaqa';
+    if (probe.includes('edexcel') || probe.includes('pearson')) return 'edexcel';
+    return 'cambridge';
+  }
+
   function inferQualification(subj) {
-    if (!subj) return 'alevel';
-    if (subj.qualification === 'igcse' || subj.qualification === 'alevel') {
+    if (!subj) return 'ial';
+    if (subj.qualification === 'igcse' || subj.qualification === 'ias' || subj.qualification === 'ial') {
       return subj.qualification;
     }
     const probe = `${subj.id || ''} ${subj.title || ''}`.toLowerCase();
-    return probe.includes('igcse') ? 'igcse' : 'alevel';
+    if (probe.includes('igcse') || probe.includes('international gcse') || probe.includes('gcse')) {
+      return 'igcse';
+    }
+    if (
+      (probe.includes('as level') || probe.includes('ias')) &&
+      !probe.includes('a level') &&
+      !probe.includes('as & a')
+    ) {
+      return 'ias';
+    }
+    return 'ial';
+  }
+
+  function getBoardMeta(boardId) {
+    return EXAM_BOARDS.find((b) => b.id === boardId) || EXAM_BOARDS[0];
+  }
+
+  function getQualificationLabel(boardId, qualId) {
+    const b = getBoardMeta(boardId);
+    const q = b.qualifications.find((item) => item.id === qualId);
+    return q ? q.label : 'International A Level';
+  }
+
+  function getPublishedLessonsForSubject(subj) {
+    const ids = [];
+    (subj && subj.topics ? subj.topics : []).forEach((t) => {
+      (t.lessons || []).forEach((lid) => {
+        const l = siteData.lessons && siteData.lessons[lid];
+        if (l && l.status !== 'draft' && !ids.includes(lid)) ids.push(lid);
+      });
+    });
+    return ids;
+  }
+
+  function getSubjectsForBoardQual(boardId, qualId) {
+    return (siteData.menuTree || []).filter(
+      (s) => inferBoard(s) === boardId && inferQualification(s) === qualId
+    );
+  }
+
+  function getBoardPublishedLessonCount(boardId) {
+    let total = 0;
+    (siteData.menuTree || []).forEach((s) => {
+      if (inferBoard(s) === boardId) total += getPublishedLessonsForSubject(s).length;
+    });
+    return total;
   }
 
   function resolvePackageAssetUrl(packagePath, relPath) {
@@ -100,7 +200,10 @@
               parsed.menuTree.push(JSON.parse(JSON.stringify(baseSubj)));
               return;
             }
-            if (baseSubj.qualification && !parsedSubj.qualification) {
+            if (baseSubj.board && !parsedSubj.board) {
+              parsedSubj.board = baseSubj.board;
+            }
+            if (baseSubj.qualification && (!parsedSubj.qualification || parsedSubj.qualification === 'alevel')) {
               parsedSubj.qualification = baseSubj.qualification;
             }
             parsedSubj.topics = parsedSubj.topics || [];
@@ -466,7 +569,7 @@
       <div class="landing-inner">
         <div class="landing-hero">
           <div>
-            <span class="landing-hero-kicker">${inferQualification(subj) === 'igcse' ? 'Cambridge IGCSE' : 'Cambridge AS &amp; A Level'}</span>
+            <span class="landing-hero-kicker">${escapeHtml(getBoardMeta(inferBoard(subj)).title)} &middot; ${escapeHtml(getQualificationLabel(inferBoard(subj), inferQualification(subj)))}</span>
             <h1 class="landing-hero-title">${escapeHtml(subj.title)}</h1>
           </div>
           <div class="landing-hero-actions">
@@ -599,27 +702,197 @@
     renderBreadcrumbParts(parts);
   }
 
-  function syncQualFilterUi() {
-    document.querySelectorAll('[data-qual-filter]').forEach((btn) => {
-      const isAct = btn.dataset.qualFilter === activeQualFilter;
-      btn.classList.toggle('active', isAct);
-      btn.setAttribute('aria-selected', String(isAct));
+  /* ================= SIDEBAR-FREE HOMEPAGE (EXAM BOARD -> QUALIFICATION -> SUBJECT) ================= */
+  const homeViewEl = document.getElementById('homeView');
+  const sidebarContextPill = document.getElementById('sidebarContextPill');
+
+  function enterWorkspaceMode(boardId, qualId) {
+    isHomeMode = false;
+    if (boardId) activeBoardFilter = boardId;
+    if (qualId) activeQualFilter = qualId;
+    if (appShell) appShell.classList.remove('home-mode');
+    syncSidebarContextPill();
+    renderSidebarMenu();
+    syncSidebarLogoState();
+  }
+
+  function syncSidebarContextPill() {
+    if (!sidebarContextPill) return;
+    if (activeBoardFilter !== 'all' && activeQualFilter !== 'all') {
+      const b = getBoardMeta(activeBoardFilter);
+      const qLabel = getQualificationLabel(activeBoardFilter, activeQualFilter);
+      sidebarContextPill.textContent = `${b.title} \u2022 ${qLabel}`;
+      sidebarContextPill.style.display = 'block';
+    } else {
+      sidebarContextPill.style.display = 'none';
+    }
+  }
+
+  function renderHomeView() {
+    if (!homeViewEl) return;
+    const bData = (siteData && siteData.branding) || {};
+    const headerLogo = bData.headerLogo || 'logo_full_blue.png';
+    const copy1 = bData.copyrightTitle || '\u00a9 2026 MyInspiraNotes';
+    const copy2 = bData.copyrightSub || 'All rights reserved.';
+
+    const boardsHtml = EXAM_BOARDS.map((board) => {
+      const count = getBoardPublishedLessonCount(board.id);
+      const isSelected = selectedHomeBoard === board.id;
+      const countText = count > 0 ? `${count} ${count === 1 ? 'lesson' : 'lessons'}` : 'Coming soon';
+      return `
+        <button type="button" class="home-board-card${isSelected ? ' selected' : ''}" data-home-board="${board.id}" data-board-accent="${board.accent}">
+          <div class="home-board-top">
+            <span class="home-board-monogram">${escapeHtml(board.monogram)}</span>
+            <span class="home-count-pill${count === 0 ? ' empty' : ''}">${countText}</span>
+          </div>
+          <div class="home-board-title">${escapeHtml(board.title)}</div>
+          <div class="home-board-desc">${escapeHtml(board.desc)}</div>
+          <div class="home-board-cta">
+            ${isSelected ? 'Selected &darr;' : 'Choose qualification &rarr;'}
+          </div>
+        </button>`;
+    }).join('');
+
+    let qualsPanelHtml = '';
+    if (selectedHomeBoard) {
+      const activeBoard = getBoardMeta(selectedHomeBoard);
+      const qualCardsHtml = activeBoard.qualifications
+        .map((q) => {
+          const matchingSubjs = getSubjectsForBoardQual(activeBoard.id, q.id);
+          const qualTotalLessons = matchingSubjs.reduce((acc, s) => acc + getPublishedLessonsForSubject(s).length, 0);
+
+          // Build rows for Biology, Chemistry, Physics + any extra custom subjects under this board+qualification
+          const usedSubjIds = new Set();
+          const scienceRows = CORE_SCIENCES.map((sciName) => {
+            const match = matchingSubjs.find((s) =>
+              String(s.title || '').toLowerCase().includes(sciName.toLowerCase())
+            );
+            if (match) usedSubjIds.add(match.id);
+            const cnt = match ? getPublishedLessonsForSubject(match).length : 0;
+            return {
+              label: sciName,
+              subjId: match ? match.id : null,
+              count: cnt
+            };
+          });
+          matchingSubjs.forEach((s) => {
+            if (!usedSubjIds.has(s.id)) {
+              scienceRows.push({
+                label: s.title,
+                subjId: s.id,
+                count: getPublishedLessonsForSubject(s).length
+              });
+            }
+          });
+
+          const subjButtonsHtml = scienceRows
+            .map((row) => {
+              const hasLessons = row.subjId && row.count > 0;
+              return `
+                <button type="button" class="home-subj-btn" ${hasLessons ? `data-home-open-subj="${escapeHtml(row.subjId)}" data-home-b="${activeBoard.id}" data-home-q="${q.id}"` : 'disabled'}>
+                  <span>${escapeHtml(row.label)}</span>
+                  <span class="home-subj-meta">${hasLessons ? `${row.count} ${row.count === 1 ? 'lesson' : 'lessons'} &rarr;` : 'Coming soon'}</span>
+                </button>`;
+            })
+            .join('');
+
+          const firstLiveSubj = matchingSubjs.find((s) => getPublishedLessonsForSubject(s).length > 0);
+          return `
+            <div class="home-qual-card${qualTotalLessons > 0 ? ' has-content' : ''}">
+              <div class="home-qual-head">
+                <div>
+                  <button type="button" class="home-qual-title-btn" ${firstLiveSubj ? `data-home-open-subj="${escapeHtml(firstLiveSubj.id)}" data-home-b="${activeBoard.id}" data-home-q="${q.id}"` : 'disabled'}>
+                    ${escapeHtml(q.label)}
+                  </button>
+                  <div class="home-qual-sub">${escapeHtml(q.sub)}</div>
+                </div>
+                <span class="home-count-pill${qualTotalLessons === 0 ? ' empty' : ''}">
+                  ${qualTotalLessons > 0 ? `${qualTotalLessons} live` : '0 lessons'}
+                </span>
+              </div>
+              <div class="home-subjects-list">${subjButtonsHtml}</div>
+            </div>`;
+        })
+        .join('');
+
+      qualsPanelHtml = `
+        <section class="home-quals-panel" aria-live="polite">
+          <div class="home-step-label">
+            <span class="home-step-num">2</span>
+            <span>Choose Qualification &amp; Subject &mdash; ${escapeHtml(activeBoard.title)}</span>
+          </div>
+          <div class="home-quals-grid">${qualCardsHtml}</div>
+        </section>`;
+    }
+
+    homeViewEl.innerHTML = `
+      <header class="home-header">
+        <img src="${escapeHtml(headerLogo)}" alt="MyInspiraNotes" class="home-brand-logo" />
+        <span class="home-header-tag">Interactive Science Presentations</span>
+      </header>
+      <div class="home-container">
+        <div class="home-hero">
+          <span class="home-hero-kicker">Classroom Teaching Platform</span>
+          <h1 class="home-hero-title">Select Your Examination Board</h1>
+          <p class="home-hero-sub">Choose an international examination board and qualification below to open the interactive slide library for Biology, Chemistry, and Physics.</p>
+        </div>
+
+        <div>
+          <div class="home-step-label">
+            <span class="home-step-num">1</span>
+            <span>Examination Board</span>
+          </div>
+          <div class="home-boards-grid">${boardsHtml}</div>
+        </div>
+
+        ${qualsPanelHtml}
+      </div>
+      <footer class="home-footer">
+        <span><strong>${escapeHtml(copy1)}</strong> &middot; ${escapeHtml(copy2)}</span>
+        <span>Designed for Classroom Projectors, Smartboards &amp; Tablets</span>
+      </footer>`;
+
+    homeViewEl.querySelectorAll('[data-home-board]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedHomeBoard = btn.dataset.homeBoard;
+        renderHomeView();
+        const panel = homeViewEl.querySelector('.home-quals-panel');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    homeViewEl.querySelectorAll('[data-home-open-subj]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const subjId = btn.dataset.homeOpenSubj;
+        const bId = btn.dataset.homeB;
+        const qId = btn.dataset.homeQ;
+        enterWorkspaceMode(bId, qId);
+        openSubjectLanding(subjId);
+      });
     });
   }
 
-  const qualTabsContainer = document.getElementById('qualFilterTabs');
-  if (qualTabsContainer) {
-    syncQualFilterUi();
-    qualTabsContainer.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-qual-filter]');
-      if (!btn) return;
-      activeQualFilter = btn.dataset.qualFilter || 'all';
-      try {
-        sessionStorage.setItem('myin_qual_filter', activeQualFilter);
-      } catch (_) {}
-      syncQualFilterUi();
-      renderSidebarMenu();
-    });
+  function openHomeView(updateHash) {
+    stopAutoWalk();
+    unmountActiveLessonModule();
+    isHomeMode = true;
+    if (appShell) appShell.classList.add('home-mode');
+    const siteName = (siteData.branding && siteData.branding.siteName) || 'MyInspiraNotes';
+    document.title = `${siteName} \u2014 Interactive Science Presentations`;
+    if (updateHash !== false && window.location.hash && window.location.hash !== '#home') {
+      history.replaceState(null, '', '#home');
+    }
+    renderHomeView();
+    if (homeViewEl) homeViewEl.scrollTop = 0;
+  }
+
+  const sidebarHomeBtn = document.getElementById('sidebarHomeBtn');
+  if (sidebarHomeBtn) {
+    sidebarHomeBtn.addEventListener('click', () => openHomeView(true));
+  }
+  const sidebarHomeLogoBtn = document.getElementById('sidebarHomeLogoBtn');
+  if (sidebarHomeLogoBtn) {
+    sidebarHomeLogoBtn.addEventListener('click', () => openHomeView(true));
   }
 
   const sidebarSearchEl = document.getElementById('sidebarSearchInput');
@@ -637,7 +910,9 @@
     const q = sidebarSearchQuery;
 
     (siteData.menuTree || []).forEach((subj) => {
+      const board = inferBoard(subj);
       const qual = inferQualification(subj);
+      if (activeBoardFilter !== 'all' && board !== activeBoardFilter) return;
       if (activeQualFilter !== 'all' && qual !== activeQualFilter) return;
 
       const subjMatches = !q || String(subj.title || '').toLowerCase().includes(q);
@@ -665,7 +940,7 @@
 
       const qualBadgeHtml =
         activeQualFilter === 'all'
-          ? `<span class="nav-qual-badge">${qual === 'igcse' ? 'IGCSE' : 'A Level'}</span>`
+          ? `<span class="nav-qual-badge">${escapeHtml(getQualificationLabel(board, qual))}</span>`
           : '';
 
       const subjBtn = document.createElement('button');
@@ -1556,6 +1831,14 @@
     stopAutoWalk();
     currentChapter = chapterId;
     const lesson = siteData.lessons[chapterId];
+    const trail = findLessonTrail(chapterId);
+    const trailSubj = trail.subjId ? (siteData.menuTree || []).find((s) => s.id === trail.subjId) : null;
+    if (isHomeMode) {
+      enterWorkspaceMode(
+        trailSubj ? inferBoard(trailSubj) : 'all',
+        trailSubj ? inferQualification(trailSubj) : 'all'
+      );
+    }
     closeLandingView();
 
     document.querySelectorAll('.chapter-deck').forEach((deck) => {
@@ -6557,12 +6840,21 @@
     applySiteTheme(siteData);
     syncSecurityState(siteData);
     syncDecksFromSiteData();
-    renderSidebarMenu();
-    const targetLesson =
-      keepPosition && siteData.lessons && siteData.lessons[currentChapter]
-        ? currentChapter
-        : resolveChapterFromHash() || getFirstMenuLessonId();
-    goToChapter(targetLesson, keepPosition ? currentSlide : 0);
+
+    const hashChapter = resolveChapterFromHash();
+    if (keepPosition && !isHomeMode && siteData.lessons && siteData.lessons[currentChapter]) {
+      renderSidebarMenu();
+      goToChapter(currentChapter, currentSlide);
+      return;
+    }
+    if (hashChapter) {
+      const trail = findLessonTrail(hashChapter);
+      const subj = trail.subjId ? (siteData.menuTree || []).find((s) => s.id === trail.subjId) : null;
+      enterWorkspaceMode(subj ? inferBoard(subj) : 'all', subj ? inferQualification(subj) : 'all');
+      goToChapter(hashChapter, keepPosition ? currentSlide : 0);
+      return;
+    }
+    openHomeView(false);
   }
 
   window.addEventListener('storage', (e) => {
@@ -6580,10 +6872,14 @@
           applySiteTheme(siteData);
           syncSecurityState(siteData);
           syncDecksFromSiteData();
-          renderSidebarMenu();
-          const targetLesson =
-            siteData.lessons && siteData.lessons[currentChapter] ? currentChapter : getFirstMenuLessonId();
-          goToChapter(targetLesson, currentSlide);
+          if (isHomeMode) {
+            renderHomeView();
+          } else {
+            renderSidebarMenu();
+            const targetLesson =
+              siteData.lessons && siteData.lessons[currentChapter] ? currentChapter : getFirstMenuLessonId();
+            goToChapter(targetLesson, currentSlide);
+          }
         } else {
           refreshSiteFromData(true);
         }
@@ -6592,8 +6888,13 @@
   }
 
   window.addEventListener('hashchange', () => {
+    const raw = (window.location.hash || '').replace(/^#/, '').trim();
+    if (!raw || raw === 'home') {
+      openHomeView(false);
+      return;
+    }
     const hId = resolveChapterFromHash();
-    if (hId && hId !== currentChapter) {
+    if (hId && (isHomeMode || hId !== currentChapter)) {
       goToChapter(hId, 0);
     }
   });

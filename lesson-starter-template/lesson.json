@@ -2,6 +2,7 @@
   "id": "sample-topic-lesson",
   "slug": "sample-topic-lesson",
   "title": "Sample Science Lesson",
+  "board": "cambridge",
   "qualification": "igcse",
   "subject": "IGCSE Biology",
   "topic": "Cells and Organisation",

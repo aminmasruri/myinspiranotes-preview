@@ -26,8 +26,10 @@ For recent history and current status, also read `project_notes.md`.
 All new lessons across IGCSE and AS & A Level Biology, Chemistry, and Physics MUST be created as **Modular Lesson Packages**:
 
 ### Option A: Directly inside the repo (`lessons/...`)
-1. Create `lessons/<igcse|alevel>/<subject-slug>/<topic-slug>/<lesson-slug>/`:
-   - `lesson.json` — Full lesson metadata, `smartObjective`, `indicators`, and `slides` (with `quizBank`, `classifierChoices`, `classifierItems`, `flashcards`).
+1. Create `lessons/<board>/<qualification>/<subject-slug>/<topic-slug>/<lesson-slug>/` where:
+   - `<board>` is `cambridge` (*Cambridge International*), `oxfordaqa` (*OxfordAQA International*), or `edexcel` (*Pearson Edexcel International*).
+   - `<qualification>` is `igcse` (*IGCSE* for Cambridge / *International GCSE* for OxfordAQA & Edexcel), `ias` (*International AS Level*), or `ial` (*International A Level*).
+   - `lesson.json` — Full lesson metadata (`board`, `qualification`, `subject`, `topic`, `smartObjective`, `indicators`, and `slides` with `quizBank`, `classifierChoices`, `classifierItems`, `flashcards`).
    - `slides.html` — `<section class="slide" data-index="0" data-title="...">...</section>` markup. Reference lesson media relatively via `assets/filename.ext` (the loader rewrites relative paths automatically).
    - `lesson.js` *(optional)* — Custom simulator controller registered via:
      ```js
@@ -38,7 +40,7 @@ All new lessons across IGCSE and AS & A Level Biology, Chemistry, and Physics MU
      ```
    - `lesson.css` *(optional)* — Scoped custom CSS if needed (`"hasCss": true` in `lesson.json`).
    - `assets/` *(optional)* — Images/micrographs for this lesson.
-2. Add ONLY a lightweight catalog stub to `data/site-data.json` (and sync `data/site-data.js`) + add the `lessonId` to the matching `menuTree` topic:
+2. Add ONLY a lightweight catalog stub to `data/site-data.json` (and sync `data/site-data.js`) + add the `lessonId` to the matching `menuTree` subject (with matching `board` and `qualification` so it links automatically on the sidebar-free Homepage!).
    ```json
    "my-lesson-id": {
      "id": "my-lesson-id",

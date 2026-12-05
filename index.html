@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261205a" />
+  <link rel="stylesheet" href="styles.css?v=20261205b" />
 </head>
 <body>
   <noscript>
@@ -20,19 +20,23 @@
       </div>
     </div>
   </noscript>
-  <div class="app-shell" id="appShell">
-    <!-- ================= LEFT SIDEBAR (CMS-Configurable Colors & Menu Tree) ================= -->
+  <div class="app-shell home-mode" id="appShell">
+    <!-- ================= LEFT SIDEBAR (Appears once a Qualification / Subject is selected) ================= -->
     <aside class="sidebar" aria-label="General Navigation">
       <div class="sidebar-brand">
-        <img src="logo_full_white.png" alt="MyInspiraNotes Logo" class="sidebar-logo" id="sidebarBrandLogo" />
+        <button type="button" class="sidebar-logo-btn" id="sidebarHomeLogoBtn" title="Return to Homepage (All Exam Boards)">
+          <img src="logo_full_white.png" alt="MyInspiraNotes Logo" class="sidebar-logo" id="sidebarBrandLogo" />
+        </button>
       </div>
 
-      <div class="sidebar-filter-bar" aria-label="Qualification and Lesson Filter">
-        <div class="qual-tabs" id="qualFilterTabs" role="tablist" aria-label="Qualification Level">
-          <button type="button" class="qual-tab-btn active" data-qual-filter="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="qual-tab-btn" data-qual-filter="igcse" role="tab" aria-selected="false">IGCSE</button>
-          <button type="button" class="qual-tab-btn" data-qual-filter="alevel" role="tab" aria-selected="false">AS &amp; A Level</button>
-        </div>
+      <div class="sidebar-filter-bar" aria-label="Qualification Context and Lesson Filter">
+        <button type="button" class="sidebar-home-btn" id="sidebarHomeBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>All Exam Boards</span>
+        </button>
+        <div class="sidebar-context-pill" id="sidebarContextPill" style="display:none;"></div>
         <div class="sidebar-search-wrap">
           <svg class="sidebar-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
@@ -67,6 +71,9 @@
 
     <!-- ================= MAIN WHITE PRESENTATION AREA ================= -->
     <div class="main-stage">
+      <!-- ================= STYLIZED SIDEBAR-FREE HOMEPAGE ================= -->
+      <section class="home-view" id="homeView" aria-label="Examination Board and Qualification Selector"></section>
+
       <header class="top-header">
         <div class="header-left">
           <button class="icon-btn" id="toggleSidebarBtn" title="Toggle Sidebar (F)" aria-label="Toggle Sidebar">
@@ -4411,7 +4418,7 @@
     </div>
   </div>
 
-  <script src="data/site-data.js?v=20261205a"></script>
-  <script src="app.js?v=20261205a" defer></script>
+  <script src="data/site-data.js?v=20261205b"></script>
+  <script src="app.js?v=20261205b" defer></script>
 </body>
 </html>

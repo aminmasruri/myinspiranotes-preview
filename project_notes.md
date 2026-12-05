@@ -26,7 +26,11 @@
 
 ## 2. Recent Completed Work (Latest Commits on `main`)
 
-- **Latest (v2 Modular Multi-Science & `.zip` Importer Upgrade):**
+- **Latest (Sidebar-Free Exam Board Homepage & Auto-Linking):**
+  - Added a stylized, sidebar-free Homepage (`#homeView` / `.app-shell.home-mode`) as the default entry view — the sidebar stays hidden until a teacher clicks a Qualification / Subject (e.g., *Cambridge International → International A Level → Chemistry*), and includes an **All Exam Boards** back button + clickable logo to return home anytime.
+  - Added 3 Examination Board cards: **Cambridge International**, **OxfordAQA International**, and **Pearson Edexcel International**. Clicking any board reveals its 3 Qualifications (**IGCSE** for Cambridge / **International GCSE** for OxfordAQA & Edexcel, **International AS Level**, and **International A Level**) with live Science subject links (`Biology`, `Chemistry`, `Physics`) that stay muted until lessons exist and **link automatically** once a lesson is created or `.zip`-imported.
+  - Tagged `board` (`cambridge` / `oxfordaqa` / `edexcel`) and 3-tier `qualification` (`igcse` / `ias` / `ial`) across `data/site-data.json`, `data/site-data.js`, `app.js`, offline `cms.html`/`cms.js`, and `server.py`.
+- **v2 Modular Multi-Science & `.zip` Importer Upgrade (`05bbd5a`):**
   - Added `All | IGCSE | AS & A Level` qualification switcher and instant topic/lesson search bar in the sidebar.
   - Built lazy-loading modular lesson engine (`deliveryMode: "package"` and `"iframe-deck"`) + `window.MYIN_ENGINE` API in `app.js` with clean `mount()` / `unmount()` lifecycle and relative asset path rewriting.
   - Added `<noscript>` fallback, slide media right-click/drag/print copy-protection (preserving `[draggable="true"]` interactive activity cards), and optional teacher watermark support.
