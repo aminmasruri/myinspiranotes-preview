@@ -9,6 +9,7 @@ cms.css
 cms.js
 server.py
 start_cms.bat
+auth-config.php
 
 # System / Python cache
 __pycache__/

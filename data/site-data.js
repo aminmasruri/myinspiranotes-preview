@@ -2,8 +2,8 @@
  * MyInspiraNotes — Site & Course CMS Data Store
  */
 window.MYIN_DEFAULT_DATA = {
-  "version": 1,
-  "updatedAt": "2026-11-28T13:10:00+07:00",
+  "version": 2,
+  "updatedAt": "2026-12-05T13:45:00+07:00",
   "theme": {
     "sidebarBgTop": "#20719c",
     "sidebarBgMid": "#185a7d",
@@ -53,7 +53,8 @@ window.MYIN_DEFAULT_DATA = {
             "meiosis"
           ]
         }
-      ]
+      ],
+      "qualification": "alevel"
     },
     {
       "id": "subj-as-a-chem",
@@ -66,6 +67,44 @@ window.MYIN_DEFAULT_DATA = {
           "open": true,
           "lessons": [
             "electrode-potentials"
+          ]
+        }
+      ],
+      "qualification": "alevel"
+    },
+    {
+      "id": "subj-as-a-phys",
+      "title": "AS & A Level Physics",
+      "qualification": "alevel",
+      "open": false,
+      "topics": []
+    },
+    {
+      "id": "subj-igcse-bio",
+      "title": "IGCSE Biology",
+      "qualification": "igcse",
+      "open": false,
+      "topics": []
+    },
+    {
+      "id": "subj-igcse-chem",
+      "title": "IGCSE Chemistry",
+      "qualification": "igcse",
+      "open": false,
+      "topics": []
+    },
+    {
+      "id": "subj-igcse-phys",
+      "title": "IGCSE Physics",
+      "qualification": "igcse",
+      "open": true,
+      "topics": [
+        {
+          "id": "topic-igcse-waves",
+          "title": "Waves",
+          "open": true,
+          "lessons": [
+            "wave-properties"
           ]
         }
       ]
@@ -1517,6 +1556,22 @@ window.MYIN_DEFAULT_DATA = {
           ]
         }
       ]
+    },
+    "wave-properties": {
+      "id": "wave-properties",
+      "slug": "wave-properties",
+      "status": "published",
+      "title": "General Wave Properties",
+      "deliveryMode": "package",
+      "packagePath": "lessons/igcse/physics/waves/wave-properties",
+      "hasJs": true,
+      "smartObjective": "By the end of this lesson, you will be able to describe wave motion as energy transfer without net matter transfer, distinguish transverse and longitudinal waves, define amplitude, wavelength, frequency, and wave speed, and apply v = f × λ."
     }
+  },
+  "security": {
+    "protectMedia": true,
+    "protectShortcuts": true,
+    "blockPrint": true,
+    "watermarkText": ""
   }
 };

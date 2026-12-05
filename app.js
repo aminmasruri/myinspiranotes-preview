@@ -38,6 +38,46 @@
   let animationsPaused = false;
   let autoWalkTimer = null;
   let autoWalkStage = null;
+  let activeQualFilter = sessionStorage.getItem('myin_qual_filter') || 'all';
+  let sidebarSearchQuery = '';
+  const loadedPackageLessons = new Set();
+  const loadedCssHrefs = new Set();
+  const loadedScriptSrcs = new Set();
+  let activeMountedLessonId = null;
+  let activeLoadToken = 0;
+
+  window.MYIN_LESSON_MODULES = window.MYIN_LESSON_MODULES || {};
+
+  function inferQualification(subj) {
+    if (!subj) return 'alevel';
+    if (subj.qualification === 'igcse' || subj.qualification === 'alevel') {
+      return subj.qualification;
+    }
+    const probe = `${subj.id || ''} ${subj.title || ''}`.toLowerCase();
+    return probe.includes('igcse') ? 'igcse' : 'alevel';
+  }
+
+  function resolvePackageAssetUrl(packagePath, relPath) {
+    const cleanPkg = String(packagePath || '').replace(/^\/+|\/+$/g, '');
+    const cleanRel = String(relPath || '').replace(/^\/+/, '');
+    const joined = cleanRel ? `${cleanPkg}/${cleanRel}` : cleanPkg;
+    if (window.MYIN_GATEWAY_URL) {
+      const sep = window.MYIN_GATEWAY_URL.includes('?') ? '&' : '?';
+      return `${window.MYIN_GATEWAY_URL}${sep}path=${encodeURIComponent(joined)}`;
+    }
+    return joined;
+  }
+
+  function rewritePackageRelativePaths(htmlStr, packagePath) {
+    if (!htmlStr || !packagePath) return htmlStr || '';
+    return String(htmlStr).replace(
+      /\b(src|href|xlink:href)=(["'])(?!https?:|data:|#|\/|mailto:)([^"']+)\2/gi,
+      (_, attr, quote, relVal) => {
+        const cleanRel = relVal.replace(/^\.\//, '');
+        return `${attr}=${quote}${resolvePackageAssetUrl(packagePath, cleanRel)}${quote}`;
+      }
+    );
+  }
 
   function loadSiteData() {
     const base = window.MYIN_DEFAULT_DATA ? JSON.parse(JSON.stringify(window.MYIN_DEFAULT_DATA)) : { theme: {}, branding: {}, menuTree: [], lessons: {} };
@@ -60,6 +100,9 @@
               parsed.menuTree.push(JSON.parse(JSON.stringify(baseSubj)));
               return;
             }
+            if (baseSubj.qualification && !parsedSubj.qualification) {
+              parsedSubj.qualification = baseSubj.qualification;
+            }
             parsedSubj.topics = parsedSubj.topics || [];
             (baseSubj.topics || []).forEach((baseTopic) => {
               let parsedTopic = parsedSubj.topics.find((t) => t.id === baseTopic.id);
@@ -75,6 +118,9 @@
               });
             });
           });
+          if (!parsed.security && base.security) {
+            parsed.security = JSON.parse(JSON.stringify(base.security));
+          }
           if (parsed.lessons.energy && Array.isArray(parsed.lessons.energy.slides) && parsed.lessons.energy.slides.length > 4) {
             parsed.lessons.energy.slides = parsed.lessons.energy.slides.slice(0, 4);
             try {
@@ -195,7 +241,9 @@
   function closeLandingView() {
     if (landingView) landingView.style.display = 'none';
     if (slidesViewportEl) slidesViewportEl.style.display = '';
-    if (bottomNavEl) bottomNavEl.style.display = '';
+    const curLesson = siteData.lessons && siteData.lessons[currentChapter];
+    const hideBottom = curLesson && curLesson.deliveryMode === 'iframe-deck';
+    if (bottomNavEl) bottomNavEl.style.display = hideBottom ? 'none' : '';
   }
 
   function showLandingView() {
@@ -336,6 +384,31 @@
           <text x="160" y="186" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c354d">E&#730; Cell Potential</text>
         </svg>`;
     }
+    const lessonObj = siteData.lessons && siteData.lessons[id];
+    if (lessonObj && lessonObj.thumbnailUrl) {
+      const thumbSrc = lessonObj.packagePath
+        ? resolvePackageAssetUrl(lessonObj.packagePath, lessonObj.thumbnailUrl)
+        : lessonObj.thumbnailUrl;
+      return `<img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(lessonObj.title || id)}" />`;
+    }
+    const lowerId = String(id || '').toLowerCase();
+    if (lowerId.includes('wave') || lowerId.includes('phys')) {
+      return `
+        <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Physics wave diagram">
+          <defs>
+            <linearGradient id="phBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e6f2f8" />
+              <stop offset="100%" stop-color="#fce8f2" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#phBg)" />
+          <line x1="26" y1="102" x2="294" y2="102" stroke="#8aa5b8" stroke-width="1.8" stroke-dasharray="5 4" />
+          <path d="M 28 102 Q 61 36, 94 102 T 160 102 T 226 102 T 292 102" fill="none" stroke="#20719c" stroke-width="4" stroke-linecap="round" />
+          <line x1="94" y1="48" x2="226" y2="48" stroke="#b8296b" stroke-width="2.2" />
+          <text x="160" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#b8296b">&lambda; (Wavelength)</text>
+          <text x="160" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="#0c354d">v = f &times; &lambda;</text>
+        </svg>`;
+    }
     return `
       <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lesson preview">
         <defs>
@@ -393,14 +466,18 @@
       <div class="landing-inner">
         <div class="landing-hero">
           <div>
-            <span class="landing-hero-kicker">Subject</span>
+            <span class="landing-hero-kicker">${inferQualification(subj) === 'igcse' ? 'Cambridge IGCSE' : 'Cambridge AS &amp; A Level'}</span>
             <h1 class="landing-hero-title">${escapeHtml(subj.title)}</h1>
           </div>
           <div class="landing-hero-actions">
             <button type="button" class="ctrl-btn" id="landingResumeBtn">&larr; Back to Slide</button>
           </div>
         </div>
-        <div class="landing-grid">${topicCardsHtml}</div>
+        ${
+          topicCardsHtml
+            ? `<div class="landing-grid">${topicCardsHtml}</div>`
+            : `<div class="package-state-card"><strong>No topics published in ${escapeHtml(subj.title)} yet.</strong><span>Prepare a lesson package separately and upload its <code>.zip</code> in CMS Studio to populate this subject automatically.</span></div>`
+        }
       </div>`;
 
     bindLandingEvents();
@@ -456,7 +533,11 @@
             <button type="button" class="ctrl-btn" id="landingResumeBtn">Back to Slide</button>
           </div>
         </div>
-        <div class="landing-grid">${lessonCardsHtml}</div>
+        ${
+          lessonCardsHtml
+            ? `<div class="landing-grid">${lessonCardsHtml}</div>`
+            : `<div class="package-state-card"><strong>No published lessons in ${escapeHtml(topic.title)} yet.</strong><span>Import a lesson <code>.zip</code> package in CMS Studio to add slides here.</span></div>`
+        }
       </div>`;
 
     bindLandingEvents();
@@ -518,18 +599,79 @@
     renderBreadcrumbParts(parts);
   }
 
+  function syncQualFilterUi() {
+    document.querySelectorAll('[data-qual-filter]').forEach((btn) => {
+      const isAct = btn.dataset.qualFilter === activeQualFilter;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+  }
+
+  const qualTabsContainer = document.getElementById('qualFilterTabs');
+  if (qualTabsContainer) {
+    syncQualFilterUi();
+    qualTabsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-qual-filter]');
+      if (!btn) return;
+      activeQualFilter = btn.dataset.qualFilter || 'all';
+      try {
+        sessionStorage.setItem('myin_qual_filter', activeQualFilter);
+      } catch (_) {}
+      syncQualFilterUi();
+      renderSidebarMenu();
+    });
+  }
+
+  const sidebarSearchEl = document.getElementById('sidebarSearchInput');
+  if (sidebarSearchEl) {
+    sidebarSearchEl.addEventListener('input', (e) => {
+      sidebarSearchQuery = (e.target.value || '').trim().toLowerCase();
+      renderSidebarMenu();
+    });
+  }
+
   function renderSidebarMenu() {
     if (!sidebarTreeRoot) return;
     sidebarTreeRoot.innerHTML = '';
+    let renderedCount = 0;
+    const q = sidebarSearchQuery;
 
     (siteData.menuTree || []).forEach((subj) => {
+      const qual = inferQualification(subj);
+      if (activeQualFilter !== 'all' && qual !== activeQualFilter) return;
+
+      const subjMatches = !q || String(subj.title || '').toLowerCase().includes(q);
+      const filteredTopics = [];
+
+      (subj.topics || []).forEach((topic) => {
+        const topicMatches = subjMatches || String(topic.title || '').toLowerCase().includes(q);
+        const matchingLessons = (topic.lessons || []).filter((lessonId) => {
+          const lesson = siteData.lessons && siteData.lessons[lessonId];
+          if (!lesson || lesson.status === 'draft') return false;
+          if (!q || topicMatches) return true;
+          return String(lesson.title || '').toLowerCase().includes(q);
+        });
+        if (!q || topicMatches || matchingLessons.length > 0) {
+          filteredTopics.push({ topic, matchingLessons });
+        }
+      });
+
+      if (q && !subjMatches && filteredTopics.length === 0) return;
+      renderedCount += 1;
+
+      const forceOpen = Boolean(q) || subj.open !== false;
       const subjLi = document.createElement('li');
-      subjLi.className = 'nav-group' + (subj.open !== false ? ' open' : '');
+      subjLi.className = 'nav-group' + (forceOpen ? ' open' : '');
+
+      const qualBadgeHtml =
+        activeQualFilter === 'all'
+          ? `<span class="nav-qual-badge">${qual === 'igcse' ? 'IGCSE' : 'A Level'}</span>`
+          : '';
 
       const subjBtn = document.createElement('button');
       subjBtn.type = 'button';
       subjBtn.className = 'nav-menu-btn nav-level-1';
-      subjBtn.setAttribute('aria-expanded', String(subj.open !== false));
+      subjBtn.setAttribute('aria-expanded', String(forceOpen));
       subjBtn.innerHTML = `
         <span class="nav-menu-label">
           <svg class="nav-menu-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -538,9 +680,12 @@
           </svg>
           <span>${escapeHtml(subj.title)}</span>
         </span>
-        <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>`;
+        <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0;">
+          ${qualBadgeHtml}
+          <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>`;
       subjBtn.addEventListener('click', (e) => {
         if (e.target.closest('.nav-chevron')) {
           const open = subjLi.classList.toggle('open');
@@ -560,14 +705,15 @@
       const topicUl = document.createElement('ul');
       topicUl.className = 'nav-subtree';
 
-      (subj.topics || []).forEach((topic) => {
+      filteredTopics.forEach(({ topic, matchingLessons }) => {
+        const topicForceOpen = Boolean(q) || topic.open !== false;
         const topicLi = document.createElement('li');
-        topicLi.className = 'nav-group' + (topic.open !== false ? ' open' : '');
+        topicLi.className = 'nav-group' + (topicForceOpen ? ' open' : '');
 
         const topicBtn = document.createElement('button');
         topicBtn.type = 'button';
         topicBtn.className = 'nav-menu-btn nav-level-2';
-        topicBtn.setAttribute('aria-expanded', String(topic.open !== false));
+        topicBtn.setAttribute('aria-expanded', String(topicForceOpen));
         topicBtn.innerHTML = `
           <span class="nav-menu-label">
             <span class="nav-branch-dot" aria-hidden="true"></span>
@@ -595,7 +741,7 @@
         const lessonUl = document.createElement('ul');
         lessonUl.className = 'nav-subtree';
 
-        (topic.lessons || []).forEach((lessonId) => {
+        matchingLessons.forEach((lessonId) => {
           const lesson = siteData.lessons && siteData.lessons[lessonId];
           if (!lesson || lesson.status === 'draft') return;
 
@@ -629,6 +775,15 @@
       subjLi.appendChild(topicUl);
       sidebarTreeRoot.appendChild(subjLi);
     });
+
+    if (renderedCount === 0) {
+      const emptyLi = document.createElement('li');
+      emptyLi.className = 'sidebar-empty-hint';
+      emptyLi.textContent = q
+        ? `No lessons matching "${sidebarSearchEl ? sidebarSearchEl.value : q}".`
+        : 'No subjects in this qualification yet.';
+      sidebarTreeRoot.appendChild(emptyLi);
+    }
   }
 
   /* ================= DYNAMIC CUSTOM SLIDE RENDERER ================= */
@@ -782,12 +937,17 @@
   }
 
   function syncDecksFromSiteData() {
-    // 1. Remove previously generated dynamic decks & slides
-    document.querySelectorAll('[data-cms-generated-deck="true"]').forEach((d) => d.remove());
+    // 1. Remove previously generated dynamic decks & slides (keep lazy-loaded package decks intact)
+    document
+      .querySelectorAll('[data-cms-generated-deck="true"]:not([data-package-deck="true"])')
+      .forEach((d) => d.remove());
     document.querySelectorAll('[data-cms-generated="true"]').forEach((s) => s.remove());
 
-    // 2. Sync every lesson in siteData.lessons
+    // 2. Sync non-package lessons in siteData.lessons (package & iframe-deck lessons lazy-load on demand)
     Object.values(siteData.lessons || {}).forEach((lesson) => {
+      if (lesson.deliveryMode === 'package' || lesson.deliveryMode === 'iframe-deck') {
+        return;
+      }
       let deck = document.querySelector(`.chapter-deck[data-chapter-deck="${lesson.id}"]`);
       if (!deck) {
         deck = document.createElement('div');
@@ -1120,6 +1280,269 @@
     });
   }
 
+  /* ================= MODULAR LESSON PACKAGE & IFRAME DECK LOADER ================= */
+  function unmountActiveLessonModule() {
+    if (!activeMountedLessonId) return;
+    const prevMod = window.MYIN_LESSON_MODULES && window.MYIN_LESSON_MODULES[activeMountedLessonId];
+    if (prevMod && typeof prevMod.unmount === 'function') {
+      try {
+        prevMod.unmount();
+      } catch (err) {
+        console.warn('Error unmounting lesson module:', err);
+      }
+    }
+    activeMountedLessonId = null;
+  }
+
+  function loadLessonStylesheetOnce(href) {
+    if (!href || loadedCssHrefs.has(href)) return;
+    loadedCssHrefs.add(href);
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.dataset.lessonCss = 'true';
+    document.head.appendChild(link);
+  }
+
+  function loadLessonScriptOnce(src) {
+    if (!src || loadedScriptSrcs.has(src)) return Promise.resolve();
+    loadedScriptSrcs.add(src);
+    return new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.src = src;
+      sc.async = true;
+      sc.onload = () => resolve();
+      sc.onerror = () => {
+        loadedScriptSrcs.delete(src);
+        reject(new Error('Failed to load lesson script: ' + src));
+      };
+      document.body.appendChild(sc);
+    });
+  }
+
+  function wireModularDeckWidgets(deck, chapterId, lesson) {
+    // 1. Auto-register any step-by-step bars inside slides.html
+    deck.querySelectorAll('[data-step-bar]').forEach((bar) => {
+      const stg = bar.dataset.stepBar;
+      if (!stg) return;
+      const stepBtns = bar.querySelectorAll('[data-step-idx]:not([data-step-idx="all"])');
+      if (stepBtns.length > 0) {
+        STAGE_MAX_STEPS[stg] = stepBtns.length;
+        if (!activeStageStep[stg]) activeStageStep[stg] = 'all';
+      }
+    });
+
+    deck.querySelectorAll('.svg-step-node[data-stage-group]').forEach((node) => {
+      if (node.dataset.stepBound === 'true') return;
+      node.dataset.stepBound = 'true';
+      node.addEventListener('click', () => {
+        setStageStep(node.dataset.stageGroup, node.dataset.step);
+      });
+    });
+
+    // 2. Auto-wire declarative MCQ / DragSorter / Classifier / Flashcard containers matched by slide id
+    (lesson.slides || []).forEach((sl) => {
+      if (!sl || !sl.id) return;
+      const resetFns = [];
+
+      const mcqHost = deck.querySelector(`[data-myin-mcq="${sl.id}"]`);
+      if (mcqHost && Array.isArray(sl.quizBank) && sl.quizBank.length) {
+        const uid = `pkg-${chapterId}-${sl.id}`;
+        mcqHost.innerHTML = `
+          <div class="practice-head">
+            <h3 style="margin:0;">${escapeHtml(sl.quizHeading || 'Exam-Style Quick Check')}</h3>
+            <span class="stage-pill magenta" id="${uid}-qCounter">Q1 / ${sl.quizBank.length}</span>
+          </div>
+          <p class="practice-quiz-q" id="${uid}-qText"></p>
+          <div class="quiz-options" id="${uid}-qOpts"></div>
+          <div class="practice-quiz-footer">
+            <span class="practice-quiz-fb" id="${uid}-qFb">Select an answer to check!</span>
+            <button type="button" class="ctrl-btn accent-magenta" id="${uid}-qNext">Next Question &rarr;</button>
+          </div>`;
+        resetFns.push(
+          buildMcqQuiz({
+            counterId: `${uid}-qCounter`,
+            questionId: `${uid}-qText`,
+            optionsId: `${uid}-qOpts`,
+            feedbackId: `${uid}-qFb`,
+            nextBtnId: `${uid}-qNext`,
+            bank: sl.quizBank
+          })
+        );
+      }
+
+      const sorterHost = deck.querySelector(`[data-myin-sorter="${sl.id}"]`);
+      if (sorterHost && Array.isArray(sl.classifierItems) && sl.classifierItems.length) {
+        const uid = `pkg-${chapterId}-${sl.id}-srt`;
+        const scoreElId = sorterHost.dataset.scoreTarget || `${uid}-score`;
+        resetFns.push(
+          buildDragSorter({
+            containerId: sorterHost.id || (sorterHost.id = `${uid}-list`),
+            scoreId: scoreElId,
+            choices: sl.classifierChoices || ['Group A', 'Group B', 'Group C'],
+            items: sl.classifierItems
+          })
+        );
+      }
+
+      const flashHost = deck.querySelector(`[data-myin-flashcards="${sl.id}"]`);
+      if (flashHost && Array.isArray(sl.flashcards) && sl.flashcards.length) {
+        const uid = `pkg-${chapterId}-${sl.id}-fc`;
+        resetFns.push(
+          buildFlashcardDeck({
+            containerId: flashHost.id || (flashHost.id = `${uid}-app`),
+            masteryId: flashHost.dataset.masteryTarget || `${uid}-mastery`,
+            cards: sl.flashcards
+          })
+        );
+      }
+
+      const resetBtn = deck.querySelector(`[data-myin-reset="${sl.id}"]`);
+      if (resetBtn && resetFns.length) {
+        resetBtn.onclick = () => resetFns.forEach((fn) => fn());
+      }
+    });
+  }
+
+  async function ensureModularLessonLoaded(chapterId, lesson, targetSlideIdx, loadToken) {
+    let deck = document.querySelector(`.chapter-deck[data-chapter-deck="${chapterId}"]`);
+    if (!deck) {
+      deck = document.createElement('div');
+      deck.className = 'chapter-deck active';
+      deck.dataset.chapterDeck = chapterId;
+      deck.dataset.cmsGeneratedDeck = 'true';
+      deck.dataset.packageDeck = 'true';
+      slidesViewport.appendChild(deck);
+    }
+
+    document.querySelectorAll('.chapter-deck').forEach((d) => {
+      d.classList.toggle('active', d.dataset.chapterDeck === chapterId);
+    });
+
+    // Mode B: Standalone / Exported HTML5 Deck (iframe-deck)
+    if (lesson.deliveryMode === 'iframe-deck') {
+      if (bottomNavEl) bottomNavEl.style.display = 'none';
+      if (!loadedPackageLessons.has(chapterId)) {
+        const entryUrl = resolvePackageAssetUrl(lesson.packagePath, lesson.entryFile || 'index.html');
+        deck.innerHTML = `
+          <section class="slide active" data-index="0" data-title="${escapeHtml(lesson.title || chapterId)}">
+            <div class="iframe-deck-wrap">
+              <iframe class="iframe-deck-frame" src="${escapeHtml(entryUrl)}" title="${escapeHtml(lesson.title || chapterId)}" allowfullscreen></iframe>
+            </div>
+          </section>`;
+        loadedPackageLessons.add(chapterId);
+      }
+      renderLearningObjectives(chapterId);
+      renderSlideDots();
+      goToSlide(0);
+      return;
+    }
+
+    if (bottomNavEl) bottomNavEl.style.display = '';
+
+    // Mode A: Native Modular Lesson Package (lessons/<qual>/<subj>/<topic>/<slug>/)
+    if (!loadedPackageLessons.has(chapterId)) {
+      deck.innerHTML = `
+        <section class="slide active" data-index="0" data-title="${escapeHtml(lesson.title || 'Loading Lesson...')}">
+          <div class="package-state-card">
+            <div class="package-spinner" aria-hidden="true"></div>
+            <strong>Loading ${escapeHtml(lesson.title || 'Lesson')}...</strong>
+          </div>
+        </section>`;
+
+      try {
+        const jsonUrl = resolvePackageAssetUrl(lesson.packagePath, lesson.manifestFile || 'lesson.json');
+        const jsonRes = await fetch(jsonUrl, { cache: 'no-store', credentials: 'same-origin' });
+        if (jsonRes.ok) {
+          const pkgMeta = await jsonRes.json();
+          if (pkgMeta && typeof pkgMeta === 'object') {
+            if (pkgMeta.smartObjective && !lesson.smartObjective) lesson.smartObjective = pkgMeta.smartObjective;
+            if (Array.isArray(pkgMeta.indicators) && (!lesson.indicators || !lesson.indicators.length)) {
+              lesson.indicators = pkgMeta.indicators;
+            }
+            if (Array.isArray(pkgMeta.slides)) lesson.slides = pkgMeta.slides;
+            if (pkgMeta.hasCss != null) lesson.hasCss = pkgMeta.hasCss;
+            if (pkgMeta.hasJs != null) lesson.hasJs = pkgMeta.hasJs;
+            if (pkgMeta.cssFile) lesson.cssFile = pkgMeta.cssFile;
+            if (pkgMeta.scriptFile) lesson.scriptFile = pkgMeta.scriptFile;
+            if (pkgMeta.slidesFile) lesson.slidesFile = pkgMeta.slidesFile;
+          }
+        }
+
+        if (loadToken !== activeLoadToken) return;
+
+        if (lesson.hasCss || lesson.cssFile) {
+          loadLessonStylesheetOnce(resolvePackageAssetUrl(lesson.packagePath, lesson.cssFile || 'lesson.css'));
+        }
+
+        let slidesHtml = '';
+        if (lesson.slidesFile !== false) {
+          const htmlUrl = resolvePackageAssetUrl(lesson.packagePath, lesson.slidesFile || 'slides.html');
+          const htmlRes = await fetch(htmlUrl, { cache: 'no-store', credentials: 'same-origin' });
+          if (htmlRes.ok) {
+            slidesHtml = await htmlRes.text();
+          }
+        }
+
+        if (loadToken !== activeLoadToken) return;
+
+        if (slidesHtml && slidesHtml.trim()) {
+          deck.innerHTML = rewritePackageRelativePaths(slidesHtml, lesson.packagePath);
+          wireModularDeckWidgets(deck, chapterId, lesson);
+        } else if (Array.isArray(lesson.slides) && lesson.slides.length) {
+          deck.innerHTML = '';
+          lesson.slides.forEach((sl, idx) => {
+            const { sec } = buildCustomSlideElement(sl, idx, chapterId);
+            deck.appendChild(sec);
+          });
+          wireModularDeckWidgets(deck, chapterId, lesson);
+        } else {
+          throw new Error('No slides.html or JSON slides found in package.');
+        }
+
+        if (lesson.hasJs || lesson.scriptFile) {
+          await loadLessonScriptOnce(resolvePackageAssetUrl(lesson.packagePath, lesson.scriptFile || 'lesson.js'));
+        }
+
+        loadedPackageLessons.add(chapterId);
+      } catch (err) {
+        if (loadToken !== activeLoadToken) return;
+        deck.innerHTML = `
+          <section class="slide active" data-index="0" data-title="${escapeHtml(lesson.title || chapterId)}">
+            <div class="package-state-card">
+              <strong style="color:var(--magenta);">Could not load lesson package "${escapeHtml(lesson.title || chapterId)}"</strong>
+              <span>${escapeHtml(err.message || 'Ensure you are running via start_cms.bat / HTTP server.')}</span>
+            </div>
+          </section>`;
+        renderSlideDots();
+        goToSlide(0);
+        return;
+      }
+    }
+
+    if (loadToken !== activeLoadToken) return;
+
+    const mod = window.MYIN_LESSON_MODULES && window.MYIN_LESSON_MODULES[chapterId];
+    if (mod && typeof mod.mount === 'function' && activeMountedLessonId !== chapterId) {
+      try {
+        mod.mount({
+          lessonId: chapterId,
+          deck,
+          lesson,
+          engine: window.MYIN_ENGINE,
+          resolveAsset: (rel) => resolvePackageAssetUrl(lesson.packagePath, rel)
+        });
+        activeMountedLessonId = chapterId;
+      } catch (err) {
+        console.warn('Error mounting lesson module:', err);
+      }
+    }
+
+    renderLearningObjectives(chapterId);
+    renderSlideDots();
+    goToSlide(typeof targetSlideIdx === 'number' ? targetSlideIdx : 0);
+  }
+
   /* ================= CHAPTER & SLIDE NAVIGATION ENGINE ================= */
   function goToChapter(chapterId, slideIndex) {
     if (!siteData.lessons || !siteData.lessons[chapterId]) {
@@ -1127,10 +1550,13 @@
       if (!firstIds.length) return;
       chapterId = firstIds[0];
     }
+    if (activeMountedLessonId && activeMountedLessonId !== chapterId) {
+      unmountActiveLessonModule();
+    }
     stopAutoWalk();
-    closeLandingView();
     currentChapter = chapterId;
     const lesson = siteData.lessons[chapterId];
+    closeLandingView();
 
     document.querySelectorAll('.chapter-deck').forEach((deck) => {
       deck.classList.toggle('active', deck.dataset.chapterDeck === chapterId);
@@ -1155,6 +1581,15 @@
     const slugHash = '#' + (lesson.slug || chapterId);
     if (window.location.hash !== slugHash) {
       history.replaceState(null, '', slugHash);
+    }
+
+    if (
+      (lesson.deliveryMode === 'package' || lesson.deliveryMode === 'iframe-deck') &&
+      lesson.packagePath
+    ) {
+      activeLoadToken += 1;
+      ensureModularLessonLoaded(chapterId, lesson, slideIndex, activeLoadToken);
+      return;
     }
 
     renderSlideDots();
@@ -6088,11 +6523,20 @@
   }
 
   function resolveChapterFromHash() {
-    const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+    const rawHash = decodeURIComponent((window.location.hash || '').replace(/^#/, '').trim());
     if (!rawHash) return null;
     if (siteData.lessons && siteData.lessons[rawHash]) return rawHash;
-    const match = Object.values(siteData.lessons || {}).find((l) => l.slug === rawHash);
-    return match ? match.id : null;
+    const directMatch = Object.values(siteData.lessons || {}).find((l) => l.slug === rawHash);
+    if (directMatch) return directMatch.id;
+    // Also support hierarchical hashes like #igcse-physics/waves/wave-properties
+    const parts = rawHash.split('/').filter(Boolean);
+    if (parts.length > 1) {
+      const tail = parts[parts.length - 1];
+      if (siteData.lessons && siteData.lessons[tail]) return tail;
+      const tailMatch = Object.values(siteData.lessons || {}).find((l) => l.slug === tail);
+      if (tailMatch) return tailMatch.id;
+    }
+    return null;
   }
 
   function getFirstMenuLessonId() {
@@ -6111,6 +6555,7 @@
   function refreshSiteFromData(keepPosition) {
     siteData = loadSiteData();
     applySiteTheme(siteData);
+    syncSecurityState(siteData);
     syncDecksFromSiteData();
     renderSidebarMenu();
     const targetLesson =
@@ -6133,6 +6578,7 @@
         if (ev.data.payload) {
           siteData = ev.data.payload;
           applySiteTheme(siteData);
+          syncSecurityState(siteData);
           syncDecksFromSiteData();
           renderSidebarMenu();
           const targetLesson =
@@ -8784,6 +9230,78 @@
     }
   }
 
+  /* ================= PUBLIC ENGINE API & SECURITY GUARDS ================= */
+  window.MYIN_ENGINE = {
+    registerLessonModule(lessonId, modDef) {
+      if (!lessonId || !modDef) return;
+      window.MYIN_LESSON_MODULES[lessonId] = modDef;
+    },
+    registerStageSteps(stageId, maxSteps) {
+      if (!stageId || !maxSteps) return;
+      STAGE_MAX_STEPS[stageId] = Number(maxSteps);
+      activeStageStep[stageId] = 'all';
+    },
+    setStageStep,
+    buildMcqQuiz,
+    buildClassifier,
+    buildDragSorter,
+    buildFlashcardDeck,
+    isAnimationsPaused: () => animationsPaused,
+    formatChemHtml,
+    escapeHtml
+  };
+
+  function syncSecurityState(data) {
+    const sec = (data && data.security) || {};
+    document.body.classList.toggle('security-protected', sec.protectMedia !== false);
+    document.body.classList.toggle('block-print', sec.blockPrint !== false);
+    const wmEl = document.getElementById('securityWatermark');
+    if (wmEl) {
+      const authEmail = window.MYIN_AUTH_USER || '';
+      const wmText = authEmail
+        ? `MyInspiraNotes \u2022 ${authEmail}`
+        : String(sec.watermarkText || '').trim();
+      wmEl.textContent = wmText;
+      wmEl.style.display = wmText ? 'block' : 'none';
+    }
+  }
+
+  function initSecurityGuards() {
+    document.addEventListener('contextmenu', (e) => {
+      const sec = (siteData && siteData.security) || {};
+      if (sec.protectMedia === false) return;
+      if (
+        e.target.closest(
+          '.slides-viewport img, .slides-viewport svg, .slides-viewport canvas, .slides-viewport .figure-card, .slides-viewport .iframe-deck-wrap, .landing-card-media'
+        )
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('dragstart', (e) => {
+      const sec = (siteData && siteData.security) || {};
+      if (sec.protectMedia === false) return;
+      // Never block interactive drag-and-drop learning tiles!
+      if (e.target.closest('[draggable="true"]')) return;
+      if (e.target.closest('.slides-viewport, .landing-view')) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const sec = (siteData && siteData.security) || {};
+      if (sec.protectShortcuts === false) return;
+      if (e.ctrlKey || e.metaKey) {
+        const k = String(e.key || '').toLowerCase();
+        if (k === 's' || k === 'u') {
+          e.preventDefault();
+        }
+      }
+    });
+  }
+
+  initSecurityGuards();
   setAtpState('ATP');
   initRqExercise();
   initRqStepCalculator();
@@ -8791,5 +9309,6 @@
   initElectrochemistryInteractives();
   initReproductionInteractives();
   initMeiosisInteractives();
+  syncSecurityState(siteData);
   refreshSiteFromData(false);
 })();

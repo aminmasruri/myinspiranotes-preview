@@ -1,0 +1,85 @@
+<!-- ===============================================================
+     SLIDE 0: VISUAL CONCEPT + STEP-BY-STEP WALKTHROUGH
+     =============================================================== -->
+<section class="slide active" data-index="0" data-title="Core Concept &amp; Step-by-Step Process">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill blue">1.1 Concept</span>
+      <span class="location-tag">&#9889; Replace this SVG and step list with your syllabus diagram</span>
+    </div>
+    <div class="figure-controls" data-step-bar="starter-stage">
+      <button type="button" class="step-walk-btn" data-walk-stage="starter-stage">&#9654; Step-by-Step Process</button>
+      <button type="button" class="ctrl-btn active" data-stage-id="starter-stage" data-step-idx="all">All</button>
+      <button type="button" class="ctrl-btn accent-green" data-stage-id="starter-stage" data-step-idx="1">1</button>
+      <button type="button" class="ctrl-btn accent-magenta" data-stage-id="starter-stage" data-step-idx="2">2</button>
+    </div>
+  </div>
+
+  <div class="slide-grid energy-wide-grid">
+    <div class="figure-card">
+      <div class="figure-svg-wrap">
+        <svg viewBox="0 0 760 400" role="img" aria-label="Starter concept diagram">
+          <rect x="6" y="6" width="748" height="388" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+          <g class="svg-step-node" data-stage-group="starter-stage" data-step="1">
+            <rect x="70" y="130" width="250" height="140" rx="14" fill="#e2f5ed" stroke="#248a62" stroke-width="2.4" />
+            <text x="195" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#0c354d">Stage 1 Input</text>
+            <text x="195" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#248a62">Click step 1 or 2 above</text>
+          </g>
+          <line x1="330" y1="200" x2="430" y2="200" stroke="#20719c" stroke-width="3" class="flow-path" />
+          <g class="svg-step-node" data-stage-group="starter-stage" data-step="2">
+            <rect x="440" y="130" width="250" height="140" rx="14" fill="#fce8f2" stroke="#b8296b" stroke-width="2.4" />
+            <text x="565" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#0c354d">Stage 2 Output</text>
+            <text x="565" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#b8296b">Highlighted progressively</text>
+          </g>
+        </svg>
+      </div>
+      <div class="figure-footnote">
+        <span><strong>Key Takeaway:</strong> Keep slides clean, visual, and aligned strictly with Cambridge IGCSE / AS &amp; A Level syllabus wording.</span>
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="info-card highlight-blue">
+        <h3>Key Process Steps</h3>
+        <ul class="step-list" data-bullet-list="starter-stage">
+          <li class="step-item" data-stage-id="starter-stage" data-step-idx="1" style="cursor:pointer;">
+            <span class="step-badge green">1</span>
+            <div><strong>First Stage:</strong> Explain what happens in step 1 clearly and concisely.</div>
+          </li>
+          <li class="step-item" data-stage-id="starter-stage" data-step-idx="2" style="cursor:pointer;">
+            <span class="step-badge magenta">2</span>
+            <div><strong>Second Stage:</strong> Explain the outcome in step 2.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===============================================================
+     SLIDE 1: PRACTICE — DRAG/TAP SORTER + EXAM MCQ
+     =============================================================== -->
+<section class="slide" data-index="1" data-title="Practice: Concept Sorter &amp; Exam Quick Check">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill green">Practice</span>
+      <span class="location-tag">&#128221; Drag cards (or tap-to-place on tablets/smartboards) &amp; answer exam MCQs</span>
+    </div>
+    <button type="button" class="ctrl-btn" data-myin-reset="starter-s1">&#8635; Reset Practice</button>
+  </div>
+
+  <div class="practice-grid">
+    <div class="info-card highlight-green practice-card">
+      <div class="practice-head">
+        <div>
+          <h3 style="margin-bottom:2px;">Activity 1: Classification Sorter</h3>
+          <p style="font-size:12px; color:var(--text-secondary);">Drag each card or tap a card then tap a column.</p>
+        </div>
+        <span class="stage-pill green" id="starterSorterScore">0 / 3</span>
+      </div>
+      <div class="classifier-list" id="starterSorterHost" data-myin-sorter="starter-s1" data-score-target="starterSorterScore"></div>
+    </div>
+
+    <div class="info-card highlight-magenta practice-card" data-myin-mcq="starter-s1"></div>
+  </div>
+</section>

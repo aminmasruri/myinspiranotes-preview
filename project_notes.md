@@ -1,69 +1,66 @@
 # MyInspiraNotes — Project Notes & Handoff Summary
 
-**Project Location:** `C:\Users\aminm\OneDrive\MyProjects\HTML5Presentation` (moved from `c:\Users\aminm\Downloads\HTML5 presentation`)  
-**Git Repository:** `https://github.com/aminmasruri/myinspiranotes-preview.git` (branch: `main`)
+**Project Location:** `C:\Users\aminm\OneDrive\MyProjects\HTML5Presentation`  
+**Git Repository:** `https://github.com/aminmasruri/myinspiranotes-preview.git` (branch: `main` — temporary preview repo before moving to permanent web hosting)
 
 ---
 
-## 1. Project Overview
+## 1. Project Overview & Architecture (v2 Modular Multi-Science Platform)
 
-**MyInspiraNotes** is a zero-dependency HTML5 interactive science presentation web app and local CMS studio for AS & A Level Biology (and Chemistry reference materials).
+**MyInspiraNotes** is a zero-dependency, responsive HTML5 interactive science presentation platform covering **all 6 Cambridge IGCSE and AS & A Level Sciences** (Biology, Chemistry, Physics), paired with an offline local CMS Studio and `.zip` Lesson Package importer.
 
 ### Core Files & Directories
-- **`index.html`** — Main presentation shell, sidebar navigation, landing views, interactive slide decks, simulations, and quizzes.
-- **`app.js`** — Client-side presentation logic, navigation tree, interactive activities, simulators (respirometer, meiosis 8-stage animator, calculators, drag-and-drop exercises, flashcards, quizzes).
-- **`styles.css`** — Presentation styling (clean flat editorial landing pages, frosted-glass cards, responsive sidebar, diagram styles).
-- **`cms.html` / `cms.js` / `cms.css`** — Local CMS Studio for editing site structure, menus, branding, and content.
-- **`data/site-data.json` & `data/site-data.js`** — Course/site CMS data store (saved together via `server.py`).
-- **`server.py` & `start_cms.bat`** — Zero-dependency Python local HTTP server (`http://localhost:8080`):
-  - Presentation: `http://localhost:8080/index.html`
-  - CMS Studio: `http://localhost:8080/cms.html`
-  - Endpoints: `GET /api/health`, `POST /api/save-data`, `POST /api/upload`
-- **Assets & Media:**
-  - `meiosis_micrographs/` — *Lilium* meiosis photomicrographs (`prophase1.jpg` through `telophase2.jpg`)
-  - `elec_conf/` — Electron configuration slide assets
-  - `uploads/` — User-uploaded assets from CMS Studio
-  - Root images (`logo_*.png`, `cell_mitochondrion_bg.png`, `mitochondrion_tem.png`, `karyogram_human.png`)
-  - Reference PDFs & PPTX (`syllabus*.pdf`, `coursebook1.pdf`, `coursebook2.pdf`, `inheritance.pdf`, `chem_electro.pdf`, `electrod_potential.pptx`)
+- **`index.html`** — App shell with `<noscript>` notice, `All / IGCSE / AS & A Level` qualification switcher, live sidebar search filter, landing views, built-in legacy decks, dynamic package mount stage, and Learning Objectives modal.
+- **`app.js`** — Core presentation engine, qualification/search filtering, hash routing (`#slug` and `#qual/subj/slug`), on-demand modular package loader (`deliveryMode: "package"` and `"iframe-deck"`), `window.MYIN_ENGINE` public widget/lifecycle API, media copy-protection guards, and legacy built-in simulators.
+- **`styles.css`** — Shared responsive design system (`#20719c` palette), proportional SVG scaling, sidebar filter UI, print/copy-protection rules, and subtle classroom watermark styling.
+- **`data/site-data.json` & `data/site-data.js`** — Course catalog across all 6 sciences (`AS & A Level Biology`, `AS & A Level Chemistry`, `AS & A Level Physics`, `IGCSE Biology`, `IGCSE Chemistry`, `IGCSE Physics`), theme/security settings, and lesson entries (lightweight catalog stubs for modular packages).
+- **`lessons/`** — Self-contained, lazy-loaded modular lesson packages (`lessons/<igcse|alevel>/<subject>/<topic>/<slug>/`):
+  - Includes sample modular package: `lessons/igcse/physics/waves/wave-properties/` (*IGCSE Physics 3.1: General Wave Properties* with live animated wave equation simulator + drag/tap sorter + exam MCQs).
+- **`lesson-starter-template/`** — Copy-anywhere standalone authoring kit (`preview.html`, `lesson.json`, `slides.html`, `lesson.js`, `README.md`) so lessons can be built and tested in isolation and uploaded via `.zip`.
+- **`deploy-host-template/`** — Host-independent security & teacher-login wrapper pack (`.htaccess`, `auth-config.sample.php`, `login.php`, `logout.php`, `protected-index.php`, `api/lesson.php`, `_headers`) for standard cPanel/PHP web hosts or edge hosts.
+- **`cms.html` / `cms.js` / `cms.css` & `server.py` / `start_cms.bat` (Offline Only, `.gitignore`d):**
+  - Endpoints: `GET /api/health`, `POST /api/save-data`, `POST /api/upload`, `POST /api/import-lesson-zip`, `GET /api/export-lesson-zip?id=<id>`, `POST /api/delete-lesson-package`.
+  - Validates uploaded `.zip` archives (blocks path traversal, zip bombs, and server-executable extensions like `.php`/`.exe`/`.py`), auto-detects native packages vs. exported HTML5 slide decks (`index.html`), extracts into `lessons/...`, and syncs `data/site-data.json` + `data/site-data.js`.
 
 ---
 
 ## 2. Recent Completed Work (Latest Commits on `main`)
 
-- **Latest** — Fixed slide figure & footnote truncation across desktop, laptop, tablet, and mobile screens by making `.figure-svg-wrap` and `.figure-canvas` flex-scale proportionally to fit without scrollbars or clipping.
-- **`3434141`** — Documented auto-commit and push workflow in `AGENTS.md`.
-- **`806c81f`** — Redesigned Reproduction Slide 3 (*The Need for a Reduction Division*) into a step-by-step Family Lineage swimlane + aligned Chromosome Growth Curve comparison (with species switcher and auto-stepper).
-- **`e58e5d5`** — Added `AGENTS.md` and `project_notes.md` for multi-tool workflow.
-- **`ad4c89a`** — Refined chromosome centromeres and added 8-stage cell diagram identifier activity.
-- **`d40af49`** — Split Meiosis micrograph identifier and exam quiz onto dedicated slides.
-- **`2f8c519`** — Added real *Lilium* meiosis photomicrograph stage identifier activity.
-- **`3f505a8`** — Added Meiosis lesson with animated 8-stage step-by-step simulator.
-- **`2153a9b`** — Added Inheritance submenu and Reproduction lesson with karyogram and flashcards.
-- **`2cecae2`** — Bumped asset cache-buster query string (`styles.css?v=...`).
-- **`94eba08`** — Converted Mitochondrion practice Activity 1 to TEM diagram drag-and-drop labelling.
-- **`306909e`** — Converted Anaerobic Respiration slide 3 exercise to 3-column drag-and-drop sorter.
-- **`89fcaba`** — Added multi-temperature respirometer investigation and live rate-vs-temperature graph (Practical 12.1).
-- **`7f5b4d3` / `fb4050c` / `35d63f8`** — Split Respiratory Substrates into Energy Density and RQ slides, added step-by-step RQ calculator and 1-question-per-view MCQs.
-- **`be8c93c` / `b1213ec` / `9f1cb22`** — Updated landing pages to clean flat editorial design with feature images and frosted-glass cards.
+- **Latest (v2 Modular Multi-Science & `.zip` Importer Upgrade):**
+  - Added `All | IGCSE | AS & A Level` qualification switcher and instant topic/lesson search bar in the sidebar.
+  - Built lazy-loading modular lesson engine (`deliveryMode: "package"` and `"iframe-deck"`) + `window.MYIN_ENGINE` API in `app.js` with clean `mount()` / `unmount()` lifecycle and relative asset path rewriting.
+  - Added `<noscript>` fallback, slide media right-click/drag/print copy-protection (preserving `[draggable="true"]` interactive activity cards), and optional teacher watermark support.
+  - Expanded catalog in `data/site-data.json` & `data/site-data.js` to all 6 IGCSE & AS/A Level Science subjects + added modular *IGCSE Physics: General Wave Properties* lesson (`lessons/igcse/physics/waves/wave-properties/`).
+  - Upgraded offline `server.py` and `cms.html`/`cms.js` with drag-and-drop `.zip` Lesson Package Import, `.zip` Export, and Qualification level selectors.
+  - Created `lesson-starter-template/` (standalone authoring & preview kit) and `deploy-host-template/` (portable PHP + `.htaccess` teacher login & `/lessons/` protection pack for non-Cloudflare/cPanel web hosts).
+- **Earlier Milestones:**
+  - Fixed slide figure & footnote truncation across desktop, laptop, tablet, and mobile screens.
+  - Redesigned Reproduction Slide 3 (*The Need for a Reduction Division*) swimlane + growth curve comparison.
+  - Added Meiosis 8-stage animated simulator, *Lilium* photomicrograph identifier, cell diagram identifier, and exam quiz.
+  - Added Mitochondrion TEM labeler, Anaerobic 3-column sorter, multi-temperature Respirometer investigation, RQ step calculator, and flat editorial landing pages.
 
 ---
 
-## 3. Running Locally
+## 3. Daily Workflow: Preparing & Uploading New Lessons
 
-```bat
-:: Double-click start_cms.bat, or run:
-python server.py
-```
+1. **Start Local Server & CMS Studio:**
+   ```bat
+   :: Double-click start_cms.bat, or run:
+   python server.py
+   ```
+   - Presentation: `http://localhost:8080/index.html`
+   - CMS Studio: `http://localhost:8080/cms.html`
 
-Then open:
-- Presentation: `http://localhost:8080/index.html`
-- CMS Studio: `http://localhost:8080/cms.html`
+2. **Prepare a Lesson Separately (Optional Standalone Workflow):**
+   - Copy `lesson-starter-template/` to any folder on your PC (or open it in Antigravity / Codex).
+   - Edit `lesson.json`, `slides.html`, `lesson.js`, and `assets/`.
+   - Preview standalone with `python -m http.server 8090` -> `http://localhost:8090/preview.html`.
+   - Zip the folder and upload via **CMS Studio -> Import Lesson .zip** (also supports exported HTML5 decks with `index.html`).
 
 ---
 
 ## 4. Working Across Multiple AI Tools (Antigravity + Codex)
 
-- Both tools can work directly in `C:\Users\aminm\OneDrive\MyProjects\HTML5Presentation`.
-- Avoid running both tools simultaneously on the same files.
-- Commit changes to Git between tool switches or milestones (`git status`, `git add`, `git commit`) so changes stay easy to track and revert if needed.
-- Note: Because the folder is inside OneDrive, wait briefly for OneDrive sync if switching machines, and be mindful of `.git` lock files if OneDrive is actively syncing.
+- Read `AGENTS.md` first in every session.
+- **Always create new lessons as modular packages under `lessons/<igcse|alevel>/<subject>/<topic>/<slug>/`** (never inline inside `index.html` or `app.js`).
+- Run `git status` before and after edits, keep `data/site-data.json` and `data/site-data.js` synced, and avoid running two AI tools simultaneously on the same files.

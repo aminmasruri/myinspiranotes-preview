@@ -1,0 +1,127 @@
+{
+  "id": "wave-properties",
+  "slug": "wave-properties",
+  "title": "General Wave Properties",
+  "qualification": "igcse",
+  "subject": "IGCSE Physics",
+  "topic": "Waves",
+  "status": "published",
+  "deliveryMode": "package",
+  "hasJs": true,
+  "hasCss": false,
+  "smartObjective": "By the end of this lesson, you will be able to describe wave motion as energy transfer without net matter transfer, distinguish transverse and longitudinal waves, define amplitude, wavelength, frequency, and wave speed, and apply v = f × λ.",
+  "indicators": [
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Wave Features & Simulator:",
+      "text": "Define crest, trough, amplitude (A), wavelength (λ), frequency (f), and period (T), and apply the wave equation v = fλ.",
+      "slideIndex": 0
+    },
+    {
+      "dotColor": "green",
+      "boldPrefix": "Transverse vs Longitudinal & Exam Check:",
+      "text": "Classify examples of transverse and longitudinal waves and solve IGCSE exam-style wave calculations.",
+      "slideIndex": 1
+    }
+  ],
+  "slides": [
+    {
+      "id": "wave-s0",
+      "title": "Features of Waves & Interactive Wave Equation",
+      "pillText": "3.1 Waves",
+      "pillColor": "blue",
+      "subtitle": "Waves transfer energy without transferring matter — explore amplitude, wavelength, and v = fλ"
+    },
+    {
+      "id": "wave-s1",
+      "title": "Practice: Transverse vs Longitudinal Waves & Quick Check",
+      "pillText": "Practice",
+      "pillColor": "green",
+      "subtitle": "Sort real wave examples by oscillation direction and solve IGCSE wave calculations",
+      "classifierChoices": [
+        "Transverse Waves",
+        "Longitudinal Waves",
+        "All Progressive Waves"
+      ],
+      "classifierItems": [
+        {
+          "prompt": "Electromagnetic radiation (visible light, radio waves, X-rays) travelling in a vacuum",
+          "ans": 0,
+          "explain": "All electromagnetic waves are transverse: oscillations are perpendicular (at 90°) to the direction of energy transfer."
+        },
+        {
+          "prompt": "Sound waves travelling through air via compressions and rarefactions",
+          "ans": 1,
+          "explain": "Sound is a longitudinal wave: air particles oscillate parallel to the direction of energy transfer."
+        },
+        {
+          "prompt": "Transfer energy from one place to another without a net transfer of matter",
+          "ans": 2,
+          "explain": "Every progressive wave transfers energy without transferring matter overall."
+        },
+        {
+          "prompt": "Ripples on the surface of water in a ripple tank",
+          "ans": 0,
+          "explain": "Water surface ripples oscillate up and down perpendicular to the direction the wave travels."
+        },
+        {
+          "prompt": "Seismic P-waves (primary push-pull waves) passing through Earth's interior",
+          "ans": 1,
+          "explain": "Seismic P-waves are longitudinal waves consisting of alternating compressions and rarefactions."
+        },
+        {
+          "prompt": "Obey the wave equation v = f × λ",
+          "ans": 2,
+          "explain": "Wave speed equals frequency multiplied by wavelength (v = fλ) for all waves."
+        }
+      ],
+      "quizHeading": "IGCSE Exam-Style Quick Check",
+      "quizBank": [
+        {
+          "q": "In a transverse wave, how does the direction of vibration compare with the direction of energy transfer?",
+          "options": [
+            "Parallel (along the same line) to the direction of energy transfer",
+            "At right angles (perpendicular) to the direction of energy transfer",
+            "In circular loops with net forward movement of particles",
+            "Stationary with zero particle oscillation"
+          ],
+          "ans": 1,
+          "explain": "Correct! Transverse vibrations are at right angles (90°) to the direction of propagation / energy transfer."
+        },
+        {
+          "q": "A water wave in a ripple tank has a frequency of 5.0 Hz and a wavelength of 0.040 m. What is the speed of the wave?",
+          "options": [
+            "0.20 m/s",
+            "125 m/s",
+            "0.0080 m/s",
+            "5.04 m/s"
+          ],
+          "ans": 0,
+          "explain": "Correct! Using v = f × λ = 5.0 Hz × 0.040 m = 0.20 m/s."
+        },
+        {
+          "q": "A floating cork bobs up and down on water waves as crests pass it. Which statement describes the motion of the cork?",
+          "options": [
+            "It travels horizontally across the pond at the wave speed v",
+            "It oscillates up and down about a fixed position because waves transfer energy without transferring matter",
+            "It moves only downward into troughs",
+            "Its amplitude equals the distance between two adjacent crests"
+          ],
+          "ans": 1,
+          "explain": "Correct! The cork oscillates vertically about its rest position; energy moves forward while matter stays in place."
+        },
+        {
+          "q": "Which regions correspond to high pressure and low pressure in a longitudinal sound wave in air?",
+          "options": [
+            "Crests (high pressure) and troughs (low pressure)",
+            "Compressions (particles close together) and rarefactions (particles spread apart)",
+            "Nodes and antinodes only",
+            "Wavefronts and rays"
+          ],
+          "ans": 1,
+          "explain": "Correct! Longitudinal waves consist of compressions (high particle density/pressure) and rarefactions (low particle density/pressure)."
+        }
+      ]
+    }
+  ]
+}

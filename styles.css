@@ -4600,3 +4600,250 @@ sup.ep-std {
     overflow-y: auto;
   }
 }
+
+/* ==========================================================================
+   MULTI-SCIENCE SCALABLE CATALOG, DYNAMIC PACKAGES & SECURITY GUARDS
+   ========================================================================== */
+.noscript-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.noscript-card {
+  max-width: 520px;
+  background: #ffffff;
+  border: 2px solid var(--brand-blue);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.noscript-card h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--dark-blue);
+  margin-bottom: 10px;
+}
+
+.noscript-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Sidebar Qualification Filter & Quick Search */
+.sidebar-filter-bar {
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.qual-tabs {
+  display: grid;
+  grid-template-columns: 0.72fr 1fr 1.28fr;
+  gap: 4px;
+  background: rgba(7, 34, 51, 0.34);
+  padding: 3px;
+  border-radius: 9px;
+}
+
+.qual-tab-btn {
+  padding: 5px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 7px;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.qual-tab-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.qual-tab-btn.active {
+  background: var(--sidebar-active-text);
+  color: var(--dark-blue);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.sidebar-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-search-icon {
+  position: absolute;
+  left: 9px;
+  color: rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.sidebar-search-input {
+  width: 100%;
+  padding: 6px 10px 6px 28px;
+  font-family: inherit;
+  font-size: 11.8px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.sidebar-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.sidebar-search-input:focus {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--sidebar-active-text);
+}
+
+.nav-qual-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--sidebar-active-text);
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.sidebar-empty-hint {
+  padding: 14px 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+  line-height: 1.45;
+}
+
+/* Dynamic Package Loader & Exported HTML5 Iframe Deck */
+.package-state-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--bg-subtle);
+  border: 1.5px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.package-spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--brand-blue-mid);
+  border-top-color: var(--brand-blue);
+  animation: myinSpin 0.75s linear infinite;
+}
+
+@keyframes myinSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.iframe-deck-wrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1.5px solid var(--border-subtle);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+}
+
+.iframe-deck-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Media Copy-Protection & Teacher Watermark */
+body.security-protected .slides-viewport svg,
+body.security-protected .slides-viewport img,
+body.security-protected .landing-card-media img,
+body.security-protected .landing-card-media svg {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.security-watermark {
+  position: absolute;
+  right: 16px;
+  bottom: 60px;
+  z-index: 25;
+  pointer-events: none;
+  user-select: none;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgba(12, 53, 77, 0.28);
+  background: rgba(255, 255, 255, 0.55);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.main-stage {
+  position: relative;
+}
+
+@media print {
+  body.block-print .app-shell {
+    display: none !important;
+  }
+  body.block-print::before {
+    content: 'MyInspiraNotes — Protected Classroom Presentation. Printing or saving to PDF is disabled.';
+    display: block;
+    padding: 48px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    color: #0c354d;
+  }
+}
+
+/* Extra Responsive Refinements for Projectors, Tablets & Phones */
+@media (max-width: 640px) {
+  .top-header {
+    padding: 0 10px;
+  }
+  .bottom-nav {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  #bottomBarLogo {
+    display: none;
+  }
+  .landing-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

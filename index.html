@@ -8,14 +8,38 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261204c" />
+  <link rel="stylesheet" href="styles.css?v=20261205a" />
 </head>
 <body>
+  <noscript>
+    <div class="noscript-banner">
+      <div class="noscript-card">
+        <img src="logo_full_blue.png" alt="MyInspiraNotes" style="height:34px; width:auto; margin-bottom:14px;" />
+        <h2>JavaScript Required for Interactive Science Presentations</h2>
+        <p>MyInspiraNotes interactive slides, step-by-step biological &amp; physical simulations, diagrams, and exam-style activities require JavaScript to run. Please enable JavaScript in your browser settings and reload this page.</p>
+      </div>
+    </div>
+  </noscript>
   <div class="app-shell" id="appShell">
     <!-- ================= LEFT SIDEBAR (CMS-Configurable Colors & Menu Tree) ================= -->
     <aside class="sidebar" aria-label="General Navigation">
       <div class="sidebar-brand">
         <img src="logo_full_white.png" alt="MyInspiraNotes Logo" class="sidebar-logo" id="sidebarBrandLogo" />
+      </div>
+
+      <div class="sidebar-filter-bar" aria-label="Qualification and Lesson Filter">
+        <div class="qual-tabs" id="qualFilterTabs" role="tablist" aria-label="Qualification Level">
+          <button type="button" class="qual-tab-btn active" data-qual-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="qual-tab-btn" data-qual-filter="igcse" role="tab" aria-selected="false">IGCSE</button>
+          <button type="button" class="qual-tab-btn" data-qual-filter="alevel" role="tab" aria-selected="false">AS &amp; A Level</button>
+        </div>
+        <div class="sidebar-search-wrap">
+          <svg class="sidebar-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="sidebarSearchInput" class="sidebar-search-input" placeholder="Search topics or lessons..." autocomplete="off" aria-label="Search topics or lessons" />
+        </div>
       </div>
 
       <nav class="sidebar-nav" aria-label="Course Navigation">
@@ -4363,6 +4387,7 @@
           <button class="nav-btn primary" id="nextSlideBtn">Next &rarr;</button>
         </div>
       </footer>
+      <div class="security-watermark" id="securityWatermark" aria-hidden="true" style="display:none;"></div>
     </div>
   </div>
 
@@ -4386,7 +4411,7 @@
     </div>
   </div>
 
-  <script src="data/site-data.js?v=20261204b"></script>
-  <script src="app.js?v=20261204b" defer></script>
+  <script src="data/site-data.js?v=20261205a"></script>
+  <script src="app.js?v=20261205a" defer></script>
 </body>
 </html>

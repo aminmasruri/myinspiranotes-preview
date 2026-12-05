@@ -1,0 +1,18 @@
+# Disable directory browsing everywhere
+Options -Indexes
+
+# Prevent embedding slides in external iframes & MIME sniffing
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  Header always set Content-Security-Policy "frame-ancestors 'none';"
+</IfModule>
+
+# Block direct public URL access to raw lesson packages, JSON stores, and auth config
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^lessons/ - [F,L]
+  RewriteRule ^data/.*\.json$ - [F,L]
+  RewriteRule ^auth-config\.php$ - [F,L]
+</IfModule>

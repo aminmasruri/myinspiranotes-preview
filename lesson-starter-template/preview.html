@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standalone Lesson Preview — MyInspiraNotes Starter Kit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-blue: #20719c; --brand-blue-hover: #195c80; --brand-blue-light: #e6f2f8; --brand-blue-mid: #cbe4f2;
+      --dark-blue: #0c354d; --magenta: #b8296b; --magenta-light: #fce8f2; --magenta-border: #e38ab3;
+      --green: #248a62; --green-light: #e2f5ed; --green-border: #7fd1b0;
+      --light-yellow: #fff5bf; --yellow-soft: #fffbeb; --yellow-border: #dfb228; --yellow-text: #6e5200;
+      --bg-main: #ffffff; --bg-subtle: #f4f8fb; --border-subtle: #d8e5ee;
+      --text-primary: #142a38; --text-secondary: #4a6375; --text-muted: #6f8799;
+      --radius-sm: 8px; --radius-md: 12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; width: 100%; overflow: hidden; font-family: 'Open Sans', sans-serif; color: var(--text-primary); background: var(--bg-main); }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    .preview-shell { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+    .preview-top { height: 56px; padding: 0 20px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; }
+    .preview-badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--brand-blue-light); color: var(--brand-blue); }
+    .slides-viewport { flex: 1; min-height: 0; padding: 14px 22px; display: flex; overflow: hidden; }
+    .chapter-deck { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100%; }
+    .slide { display: none; flex-direction: column; flex: 1; min-height: 0; gap: 10px; }
+    .slide.active { display: flex; }
+    .slide-canvas-title { font-size: 20px; font-weight: 800; color: var(--dark-blue); line-height: 1.2; }
+    .slide-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 14px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+    .slide-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stage-pill { font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--brand-blue-light); color: var(--brand-blue); }
+    .stage-pill.green { background: var(--green-light); color: var(--green); }
+    .stage-pill.magenta { background: var(--magenta-light); color: var(--magenta); }
+    .location-tag { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+    .figure-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ctrl-btn, .step-walk-btn { padding: 5px 11px; border-radius: 7px; border: 1.5px solid var(--border-subtle); background: #fff; color: var(--dark-blue); font-size: 12px; font-weight: 700; }
+    .ctrl-btn.active, .step-walk-btn.playing { background: var(--brand-blue); border-color: var(--brand-blue); color: #fff; }
+    .slide-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
+    .slide-grid.energy-wide-grid { grid-template-columns: 1.65fr 1fr; }
+    .practice-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; overflow-y: auto; }
+    .figure-card { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md); padding: 10px; display: flex; flex-direction: column; min-height: 0; }
+    .figure-svg-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+    .figure-svg-wrap svg { width: 100%; height: 100%; max-height: 100%; }
+    .figure-footnote { margin-top: 8px; padding: 7px 11px; background: var(--bg-subtle); border-radius: 8px; font-size: 11.8px; color: var(--text-secondary); }
+    .info-column { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    .info-card { background: #fff; border: 1.5px solid var(--border-subtle); border-left: 4px solid var(--brand-blue); border-radius: var(--radius-md); padding: 14px 16px; }
+    .info-card.highlight-green { border-left-color: var(--green); }
+    .info-card.highlight-magenta { border-left-color: var(--magenta); }
+    .info-card.highlight-yellow { border-left-color: var(--yellow-border); background: var(--yellow-soft); }
+    .info-card h3 { font-size: 14px; font-weight: 800; color: var(--dark-blue); margin-bottom: 8px; }
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .step-item { display: flex; gap: 9px; align-items: flex-start; font-size: 12.4px; line-height: 1.45; padding: 6px 8px; border-radius: 8px; }
+    .step-item.highlighted { background: var(--light-yellow); outline: 1.5px solid var(--yellow-border); }
+    .step-badge { width: 21px; height: 21px; border-radius: 50%; background: var(--brand-blue); color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-badge.green { background: var(--green); }
+    .step-badge.magenta { background: var(--magenta); }
+    .svg-step-node.future-step { opacity: 0.2; }
+    .svg-step-node.past-step { opacity: 0.65; }
+    .practice-card { display: flex; flex-direction: column; gap: 10px; }
+    .practice-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .practice-quiz-q { font-size: 13.5px; font-weight: 700; color: var(--dark-blue); line-height: 1.45; }
+    .quiz-options { display: flex; flex-direction: column; gap: 7px; }
+    .quiz-opt-btn { padding: 9px 12px; border: 1.5px solid var(--border-subtle); border-radius: 8px; text-align: left; font-size: 12.5px; font-weight: 600; background: #fff; color: var(--text-primary); }
+    .quiz-opt-btn.correct { background: var(--green-light); border-color: var(--green); color: #115338; font-weight: 700; }
+    .quiz-opt-btn.wrong { background: var(--magenta-light); border-color: var(--magenta); color: #7e1947; }
+    .practice-quiz-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-subtle); font-size: 12px; }
+    .drag-bank { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: var(--bg-subtle); border: 1.5px dashed var(--border-subtle); border-radius: 8px; min-height: 44px; }
+    .drag-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .drag-column { border: 1.5px solid var(--border-subtle); border-radius: 8px; background: #fafcfe; padding: 6px; min-height: 110px; display: flex; flex-direction: column; gap: 5px; }
+    .drag-col-header { font-size: 11.5px; font-weight: 800; color: var(--dark-blue); text-align: center; padding-bottom: 4px; border-bottom: 1px solid var(--border-subtle); }
+    .drag-card { padding: 6px 9px; font-size: 11.5px; font-weight: 600; background: #fff; border: 1.5px solid #bcd4e4; border-radius: 7px; cursor: pointer; }
+    .drag-card.selected { border-color: var(--brand-blue); background: var(--brand-blue-light); }
+    .drag-card.is-ok { border-color: var(--green); background: var(--green-light); }
+    .drag-card.is-bad { border-color: var(--magenta); background: var(--magenta-light); }
+    .bottom-nav { height: 50px; padding: 0 20px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; background: #fff; }
+    .nav-btn { padding: 6px 14px; border-radius: 8px; border: 1.5px solid var(--border-subtle); font-weight: 700; font-size: 12.5px; color: var(--dark-blue); background: #fff; }
+    .nav-btn.primary { background: var(--brand-blue); border-color: var(--brand-blue); color: #fff; }
+    .nav-btn:disabled { opacity: 0.45; cursor: default; }
+    @media (max-width: 900px) { .slide-grid, .slide-grid.energy-wide-grid, .practice-grid, .drag-columns { grid-template-columns: 1fr; } .slides-viewport { overflow-y: auto; } }
+  </style>
+</head>
+<body>
+  <div class="preview-shell">
+    <header class="preview-top">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="preview-badge">Standalone Package Preview</span>
+        <strong id="pvLessonTitle">Loading lesson.json...</strong>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="ctrl-btn" id="pvPauseBtn">&#9646;&#9646; Pause Animations</button>
+      </div>
+    </header>
+    <main class="slides-viewport">
+      <div class="chapter-deck" id="pvDeck"></div>
+    </main>
+    <footer class="bottom-nav">
+      <span id="pvCounter" style="font-size:12px; font-weight:700; color:var(--text-muted);">Slide 1</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="nav-btn" id="pvPrevBtn">&larr; Previous</button>
+        <button type="button" class="nav-btn primary" id="pvNextBtn">Next &rarr;</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let paused = false;
+      let curSlide = 0;
+      const stageMax = {};
+      window.MYIN_LESSON_MODULES = {};
+
+      function escapeHtml(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function setStageStep(stageId, stepIdx) {
+        const norm = stepIdx === 'all' ? 'all' : String(stepIdx);
+        document.querySelectorAll(`[data-step-bar="${stageId}"] [data-step-idx]`).forEach((b) => b.classList.toggle('active', b.dataset.stepIdx === norm));
+        const num = norm === 'all' ? null : Number(norm);
+        document.querySelectorAll(`[data-stage-group="${stageId}"]`).forEach((n) => {
+          n.classList.remove('past-step', 'future-step', 'active-step');
+          if (num !== null) {
+            const nn = Number(n.dataset.step);
+            n.classList.add(nn < num ? 'past-step' : nn === num ? 'active-step' : 'future-step');
+          }
+        });
+        const list = document.querySelector(`[data-bullet-list="${stageId}"]`);
+        if (list) list.querySelectorAll('[data-step-idx]').forEach((li) => li.classList.toggle('highlighted', norm !== 'all' && li.dataset.stepIdx === norm));
+      }
+
+      function buildMcqQuiz({ counterId, questionId, optionsId, feedbackId, nextBtnId, bank }) {
+        let idx = 0;
+        function render() {
+          const item = bank[idx];
+          if (!item) return;
+          document.getElementById(counterId).textContent = `Q${idx + 1} / ${bank.length}`;
+          document.getElementById(questionId).textContent = item.q;
+          const fb = document.getElementById(feedbackId);
+          fb.textContent = 'Select an answer to check!';
+          const opts = document.getElementById(optionsId);
+          opts.innerHTML = '';
+          item.options.forEach((opt, oIdx) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'quiz-opt-btn';
+            b.textContent = opt;
+            b.onclick = () => {
+              Array.from(opts.children).forEach((c, ci) => {
+                c.disabled = true;
+                if (ci === item.ans) c.classList.add('correct');
+                else if (ci === oIdx) c.classList.add('wrong');
+              });
+              fb.textContent = item.explain || (oIdx === item.ans ? 'Correct!' : 'Review highlighted answer.');
+            };
+            opts.appendChild(b);
+          });
+        }
+        document.getElementById(nextBtnId).onclick = () => { idx = (idx + 1) % bank.length; render(); };
+        render();
+        return () => { idx = 0; render(); };
+      }
+
+      function buildDragSorter({ containerId, scoreId, choices, items }) {
+        const host = document.getElementById(containerId);
+        const scoreEl = document.getElementById(scoreId);
+        function render() {
+          let sel = null, drag = null, checked = false;
+          const place = new Array(items.length).fill(null);
+          if (scoreEl) scoreEl.textContent = `0 / ${items.length}`;
+          host.innerHTML = '';
+          const bank = document.createElement('div'); bank.className = 'drag-bank';
+          const cols = document.createElement('div'); cols.className = 'drag-columns';
+          const dzs = choices.map((c, ci) => {
+            const col = document.createElement('div'); col.className = 'drag-column';
+            col.innerHTML = `<div class="drag-col-header">${escapeHtml(c)}</div><div style="display:flex;flex-direction:column;gap:5px;flex:1;"></div>`;
+            col.ondragover = (e) => { if (!checked) e.preventDefault(); };
+            col.ondrop = (e) => { e.preventDefault(); if (!checked && drag !== null) { place[drag] = ci; drag = null; sel = null; sync(); } };
+            col.onclick = (e) => { if (!checked && sel !== null && !e.target.closest('.drag-card')) { place[sel] = ci; sel = null; sync(); } };
+            cols.appendChild(col);
+            return col.lastElementChild;
+          });
+          const chkBar = document.createElement('div');
+          chkBar.style.cssText = 'margin-top:8px; display:flex; justify-content:flex-end; gap:8px;';
+          const chkBtn = document.createElement('button'); chkBtn.type = 'button'; chkBtn.className = 'ctrl-btn active'; chkBtn.textContent = 'Check Answers';
+          chkBtn.onclick = () => {
+            checked = true;
+            let sc = 0;
+            items.forEach((it, i) => { if (place[i] === it.ans) sc++; });
+            if (scoreEl) scoreEl.textContent = `${sc} / ${items.length}`;
+            sync();
+          };
+          chkBar.appendChild(chkBtn);
+          host.append(bank, cols, chkBar);
+
+          function sync() {
+            bank.innerHTML = ''; dzs.forEach((d) => (d.innerHTML = ''));
+            items.forEach((it, i) => {
+              const card = document.createElement('div');
+              card.className = 'drag-card' + (sel === i ? ' selected' : '') + (checked ? (place[i] === it.ans ? ' is-ok' : ' is-bad') : '');
+              card.draggable = !checked;
+              card.textContent = it.prompt;
+              card.ondragstart = () => { drag = i; };
+              card.onclick = () => { if (!checked) { sel = sel === i ? null : i; sync(); } };
+              if (place[i] === null) bank.appendChild(card); else dzs[place[i]].appendChild(card);
+            });
+          }
+          sync();
+        }
+        render();
+        return render;
+      }
+
+      window.MYIN_ENGINE = {
+        registerLessonModule(id, def) { window.MYIN_LESSON_MODULES[id] = def; },
+        setStageStep, buildMcqQuiz, buildDragSorter,
+        isAnimationsPaused: () => paused,
+        escapeHtml
+      };
+
+      document.getElementById('pvPauseBtn').onclick = (e) => {
+        paused = !paused;
+        e.target.innerHTML = paused ? '&#9654; Play Animations' : '&#9646;&#9646; Pause Animations';
+      };
+
+      document.addEventListener('click', (e) => {
+        const sb = e.target.closest('[data-stage-id][data-step-idx]');
+        if (sb) setStageStep(sb.dataset.stageId, sb.dataset.stepIdx);
+      });
+
+      function goSlide(n) {
+        const slides = Array.from(document.querySelectorAll('#pvDeck .slide'));
+        if (!slides.length) return;
+        curSlide = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, i) => {
+          s.classList.toggle('active', i === curSlide);
+          if (i === curSlide && s.dataset.title && !s.querySelector('.slide-canvas-title')) {
+            const h = document.createElement('h1'); h.className = 'slide-canvas-title'; h.textContent = s.dataset.title; s.prepend(h);
+          }
+        });
+        document.getElementById('pvCounter').textContent = `Slide ${curSlide + 1} of ${slides.length}`;
+        document.getElementById('pvPrevBtn').disabled = curSlide === 0;
+        document.getElementById('pvNextBtn').disabled = curSlide === slides.length - 1;
+      }
+      document.getElementById('pvPrevBtn').onclick = () => goSlide(curSlide - 1);
+      document.getElementById('pvNextBtn').onclick = () => goSlide(curSlide + 1);
+
+      async function boot() {
+        const meta = await (await fetch('lesson.json', { cache: 'no-store' })).json();
+        document.getElementById('pvLessonTitle').textContent = `${meta.subject || ''} • ${meta.title || ''}`;
+        const deck = document.getElementById('pvDeck');
+        deck.innerHTML = await (await fetch('slides.html', { cache: 'no-store' })).text();
+
+        (meta.slides || []).forEach((sl) => {
+          const resets = [];
+          const mcq = deck.querySelector(`[data-myin-mcq="${sl.id}"]`);
+          if (mcq && sl.quizBank) {
+            const u = sl.id;
+            mcq.innerHTML = `<div class="practice-head"><h3>${escapeHtml(sl.quizHeading || 'Quick Check')}</h3><span class="stage-pill magenta" id="${u}-c"></span></div><p class="practice-quiz-q" id="${u}-q"></p><div class="quiz-options" id="${u}-o"></div><div class="practice-quiz-footer"><span id="${u}-f"></span><button type="button" class="ctrl-btn" id="${u}-n">Next &rarr;</button></div>`;
+            resets.push(buildMcqQuiz({ counterId: `${u}-c`, questionId: `${u}-q`, optionsId: `${u}-o`, feedbackId: `${u}-f`, nextBtnId: `${u}-n`, bank: sl.quizBank }));
+          }
+          const srt = deck.querySelector(`[data-myin-sorter="${sl.id}"]`);
+          if (srt && sl.classifierItems) {
+            resets.push(buildDragSorter({ containerId: srt.id, scoreId: srt.dataset.scoreTarget, choices: sl.classifierChoices, items: sl.classifierItems }));
+          }
+          const rBtn = deck.querySelector(`[data-myin-reset="${sl.id}"]`);
+          if (rBtn) rBtn.onclick = () => resets.forEach((f) => f());
+        });
+
+        if (meta.hasJs) {
+          await new Promise((res) => { const s = document.createElement('script'); s.src = 'lesson.js'; s.onload = res; s.onerror = res; document.body.appendChild(s); });
+          const mod = window.MYIN_LESSON_MODULES[meta.id] || Object.values(window.MYIN_LESSON_MODULES)[0];
+          if (mod && mod.mount) mod.mount({ lessonId: meta.id, deck, lesson: meta, engine: window.MYIN_ENGINE, resolveAsset: (r) => r });
+        }
+        goSlide(0);
+      }
+      boot().catch((err) => { document.getElementById('pvDeck').innerHTML = `<p style="padding:24px;color:#b8296b;font-weight:700;">Run via local HTTP server (e.g. python -m http.server 8090): ${err.message}</p>`; });
+    })();
+  </script>
+</body>
+</html>

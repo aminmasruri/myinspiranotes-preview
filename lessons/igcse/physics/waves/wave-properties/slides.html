@@ -1,0 +1,151 @@
+<!-- ===============================================================
+     IGCSE PHYSICS 3.1: GENERAL WAVE PROPERTIES (MODULAR PACKAGE)
+     =============================================================== -->
+<section class="slide active" data-index="0" data-title="Features of Waves &amp; Interactive Wave Equation">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill blue">3.1 Waves</span>
+      <span class="location-tag">&#127754; Waves transfer energy without transferring matter &mdash; explore A, &lambda;, f, and v = f&lambda;</span>
+    </div>
+    <div class="figure-controls" id="waveSimControls">
+      <label style="font-size:11.5px; font-weight:700; color:var(--dark-blue); display:inline-flex; align-items:center; gap:5px;">
+        Amplitude (A):
+        <input type="range" id="waveAmpRange" min="20" max="70" step="10" value="50" style="width:74px; accent-color:var(--magenta);" />
+      </label>
+      <label style="font-size:11.5px; font-weight:700; color:var(--dark-blue); display:inline-flex; align-items:center; gap:5px;">
+        Frequency (f):
+        <input type="range" id="waveFreqRange" min="1" max="4" step="0.5" value="2" style="width:74px; accent-color:var(--brand-blue);" />
+        <span class="stage-pill blue" id="waveFreqBadge">2.0 Hz</span>
+      </label>
+      <label style="font-size:11.5px; font-weight:700; color:var(--dark-blue); display:inline-flex; align-items:center; gap:5px;">
+        Wavelength (&lambda;):
+        <input type="range" id="waveLambdaRange" min="120" max="280" step="40" value="200" style="width:74px; accent-color:var(--green);" />
+        <span class="stage-pill green" id="waveLambdaBadge">2.0 m</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="slide-grid energy-wide-grid">
+    <div class="figure-card">
+      <div class="figure-svg-wrap">
+        <svg viewBox="0 0 760 400" id="waveInteractiveSvg" role="img" aria-label="Interactive transverse wave showing crest, trough, amplitude, wavelength, and oscillating particle">
+          <rect x="6" y="6" width="748" height="388" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+          <rect x="20" y="16" width="720" height="32" rx="8" fill="#0c354d" />
+          <text x="380" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff5bf" id="waveLiveReadout">
+            Wave Speed: v = f &times; &lambda; = 2.0 Hz &times; 2.0 m = 4.0 m/s
+          </text>
+
+          <!-- Direction of energy transfer arrow -->
+          <defs>
+            <marker id="wv-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#20719c" />
+            </marker>
+            <marker id="wv-arr-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b8296b" />
+            </marker>
+            <marker id="wv-arr-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#248a62" />
+            </marker>
+          </defs>
+
+          <line x1="56" y1="74" x2="256" y2="74" stroke="#20719c" stroke-width="2.6" marker-end="url(#wv-arr-blue)" />
+          <text x="156" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#20719c">Direction of Energy Transfer &rarr;</text>
+
+          <!-- Equilibrium / Rest Position -->
+          <line x1="40" y1="215" x2="720" y2="215" stroke="#8aa5b8" stroke-width="1.8" stroke-dasharray="6 4" />
+          <text x="714" y="207" text-anchor="end" font-size="10.5" font-weight="700" fill="#4a6375">Rest (equilibrium) position</text>
+
+          <!-- Dynamic Wave Curve -->
+          <path id="waveCurvePath" d="" fill="none" stroke="#20719c" stroke-width="4.2" stroke-linecap="round" />
+
+          <!-- Wavelength Marker -->
+          <g id="waveLambdaGroup">
+            <line id="waveLambdaLine" x1="120" y1="122" x2="320" y2="122" stroke="#248a62" stroke-width="2.4" marker-start="url(#wv-arr-grn)" marker-end="url(#wv-arr-grn)" />
+            <text id="waveLambdaText" x="220" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#248a62">Wavelength (&lambda; = 2.0 m)</text>
+          </g>
+
+          <!-- Amplitude Marker -->
+          <g id="waveAmpGroup">
+            <line id="waveAmpLine" x1="380" y1="215" x2="380" y2="165" stroke="#b8296b" stroke-width="2.4" marker-end="url(#wv-arr-mag)" />
+            <text id="waveAmpText" x="392" y="192" font-size="11.5" font-weight="800" fill="#b8296b">Amplitude (A)</text>
+          </g>
+
+          <!-- Single Oscillating Particle (Cork) showing zero horizontal matter transfer -->
+          <line x1="210" y1="130" x2="210" y2="300" stroke="#e38ab3" stroke-width="1.4" stroke-dasharray="3 3" />
+          <circle id="waveCorkDot" cx="210" cy="215" r="8.5" fill="#b8296b" stroke="#ffffff" stroke-width="2.2" />
+          <text x="210" y="322" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b8296b">Single Medium Particle</text>
+          <text x="210" y="337" text-anchor="middle" font-size="9.8" font-weight="600" fill="#4a6375">(oscillates vertically in place!)</text>
+
+          <!-- Summary Strip -->
+          <rect x="40" y="350" width="680" height="32" rx="8" fill="#e6f2f8" stroke="#9dc9e2" stroke-width="1.3" />
+          <text x="380" y="370" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0c354d">
+            Crest = highest point &bull; Trough = lowest point &bull; Period T = 1 / f (<tspan id="wavePeriodText">0.50 s</tspan>)
+          </text>
+        </svg>
+      </div>
+      <div class="figure-footnote">
+        <span><strong>Key IGCSE Principle:</strong> Increasing frequency <em>f</em> or wavelength <em>&lambda;</em> increases wave speed <strong>v = f&lambda;</strong>, while the red medium particle only vibrates about its rest position.</span>
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="info-card highlight-blue">
+        <h3>Key Wave Definitions</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <span class="step-badge">A</span>
+            <div><strong>Amplitude:</strong> Maximum displacement from the rest (undisturbed) position to a crest or trough.</div>
+          </li>
+          <li class="step-item">
+            <span class="step-badge green">&lambda;</span>
+            <div><strong>Wavelength (m):</strong> Distance between two adjacent crests, troughs, or points in phase.</div>
+          </li>
+          <li class="step-item">
+            <span class="step-badge magenta">f</span>
+            <div><strong>Frequency (Hz):</strong> Number of complete wavelengths passing a fixed point per second (<em>f = 1 / T</em>).</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card highlight-yellow">
+        <h3>The Wave Equation</h3>
+        <p style="font-size:15px; font-weight:800; color:var(--dark-blue); text-align:center; padding:8px; background:#ffffff; border-radius:8px; border:1.4px solid var(--yellow-border); margin-bottom:8px;">
+          v = f &times; &lambda;
+        </p>
+        <p style="font-size:12px; line-height:1.5; color:var(--text-primary);">
+          &bull; <strong>v</strong> = wave speed in <strong>m/s</strong><br />
+          &bull; <strong>f</strong> = frequency in hertz (<strong>Hz</strong>)<br />
+          &bull; <strong>&lambda;</strong> = wavelength in metres (<strong>m</strong>)
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===============================================================
+     SLIDE 1: PRACTICE — SORTER + EXAM MCQ
+     =============================================================== -->
+<section class="slide" data-index="1" data-title="Practice: Transverse vs Longitudinal Waves &amp; Quick Check">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill green">Practice</span>
+      <span class="location-tag">&#128221; Sort real wave examples (drag or tap-to-place) and test IGCSE wave calculations</span>
+    </div>
+    <button type="button" class="ctrl-btn" data-myin-reset="wave-s1">&#8635; Reset Practice</button>
+  </div>
+
+  <div class="practice-grid">
+    <div class="info-card highlight-green practice-card">
+      <div class="practice-head">
+        <div>
+          <h3 style="margin-bottom:2px;">Activity 1: Wave Type Sorter</h3>
+          <p style="font-size:12px; color:var(--text-secondary);">Drag each card (or tap a card then tap a column) to classify it.</p>
+        </div>
+        <span class="stage-pill green" id="waveSorterScore">0 / 6</span>
+      </div>
+      <div class="classifier-list" id="waveSorterHost" data-myin-sorter="wave-s1" data-score-target="waveSorterScore"></div>
+    </div>
+
+    <div class="info-card highlight-magenta practice-card" data-myin-mcq="wave-s1"></div>
+  </div>
+</section>

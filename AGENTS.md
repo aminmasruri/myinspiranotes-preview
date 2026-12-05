@@ -1,22 +1,74 @@
 # AGENTS.md — MyInspiraNotes Shared Agent Instructions
 
-This file defines the project rules, design preferences, and workflow conventions for all AI coding tools working in this repository (e.g., Antigravity, Codex).
+This file defines the project rules, modular architecture, design preferences, and workflow conventions for all AI coding tools working in this repository (e.g., Antigravity, Codex).
 
 For recent history and current status, also read `project_notes.md`.
 
 ---
 
-## 1. Project Goal & Stack
+## 1. Project Goal & Scalable Modular Stack
 
-**MyInspiraNotes** is a lightweight, zero-dependency HTML5 interactive science presentation web app (primarily Cambridge International AS & A Level Biology 9700, with additional science subjects) paired with an offline local CMS studio.
+**MyInspiraNotes** is a lightweight, zero-dependency HTML5 interactive science presentation platform covering **all Cambridge IGCSE and AS & A Level Sciences** (Biology, Chemistry, Physics), paired with an offline local CMS Studio and `.zip` Lesson Package importer.
 
-- **Frontend (public preview):** Plain HTML5 (`index.html`), CSS3 (`styles.css`), and vanilla JavaScript (`app.js`), plus `data/site-data.js` and `data/site-data.json`.
+- **Frontend App Shell:** Plain HTML5 (`index.html`), CSS3 (`styles.css`), and vanilla JavaScript (`app.js`), plus catalog/store files `data/site-data.json` & `data/site-data.js`.
+- **Modular Lesson Packages (`lessons/`):** Self-contained, lazy-loaded folders (`lessons/<igcse|alevel>/<subject>/<topic>/<lesson-slug>/`) so `index.html` and `app.js` never bloat as hundreds of lessons are added.
+- **Standalone Authoring Kit (`lesson-starter-template/`):** Copy-anywhere starter folder with `preview.html`, `lesson.json`, `slides.html`, and `lesson.js` for building lessons separately and uploading as a `.zip`.
+- **Portable Host Security Pack (`deploy-host-template/`):** Host-agnostic PHP + `.htaccess` teacher login gate and `/lessons/` download blocker (plus `_headers` for edge hosts) for moving off temporary GitHub hosting to any standard web host.
 - **Local CMS & Dev Server (offline only, `.gitignore`d):** `cms.html`, `cms.css`, `cms.js`, `server.py`, `start_cms.bat`.
-- **No build step / no npm:** Do not introduce bundlers, Node frameworks, or external runtime dependencies unless explicitly requested.
+- **No build step / no npm:** Do not introduce bundlers, Node frameworks, or external runtime CDN dependencies unless explicitly requested.
 
 ---
 
-## 2. Design Preferences & UX Rules
+## 2. How to Add New Lessons (CRITICAL RULE FOR ALL AGENTS)
+
+**Do NOT add new lessons inline into `index.html` or `app.js`.** Keep `index.html` and `app.js` strictly as the shared shell and legacy built-in lessons.
+
+All new lessons across IGCSE and AS & A Level Biology, Chemistry, and Physics MUST be created as **Modular Lesson Packages**:
+
+### Option A: Directly inside the repo (`lessons/...`)
+1. Create `lessons/<igcse|alevel>/<subject-slug>/<topic-slug>/<lesson-slug>/`:
+   - `lesson.json` — Full lesson metadata, `smartObjective`, `indicators`, and `slides` (with `quizBank`, `classifierChoices`, `classifierItems`, `flashcards`).
+   - `slides.html` — `<section class="slide" data-index="0" data-title="...">...</section>` markup. Reference lesson media relatively via `assets/filename.ext` (the loader rewrites relative paths automatically).
+   - `lesson.js` *(optional)* — Custom simulator controller registered via:
+     ```js
+     window.MYIN_ENGINE.registerLessonModule('<lesson-id>', {
+       mount({ lessonId, deck, lesson, engine, resolveAsset }) { /* start listeners/RAF */ },
+       unmount() { /* cancel RAF/timers cleanly! */ }
+     });
+     ```
+   - `lesson.css` *(optional)* — Scoped custom CSS if needed (`"hasCss": true` in `lesson.json`).
+   - `assets/` *(optional)* — Images/micrographs for this lesson.
+2. Add ONLY a lightweight catalog stub to `data/site-data.json` (and sync `data/site-data.js`) + add the `lessonId` to the matching `menuTree` topic:
+   ```json
+   "my-lesson-id": {
+     "id": "my-lesson-id",
+     "slug": "my-lesson-id",
+     "status": "published",
+     "title": "Lesson Title",
+     "deliveryMode": "package",
+     "packagePath": "lessons/igcse/physics/waves/my-lesson-id",
+     "hasJs": true,
+     "hasCss": false,
+     "smartObjective": "...",
+     "indicators": [ ... ]
+   }
+   ```
+
+### Option B: Prepared Separately & Uploaded via `.zip`
+1. Copy `lesson-starter-template/` anywhere on disk, build the lesson, and test standalone via `python -m http.server 8090` -> `http://localhost:8090/preview.html`.
+2. Zip the folder (or an exported HTML5 slide deck containing `index.html`, which imports as `deliveryMode: "iframe-deck"`).
+3. Open `http://localhost:8080/cms.html` -> **Import Lesson .zip** (`POST /api/import-lesson-zip` in `server.py`).
+
+### Declarative Practice Widgets Available Automatically in `slides.html`
+- **Step-by-step SVG walkthrough:** `<div class="figure-controls" data-step-bar="my-stage">` + `<g class="svg-step-node" data-stage-group="my-stage" data-step="1">` + `<ul class="step-list" data-bullet-list="my-stage">`.
+- **3-Column Drag & Tap-to-Place Sorter:** `<div id="srtHost" data-myin-sorter="<slide-id>" data-score-target="srtScore"></div>`
+- **1-Question-Per-View Exam MCQ:** `<div class="info-card highlight-magenta practice-card" data-myin-mcq="<slide-id>"></div>`
+- **Flashcards:** `<div id="fcHost" data-myin-flashcards="<slide-id>" data-mastery-target="fcMastery"></div>`
+- **Reset Practice Button:** `<button type="button" class="ctrl-btn" data-myin-reset="<slide-id>">&#8635; Reset Practice</button>`
+
+---
+
+## 3. Design Preferences, Responsiveness & Security Rules
 
 - **Color Palette (anchored on `#20719c`):**
   - Primary Brand Blue: `#20719c` (hover `#195c80`, dark `#0c354d`, light `#e6f2f8`)
@@ -26,34 +78,26 @@ For recent history and current status, also read `project_notes.md`.
   - Energy Coral / Amber: `#d95f2b`
   - Canvas: `#ffffff` / subtle `#f4f8fb`
 - **Typography:** `Open Sans` (`--app-font` in `styles.css`).
-- **Landing Pages:** Clean, flat editorial layout with feature images, refined frosted-glass cards, and crisp corners.
-- **Slide & Activity Design:**
-  - Keep slides focused — split distinct interactive activities (e.g., micrograph identifier vs. exam quiz, energy density vs. RQ calculator) onto dedicated slides rather than overcrowding one slide.
-  - Prefer rich, hands-on interactive learning: step-by-step animated simulators, drag-and-drop diagram labelling/sorters, 1-question-per-view MCQs with **Check Answer** and **Show Calculation / Explanation**, flashcards, and real photomicrographs where appropriate.
-  - Ensure all animations respect the top-bar **Pause / Play Animations** toggle.
-  - Keep biological and chemical content strictly aligned with the syllabus PDFs in the folder (e.g., Cambridge 9700 learning objectives, accurate chromosome/centromere/organelle depictions).
+- **Responsive & Smartboard-Friendly:**
+  - Keep slides focused — split distinct interactive activities onto separate slides rather than overcrowding one slide.
+  - Pair drag-and-drop interactions with click/tap-to-place so iPads, tablets, and classroom smartboards work without a mouse.
+  - Respect `window.MYIN_ENGINE.isAnimationsPaused()` in every custom animation loop.
+- **Security & Anti-Copy Guards:**
+  - Never disable `[draggable="true"]` on interactive learning cards when adjusting media copy-protection guards.
+  - Never commit real credentials (`auth-config.php`) or offline CMS files (`cms.*`, `server.py`, `start_cms.bat`).
 
 ---
 
-## 3. Coding & Asset Conventions
+## 4. Coding, Asset & Git Conventions
 
-- **Cache-busting:** Whenever `styles.css` or `app.js` changes significantly, bump the `?v=YYYYMMDDx` query parameter on the asset `<link>`/`<script>` tags in `index.html`.
-- **Data store sync:** If editing course/site data directly, keep `data/site-data.json` and `data/site-data.js` (`window.MYIN_DEFAULT_DATA = ...`) in sync.
+- **Cache-busting:** Whenever `styles.css`, `app.js`, or `data/site-data.js` changes, bump the `?v=YYYYMMDDx` query parameter in `index.html`.
+- **Data store sync:** Always keep `data/site-data.json` and `data/site-data.js` (`window.MYIN_DEFAULT_DATA = ...`) strictly in sync.
 - **Offline / Private files (never force-add to Git):**
   - `*.pdf`, `*.pptx`, `elec_conf/`
-  - `cms.html`, `cms.css`, `cms.js`, `server.py`, `start_cms.bat`
+  - `cms.html`, `cms.css`, `cms.js`, `server.py`, `start_cms.bat`, `auth-config.php`
   - `__pycache__/`, `*.pyc`
-- **Keep `project_notes.md` updated** after major milestones or new lessons so switching between tools stays seamless.
-
----
-
-## 4. Local Preview & Git Workflow
-
-- **Run locally:** `python server.py` (or `start_cms.bat`), then open:
-  - Presentation: `http://localhost:8080/index.html`
-  - CMS Studio: `http://localhost:8080/cms.html`
 - **Git & Multi-Tool Hygiene:**
-  - Remote: `origin` → `https://github.com/aminmasruri/myinspiranotes-preview.git` (`main` branch).
+  - Remote: `origin` -> `https://github.com/aminmasruri/myinspiranotes-preview.git` (`main` branch).
   - Run `git status` before and after edits.
-  - **Auto-commit & push:** After every completed change, automatically stage, commit with a clear descriptive message, and `git push origin main` so GitHub stays in sync. Update `project_notes.md` whenever the change is a notable feature, redesign, or milestone.
+  - **Auto-commit & push:** After every completed change, stage, commit with a clear descriptive message, and `git push origin main`. Update `project_notes.md` after notable milestones or new lessons so switching between Antigravity and Codex stays seamless.
   - Never edit files with two AI tools simultaneously.
