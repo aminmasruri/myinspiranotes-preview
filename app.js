@@ -42,6 +42,7 @@
   let selectedHomeBoard = null;
   let activeBoardFilter = 'all';
   let activeQualFilter = 'all';
+  let activeSubjectFilter = null;
   let sidebarSearchQuery = '';
   const loadedPackageLessons = new Set();
   const loadedCssHrefs = new Set();
@@ -706,10 +707,11 @@
   const homeViewEl = document.getElementById('homeView');
   const sidebarContextPill = document.getElementById('sidebarContextPill');
 
-  function enterWorkspaceMode(boardId, qualId) {
+  function enterWorkspaceMode(boardId, qualId, subjId) {
     isHomeMode = false;
     if (boardId) activeBoardFilter = boardId;
     if (qualId) activeQualFilter = qualId;
+    activeSubjectFilter = subjId || null;
     if (appShell) appShell.classList.remove('home-mode');
     syncSidebarContextPill();
     renderSidebarMenu();
@@ -718,13 +720,27 @@
 
   function syncSidebarContextPill() {
     if (!sidebarContextPill) return;
-    if (activeBoardFilter !== 'all' && activeQualFilter !== 'all') {
+    const activeSubj = activeSubjectFilter
+      ? (siteData.menuTree || []).find((s) => s.id === activeSubjectFilter)
+      : null;
+    if (activeSubj) {
+      const b = getBoardMeta(inferBoard(activeSubj));
+      const qLabel = getQualificationLabel(inferBoard(activeSubj), inferQualification(activeSubj));
+      sidebarContextPill.innerHTML = `<div style="font-size:10px; opacity:0.82; font-weight:700;">${escapeHtml(b.title)} &middot; ${escapeHtml(qLabel)}</div><div style="font-size:12.5px; font-weight:800; color:#ffffff; margin-top:2px;">${escapeHtml(activeSubj.title)}</div>`;
+      sidebarContextPill.style.display = 'block';
+      sidebarContextPill.style.cursor = 'pointer';
+      sidebarContextPill.title = `View all units in ${activeSubj.title}`;
+      sidebarContextPill.onclick = () => openSubjectLanding(activeSubj.id);
+    } else if (activeBoardFilter !== 'all' && activeQualFilter !== 'all') {
       const b = getBoardMeta(activeBoardFilter);
       const qLabel = getQualificationLabel(activeBoardFilter, activeQualFilter);
       sidebarContextPill.textContent = `${b.title} \u2022 ${qLabel}`;
       sidebarContextPill.style.display = 'block';
+      sidebarContextPill.style.cursor = 'default';
+      sidebarContextPill.onclick = null;
     } else {
       sidebarContextPill.style.display = 'none';
+      sidebarContextPill.onclick = null;
     }
   }
 
@@ -866,7 +882,7 @@
         const subjId = btn.dataset.homeOpenSubj;
         const bId = btn.dataset.homeB;
         const qId = btn.dataset.homeQ;
-        enterWorkspaceMode(bId, qId);
+        enterWorkspaceMode(bId, qId, subjId);
         openSubjectLanding(subjId);
       });
     });
@@ -912,8 +928,12 @@
     (siteData.menuTree || []).forEach((subj) => {
       const board = inferBoard(subj);
       const qual = inferQualification(subj);
-      if (activeBoardFilter !== 'all' && board !== activeBoardFilter) return;
-      if (activeQualFilter !== 'all' && qual !== activeQualFilter) return;
+      if (activeSubjectFilter) {
+        if (subj.id !== activeSubjectFilter) return;
+      } else {
+        if (activeBoardFilter !== 'all' && board !== activeBoardFilter) return;
+        if (activeQualFilter !== 'all' && qual !== activeQualFilter) return;
+      }
 
       const subjMatches = !q || String(subj.title || '').toLowerCase().includes(q);
       const filteredTopics = [];
@@ -933,6 +953,82 @@
 
       if (q && !subjMatches && filteredTopics.length === 0) return;
       renderedCount += 1;
+
+      // Helper to render a Unit / Topic group + its Lessons
+      const appendTopicsTo = (containerUl, isTopLevel) => {
+        filteredTopics.forEach(({ topic, matchingLessons }) => {
+          const topicForceOpen = Boolean(q) || topic.open !== false;
+          const topicLi = document.createElement('li');
+          topicLi.className = 'nav-group' + (topicForceOpen ? ' open' : '');
+
+          const topicBtn = document.createElement('button');
+          topicBtn.type = 'button';
+          topicBtn.className = isTopLevel ? 'nav-menu-btn nav-level-1' : 'nav-menu-btn nav-level-2';
+          topicBtn.setAttribute('aria-expanded', String(topicForceOpen));
+          topicBtn.innerHTML = `
+            <span class="nav-menu-label">
+              <span class="nav-branch-dot" aria-hidden="true"></span>
+              <span>${escapeHtml(topic.title)}</span>
+            </span>
+            <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>`;
+          topicBtn.addEventListener('click', (e) => {
+            if (e.target.closest('.nav-chevron')) {
+              const open = topicLi.classList.toggle('open');
+              topicBtn.setAttribute('aria-expanded', String(open));
+              return;
+            }
+            topicLi.classList.add('open');
+            topicBtn.setAttribute('aria-expanded', 'true');
+            openTopicLanding(subj.id, topic.id);
+            if (window.innerWidth <= 900) {
+              appShell.classList.add('sidebar-collapsed');
+              syncSidebarLogoState();
+            }
+          });
+          topicLi.appendChild(topicBtn);
+
+          const lessonUl = document.createElement('ul');
+          lessonUl.className = 'nav-subtree';
+
+          matchingLessons.forEach((lessonId) => {
+            const lesson = siteData.lessons && siteData.lessons[lessonId];
+            if (!lesson || lesson.status === 'draft') return;
+
+            const lessonLi = document.createElement('li');
+            const lessonBtn = document.createElement('button');
+            lessonBtn.type = 'button';
+            lessonBtn.className =
+              'nav-menu-btn nav-level-3 nav-chapter-btn' + (lessonId === currentChapter ? ' active-topic' : '');
+            lessonBtn.dataset.chapter = lessonId;
+            if (lessonId === currentChapter) lessonBtn.setAttribute('aria-current', 'page');
+            lessonBtn.innerHTML = `
+              <span class="nav-menu-label">
+                <span class="nav-active-pill" aria-hidden="true"></span>
+                <span>${escapeHtml(lesson.title)}</span>
+              </span>`;
+            lessonBtn.addEventListener('click', () => {
+              goToChapter(lessonId, 0);
+              if (window.innerWidth <= 900) {
+                appShell.classList.add('sidebar-collapsed');
+                syncSidebarLogoState();
+              }
+            });
+            lessonLi.appendChild(lessonBtn);
+            lessonUl.appendChild(lessonLi);
+          });
+
+          topicLi.appendChild(lessonUl);
+          containerUl.appendChild(topicLi);
+        });
+      };
+
+      // When scoped to a single selected subject, show ONLY its Units/Topics -> Lessons directly!
+      if (activeSubjectFilter) {
+        appendTopicsTo(sidebarTreeRoot, true);
+        return;
+      }
 
       const forceOpen = Boolean(q) || subj.open !== false;
       const subjLi = document.createElement('li');
@@ -979,73 +1075,7 @@
 
       const topicUl = document.createElement('ul');
       topicUl.className = 'nav-subtree';
-
-      filteredTopics.forEach(({ topic, matchingLessons }) => {
-        const topicForceOpen = Boolean(q) || topic.open !== false;
-        const topicLi = document.createElement('li');
-        topicLi.className = 'nav-group' + (topicForceOpen ? ' open' : '');
-
-        const topicBtn = document.createElement('button');
-        topicBtn.type = 'button';
-        topicBtn.className = 'nav-menu-btn nav-level-2';
-        topicBtn.setAttribute('aria-expanded', String(topicForceOpen));
-        topicBtn.innerHTML = `
-          <span class="nav-menu-label">
-            <span class="nav-branch-dot" aria-hidden="true"></span>
-            <span>${escapeHtml(topic.title)}</span>
-          </span>
-          <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>`;
-        topicBtn.addEventListener('click', (e) => {
-          if (e.target.closest('.nav-chevron')) {
-            const open = topicLi.classList.toggle('open');
-            topicBtn.setAttribute('aria-expanded', String(open));
-            return;
-          }
-          topicLi.classList.add('open');
-          topicBtn.setAttribute('aria-expanded', 'true');
-          openTopicLanding(subj.id, topic.id);
-          if (window.innerWidth <= 900) {
-            appShell.classList.add('sidebar-collapsed');
-            syncSidebarLogoState();
-          }
-        });
-        topicLi.appendChild(topicBtn);
-
-        const lessonUl = document.createElement('ul');
-        lessonUl.className = 'nav-subtree';
-
-        matchingLessons.forEach((lessonId) => {
-          const lesson = siteData.lessons && siteData.lessons[lessonId];
-          if (!lesson || lesson.status === 'draft') return;
-
-          const lessonLi = document.createElement('li');
-          const lessonBtn = document.createElement('button');
-          lessonBtn.type = 'button';
-          lessonBtn.className =
-            'nav-menu-btn nav-level-3 nav-chapter-btn' + (lessonId === currentChapter ? ' active-topic' : '');
-          lessonBtn.dataset.chapter = lessonId;
-          if (lessonId === currentChapter) lessonBtn.setAttribute('aria-current', 'page');
-          lessonBtn.innerHTML = `
-            <span class="nav-menu-label">
-              <span class="nav-active-pill" aria-hidden="true"></span>
-              <span>${escapeHtml(lesson.title)}</span>
-            </span>`;
-          lessonBtn.addEventListener('click', () => {
-            goToChapter(lessonId, 0);
-            if (window.innerWidth <= 900) {
-              appShell.classList.add('sidebar-collapsed');
-              syncSidebarLogoState();
-            }
-          });
-          lessonLi.appendChild(lessonBtn);
-          lessonUl.appendChild(lessonLi);
-        });
-
-        topicLi.appendChild(lessonUl);
-        topicUl.appendChild(topicLi);
-      });
+      appendTopicsTo(topicUl, false);
 
       subjLi.appendChild(topicUl);
       sidebarTreeRoot.appendChild(subjLi);
@@ -1833,10 +1863,11 @@
     const lesson = siteData.lessons[chapterId];
     const trail = findLessonTrail(chapterId);
     const trailSubj = trail.subjId ? (siteData.menuTree || []).find((s) => s.id === trail.subjId) : null;
-    if (isHomeMode) {
+    if (isHomeMode || (trailSubj && activeSubjectFilter !== trailSubj.id)) {
       enterWorkspaceMode(
         trailSubj ? inferBoard(trailSubj) : 'all',
-        trailSubj ? inferQualification(trailSubj) : 'all'
+        trailSubj ? inferQualification(trailSubj) : 'all',
+        trailSubj ? trailSubj.id : null
       );
     }
     closeLandingView();
@@ -6850,7 +6881,11 @@
     if (hashChapter) {
       const trail = findLessonTrail(hashChapter);
       const subj = trail.subjId ? (siteData.menuTree || []).find((s) => s.id === trail.subjId) : null;
-      enterWorkspaceMode(subj ? inferBoard(subj) : 'all', subj ? inferQualification(subj) : 'all');
+      enterWorkspaceMode(
+        subj ? inferBoard(subj) : 'all',
+        subj ? inferQualification(subj) : 'all',
+        subj ? subj.id : null
+      );
       goToChapter(hashChapter, keepPosition ? currentSlide : 0);
       return;
     }
