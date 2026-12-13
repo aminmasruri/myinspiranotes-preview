@@ -182,6 +182,7 @@
 
   function loadSiteData() {
     const base = window.MYIN_DEFAULT_DATA ? JSON.parse(JSON.stringify(window.MYIN_DEFAULT_DATA)) : { theme: {}, branding: {}, menuTree: [], lessons: {} };
+    if (window.MYIN_SCORM_MODE) return base;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -1940,6 +1941,12 @@
 
     prevBtn.disabled = target === 0;
     nextBtn.disabled = target === activeSlides.length - 1;
+
+    window.dispatchEvent(
+      new CustomEvent('myin:slidechange', {
+        detail: { chapterId: currentChapter, slideIndex: target, totalSlides: activeSlides.length }
+      })
+    );
   }
 
   prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
@@ -5870,6 +5877,17 @@
             feedbackEl.innerHTML = `Not quite \u2014 ${formatChemHtml(item.explain)}`;
             feedbackEl.style.color = 'var(--magenta)';
           }
+          window.dispatchEvent(
+            new CustomEvent('myin:quizanswer', {
+              detail: {
+                counterId,
+                chapterId: currentChapter,
+                questionIndex: idx,
+                totalQuestions: bank.length,
+                isCorrect: optIdx === item.ans
+              }
+            })
+          );
         });
         optionsEl.appendChild(btn);
       });
@@ -6889,6 +6907,27 @@
       goToChapter(hashChapter, keepPosition ? currentSlide : 0);
       return;
     }
+    if (window.MYIN_SCORM_MODE) {
+      const cfg = window.MYIN_SCORM_CONFIG || {};
+      const startCh =
+        (cfg.startChapter && siteData.lessons && siteData.lessons[cfg.startChapter]
+          ? cfg.startChapter
+          : getFirstMenuLessonId());
+      const startSlide = Number(cfg.startSlide) || 0;
+      const trail = findLessonTrail(startCh);
+      const subj = trail.subjId ? (siteData.menuTree || []).find((s) => s.id === trail.subjId) : null;
+      enterWorkspaceMode(
+        subj ? inferBoard(subj) : 'all',
+        subj ? inferQualification(subj) : 'all',
+        subj ? subj.id : null
+      );
+      goToChapter(startCh, startSlide);
+      if (cfg.collapseSidebar) {
+        appShell.classList.add('sidebar-collapsed');
+        syncSidebarLogoState();
+      }
+      return;
+    }
     openHomeView(false);
   }
 
@@ -6925,7 +6964,28 @@
   window.addEventListener('hashchange', () => {
     const raw = (window.location.hash || '').replace(/^#/, '').trim();
     if (!raw || raw === 'home') {
-      openHomeView(false);
+      if (window.MYIN_SCORM_MODE) {
+      const cfg = window.MYIN_SCORM_CONFIG || {};
+      const startCh =
+        (cfg.startChapter && siteData.lessons && siteData.lessons[cfg.startChapter]
+          ? cfg.startChapter
+          : getFirstMenuLessonId());
+      const startSlide = Number(cfg.startSlide) || 0;
+      const trail = findLessonTrail(startCh);
+      const subj = trail.subjId ? (siteData.menuTree || []).find((s) => s.id === trail.subjId) : null;
+      enterWorkspaceMode(
+        subj ? inferBoard(subj) : 'all',
+        subj ? inferQualification(subj) : 'all',
+        subj ? subj.id : null
+      );
+      goToChapter(startCh, startSlide);
+      if (cfg.collapseSidebar) {
+        appShell.classList.add('sidebar-collapsed');
+        syncSidebarLogoState();
+      }
+      return;
+    }
+    openHomeView(false);
       return;
     }
     const hId = resolveChapterFromHash();
@@ -9582,6 +9642,8 @@
     buildClassifier,
     buildDragSorter,
     buildFlashcardDeck,
+    goToChapter,
+    goToSlide,
     isAnimationsPaused: () => animationsPaused,
     formatChemHtml,
     escapeHtml

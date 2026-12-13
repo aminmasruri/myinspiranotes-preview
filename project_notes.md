@@ -26,7 +26,11 @@
 
 ## 2. Recent Completed Work (Latest Commits on `main`)
 
-- **Latest (Sidebar-Free Exam Board Homepage & Auto-Linking):**
+- **Latest (SCORM 1.2 Exporter for Moodle LMS):**
+  - Added `scripts/export_scorm.py` and `scripts/scorm-bridge.js` to package any single lesson (`--lesson <id>`) or full topic (`--topic <id>`) into a self-contained, Moodle-ready SCORM 1.2 `.zip` under `exports/` (gitignored).
+  - Supports both legacy built-in decks (`index.html`) and modular lesson packages (`lessons/...`), stripping unselected decks/catalog entries and bundling only required assets + a valid `imsmanifest.xml`.
+  - Added lightweight SCORM-safe hooks in `app.js` (`window.MYIN_SCORM_MODE`, `myin:slidechange`, `myin:quizanswer`) so Moodle tracks slide completion, bookmarking (`cmi.core.lesson_location`), and MCQ quiz scores (`cmi.core.score.raw`) without `localStorage` collisions across packages.
+- **Sidebar-Free Exam Board Homepage & Auto-Linking:**
   - Added a stylized, sidebar-free Homepage (`#homeView` / `.app-shell.home-mode`) as the default entry view — the sidebar stays hidden until a teacher clicks a Qualification / Subject (e.g., *Cambridge International → International A Level → Chemistry*), and includes an **All Exam Boards** back button + clickable logo to return home anytime.
   - Added 3 Examination Board cards: **Cambridge International**, **OxfordAQA International**, and **Pearson Edexcel International**. Clicking any board reveals its 3 Qualifications (**IGCSE** for Cambridge / **International GCSE** for OxfordAQA & Edexcel, **International AS Level**, and **International A Level**) with live Science subject links (`Biology`, `Chemistry`, `Physics`) that stay muted until lessons exist and **link automatically** once a lesson is created or `.zip`-imported.
   - Tagged `board` (`cambridge` / `oxfordaqa` / `edexcel`) and 3-tier `qualification` (`igcse` / `ias` / `ial`) across `data/site-data.json`, `data/site-data.js`, `app.js`, offline `cms.html`/`cms.js`, and `server.py`.

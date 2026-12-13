@@ -11,6 +11,9 @@ server.py
 start_cms.bat
 auth-config.php
 
+# Generated Moodle SCORM exports (rebuilt on demand via scripts/export_scorm.py)
+exports/
+
 # System / Python cache
 __pycache__/
 *.pyc
