@@ -42,6 +42,25 @@ SCORM_STYLE_BLOCK = """  <style id="myinScormOverrides">
     body.scorm-mode.scorm-single-lesson .sidebar-search-wrap {
       display: none !important;
     }
+    /* Player-only mode: pure slides + progress bar + Previous/Next footer */
+    body.scorm-player-only .sidebar,
+    body.scorm-player-only .sidebar-backdrop,
+    body.scorm-player-only .top-header,
+    body.scorm-player-only #homeView,
+    body.scorm-player-only #landingView,
+    body.scorm-player-only #bottomBarLogo {
+      display: none !important;
+    }
+    body.scorm-player-only .app-shell,
+    body.scorm-player-only .main-stage {
+      width: 100% !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      margin: 0 !important;
+    }
+    body.scorm-player-only .slides-viewport {
+      padding-top: 14px;
+    }
   </style>
 """
 
@@ -281,11 +300,14 @@ def export_scorm(
     lesson_ids: list[str],
     output_path: Path | None = None,
     custom_title: str | None = None,
+    player_only: bool | None = None,
 ) -> Path:
     site_data = load_site_data()
     filtered_data, default_title, pkg_slug = build_filtered_site_data(site_data, lesson_ids)
     pkg_title = custom_title or default_title
     is_single_lesson = len(lesson_ids) == 1
+    if player_only is None:
+        player_only = is_single_lesson
 
     # 1. Prepare stripped index.html
     raw_index = (ROOT_DIR / "index.html").read_text(encoding="utf-8")
@@ -305,7 +327,12 @@ def export_scorm(
     )
 
     # Add scorm-mode body classes & remove home-mode from appShell
-    body_classes = "scorm-mode scorm-single-lesson" if is_single_lesson else "scorm-mode"
+    body_class_list = ["scorm-mode"]
+    if is_single_lesson:
+        body_class_list.append("scorm-single-lesson")
+    if player_only:
+        body_class_list.append("scorm-player-only")
+    body_classes = " ".join(body_class_list)
     stripped_html = stripped_html.replace("<body>", f'<body class="{body_classes}">', 1)
     stripped_html = stripped_html.replace('<div class="app-shell home-mode" id="appShell">', '<div class="app-shell" id="appShell">', 1)
 
@@ -370,6 +397,7 @@ def export_scorm(
 
     print(f"Exported SCORM 1.2 package: {output_path}")
     print(f"  Title:   {pkg_title}")
+    print(f"  Mode:    {'player-only (slides + nav footer)' if player_only else 'full shell (sidebar + header + slides)'}")
     print(f"  Lessons: {', '.join(lesson_ids)}")
     print(f"  Slides:  {total_slides} | Quiz Qs: {total_quizzes}")
     print(f"  Files:   {len(all_manifest_files) + 1} (including imsmanifest.xml)")
@@ -384,6 +412,17 @@ def main() -> int:
     parser.add_argument("--topic", help="Export all lessons in a topic ID (e.g., topic-energy-respiration)")
     parser.add_argument("--output", help="Optional output .zip path")
     parser.add_argument("--title", help="Optional custom package title in Moodle")
+    mode_group = parser.add_mutually_exclusive_group()
+    mode_group.add_argument(
+        "--player-only",
+        action="store_true",
+        help="Export only the slide player (hides sidebar & top header; default for single lessons)",
+    )
+    mode_group.add_argument(
+        "--with-shell",
+        action="store_true",
+        help="Include sidebar & top header (default for multi-lesson topics)",
+    )
     args = parser.parse_args()
 
     site_data = load_site_data()
@@ -419,7 +458,13 @@ def main() -> int:
             custom_title = found_topic.get("title")
 
     out_path = Path(args.output) if args.output else None
-    export_scorm(lesson_ids, output_path=out_path, custom_title=custom_title)
+    player_only_flag = True if args.player_only else (False if args.with_shell else None)
+    export_scorm(
+        lesson_ids,
+        output_path=out_path,
+        custom_title=custom_title,
+        player_only=player_only_flag,
+    )
     return 0
 
 
