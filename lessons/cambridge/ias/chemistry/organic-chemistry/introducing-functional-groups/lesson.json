@@ -8,7 +8,7 @@
   "topic": "Organic Chemistry",
   "status": "published",
   "deliveryMode": "package",
-  "hasJs": false,
+  "hasJs": true,
   "hasCss": true,
   "smartObjective": "Identify functional groups and classify common AS Level organic compounds from structural formulae, including primary, secondary and tertiary alcohols.",
   "indicators": [
@@ -70,20 +70,20 @@
     },
     {
       "id": "fg-mixed-1",
-      "title": "Practice: identify compound classes (1)",
-      "pillText": "Practice",
+      "title": "Practice 1: Identify functional groups",
+      "pillText": "Practice 1",
       "pillColor": "green"
     },
     {
       "id": "fg-mixed-2",
-      "title": "Practice: identify compound classes (2)",
-      "pillText": "Practice",
+      "title": "Practice 2: Identify functional groups",
+      "pillText": "Practice 2",
       "pillColor": "green"
     },
     {
       "id": "fg-mixed-multiple",
-      "title": "Practice: molecules with multiple functional groups",
-      "pillText": "Practice",
+      "title": "Practice 3: Identify multiple functional groups",
+      "pillText": "Practice 3",
       "pillColor": "green"
     },
     {

@@ -1629,7 +1629,7 @@ window.MYIN_DEFAULT_DATA = {
       "title": "Introducing Functional Groups",
       "deliveryMode": "package",
       "packagePath": "lessons/cambridge/ias/chemistry/organic-chemistry/introducing-functional-groups",
-      "hasJs": false,
+      "hasJs": true,
       "hasCss": true,
       "smartObjective": "Identify functional groups and classify common AS Level organic compounds from structural formulae, including primary, secondary and tertiary alcohols.",
       "indicators": [
