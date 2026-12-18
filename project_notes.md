@@ -26,7 +26,7 @@
 
 ## 2. Recent Completed Work (Latest Commits on `main`)
 
-- **AS Level Chemistry — Introducing Functional Groups:** Added the second Organic Chemistry lesson, covering hydrocarbons, halogenoalkanes, oxygen- and nitrogen-containing functional groups, alcohol classification, an interactive sorter and exam-style MCQs. Updated Representing Organic Molecules slides 5 and 6 to use uniform full-card borders.
+- **AS Level Chemistry — Introducing Functional Groups:** Added the second Organic Chemistry lesson, covering hydrocarbons, halogenoalkanes, oxygen- and nitrogen-containing functional groups, alcohol classification, an interactive sorter and exam-style MCQs. Updated Representing Organic Molecules slides 5 and 6 to use uniform full-card borders. Replaced the condensed worked examples across the functional groups teaching slides with full displayed formulae, showing every atom and bond and highlighting the functional group in magenta.
 
 - **Cambridge International AS Level Chemistry — Representing Organic Molecules:** Added the first Organic Chemistry modular lesson at `lessons/cambridge/ias/chemistry/organic-chemistry/representing-organic-molecules/` (13.1.4 and 13.1.6), with six formula types, displayed and skeletal diagrams, worked examples, formula conversion and exam-style MCQs. Registered AS Level Chemistry under Cambridge International AS Level and synchronized both catalogs.
 

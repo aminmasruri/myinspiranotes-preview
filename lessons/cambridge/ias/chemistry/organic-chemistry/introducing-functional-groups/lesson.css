@@ -22,7 +22,7 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  gap: 12px;
+  gap: 8px;
 }
 .fg-slide .fg-card h3 {
   margin: 0;
@@ -30,14 +30,31 @@
   color: #20719c;
 }
 .fg-slide .fg-group {
-  font-size: clamp(25px, 3vw, 42px);
+  font-size: clamp(17px, 1.7vw, 25px);
   font-weight: 700;
 }
-.fg-slide .fg-example {
-  font-size: clamp(15px, 1.8vw, 25px);
-  font-weight: 700;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
+.fg-slide .fg-displayed {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: clamp(140px, 24vh, 230px);
+  flex-shrink: 0;
+  color: #20719c;
+}
+.fg-slide .fg-displayed line {
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+.fg-slide .fg-displayed text {
+  fill: currentColor;
+  font-size: 22px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.fg-slide .fg-displayed .fg-accent {
+  color: #b8296b;
 }
 .fg-slide mark {
   background: #fce8f2;
