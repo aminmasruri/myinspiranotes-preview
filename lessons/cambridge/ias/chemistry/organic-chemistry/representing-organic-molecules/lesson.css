@@ -99,7 +99,14 @@
   font-size: clamp(13px, 1.25vw, 16px);
   line-height: 1.4;
 }
-.org-two .info-card { min-width: 0; }
+/* Uniform outlines for the calculation and practice cards. */
+.org-slide .org-two .info-card {
+  min-width: 0;
+  border: 1.5px solid var(--org-border);
+}
+.org-slide .org-two .highlight-blue { border-color: #a9cada; }
+.org-slide .org-two .highlight-green { border-color: #a9d7c5; }
+.org-slide .org-two .highlight-magenta { border-color: #e3aac7; }
 .org-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
 .org-table th, .org-table td { padding: 9px 5px; text-align: left; border-bottom: 1px solid #c5d9e8; }
 .org-table th { color: #20719c; }

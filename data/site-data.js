@@ -86,7 +86,8 @@ window.MYIN_DEFAULT_DATA = {
           "title": "Organic Chemistry",
           "open": true,
           "lessons": [
-            "representing-organic-molecules"
+            "representing-organic-molecules",
+            "introducing-functional-groups"
           ]
         }
       ]
@@ -1618,6 +1619,37 @@ window.MYIN_DEFAULT_DATA = {
           "boldPrefix": "Deduction and practice:",
           "text": "Apply general formulae and derive molecular and empirical formulae.",
           "slideIndex": 4
+        }
+      ]
+    },
+    "introducing-functional-groups": {
+      "id": "introducing-functional-groups",
+      "slug": "introducing-functional-groups",
+      "status": "published",
+      "title": "Introducing Functional Groups",
+      "deliveryMode": "package",
+      "packagePath": "lessons/cambridge/ias/chemistry/organic-chemistry/introducing-functional-groups",
+      "hasJs": false,
+      "hasCss": true,
+      "smartObjective": "Identify functional groups and classify common AS Level organic compounds from structural formulae, including primary, secondary and tertiary alcohols.",
+      "indicators": [
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Functional groups:",
+          "text": "Define a functional group and distinguish hydrocarbons from other classes.",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Recognise classes:",
+          "text": "Identify common oxygen-, nitrogen- and halogen-containing groups and classify alcohols.",
+          "slideIndex": 2
+        },
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Apply understanding:",
+          "text": "Classify unfamiliar compounds from structural formulae.",
+          "slideIndex": 6
         }
       ]
     }

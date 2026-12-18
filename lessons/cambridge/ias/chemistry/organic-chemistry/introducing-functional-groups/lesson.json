@@ -1,0 +1,190 @@
+{
+  "id": "introducing-functional-groups",
+  "slug": "introducing-functional-groups",
+  "title": "Introducing Functional Groups",
+  "board": "cambridge",
+  "qualification": "ias",
+  "subject": "AS Level Chemistry",
+  "topic": "Organic Chemistry",
+  "status": "published",
+  "deliveryMode": "package",
+  "hasJs": false,
+  "hasCss": true,
+  "smartObjective": "Identify functional groups and classify common AS Level organic compounds from structural formulae, including primary, secondary and tertiary alcohols.",
+  "indicators": [
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Functional groups:",
+      "text": "Define a functional group and distinguish hydrocarbons from other classes.",
+      "slideIndex": 0
+    },
+    {
+      "dotColor": "green",
+      "boldPrefix": "Recognise classes:",
+      "text": "Identify common oxygen-, nitrogen- and halogen-containing groups and classify alcohols.",
+      "slideIndex": 2
+    },
+    {
+      "dotColor": "magenta",
+      "boldPrefix": "Apply understanding:",
+      "text": "Classify unfamiliar compounds from structural formulae.",
+      "slideIndex": 6
+    }
+  ],
+  "slides": [
+    {
+      "id": "fg-s0",
+      "title": "What is a functional group?",
+      "pillText": "13.1 Functional groups",
+      "pillColor": "blue"
+    },
+    {
+      "id": "fg-s1",
+      "title": "Hydrocarbons and halogenoalkanes",
+      "pillText": "13.1 Functional groups",
+      "pillColor": "blue"
+    },
+    {
+      "id": "fg-s2",
+      "title": "Oxygen-containing groups: alcohols and carbonyls",
+      "pillText": "13.1 Functional groups",
+      "pillColor": "blue"
+    },
+    {
+      "id": "fg-s3",
+      "title": "Oxygen-containing groups: carboxylic acids and esters",
+      "pillText": "13.1 Functional groups",
+      "pillColor": "blue"
+    },
+    {
+      "id": "fg-s4",
+      "title": "Nitrogen-containing groups",
+      "pillText": "13.1 Functional groups",
+      "pillColor": "blue"
+    },
+    {
+      "id": "fg-s5",
+      "title": "Primary, secondary and tertiary alcohols",
+      "pillText": "13.1 Functional groups",
+      "pillColor": "blue"
+    },
+    {
+      "id": "fg-s6",
+      "title": "Practice: classify the carbonyl compounds",
+      "pillText": "Practice",
+      "pillColor": "green",
+      "classifierChoices": [
+        "Aldehyde",
+        "Ketone",
+        "Carboxylic acid"
+      ],
+      "classifierItems": [
+        {
+          "prompt": "CH₃CH₂CHO",
+          "ans": 0,
+          "explain": "Terminal –CHO identifies an aldehyde."
+        },
+        {
+          "prompt": "CH₃COCH₃",
+          "ans": 1,
+          "explain": "C=O between two carbon groups identifies a ketone."
+        },
+        {
+          "prompt": "CH₃COOH",
+          "ans": 2,
+          "explain": "–COOH identifies a carboxylic acid."
+        },
+        {
+          "prompt": "CH₃CH₂COOH",
+          "ans": 2,
+          "explain": "The carboxyl group contains both C=O and OH."
+        },
+        {
+          "prompt": "CH₃CH₂COCH₃",
+          "ans": 1,
+          "explain": "The carbonyl carbon is attached to two carbons."
+        },
+        {
+          "prompt": "CH₃CH₂CH₂CHO",
+          "ans": 0,
+          "explain": "The carbonyl carbon is attached to hydrogen."
+        }
+      ]
+    },
+    {
+      "id": "fg-s7",
+      "title": "Practice: identify functional groups",
+      "pillText": "Practice",
+      "pillColor": "green",
+      "quizHeading": "Functional group quick check",
+      "quizBank": [
+        {
+          "q": "Which compound is a hydrocarbon?",
+          "options": [
+            "CH₃CH₂OH",
+            "CH₃CH=CH₂",
+            "CH₃CH₂Cl",
+            "CH₃CH₂NH₂"
+          ],
+          "ans": 1,
+          "explain": "Propene contains only carbon and hydrogen."
+        },
+        {
+          "q": "Which functional group is present in CH₃CH₂CHO?",
+          "options": [
+            "Carboxyl",
+            "Hydroxyl",
+            "Aldehyde",
+            "Ester"
+          ],
+          "ans": 2,
+          "explain": "The terminal –CHO group identifies an aldehyde."
+        },
+        {
+          "q": "Which compound is a secondary alcohol?",
+          "options": [
+            "CH₃CH₂OH",
+            "CH₃CH₂CH₂OH",
+            "(CH₃)₃COH",
+            "CH₃CH(OH)CH₃"
+          ],
+          "ans": 3,
+          "explain": "The carbon bearing OH is bonded directly to two carbon atoms."
+        },
+        {
+          "q": "Which structural formula represents an ester?",
+          "options": [
+            "CH₃COOCH₃",
+            "CH₃COOH",
+            "CH₃COCH₃",
+            "CH₃CH₂CHO"
+          ],
+          "ans": 0,
+          "explain": "An ester has a –C(=O)O– linkage between carbon groups."
+        },
+        {
+          "q": "Which group identifies a nitrile?",
+          "options": [
+            "–NH₂",
+            "–C≡N",
+            "–OH",
+            "–COOH"
+          ],
+          "ans": 1,
+          "explain": "A nitrile contains a carbon–nitrogen triple bond."
+        },
+        {
+          "q": "What is the functional group of CH₃CH₂Br?",
+          "options": [
+            "C=C",
+            "–CHO",
+            "–Br",
+            "–NH₂"
+          ],
+          "ans": 2,
+          "explain": "A bromine atom attached to a saturated carbon identifies a halogenoalkane."
+        }
+      ]
+    }
+  ]
+}
