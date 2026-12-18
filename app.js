@@ -340,7 +340,7 @@
   }
 
   const landingView = document.getElementById('landingView');
-  const slidesViewportEl = document.querySelector('.slides-viewport');
+  const slideWorkspace = document.getElementById('slideWorkspace');
   const bottomNavEl = document.querySelector('.bottom-nav');
 
   // Strokes live only in this page and are replayed when the slide is resized.
@@ -351,9 +351,38 @@
     const eraser = document.getElementById('inkErase');
     const colors = document.getElementById('inkColors');
     const palette = document.getElementById('inkPalette');
-    const width = document.getElementById('inkWidth');
+    const widths = document.getElementById('inkWidth');
+    const sizes = document.getElementById('inkSizes');
+    let width = 4;
+
+    function closeMenus() {
+      colors.open = false;
+      widths.open = false;
+    }
+
+    for (const menu of [colors, widths]) {
+      menu.addEventListener('toggle', () => {
+        if (menu.open) (menu === colors ? widths : colors).open = false;
+      });
+    }
+    for (const size of [1, 2, 4, 6, 8, 10, 12, 16]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.title = size + ' px';
+      button.setAttribute('aria-label', button.title);
+      button.setAttribute('aria-pressed', String(size === width));
+      button.style.setProperty('--stroke-size', size + 'px');
+      button.onclick = () => {
+        width = size;
+        for (const item of sizes.children) item.setAttribute('aria-pressed', String(item === button));
+        widths.open = false;
+        widths.querySelector('summary').focus();
+      };
+      sizes.appendChild(button);
+    }
     const canvas = document.createElement('canvas');
     canvas.className = 'slide-ink';
+    canvas.dataset.playerPart = 'ink';
     canvas.setAttribute('aria-label', 'Slide drawing area');
     const context = canvas.getContext('2d');
     const pages = new Map();
@@ -367,7 +396,7 @@
       erasing = useEraser;
       pen.setAttribute('aria-pressed', String(!erasing));
       eraser.setAttribute('aria-pressed', String(erasing));
-      colors.open = false;
+      closeMenus();
     }
 
     const swatches = {
@@ -437,10 +466,10 @@
 
     canvas.onpointerdown = event => {
       if (pointer !== null || event.button !== 0) return;
-      colors.open = false;
+      closeMenus();
       pointer = event.pointerId;
       canvas.setPointerCapture(pointer);
-      const size = Number(width.value);
+      const size = width;
       page.push({ color, erase: erasing, size: erasing ? Math.max(16, size * 3) : size, points: [] });
       addPoint(event);
     };
@@ -451,8 +480,9 @@
 
     function setDrawing(enabled) {
       pointer = null;
-      colors.open = false;
+      closeMenus();
       tools.hidden = !enabled;
+      open.hidden = enabled;
       canvas.classList.toggle('drawing', enabled);
       if (enabled) pen.focus();
       else open.focus();
@@ -460,7 +490,6 @@
     open.onclick = () => setDrawing(true);
     pen.onclick = () => selectTool(false);
     eraser.onclick = () => selectTool(true);
-    width.oninput = () => { tools.querySelector('output').value = width.value; };
     tools.addEventListener('keydown', event => {
       event.stopPropagation();
       if (event.key === 'Escape') setDrawing(false);
@@ -481,7 +510,7 @@
       slide = null;
       open.hidden = true;
       tools.hidden = true;
-      colors.open = false;
+      closeMenus();
       canvas.classList.remove('drawing');
     }
     function attach(element, chapter, index) {
@@ -492,7 +521,7 @@
       if (!pages.has(key)) pages.set(key, []);
       page = pages.get(key);
       slide.parentElement.appendChild(canvas);
-      open.hidden = false;
+      open.hidden = drawing;
       tools.hidden = !drawing;
       canvas.classList.toggle('drawing', drawing);
       slide.addEventListener('scroll', repaint);
@@ -504,7 +533,7 @@
 
   function closeLandingView() {
     if (landingView) landingView.style.display = 'none';
-    if (slidesViewportEl) slidesViewportEl.style.display = '';
+    slideWorkspace.style.display = '';
     const curLesson = siteData.lessons && siteData.lessons[currentChapter];
     const hideBottom = curLesson && curLesson.deliveryMode === 'iframe-deck';
     if (bottomNavEl) bottomNavEl.style.display = hideBottom ? 'none' : '';
@@ -513,7 +542,7 @@
   function showLandingView() {
     slideInk.detach();
     stopAutoWalk();
-    if (slidesViewportEl) slidesViewportEl.style.display = 'none';
+    slideWorkspace.style.display = 'none';
     if (bottomNavEl) bottomNavEl.style.display = 'none';
     if (landingView) {
       landingView.style.display = 'block';
@@ -2094,16 +2123,10 @@
 
     const activeSlideEl = activeSlides[target];
     slideInk.attach(activeSlideEl, currentChapter, target);
-    if (activeSlideEl && activeSlideEl.dataset.title) {
-      let canvasTitle = activeSlideEl.querySelector(':scope > .slide-canvas-title');
-      if (!canvasTitle) {
-        canvasTitle = document.createElement('h1');
-        canvasTitle.className = 'slide-canvas-title';
-        activeSlideEl.prepend(canvasTitle);
-      }
-      canvasTitle.innerHTML = formatChemHtml(activeSlideEl.dataset.title);
-      if (topSlideTitle) topSlideTitle.innerHTML = formatChemHtml(activeSlideEl.dataset.title);
-    }
+    const title = document.getElementById('playerSlideTitle');
+    title.innerHTML = formatChemHtml(activeSlideEl.dataset.title || '');
+    title.hidden = !activeSlideEl.dataset.title;
+    if (topSlideTitle) topSlideTitle.innerHTML = title.innerHTML;
 
     slideCounterText.textContent = `Slide ${target + 1} of ${activeSlides.length}`;
     progressFill.style.width = `${((target + 1) / activeSlides.length) * 100}%`;
@@ -2774,6 +2797,7 @@
      4. [0.84..1.00] Electrons exit Carrier 4 and combine with O2 + H+ -> H2O!
      ========================================================================= */
   function createSvgBadge(parent, label, bg, stroke, textFill, rOrW, isPill) {
+    if (!parent) return null;
     const g = document.createElementNS(SVG_NS, 'g');
     if (isPill) {
       const rect = document.createElementNS(SVG_NS, 'rect');
@@ -2869,6 +2893,7 @@
 
   // Helper: Creates a [NAD]/[FAD] box + separate detachable [H] box
   function createCoenzymeHWidget(parent, kind) {
+    if (!parent) return null;
     const isNad = kind === 'NAD';
     const ns = 'http://www.w3.org/2000/svg';
 

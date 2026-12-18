@@ -58,9 +58,6 @@ SCORM_STYLE_BLOCK = """  <style id="myinScormOverrides">
       height: 100dvh !important;
       margin: 0 !important;
     }
-    body.scorm-player-only .slides-viewport {
-      padding-top: 14px;
-    }
   </style>
 """
 
