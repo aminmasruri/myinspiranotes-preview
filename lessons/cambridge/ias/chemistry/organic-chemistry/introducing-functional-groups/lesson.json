@@ -69,6 +69,24 @@
       "pillColor": "blue"
     },
     {
+      "id": "fg-mixed-1",
+      "title": "Practice: identify compound classes (1)",
+      "pillText": "Practice",
+      "pillColor": "green"
+    },
+    {
+      "id": "fg-mixed-2",
+      "title": "Practice: identify compound classes (2)",
+      "pillText": "Practice",
+      "pillColor": "green"
+    },
+    {
+      "id": "fg-mixed-multiple",
+      "title": "Practice: molecules with multiple functional groups",
+      "pillText": "Practice",
+      "pillColor": "green"
+    },
+    {
       "id": "fg-s6",
       "title": "Practice: classify the carbonyl compounds",
       "pillText": "Practice",
