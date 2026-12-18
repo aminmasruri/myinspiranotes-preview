@@ -1,0 +1,65 @@
+.naming { color: #0c354d; }
+.naming p { margin: 0; font-size: clamp(15px, 1.3vw, 19px); line-height: 1.5; }
+.naming .nm-pair {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+  flex: 1 0 auto;
+}
+.naming .nm-card, .naming .nm-board {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid #b6d6e7;
+  border-radius: 12px;
+  background: white;
+  min-width: 0;
+  padding: 18px;
+  container-type: inline-size;
+}
+.naming .nm-board { flex: 1 0 auto; }
+.naming .nm-card h3 {
+  margin: -18px -18px 0;
+  padding: 13px 18px;
+  font-size: 17px;
+  color: #195c80;
+  border-radius: 11px 11px 0 0;
+  background: linear-gradient(110deg,#e6f2f8,#f4f8fb);
+  border-bottom: 1px solid #b6d6e7;
+}
+.naming .nm-formula {
+  flex: 1;
+  display: block;
+  align-content: center;
+  min-height: 115px;
+  text-align: center;
+  color: #20719c;
+  font-weight: 700;
+  font-size: clamp(18px, 6.4cqw, 38px);
+  overflow-wrap: anywhere;
+}
+.naming .nm-board .nm-formula { font-size: clamp(19px, 5.5cqw, 48px); }
+.naming mark { color: #a21d5b; background: #fce8f2; border-radius: 4px; }
+.naming h2 { font-size: clamp(18px, 5.6cqw, 29px); margin: 0; overflow-wrap: anywhere; }
+.naming [data-chain-name] { text-align: center; margin-bottom: 8%; }
+.naming .nm-choices, .naming .nm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.naming .nm-actions { justify-content: space-between; }
+.naming button {
+  background: white;
+  border: 1px solid #a9cada;
+  border-radius: 9px;
+  padding: 9px 14px;
+  min-height: 42px;
+  font: 700 14px var(--app-font);
+  color: #195c80;
+}
+.naming .nm-choices button { flex: 1 0 90px; }
+.naming button[aria-pressed="true"], .naming [data-check] { background: #20719c; color: white; }
+.naming button:disabled { opacity: .5; }
+.naming .nm-answer { background: #e2f5ed; padding: 14px; border-radius: 9px; }
+.naming .nm-answer h2 { color: #176849; margin-bottom: 6px; }
+@media (max-width: 900px) {
+  .naming .nm-pair { grid-template-columns: 1fr; }
+  .naming .nm-formula { min-height: 78px; }
+  .naming .nm-actions button { padding: 6px; font-size: 12px; }
+}

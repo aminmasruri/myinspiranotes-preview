@@ -87,7 +87,8 @@ window.MYIN_DEFAULT_DATA = {
           "open": true,
           "lessons": [
             "representing-organic-molecules",
-            "introducing-functional-groups"
+            "introducing-functional-groups",
+            "naming-organic-molecules"
           ]
         }
       ]
@@ -1652,6 +1653,37 @@ window.MYIN_DEFAULT_DATA = {
           "slideIndex": 6
         }
       ]
+    },
+    "naming-organic-molecules": {
+      "id": "naming-organic-molecules",
+      "slug": "naming-organic-molecules",
+      "title": "Naming Organic Molecules",
+      "status": "published",
+      "deliveryMode": "package",
+      "hasJs": true,
+      "hasCss": true,
+      "smartObjective": "Use systematic names to describe simple aliphatic molecules and draw structures from their names.",
+      "indicators": [
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Parent chain",
+          "text": "Choose the chain and number its branches.",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Functional groups",
+          "text": "Choose the correct prefixes, suffixes and positions.",
+          "slideIndex": 3
+        },
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Practice",
+          "text": "Translate between names and structures.",
+          "slideIndex": 9
+        }
+      ],
+      "packagePath": "lessons/cambridge/ias/chemistry/organic-chemistry/naming-organic-molecules"
     }
   },
   "security": {

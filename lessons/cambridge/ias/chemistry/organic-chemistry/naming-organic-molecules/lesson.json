@@ -1,0 +1,218 @@
+{
+  "id": "naming-organic-molecules",
+  "slug": "naming-organic-molecules",
+  "title": "Naming Organic Molecules",
+  "board": "cambridge",
+  "qualification": "ias",
+  "subject": "AS Level Chemistry",
+  "topic": "Organic Chemistry",
+  "status": "published",
+  "deliveryMode": "package",
+  "hasJs": true,
+  "hasCss": true,
+  "smartObjective": "Use systematic names to describe simple aliphatic molecules and draw structures from their names.",
+  "indicators": [
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Parent chain",
+      "text": "Choose the chain and number its branches.",
+      "slideIndex": 0
+    },
+    {
+      "dotColor": "green",
+      "boldPrefix": "Functional groups",
+      "text": "Choose the correct prefixes, suffixes and positions.",
+      "slideIndex": 3
+    },
+    {
+      "dotColor": "magenta",
+      "boldPrefix": "Practice",
+      "text": "Translate between names and structures.",
+      "slideIndex": 9
+    }
+  ],
+  "slides": [
+    {
+      "id": "naming-0",
+      "title": "How many carbons are in the parent chain?",
+      "pillText": "13.1.5",
+      "pillColor": "blue"
+    },
+    {
+      "id": "naming-1",
+      "title": "How to number a branched alkane",
+      "pillText": "13.1.5",
+      "pillColor": "blue"
+    },
+    {
+      "id": "naming-2",
+      "title": "Repeated and different branches",
+      "pillText": "13.1.5",
+      "pillColor": "blue"
+    },
+    {
+      "id": "naming-3",
+      "title": "Alkenes and halogenoalkanes",
+      "pillText": "13.1.5",
+      "pillColor": "blue"
+    },
+    {
+      "id": "naming-4",
+      "title": "Alcohols and diols",
+      "pillText": "13.1.5",
+      "pillColor": "blue"
+    },
+    {
+      "id": "naming-5",
+      "title": "Aldehydes and ketones",
+      "pillText": "13.1.5",
+      "pillColor": "blue"
+    },
+    {
+      "id": "naming-6",
+      "title": "Carboxylic acids and esters",
+      "pillText": "13.1.5",
+      "pillColor": "blue"
+    },
+    {
+      "id": "naming-7",
+      "title": "Nitriles and primary amines",
+      "pillText": "13.1.5",
+      "pillColor": "blue"
+    },
+    {
+      "id": "naming-8",
+      "title": "When a molecule has several functional groups",
+      "pillText": "13.1.5",
+      "pillColor": "blue"
+    },
+    {
+      "id": "naming-9",
+      "title": "Practice 1 · Name the molecule",
+      "pillText": "Practice",
+      "pillColor": "blue",
+      "questions": [
+        {
+          "prompt": "CH3CH2CH2CH2CH3",
+          "answer": "pentane",
+          "reason": "The continuous chain has five carbons."
+        },
+        {
+          "prompt": "CH3CH(CH3)CH2CH3",
+          "answer": "2-methylbutane",
+          "reason": "The longest chain has four carbons and a branch at carbon 2."
+        },
+        {
+          "prompt": "CH3C(CH3)2CH2CH3",
+          "answer": "2,2-dimethylbutane",
+          "reason": "Both methyl branches attach to carbon 2."
+        },
+        {
+          "prompt": "CH2=CHCH2CH3",
+          "answer": "but-1-ene",
+          "reason": "The double bond starts at carbon 1."
+        },
+        {
+          "prompt": "CH3CH=C(CH3)CH2CH3",
+          "answer": "3-methylpent-2-ene",
+          "reason": "The double bond starts at carbon 2 and the methyl group is on carbon 3."
+        },
+        {
+          "prompt": "CH3CHBrCH2CH3",
+          "answer": "2-bromobutane",
+          "reason": "Bromine has the lower position 2."
+        },
+        {
+          "prompt": "CH3CH2CH(OH)CH2CH2CH3",
+          "answer": "hexan-3-ol",
+          "reason": "The OH group is on carbon 3 counting from the left."
+        },
+        {
+          "prompt": "CH3CH2CH(OH)CH2OH",
+          "answer": "butane-1,2-diol",
+          "reason": "Number from the CH₂OH end."
+        },
+        {
+          "prompt": "CH3CH2CH2CHO",
+          "answer": "butanal",
+          "reason": "The CHO carbon completes a four-carbon chain."
+        },
+        {
+          "prompt": "CH3CH2COCH3",
+          "answer": "butan-2-one",
+          "reason": "Number from the end nearer C=O."
+        },
+        {
+          "prompt": "CH3CH2CH2COOH",
+          "answer": "butanoic acid",
+          "reason": "Count the carboxyl carbon as carbon 1."
+        },
+        {
+          "prompt": "HCOOCH2CH3",
+          "answer": "ethyl methanoate",
+          "reason": "The oxygen carries ethyl. The acid part has just one carbon."
+        },
+        {
+          "prompt": "CH3CN",
+          "answer": "ethanenitrile",
+          "reason": "The nitrile carbon is one of the two carbons."
+        },
+        {
+          "prompt": "CH3CH2NH2",
+          "answer": "ethanamine",
+          "reason": "Ethylamine is also accepted. The alkyl group has two carbons."
+        },
+        {
+          "prompt": "HOCH2CH(NH2)COOH",
+          "answer": "2-amino-3-hydroxypropanoic acid",
+          "reason": "Count from COOH and list amino before hydroxy."
+        }
+      ],
+      "draw": false
+    },
+    {
+      "id": "naming-10",
+      "title": "Practice 2 · Draw the molecule",
+      "pillText": "Practice",
+      "pillColor": "blue",
+      "questions": [
+        {
+          "prompt": "3-methylpentane",
+          "answer": "CH3CH2CH(CH3)CH2CH3",
+          "reason": "Attach a methyl group to carbon 3 of pentane."
+        },
+        {
+          "prompt": "penta-1,4-diene",
+          "answer": "CH2=CHCH2CH=CH2",
+          "reason": "Place double bonds at both ends of the five-carbon chain."
+        },
+        {
+          "prompt": "pentan-2-ol",
+          "answer": "CH3CH(OH)CH2CH2CH3",
+          "reason": "Place OH on carbon 2."
+        },
+        {
+          "prompt": "5-methylhexan-3-one",
+          "answer": "CH3CH2COCH2CH(CH3)CH3",
+          "reason": "Put C=O at carbon 3 and a methyl group at carbon 5."
+        },
+        {
+          "prompt": "butyl ethanoate",
+          "answer": "CH3COOCH2CH2CH2CH3",
+          "reason": "Join the four-carbon butyl group to the oxygen of ethanoate."
+        },
+        {
+          "prompt": "hexanenitrile",
+          "answer": "CH3CH2CH2CH2CH2CN",
+          "reason": "The carbon of CN is the sixth carbon in the total."
+        },
+        {
+          "prompt": "3-hydroxybutanal",
+          "answer": "CH3CH(OH)CH2CHO",
+          "reason": "Count the aldehyde carbon as carbon 1."
+        }
+      ],
+      "draw": true
+    }
+  ]
+}

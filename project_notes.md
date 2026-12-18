@@ -26,6 +26,8 @@
 
 ## 2. Recent Completed Work (Latest Commits on `main`)
 
+- **Naming Organic Molecules** — Cambridge AS Chemistry 13.1.5. The third Organic Chemistry package uses the chain rules in chem_as_organic.pdf pp. 192–193 and the examples and two-way practice in intro_organic.pptx slides 40–73.
+
 - **Slide information cards** — Shared blue, green, magenta and yellow cards use shaded title bands, fine outlines and white content areas.
 
 - **Shared player annotations** — The pen icon opens a separate dock with 12 colours, stroke-width samples, eraser and per-slide Clear. The export region is [data-export-region="slide"], with title and content marked by data-slide-part. Exclude [data-player-part] for a clean capture. SCORM retains the dock in player-only mode. Done restores slide interactions. Drawings stay in memory by lesson and slide until refresh. New slides inherit the tools through the shared player.
