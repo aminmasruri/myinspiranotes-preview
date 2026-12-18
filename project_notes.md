@@ -26,6 +26,8 @@
 
 ## 2. Recent Completed Work (Latest Commits on `main`)
 
+- **Cambridge International AS Level Chemistry — Representing Organic Molecules:** Added the first Organic Chemistry modular lesson at `lessons/cambridge/ias/chemistry/organic-chemistry/representing-organic-molecules/` (13.1.4 and 13.1.6), with six formula types, displayed and skeletal diagrams, worked examples, formula conversion and exam-style MCQs. Registered AS Level Chemistry under Cambridge International AS Level and synchronized both catalogs.
+
 - **Latest (SCORM 1.2 Exporter for Moodle LMS — `eba9e85`, `db4491e`):**
   - Added `scripts/export_scorm.py` and `scripts/scorm-bridge.js` to package any single lesson (`--lesson <id>`) or full topic (`--topic <id>`) into a self-contained, Moodle-ready SCORM 1.2 `.zip` under `exports/` (gitignored).
   - Single-lesson SCORM exports default to player-only mode (`db4491e`) for a clean embedded LMS experience.

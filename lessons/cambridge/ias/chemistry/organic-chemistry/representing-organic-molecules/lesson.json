@@ -1,0 +1,130 @@
+{
+  "id": "representing-organic-molecules",
+  "slug": "representing-organic-molecules",
+  "title": "Representing Organic Molecules",
+  "board": "cambridge",
+  "qualification": "ias",
+  "subject": "AS Level Chemistry",
+  "topic": "Organic Chemistry",
+  "status": "published",
+  "deliveryMode": "package",
+  "hasJs": false,
+  "hasCss": true,
+  "smartObjective": "Interpret and use general, structural, displayed and skeletal formulae, and derive molecular and empirical formulae from organic structures.",
+  "indicators": [
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Formula representations:",
+      "text": "Distinguish all six kinds of formula.",
+      "slideIndex": 0
+    },
+    {
+      "dotColor": "green",
+      "boldPrefix": "Worked examples:",
+      "text": "Translate between displayed, structural and skeletal formulae.",
+      "slideIndex": 1
+    },
+    {
+      "dotColor": "magenta",
+      "boldPrefix": "Deduction and practice:",
+      "text": "Apply general formulae and derive molecular and empirical formulae.",
+      "slideIndex": 4
+    }
+  ],
+  "slides": [
+    {
+      "id": "organic-rep-s0",
+      "title": "Six ways to represent organic molecules",
+      "pillText": "13.1 Formulae",
+      "pillColor": "blue"
+    },
+    {
+      "id": "organic-rep-s1",
+      "title": "Worked example: pentane and 2-methylbutane",
+      "pillText": "Worked example",
+      "pillColor": "blue"
+    },
+    {
+      "id": "organic-rep-s2",
+      "title": "Worked example: propene",
+      "pillText": "Worked example",
+      "pillColor": "blue"
+    },
+    {
+      "id": "organic-rep-s3",
+      "title": "Worked examples: atoms other than carbon",
+      "pillText": "Worked example",
+      "pillColor": "blue"
+    },
+    {
+      "id": "organic-rep-s4",
+      "title": "General and empirical formulae",
+      "pillText": "Worked example",
+      "pillColor": "blue"
+    },
+    {
+      "id": "organic-rep-s5",
+      "title": "Practice: interpret and convert formulae",
+      "pillText": "Practice",
+      "pillColor": "green",
+      "quizHeading": "Exam-style quick check",
+      "quizBank": [
+        {
+          "q": "Which formula shows every atom and every bond in an organic molecule?",
+          "options": [
+            "Molecular",
+            "Displayed",
+            "Empirical",
+            "General"
+          ],
+          "ans": 1,
+          "explain": "A displayed formula includes each atom and every covalent bond."
+        },
+        {
+          "q": "What is the molecular formula of CH3CH(OH)CH2CH3?",
+          "options": [
+            "C4H9O",
+            "C4H10O",
+            "C3H8O",
+            "C4H8O"
+          ],
+          "ans": 1,
+          "explain": "Count 4 C atoms, 3 + 1 + 1 + 2 + 3 = 10 H atoms, and one O atom."
+        },
+        {
+          "q": "What is the empirical formula of C6H12?",
+          "options": [
+            "CH2",
+            "C3H6",
+            "C6H12",
+            "CH"
+          ],
+          "ans": 0,
+          "explain": "Divide both subscripts by 6 to obtain the simplest ratio, 1:2."
+        },
+        {
+          "q": "An acyclic alkene has five carbon atoms and one C=C bond. What is its molecular formula?",
+          "options": [
+            "C5H12",
+            "C5H8",
+            "C5H10",
+            "C5H5"
+          ],
+          "ans": 2,
+          "explain": "Substitute n = 5 into the general formula CₙH₂ₙ."
+        },
+        {
+          "q": "In a skeletal formula, where are carbon atoms normally implied?",
+          "options": [
+            "Only at the ends of lines",
+            "Only where lines change direction",
+            "At unlabelled line ends and vertices",
+            "Only next to oxygen atoms"
+          ],
+          "ans": 2,
+          "explain": "Unlabelled ends and vertices represent carbon atoms, with hydrogen atoms inferred from carbon valency."
+        }
+      ]
+    }
+  ]
+}

@@ -72,6 +72,23 @@
       "board": "cambridge"
     },
     {
+      "id": "subj-as-chem",
+      "title": "AS Level Chemistry",
+      "qualification": "ias",
+      "board": "cambridge",
+      "open": true,
+      "topics": [
+        {
+          "id": "topic-as-organic-chemistry",
+          "title": "Organic Chemistry",
+          "open": true,
+          "lessons": [
+            "representing-organic-molecules"
+          ]
+        }
+      ]
+    },
+    {
       "id": "subj-as-a-phys",
       "title": "AS & A Level Physics",
       "qualification": "ial",
@@ -1569,6 +1586,37 @@
       "packagePath": "lessons/igcse/physics/waves/wave-properties",
       "hasJs": true,
       "smartObjective": "By the end of this lesson, you will be able to describe wave motion as energy transfer without net matter transfer, distinguish transverse and longitudinal waves, define amplitude, wavelength, frequency, and wave speed, and apply v = f × λ."
+    },
+    "representing-organic-molecules": {
+      "id": "representing-organic-molecules",
+      "slug": "representing-organic-molecules",
+      "status": "published",
+      "title": "Representing Organic Molecules",
+      "deliveryMode": "package",
+      "packagePath": "lessons/cambridge/ias/chemistry/organic-chemistry/representing-organic-molecules",
+      "hasJs": false,
+      "hasCss": true,
+      "smartObjective": "Interpret and use general, structural, displayed and skeletal formulae, and derive molecular and empirical formulae from organic structures.",
+      "indicators": [
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Formula representations:",
+          "text": "Distinguish all six kinds of formula.",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Worked examples:",
+          "text": "Translate between displayed, structural and skeletal formulae.",
+          "slideIndex": 1
+        },
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Deduction and practice:",
+          "text": "Apply general formulae and derive molecular and empirical formulae.",
+          "slideIndex": 4
+        }
+      ]
     }
   },
   "security": {
