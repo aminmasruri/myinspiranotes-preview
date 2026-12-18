@@ -14,7 +14,7 @@
 - **`app.js`** — Core presentation engine, qualification/search filtering, hash routing (`#slug` and `#qual/subj/slug`), on-demand modular package loader (`deliveryMode: "package"` and `"iframe-deck"`), `window.MYIN_ENGINE` public widget/lifecycle API, media copy-protection guards, and legacy built-in simulators.
 - **`styles.css`** — Shared responsive design system (`#20719c` palette), proportional SVG scaling, sidebar filter UI, print/copy-protection rules, and subtle classroom watermark styling.
 - **`data/site-data.json` & `data/site-data.js`** — Course catalog across all 6 sciences (`AS & A Level Biology`, `AS & A Level Chemistry`, `AS & A Level Physics`, `IGCSE Biology`, `IGCSE Chemistry`, `IGCSE Physics`), theme/security settings, and lesson entries (lightweight catalog stubs for modular packages).
-- **`lessons/`** — Self-contained, lazy-loaded modular lesson packages (`lessons/<igcse|alevel>/<subject>/<topic>/<slug>/`):
+- **`lessons/`** — Self-contained, lazy-loaded modular lesson packages (`lessons/<board>/<qualification>/<subject-slug>/<topic-slug>/<lesson-slug>/`):
   - Includes sample modular package: `lessons/igcse/physics/waves/wave-properties/` (*IGCSE Physics 3.1: General Wave Properties* with live animated wave equation simulator + drag/tap sorter + exam MCQs).
 - **`lesson-starter-template/`** — Copy-anywhere standalone authoring kit (`preview.html`, `lesson.json`, `slides.html`, `lesson.js`, `README.md`) so lessons can be built and tested in isolation and uploaded via `.zip`.
 - **`deploy-host-template/`** — Host-independent security & teacher-login wrapper pack (`.htaccess`, `auth-config.sample.php`, `login.php`, `logout.php`, `protected-index.php`, `api/lesson.php`, `_headers`) for standard cPanel/PHP web hosts or edge hosts.
@@ -26,11 +26,13 @@
 
 ## 2. Recent Completed Work (Latest Commits on `main`)
 
-- **Latest (SCORM 1.2 Exporter for Moodle LMS):**
+- **Latest (SCORM 1.2 Exporter for Moodle LMS — `eba9e85`, `db4491e`):**
   - Added `scripts/export_scorm.py` and `scripts/scorm-bridge.js` to package any single lesson (`--lesson <id>`) or full topic (`--topic <id>`) into a self-contained, Moodle-ready SCORM 1.2 `.zip` under `exports/` (gitignored).
+  - Single-lesson SCORM exports default to player-only mode (`db4491e`) for a clean embedded LMS experience.
   - Supports both legacy built-in decks (`index.html`) and modular lesson packages (`lessons/...`), stripping unselected decks/catalog entries and bundling only required assets + a valid `imsmanifest.xml`.
   - Added lightweight SCORM-safe hooks in `app.js` (`window.MYIN_SCORM_MODE`, `myin:slidechange`, `myin:quizanswer`) so Moodle tracks slide completion, bookmarking (`cmi.core.lesson_location`), and MCQ quiz scores (`cmi.core.score.raw`) without `localStorage` collisions across packages.
-- **Sidebar-Free Exam Board Homepage & Auto-Linking:**
+- **Scoped Subject Sidebar & Sidebar-Free Exam Board Homepage (`9ef3b67`, `8acce6d`):**
+  - Scoped the dynamic sidebar strictly to the selected subject's units and lessons (`8acce6d`).
   - Added a stylized, sidebar-free Homepage (`#homeView` / `.app-shell.home-mode`) as the default entry view — the sidebar stays hidden until a teacher clicks a Qualification / Subject (e.g., *Cambridge International → International A Level → Chemistry*), and includes an **All Exam Boards** back button + clickable logo to return home anytime.
   - Added 3 Examination Board cards: **Cambridge International**, **OxfordAQA International**, and **Pearson Edexcel International**. Clicking any board reveals its 3 Qualifications (**IGCSE** for Cambridge / **International GCSE** for OxfordAQA & Edexcel, **International AS Level**, and **International A Level**) with live Science subject links (`Biology`, `Chemistry`, `Physics`) that stay muted until lessons exist and **link automatically** once a lesson is created or `.zip`-imported.
   - Tagged `board` (`cambridge` / `oxfordaqa` / `edexcel`) and 3-tier `qualification` (`igcse` / `ias` / `ial`) across `data/site-data.json`, `data/site-data.js`, `app.js`, offline `cms.html`/`cms.js`, and `server.py`.
@@ -70,5 +72,5 @@
 ## 4. Working Across Multiple AI Tools (Antigravity + Codex)
 
 - Read `AGENTS.md` first in every session.
-- **Always create new lessons as modular packages under `lessons/<igcse|alevel>/<subject>/<topic>/<slug>/`** (never inline inside `index.html` or `app.js`).
+- **Always create new lessons as modular packages under `lessons/<board>/<qualification>/<subject-slug>/<topic-slug>/<lesson-slug>/`** (never inline inside `index.html` or `app.js`).
 - Run `git status` before and after edits, keep `data/site-data.json` and `data/site-data.js` synced, and avoid running two AI tools simultaneously on the same files.
