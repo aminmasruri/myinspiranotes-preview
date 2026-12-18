@@ -1509,21 +1509,44 @@ button {
 }
 
 .info-card.highlight-blue {
-  border-left: 4px solid var(--brand-blue);
+  --card-tint: #e6f2f8;
+  --card-edge: #b6d6e7;
 }
 
 .info-card.highlight-green {
-  border-left: 4px solid var(--green);
+  --card-tint: #e2f5ed;
+  --card-edge: #b0dcc9;
 }
 
 .info-card.highlight-magenta {
-  border-left: 4px solid var(--magenta);
+  --card-tint: #fce8f2;
+  --card-edge: #efbfd6;
 }
 
 .info-card.highlight-yellow {
-  background: var(--yellow-soft);
-  border-color: var(--yellow-border);
-  border-left: 4px solid var(--yellow-border);
+  --card-tint: #fff3c4;
+  --card-edge: #ecd183;
+}
+
+.info-card[class*="highlight-"] {
+  border: 1px solid var(--card-edge);
+  background: #fff;
+}
+
+/* Keep the title band flush with the frame, including compact lesson cards. */
+.info-card[class*="highlight-"]:has(> :is(h3, .practice-head):first-child) {
+  --card-inset: 14px;
+  padding: 0 var(--card-inset) 12px !important;
+}
+
+.info-card[class*="highlight-"] > :is(h3, .practice-head):first-child {
+  flex-shrink: 0;
+  margin-inline: calc(-1 * var(--card-inset));
+  margin-top: 0;
+  padding: 10px var(--card-inset);
+  border-radius: calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px) 0 0;
+  border-bottom: 1px solid var(--card-edge);
+  background: linear-gradient(105deg, var(--card-tint), color-mix(in srgb, var(--card-tint) 56%, white));
 }
 
 .info-card h3 {

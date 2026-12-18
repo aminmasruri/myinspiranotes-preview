@@ -26,6 +26,8 @@
 
 ## 2. Recent Completed Work (Latest Commits on `main`)
 
+- **Slide information cards** — Shared blue, green, magenta and yellow cards use shaded title bands, fine outlines and white content areas.
+
 - **Shared player annotations** — The pen icon opens a separate dock with 12 colours, stroke-width samples, eraser and per-slide Clear. The export region is [data-export-region="slide"], with title and content marked by data-slide-part. Exclude [data-player-part] for a clean capture. SCORM retains the dock in player-only mode. Done restores slide interactions. Drawings stay in memory by lesson and slide until refresh. New slides inherit the tools through the shared player.
 
 - **AS Level Chemistry — Introducing Functional Groups:** Added the second Organic Chemistry lesson, covering hydrocarbons, halogenoalkanes, oxygen- and nitrogen-containing functional groups, alcohol classification, mixed-structure identification practice. Updated Representing Organic Molecules slides 5 and 6 to use uniform full-card borders. Replaced the condensed worked examples across the functional groups teaching slides with full displayed formulae, showing every atom and bond and highlighting the functional group in magenta. The lesson now ends on slide 7 with a single 15-question practice activity. Only the current structure is mounted. Check Answer reveals the explanation and Next advances the question.
