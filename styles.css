@@ -3241,7 +3241,6 @@ button {
 }
 
 @media (max-width: 640px) {
-  #toggleAnimBtn,
   .header-white-logo,
   .header-divider,
   .cms-open-btn,
@@ -5338,7 +5337,7 @@ body.security-protected .landing-card-media svg {
   border-left: 1px solid #d3e2ec;
   background: #f4f8fb;
 }
-.ink-dock [hidden] { display: none; }
+.ink-dock [hidden], #inkTools[hidden] { display: none; }
 .ink-dock button, .ink-dock summary {
   display: grid;
   place-items: center;
@@ -5356,7 +5355,12 @@ body.security-protected .landing-card-media svg {
   background: #e6f2f8;
   border-color: #a9cada;
 }
-.ink-dock #annotateBtn, #inkTools > button[aria-pressed="true"] {
+#openLoBtn { color: #b8296b; background: #fce8f2; }
+#openLoBtn:hover { border-color: #b8296b; }
+body:not(.animations-paused) #toggleAnimBtn .play-icon,
+.animations-paused #toggleAnimBtn .pause-icon { display: none; }
+.animations-paused #toggleAnimBtn { color: #176849; background: #e2f5ed; }
+.ink-dock #annotateBtn[aria-expanded="true"], #inkTools > button[aria-pressed="true"] {
   background: #20719c;
   color: white;
   box-shadow: 0 2px 5px #0c354d26;
@@ -5401,10 +5405,12 @@ body.security-protected .landing-card-media svg {
   pointer-events: none;
 }
 .slide-ink.drawing { pointer-events: auto; touch-action: none; cursor: crosshair; }
-@media (max-width: 780px), (max-height: 460px) {
+@media (max-width: 780px), (max-height: 550px) {
   .slide-workspace { flex-direction: column; }
   .slide-frame .slide-canvas-title { padding: 8px 14px; }
   .ink-dock, #inkTools { flex-direction: row; justify-content: center; }
+  .ink-dock, #inkTools { gap: clamp(1px, 6vw - 19px, 6px); }
+  .ink-dock > button, #inkTools > button, #inkTools summary { width: min(38px, 11.7vw); padding: 0; }
   .ink-dock { padding: 3px; border: 0; border-top: 1px solid #d3e2ec; }
   .ink-dock details { position: static; }
   #inkPalette, #inkSizes {

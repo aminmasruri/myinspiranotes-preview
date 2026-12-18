@@ -84,3 +84,5 @@
 - Read `AGENTS.md` first in every session.
 - **Always create new lessons as modular packages under `lessons/<board>/<qualification>/<subject-slug>/<topic-slug>/<lesson-slug>/`** (never inline inside `index.html` or `app.js`).
 - Run `git status` before and after edits, keep `data/site-data.json` and `data/site-data.js` synced, and avoid running two AI tools simultaneously on the same files.
+
+- 2026-12-18 — Shared player controls now use a single expandable annotation pen, a pause/resume icon and a Learning Objectives book in the right rail (bottom on compact screens). Tap the eraser again to resume drawing.

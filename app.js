@@ -347,7 +347,6 @@
   const slideInk = (() => {
     const open = document.getElementById('annotateBtn');
     const tools = document.getElementById('inkTools');
-    const pen = document.getElementById('inkPen');
     const eraser = document.getElementById('inkErase');
     const colors = document.getElementById('inkColors');
     const palette = document.getElementById('inkPalette');
@@ -394,7 +393,6 @@
 
     function selectTool(useEraser) {
       erasing = useEraser;
-      pen.setAttribute('aria-pressed', String(!erasing));
       eraser.setAttribute('aria-pressed', String(erasing));
       closeMenus();
     }
@@ -482,15 +480,15 @@
       pointer = null;
       closeMenus();
       tools.hidden = !enabled;
-      open.hidden = enabled;
+      open.setAttribute('aria-expanded', String(enabled));
       canvas.classList.toggle('drawing', enabled);
-      if (enabled) pen.focus();
-      else open.focus();
+      if (enabled) selectTool(false);
+      open.focus();
     }
-    open.onclick = () => setDrawing(true);
-    pen.onclick = () => selectTool(false);
-    eraser.onclick = () => selectTool(true);
-    tools.addEventListener('keydown', event => {
+    open.onclick = () => setDrawing(tools.hidden);
+    eraser.onclick = () => selectTool(!erasing);
+    open.closest('.ink-dock').addEventListener('keydown', event => {
+      if (tools.hidden) return;
       event.stopPropagation();
       if (event.key === 'Escape') setDrawing(false);
     });
@@ -521,7 +519,8 @@
       if (!pages.has(key)) pages.set(key, []);
       page = pages.get(key);
       slide.parentElement.appendChild(canvas);
-      open.hidden = drawing;
+      open.hidden = false;
+      open.setAttribute('aria-expanded', String(drawing));
       tools.hidden = !drawing;
       canvas.classList.toggle('drawing', drawing);
       slide.addEventListener('scroll', repaint);
@@ -2180,9 +2179,8 @@
   toggleAnimBtn.addEventListener('click', () => {
     animationsPaused = !animationsPaused;
     document.body.classList.toggle('animations-paused', animationsPaused);
-    toggleAnimBtn.innerHTML = animationsPaused
-      ? '&#9654; Play Animations'
-      : '&#9646;&#9646; Pause Animations';
+    toggleAnimBtn.title = animationsPaused ? 'Resume animations' : 'Pause animations';
+    toggleAnimBtn.setAttribute('aria-label', toggleAnimBtn.title);
   });
 
   document.addEventListener('keydown', (e) => {
