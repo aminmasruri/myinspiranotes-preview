@@ -1397,7 +1397,6 @@ button {
 .smart-objective-box {
   background: linear-gradient(135deg, var(--brand-blue-light) 0%, #f4f9fc 100%);
   border: 1.5px solid #9dc9e2;
-  border-left: 5px solid var(--brand-blue);
   border-radius: var(--radius-md);
   padding: 14px 18px;
 }
@@ -1593,7 +1592,6 @@ button {
   opacity: 1;
   background: var(--yellow-soft);
   border-color: var(--brand-blue);
-  border-left: 5px solid var(--brand-blue);
   box-shadow: 0 6px 18px rgba(32, 113, 156, 0.16);
   transform: translateX(-2px);
 }
@@ -1617,7 +1615,6 @@ button {
   opacity: 1;
   background: var(--yellow-soft);
   border-color: var(--brand-blue);
-  border-left: 5px solid var(--brand-blue);
   box-shadow: 0 6px 18px rgba(32, 113, 156, 0.18);
   transform: translateX(3px);
 }
@@ -2638,7 +2635,6 @@ button {
 .rq-calc-reveal {
   background: #f8fafc;
   border: 1.5px solid #c6dfee;
-  border-left: 4px solid var(--brand-blue);
   border-radius: 8px;
   padding: 12px 15px;
   display: flex;
@@ -2912,7 +2908,6 @@ button {
 .resp-graph-note {
   background: #f8fafc;
   border: 1px solid #d6e3ec;
-  border-left: 3px solid var(--brand-blue);
   border-radius: 4px;
   padding: 8px 10px;
   font-size: 11.5px;
@@ -3557,9 +3552,9 @@ sup.ep-std {
   transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
-.drag-column.col-0 { border-top: 4px solid var(--green); }
-.drag-column.col-1 { border-top: 4px solid var(--magenta); }
-.drag-column.col-2 { border-top: 4px solid var(--brand-blue); }
+.drag-column.col-0 { --column-heading: #207654; }
+.drag-column.col-1 { --column-heading: #a62460; }
+.drag-column.col-2 { --column-heading: #195c80; }
 
 .drag-column.drag-over {
   background: var(--yellow-soft);
@@ -3568,12 +3563,11 @@ sup.ep-std {
 }
 
 .drag-col-header {
-  padding: 7px 10px;
-  font-size: 12px;
+  padding: 10px 12px;
+  font-size: clamp(16px, 1.25vw, 21px);
   font-weight: 800;
-  color: var(--dark-blue);
-  background: var(--bg-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  color: white;
+  background: var(--column-heading, var(--brand-blue));
   text-align: center;
 }
 
@@ -4370,7 +4364,6 @@ sup.ep-std {
   line-height: 1.4;
   color: var(--text-secondary);
   background: var(--bg-subtle);
-  border-left: 3px solid var(--brand-blue);
   padding: 7px 10px;
   border-radius: 0 6px 6px 0;
 }
@@ -5425,4 +5418,50 @@ body:not(.animations-paused) #toggleAnimBtn .play-icon,
   .slide-title-row { gap: 6px; padding: 7px 8px; }
   .ink-dock { gap: 1px; }
   .ink-dock > button { padding: 0; }
+}
+
+/* Plain slide labels and a single activity per practice page. */
+.slide .slide-title-group { flex-wrap: wrap; row-gap: 4px; min-width: 0; }
+.slide .slide-banner :is(.stage-pill, .location-tag),
+.slide .practice-head .stage-pill {
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: clamp(14px, 1.1vw, 18px);
+}
+.slide .location-tag { display: block; font-weight: 600; }
+.slide :is(.ctrl-btn, .step-walk-btn, .drag-retry-btn, .drag-check-btn, .quiz-opt-btn) {
+  border-radius: 8px;
+}
+.slide.single-practice { gap: 8px; padding-block: 10px; }
+.single-practice .slide-title-group { display: none; }
+.single-practice .slide-banner, [data-quiz-page] .slide-banner { justify-content: flex-end; }
+.single-practice .slide-banner:not(:has(button)) { display: none; }
+.single-practice [data-paired-practice] { grid-template-columns: minmax(0, 1fr); }
+.slide .practice-grid { flex: 0 0 auto; grid-template-columns: minmax(0, 1fr); }
+.slide .practice-card { min-width: 0; gap: clamp(12px, 1.3vw, 22px); }
+.practice-card .practice-head h3 { font-size: clamp(17px, 1.4vw, 23px); line-height: 1.35; }
+.practice-card .practice-head p { font-size: clamp(14px, 1.1vw, 18px) !important; line-height: 1.45; }
+.practice-head .stage-pill { flex: none; white-space: nowrap; }
+.slide .drag-bank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; border: 0; padding: 0; background: transparent; gap: 10px; }
+.drag-bank .drag-bank-empty { grid-column: 1 / -1; }
+.slide .drag-bank.drag-over { background: var(--brand-blue-light); }
+.slide .drag-card { padding: 10px 12px; font-size: clamp(15px, 1.15vw, 19px); line-height: 1.4; overflow-wrap: anywhere; }
+.slide .drag-column { min-width: 0; }
+.slide :is(.drag-check-bar, .practice-quiz-footer) { flex-wrap: wrap; gap: 10px; }
+.slide :is(.drag-status-text, .drag-retry-btn, .drag-check-btn, .practice-quiz-fb, .practice-quiz-footer button, .drag-card-fb, .classifier-btn) {
+  font-size: clamp(14px, 1.1vw, 18px);
+}
+.practice-card .practice-quiz-q { font-size: clamp(19px, 1.65vw, 28px); line-height: 1.45; }
+.practice-card .quiz-opt-btn { padding: 16px; font-size: clamp(16px, 1.35vw, 22px); line-height: 1.45; overflow-wrap: anywhere; }
+.practice-card .quiz-options { gap: 14px; }
+@media (max-width: 780px) {
+  .slide .drag-bank { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slide .drag-col-dropzone { min-height: 54px; }
+  .practice-card .quiz-options { grid-template-columns: minmax(0, 1fr); }
+  .slide .practice-head { flex-wrap: wrap; gap: 6px; }
+}
+@media (max-width: 500px) {
+  .slide .drag-bank { grid-template-columns: minmax(0, 1fr); }
 }

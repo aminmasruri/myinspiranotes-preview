@@ -88,3 +88,5 @@
 - 2026-12-18 — Shared player controls now use a single expandable annotation pen, a pause/resume icon and a Learning Objectives book in the right rail (bottom on compact screens). Tap the eraser again to resume drawing.
 
 - 2026-12-18 — Slide controls sit at the right of the wrapping title row, marked as player controls for export. Drawing options open below the pen. Both anaerobic pathway labels use two centred lines for consistent clearance.
+
+- 2026-12-18 — The shared player separates nine paired quizzes into individual slides at mount time. Authored CMS banks and source indices stay intact. Objective links map to displayed slide positions. Practice and quiz resets are independent. Use .practice-grid for paired widgets or data-paired-practice on a custom grid. Sorters use solid title bands, white drop areas and responsive statement grids. Chrome checks covered 1366px and 360px widths.

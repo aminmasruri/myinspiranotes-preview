@@ -1451,7 +1451,7 @@
         slidesViewport.appendChild(deck);
       }
 
-      const builtinSections = Array.from(deck.querySelectorAll('.slide:not([data-cms-generated="true"])'));
+      const builtinSections = Array.from(deck.querySelectorAll('.slide:not([data-cms-generated="true"], [data-quiz-page])'));
       const postMountTasks = [];
 
       (lesson.slides || []).forEach((sl, idx) => {
@@ -1499,7 +1499,7 @@
               if (rBtn) {
                 rBtn.onclick = () => {
                   resetCls();
-                  resetQz();
+                  if (sec.querySelector('.quiz-options')) resetQz();
                 };
               }
             });
@@ -1521,7 +1521,7 @@
           choices: s1.classifierChoices || ['Active Transport', 'Movement', 'Anabolic Reaction'],
           items: s1.classifierItems || []
         });
-        const q1 = buildMcqQuiz({
+        buildMcqQuiz({
           counterId: 'needQuizCounter',
           questionId: 'needQuizQuestion',
           optionsId: 'needQuizOptions',
@@ -1530,7 +1530,7 @@
           bank: s1.quizBank || []
         });
         const btn1 = document.getElementById('resetEnergyNeedPracticeBtn');
-        if (btn1) btn1.onclick = () => { r1(); q1(); };
+        if (btn1) btn1.onclick = r1;
       }
 
       const s3 = energyLesson.slides.find((s) => s.id === 'energy-s3');
@@ -1539,7 +1539,7 @@
           containerId: 'atpBuilderList',
           scoreId: 'atpBuilderScore'
         });
-        const q3 = buildMcqQuiz({
+        buildMcqQuiz({
           counterId: 'atpQuizCounter',
           questionId: 'atpQuizQuestion',
           optionsId: 'atpQuizOptions',
@@ -1548,7 +1548,7 @@
           bank: s3.quizBank || []
         });
         const btn3 = document.getElementById('resetAtpPracticeBtn');
-        if (btn3) btn3.onclick = () => { r3(); q3(); };
+        if (btn3) btn3.onclick = r3;
       }
     }
 
@@ -1575,7 +1575,7 @@
           containerId: 'mitoClassifierList',
           scoreId: 'mitoClassifierScore'
         });
-        const qm = buildMcqQuiz({
+        buildMcqQuiz({
           counterId: 'mitoQuizCounter',
           questionId: 'mitoQuizQuestion',
           optionsId: 'mitoQuizOptions',
@@ -1584,7 +1584,7 @@
           bank: ms1.quizBank || []
         });
         const btnM = document.getElementById('resetMitoPracticeBtn');
-        if (btnM) btnM.onclick = () => { rm(); qm(); };
+        if (btnM) btnM.onclick = rm;
       }
     }
 
@@ -1598,7 +1598,7 @@
           choices: as2.classifierChoices || ['Lactate (Mammals)', 'Ethanol (Yeast/Plants)', 'Both Pathways'],
           items: as2.classifierItems || []
         });
-        const qa = buildMcqQuiz({
+        buildMcqQuiz({
           counterId: 'anaerobicQuizCounter',
           questionId: 'anaerobicQuizQuestion',
           optionsId: 'anaerobicQuizOptions',
@@ -1607,7 +1607,7 @@
           bank: as2.quizBank || []
         });
         const btnA = document.getElementById('resetAnaerobicPracticeBtn');
-        if (btnA) btnA.onclick = () => { ra(); qa(); };
+        if (btnA) btnA.onclick = ra;
       }
     }
 
@@ -1625,7 +1625,7 @@
           ],
           items: eps4.classifierItems || []
         });
-        const qep = buildMcqQuiz({
+        buildMcqQuiz({
           counterId: 'epQuizCounter',
           questionId: 'epQuizQuestion',
           optionsId: 'epQuizOptions',
@@ -1634,7 +1634,7 @@
           bank: eps4.quizBank || []
         });
         const btnEp = document.getElementById('resetEpPracticeBtn');
-        if (btnEp) btnEp.onclick = () => { rep(); qep(); };
+        if (btnEp) btnEp.onclick = rep;
       }
     }
 
@@ -1647,7 +1647,7 @@
           masteryId: 'reproFlashMastery',
           cards: rs3.flashcards || []
         });
-        const qrepro = buildMcqQuiz({
+        buildMcqQuiz({
           counterId: 'reproQuizCounter',
           questionId: 'reproQuizQuestion',
           optionsId: 'reproQuizOptions',
@@ -1656,7 +1656,7 @@
           bank: rs3.quizBank || []
         });
         const btnRepro = document.getElementById('resetReproPracticeBtn');
-        if (btnRepro) btnRepro.onclick = () => { rfc(); qrepro(); };
+        if (btnRepro) btnRepro.onclick = rfc;
       }
     }
 
@@ -1706,10 +1706,14 @@
       return;
     }
 
+    // Objectives refer to authored slides, before companion quiz pages are inserted.
+    const pages = getActiveSlides();
+    const authored = pages.filter(page => !page.hasAttribute('data-quiz-page'));
     const indicatorsHtml = (lesson.indicators || [])
       .map((ind) => {
         const dotCls = ind.dotColor && ind.dotColor !== 'blue' ? ` ${escapeHtml(ind.dotColor)}` : '';
-        const sIdx = Number(ind.slideIndex) || 0;
+        const sourceIndex = Number(ind.slideIndex) || 0;
+        const sIdx = authored[sourceIndex] ? pages.indexOf(authored[sourceIndex]) : sourceIndex;
         return `
           <li class="indicator-item" data-lo-slide="${sIdx}">
             <div style="display:flex; gap:10px; align-items:flex-start;">
@@ -1761,6 +1765,7 @@
 
   function renderSlideDots() {
     const activeSlides = getActiveSlides();
+    activeSlides.forEach((slide, index) => { slide.dataset.index = String(index); });
     slideDotsContainer.innerHTML = '';
     activeSlides.forEach((sl, idx) => {
       const btn = document.createElement('button');
@@ -1853,16 +1858,15 @@
             <span class="practice-quiz-fb" id="${uid}-qFb">Select an answer to check!</span>
             <button type="button" class="ctrl-btn accent-magenta" id="${uid}-qNext">Next Question &rarr;</button>
           </div>`;
-        resetFns.push(
-          buildMcqQuiz({
-            counterId: `${uid}-qCounter`,
-            questionId: `${uid}-qText`,
-            optionsId: `${uid}-qOpts`,
-            feedbackId: `${uid}-qFb`,
-            nextBtnId: `${uid}-qNext`,
-            bank: sl.quizBank
-          })
-        );
+        const resetQuiz = buildMcqQuiz({
+          counterId: `${uid}-qCounter`,
+          questionId: `${uid}-qText`,
+          optionsId: `${uid}-qOpts`,
+          feedbackId: `${uid}-qFb`,
+          nextBtnId: `${uid}-qNext`,
+          bank: sl.quizBank
+        });
+        if (!mcqHost.closest('[data-quiz-page]')) resetFns.push(resetQuiz);
       }
 
       const sorterHost = deck.querySelector(`[data-myin-sorter="${sl.id}"]`);
@@ -6033,6 +6037,43 @@
     return render;
   }
 
+  // Move the live quiz, preserving its CMS bank, element IDs and listeners.
+  function separateQuiz(card, reset) {
+    const source = card.closest('.slide');
+    if (!source) return;
+    let page = source;
+    if (!source.hasAttribute('data-quiz-page')) {
+      const paired = card.parentElement.matches('.practice-grid, [data-paired-practice]') &&
+        card.parentElement.children.length > 1;
+      if (!paired && !card.hasAttribute('data-separate-quiz')) return;
+      page = document.createElement('section');
+      page.className = 'slide';
+      page.dataset.quizPage = '';
+      if (source.dataset.cmsGenerated) page.dataset.cmsGenerated = 'true';
+      const topic = source.dataset.title.replace(/^Practice:\s*/i, '').replace(/ & Quick Check$/, '');
+      page.dataset.title = 'Quiz: ' + (card.dataset.quizTopic || topic);
+      const toolbar = document.createElement('div');
+      toolbar.className = 'slide-banner';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ctrl-btn';
+      button.textContent = 'Reset quiz';
+      toolbar.append(button);
+      const grid = document.createElement('div');
+      grid.className = 'practice-grid';
+      grid.append(card);
+      page.append(toolbar, grid);
+      source.after(page);
+      if (paired) {
+        source.classList.add('single-practice');
+        source.dataset.title = source.dataset.activityTitle || 'Practice: ' + topic;
+        const heading = source.querySelector('.practice-head h3');
+        if (heading) heading.textContent = heading.textContent.replace(/^Activity 1:\s*/, '');
+      }
+    }
+    page.querySelector('.slide-banner button').onclick = reset;
+  }
+
   function buildMcqQuiz({ counterId, questionId, optionsId, feedbackId, nextBtnId, bank }) {
     const counterEl = document.getElementById(counterId);
     const questionEl = document.getElementById(questionId);
@@ -6091,10 +6132,13 @@
     };
 
     render();
-    return () => {
+    const reset = () => {
       idx = 0;
       render();
     };
+    const card = questionEl.closest('.practice-card');
+    if (card) separateQuiz(card, reset);
+    return reset;
   }
 
   /* ================= SUBSTRATES SLIDE 1: RQ CALCULATION EXERCISE ================= */

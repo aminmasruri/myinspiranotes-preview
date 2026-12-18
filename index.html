@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261218b" />
+  <link rel="stylesheet" href="styles.css?v=20261218c" />
 </head>
 <body>
   <noscript>
@@ -315,7 +315,7 @@
               <!-- Activity B: Exam-Style Quick Check -->
               <div class="info-card highlight-magenta practice-card">
                 <div class="practice-head">
-                  <h3 style="margin:0;">Activity 2: Exam-Style Quick Check</h3>
+                  <h3 style="margin:0;">Exam-Style Quick Check</h3>
                   <span class="stage-pill magenta" id="needQuizCounter">Q1 / 4</span>
                 </div>
                 <p class="practice-quiz-q" id="needQuizQuestion"></p>
@@ -609,7 +609,7 @@
               <!-- Activity B: Exam-Style Quick Check -->
               <div class="info-card highlight-magenta practice-card">
                 <div class="practice-head">
-                  <h3 style="margin:0;">Activity 2: Exam-Style Quick Check (ATP)</h3>
+                  <h3 style="margin:0;">Exam-Style Quick Check (ATP)</h3>
                   <span class="stage-pill magenta" id="atpQuizCounter">Q1 / 5</span>
                 </div>
                 <p class="practice-quiz-q" id="atpQuizQuestion"></p>
@@ -1963,16 +1963,16 @@
                 </p>
               </div>
 
-              <div class="info-card highlight-magenta">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <div class="info-card highlight-magenta practice-card" data-separate-quiz data-quiz-topic="Aerobic Respiration">
+                <div class="practice-head">
                   <h3 style="margin:0;">Quick Exam Check</h3>
                   <span class="stage-pill magenta" id="quizCounter">Q1 / 4</span>
                 </div>
-                <p style="font-size:13px; font-weight:700; color:var(--dark-blue); margin:6px 0;" id="quizQuestion">
+                <p class="practice-quiz-q" id="quizQuestion">
                   Which stage(s) of aerobic respiration produce ATP directly by substrate-linked reactions?
                 </p>
                 <div class="quiz-options" id="quizOptions"></div>
-                <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px; min-height:26px;">
+                <div class="practice-quiz-footer">
                   <span style="font-size:12px; font-weight:700;" id="quizFeedback">Select an answer to check!</span>
                   <button class="ctrl-btn accent-magenta" id="nextQuizBtn">Next Question &rarr;</button>
                 </div>
@@ -2129,7 +2129,7 @@
 
               <div class="info-card highlight-magenta practice-card">
                 <div class="practice-head">
-                  <h3 style="margin:0;">Activity 2: Exam-Style Quick Check</h3>
+                  <h3 style="margin:0;">Exam-Style Quick Check</h3>
                   <span class="stage-pill magenta" id="mitoQuizCounter">Q1 / 4</span>
                 </div>
                 <p class="practice-quiz-q" id="mitoQuizQuestion"></p>
@@ -2433,7 +2433,7 @@
 
               <div class="info-card highlight-magenta practice-card">
                 <div class="practice-head">
-                  <h3 style="margin:0;">Activity 2: Exam-Style Quick Check</h3>
+                  <h3 style="margin:0;">Exam-Style Quick Check</h3>
                   <span class="stage-pill magenta" id="anaerobicQuizCounter">Q1 / 4</span>
                 </div>
                 <p class="practice-quiz-q" id="anaerobicQuizQuestion"></p>
@@ -3645,7 +3645,7 @@
 
               <div class="info-card highlight-magenta practice-card">
                 <div class="practice-head">
-                  <h3 style="margin:0;">Activity 2: Exam-Style Quick Check</h3>
+                  <h3 style="margin:0;">Exam-Style Quick Check</h3>
                   <span class="stage-pill magenta" id="epQuizCounter">Q1 / 6</span>
                 </div>
                 <p class="practice-quiz-q" id="epQuizQuestion"></p>
@@ -3983,7 +3983,7 @@
           <!-- ===============================================================
                REPRODUCTION SLIDE 3: PRACTICE — FLASHCARDS & PLOIDY CHECK
                =============================================================== -->
-          <section class="slide" data-index="3" data-title="Practice: Key Terms Flashcards &amp; Ploidy Check">
+          <section class="slide" data-index="3" data-activity-title="Practice: Key Terms Flashcards" data-title="Practice: Key Terms Flashcards &amp; Ploidy Check">
             <div class="slide-banner">
               <div class="slide-title-group">
                 <span class="stage-pill yellow">Practice</span>
@@ -4005,10 +4005,10 @@
                 <div class="flashcard-app" id="reproFlashcardApp"></div>
               </div>
 
-              <!-- Activity 2: Exam-Style Quick Check -->
-              <div class="info-card highlight-magenta practice-card">
+              <!-- Exam-Style Quick Check -->
+              <div class="info-card highlight-magenta practice-card" data-quiz-topic="Sexual Reproduction and Ploidy">
                 <div class="practice-head">
-                  <h3 style="margin:0;">Activity 2: Exam-Style Quick Check</h3>
+                  <h3 style="margin:0;">Exam-Style Quick Check</h3>
                   <span class="stage-pill magenta" id="reproQuizCounter">Q1 / 6</span>
                 </div>
                 <p class="practice-quiz-q" id="reproQuizQuestion"></p>
@@ -4441,6 +4441,6 @@
   </div>
 
   <script src="data/site-data.js?v=20261213f"></script>
-  <script src="app.js?v=20261218a" defer></script>
+  <script src="app.js?v=20261218c" defer></script>
 </body>
 </html>
