@@ -5318,24 +5318,40 @@ body.security-protected .landing-card-media svg {
   flex-direction: column;
   background: white;
 }
-.slide-frame .slide-canvas-title {
-  margin: 0;
-  padding: 12px 26px;
+.slide-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px clamp(10px, 2vw, 26px);
   background: #f4f8fb;
   border-bottom: 1px solid #d3e2ec;
 }
+.slide-title-row .slide-canvas-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
 .ink-dock, #inkTools {
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 6px;
 }
 .ink-dock {
   position: relative;
   z-index: 12;
-  padding: 8px 5px;
-  border-left: 1px solid #d3e2ec;
-  background: #f4f8fb;
+  flex: none;
+}
+#inkTools {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  padding: 6px;
+  background: white;
+  border: 1px solid #c5d9e8;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px #0c354d26;
 }
 .ink-dock [hidden], #inkTools[hidden] { display: none; }
 .ink-dock button, .ink-dock summary {
@@ -5367,7 +5383,7 @@ body:not(.animations-paused) #toggleAnimBtn .play-icon,
 }
 #inkDone { background: #e2f5ed; color: #176849; }
 #inkClear:hover { background: #fce8f2; color: #b8296b; }
-.ink-dock details { position: relative; }
+
 #inkColors summary span {
   width: 20px;
   height: 20px;
@@ -5377,8 +5393,8 @@ body:not(.animations-paused) #toggleAnimBtn .play-icon,
 }
 #inkPalette, #inkSizes {
   position: absolute;
-  right: calc(100% + 12px);
-  top: 0;
+  right: 0;
+  top: calc(100% + 4px);
   display: grid;
   grid-template-columns: repeat(4, 38px);
   gap: 6px;
@@ -5405,18 +5421,8 @@ body:not(.animations-paused) #toggleAnimBtn .play-icon,
   pointer-events: none;
 }
 .slide-ink.drawing { pointer-events: auto; touch-action: none; cursor: crosshair; }
-@media (max-width: 780px), (max-height: 550px) {
-  .slide-workspace { flex-direction: column; }
-  .slide-frame .slide-canvas-title { padding: 8px 14px; }
-  .ink-dock, #inkTools { flex-direction: row; justify-content: center; }
-  .ink-dock, #inkTools { gap: clamp(1px, 6vw - 19px, 6px); }
-  .ink-dock > button, #inkTools > button, #inkTools summary { width: min(38px, 11.7vw); padding: 0; }
-  .ink-dock { padding: 3px; border: 0; border-top: 1px solid #d3e2ec; }
-  .ink-dock details { position: static; }
-  #inkPalette, #inkSizes {
-    top: auto;
-    bottom: calc(100% + 5px);
-    right: 50%;
-    transform: translateX(50%);
-  }
+@media (max-width: 640px) {
+  .slide-title-row { gap: 6px; padding: 7px 8px; }
+  .ink-dock { gap: 1px; }
+  .ink-dock > button { padding: 0; }
 }

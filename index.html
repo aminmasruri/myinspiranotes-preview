@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261218a" />
+  <link rel="stylesheet" href="styles.css?v=20261218b" />
 </head>
 <body>
   <noscript>
@@ -100,7 +100,37 @@
       <!-- ================= SLIDES VIEWPORT ================= -->
       <div class="slide-workspace" id="slideWorkspace">
         <section class="slide-frame" data-export-region="slide" aria-labelledby="playerSlideTitle">
-          <h1 id="playerSlideTitle" class="slide-canvas-title" data-slide-part="title"></h1>
+          <div class="slide-title-row">
+            <h1 id="playerSlideTitle" class="slide-canvas-title" data-slide-part="title"></h1>
+            <aside class="ink-dock" aria-label="Slide controls" data-player-part="controls">
+              <button type="button" id="annotateBtn" aria-expanded="false" aria-controls="inkTools" title="Annotate this slide" aria-label="Annotate this slide" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M4 16l4 4"/></svg></button>
+              <div id="inkTools" role="group" aria-label="Drawing tools" hidden>
+                <details id="inkColors">
+                  <summary aria-label="Pen color" title="Pen color"><span></span></summary>
+                  <div id="inkPalette" role="group" aria-label="Pen colors"></div>
+                </details>
+                <details id="inkWidth">
+                  <summary aria-label="Stroke thickness" title="Stroke thickness"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" stroke-width="1"/><path d="M4 11h16" stroke-width="3"/><path d="M4 19h16" stroke-width="5"/></svg></summary>
+                  <div id="inkSizes" role="group" aria-label="Stroke widths"></div>
+                </details>
+                <button type="button" id="inkErase" title="Eraser" aria-label="Eraser" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 9-9a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3L11 21H8l-5-5a2 2 0 0 1 1-4ZM8 8l9 7M11 21h10"/></svg></button>
+                <button type="button" id="inkClear" title="Clear annotations on this slide" aria-label="Clear annotations on this slide"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+                <button type="button" id="inkDone" title="Done drawing" aria-label="Done drawing"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
+              </div>
+              <button type="button" id="toggleAnimBtn" title="Pause animations" aria-label="Pause animations">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path class="pause-icon" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+                  <path class="play-icon" d="M6 3l15 9-15 9z"/>
+                </svg>
+              </button>
+              <button type="button" aria-label="Learning Objectives" id="openLoBtn" aria-haspopup="dialog" aria-controls="loModal" title="Learning Objectives">
+                <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </button>
+            </aside>
+          </div>
           <main class="slides-viewport" id="slidesViewport" data-slide-part="content">
 
         <!-- ===================================================================
@@ -2170,10 +2200,10 @@
                     <!-- STEP 2: LACTATE FERMENTATION (MAMMALS) -->
                     <g class="svg-step-node" data-stage-group="anaerobic-paths" data-step="2">
                       <rect x="26" y="214" width="360" height="208" rx="14" fill="#ffffff" />
-                      <path d="M 56 214 H 40 A 14 14 0 0 0 26 228 V 408 A 14 14 0 0 0 40 422 H 56 Z" fill="#fce8f2" />
-                      <line x1="56" y1="214" x2="56" y2="422" stroke="#e38ab3" stroke-width="1.2" />
+                      <path d="M 64 214 H 40 A 14 14 0 0 0 26 228 V 408 A 14 14 0 0 0 40 422 H 64 Z" fill="#fce8f2" />
+                      <line x1="64" y1="214" x2="64" y2="422" stroke="#e38ab3" stroke-width="1.2" />
                       <rect x="26" y="214" width="360" height="208" rx="14" fill="none" stroke="#b8296b" stroke-width="2.2" />
-                      <text x="41" y="318" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 41 318)" font-size="11.5" font-weight="800" fill="#b8296b">Lactate Fermentation (Mammals)</text>
+                      <text x="45" y="318" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 45 318)" font-size="12" font-weight="800" fill="#b8296b"><tspan x="45" y="312">Lactate Fermentation</tspan><tspan x="45" y="325" font-size="10.5" font-weight="700">(Mammals)</tspan></text>
 
                       <path d="M 332 190 L 221 232" fill="none" stroke="#b8296b" stroke-width="2.5" marker-end="url(#an-arr-mag)" />
                       <rect x="143" y="236" width="156" height="32" rx="9" fill="#fdf4f8" stroke="#e38ab3" stroke-width="1.4" />
@@ -2197,10 +2227,10 @@
                     <!-- STEP 3: ETHANOL FERMENTATION (YEAST & PLANTS) -->
                     <g class="svg-step-node" data-stage-group="anaerobic-paths" data-step="3">
                       <rect x="434" y="214" width="360" height="208" rx="14" fill="#ffffff" />
-                      <path d="M 464 214 H 448 A 14 14 0 0 0 434 228 V 408 A 14 14 0 0 0 448 422 H 464 Z" fill="#e6f2f8" />
-                      <line x1="464" y1="214" x2="464" y2="422" stroke="#9dc9e2" stroke-width="1.2" />
+                      <path d="M 472 214 H 448 A 14 14 0 0 0 434 228 V 408 A 14 14 0 0 0 448 422 H 472 Z" fill="#e6f2f8" />
+                      <line x1="472" y1="214" x2="472" y2="422" stroke="#9dc9e2" stroke-width="1.2" />
                       <rect x="434" y="214" width="360" height="208" rx="14" fill="none" stroke="#20719c" stroke-width="2.2" />
-                      <text x="449" y="318" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 449 318)" font-size="10.5" font-weight="800" fill="#20719c">Ethanol Fermentation (Yeast &amp; Plants)</text>
+                      <text x="453" y="318" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 453 318)" font-size="12" font-weight="800" fill="#20719c"><tspan x="453" y="312">Ethanol Fermentation</tspan><tspan x="453" y="325" font-size="10.5" font-weight="700">(Yeast &amp; Plants)</tspan></text>
 
                       <path d="M 488 190 L 629 220" fill="none" stroke="#20719c" stroke-width="2.5" marker-end="url(#an-arr-blue)" />
                       <rect x="559" y="224" width="140" height="26" rx="8" fill="#f4f8fb" stroke="#9dc9e2" stroke-width="1.4" />
@@ -4366,34 +4396,6 @@
 
           </main>
         </section>
-        <aside class="ink-dock" aria-label="Slide controls" data-player-part="controls">
-          <button type="button" id="annotateBtn" aria-expanded="false" aria-controls="inkTools" title="Annotate this slide" aria-label="Annotate this slide" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M4 16l4 4"/></svg></button>
-          <div id="inkTools" role="group" aria-label="Drawing tools" hidden>
-            <details id="inkColors">
-              <summary aria-label="Pen color" title="Pen color"><span></span></summary>
-              <div id="inkPalette" role="group" aria-label="Pen colors"></div>
-            </details>
-            <details id="inkWidth">
-              <summary aria-label="Stroke thickness" title="Stroke thickness"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" stroke-width="1"/><path d="M4 11h16" stroke-width="3"/><path d="M4 19h16" stroke-width="5"/></svg></summary>
-              <div id="inkSizes" role="group" aria-label="Stroke widths"></div>
-            </details>
-            <button type="button" id="inkErase" title="Eraser" aria-label="Eraser" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 9-9a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3L11 21H8l-5-5a2 2 0 0 1 1-4ZM8 8l9 7M11 21h10"/></svg></button>
-            <button type="button" id="inkClear" title="Clear annotations on this slide" aria-label="Clear annotations on this slide"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
-            <button type="button" id="inkDone" title="Done drawing" aria-label="Done drawing"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
-          </div>
-          <button type="button" id="toggleAnimBtn" title="Pause animations" aria-label="Pause animations">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path class="pause-icon" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
-              <path class="play-icon" d="M6 3l15 9-15 9z"/>
-            </svg>
-          </button>
-          <button type="button" aria-label="Learning Objectives" id="openLoBtn" aria-haspopup="dialog" aria-controls="loModal" title="Learning Objectives">
-            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-            </svg>
-          </button>
-        </aside>
       </div>
 
       <div class="progress-track">
