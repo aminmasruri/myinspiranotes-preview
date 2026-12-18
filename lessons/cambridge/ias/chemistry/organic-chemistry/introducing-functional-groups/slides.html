@@ -493,21 +493,24 @@
 </section>
 
 <section class="slide fg-slide" data-index="6" data-title="Practice 1: Identify functional groups">
-  <div class="slide-banner">
-    <div class="slide-title-group"><span class="stage-pill green">Practice 1</span></div>
-  </div>
-  <p class="fg-exercise-instruction">Identify the functional group or class of the compound.</p>
   <div class="fg-question-player" data-fg-player>
     <div class="fg-question-toolbar">
-      <span class="fg-question-number" data-fg-counter aria-live="polite">Question 1</span>
+      <strong data-fg-counter aria-live="polite">Question 1 of 15</strong>
       <button type="button" class="ctrl-btn" data-fg-restart>Restart</button>
     </div>
-    <div class="fg-exercise-grid">
-    <article class="fg-card fg-exercise-card" hidden>
+    <p>Identify the functional groups present, or state if there are none.</p>
+    <div class="fg-stage" data-fg-stage></div>
+    <div class="fg-question-actions">
+      <button type="button" class="ctrl-btn" data-fg-previous disabled>Previous</button>
+      <button type="button" class="ctrl-btn" data-fg-check>Check Answer</button>
+      <button type="button" class="ctrl-btn" data-fg-next>Next</button>
+    </div>
+    <template data-fg-questions>
+      <article class="fg-question">
       <div class="fg-exercise-formula"><span>CH<sub>3</sub>CH=CHCH<sub>2</sub>CH<sub>3</sub></span></div>
-      <div class="fg-answer" hidden><strong>Alkene</strong><p>The C=C double bond identifies an alkene.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Alkene</strong><p>The C=C double bond identifies an alkene.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <svg class="fg-displayed" viewBox="-92.0 -92.0 290.1 184.0" role="img" aria-label="Molecular structure for identification">
   <line x1="15.0" y1="0.0" x2="49.0" y2="0.0"/>
   <line x1="79.0" y1="0.0" x2="113.0" y2="0.0"/>
@@ -530,22 +533,22 @@
   <text x="64.0" y="-64.0">H</text>
   <text x="64.0" y="64.0">H</text>
 </svg>
-      <div class="fg-answer" hidden><strong>Aldehyde</strong><p>The terminal carbonyl carbon is bonded to H.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Aldehyde</strong><p>The terminal carbonyl carbon is bonded to H.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <svg class="fg-displayed fg-skeletal" viewBox="-45.4 -120.8 230.0 148.8" role="img" aria-label="Molecular structure for identification">
   <line x1="0.0" y1="0.0" x2="46.4" y2="-34.8"/>
   <line x1="46.4" y1="-34.8" x2="92.8" y2="0.0"/>
   <line x1="92.8" y1="0.0" x2="139.2" y2="-34.8"/>
   <line x1="46.4" y1="-34.8" x2="46.4" y2="-92.8"/>
 </svg>
-      <div class="fg-answer" hidden><strong>Alkane</strong><p>Only C–C and C–H single bonds are present.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Alkane</strong><p>Only C–C and C–H single bonds are present.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <div class="fg-exercise-formula"><span>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CHBrCH<sub>3</sub></span></div>
-      <div class="fg-answer" hidden><strong>Halogenoalkane</strong><p>Bromine is bonded to a saturated carbon.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Halogenoalkane</strong><p>Bromine is bonded to a saturated carbon.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <svg class="fg-displayed" viewBox="-92.0 -92.0 290.1 184.0" role="img" aria-label="Molecular structure for identification">
   <line x1="15.0" y1="0.0" x2="49.0" y2="0.0"/>
   <line x1="79.0" y1="0.0" x2="113.0" y2="0.0"/>
@@ -567,9 +570,9 @@
   <text x="64.0" y="-64.0">H</text>
   <text x="64.0" y="64.0">H</text>
 </svg>
-      <div class="fg-answer" hidden><strong>Primary amine</strong><p>The nitrogen is bonded to two hydrogens and one carbon.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Primary amine</strong><p>The nitrogen is bonded to two hydrogens and one carbon.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <svg class="fg-displayed fg-skeletal" viewBox="-45.4 -141.8 230.0 169.8" role="img" aria-label="Molecular structure for identification">
   <line x1="0.0" y1="0.0" x2="46.4" y2="-34.8"/>
   <line x1="46.4" y1="-34.8" x2="92.8" y2="0.0"/>
@@ -577,33 +580,13 @@
   <line x1="46.4" y1="-34.8" x2="46.4" y2="-92.8"/>
   <text x="46.4" y="-113.8">OH</text>
 </svg>
-      <div class="fg-answer" hidden><strong>Alcohol (secondary)</strong><p>The hydroxyl-bearing carbon is attached to two other carbons.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Alcohol (secondary)</strong><p>The hydroxyl-bearing carbon is attached to two other carbons.</p></div>
     </article>
-    </div>
-    <div class="fg-question-actions">
-      <button type="button" class="ctrl-btn" data-fg-previous>Previous</button>
-      <button type="button" class="ctrl-btn fg-check" data-fg-check>Check Answer</button>
-      <button type="button" class="ctrl-btn" data-fg-next>Next</button>
-    </div>
-  </div>
-</section>
-
-<section class="slide fg-slide" data-index="7" data-title="Practice 2: Identify functional groups">
-  <div class="slide-banner">
-    <div class="slide-title-group"><span class="stage-pill green">Practice 2</span></div>
-  </div>
-  <p class="fg-exercise-instruction">Identify the functional group or class of the compound.</p>
-  <div class="fg-question-player" data-fg-player>
-    <div class="fg-question-toolbar">
-      <span class="fg-question-number" data-fg-counter aria-live="polite">Question 1</span>
-      <button type="button" class="ctrl-btn" data-fg-restart>Restart</button>
-    </div>
-    <div class="fg-exercise-grid">
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <div class="fg-exercise-formula"><span>CH<sub>3</sub>COOCH<sub>3</sub></span></div>
-      <div class="fg-answer" hidden><strong>Ester</strong><p>The –C(=O)O– linkage identifies an ester.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Ester</strong><p>The –C(=O)O– linkage identifies an ester.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <svg class="fg-displayed" viewBox="-92.0 -92.0 312.0 184.0" role="img" aria-label="Molecular structure for identification">
   <line x1="15.0" y1="0.0" x2="49.0" y2="0.0"/>
   <line x1="79.0" y1="0.0" x2="113.0" y2="0.0"/>
@@ -626,9 +609,9 @@
   <text x="128.0" y="-64.0">H</text>
   <text x="128.0" y="64.0">H</text>
 </svg>
-      <div class="fg-answer" hidden><strong>Ketone</strong><p>The carbonyl carbon is bonded to two carbons.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Ketone</strong><p>The carbonyl carbon is bonded to two carbons.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <svg class="fg-displayed fg-skeletal" viewBox="-32.0 -74.6 230.0 145.0" role="img" aria-label="Molecular structure for identification">
   <line x1="0.0" y1="0.0" x2="47.7" y2="-33.0"/>
   <line x1="47.7" y1="-33.0" x2="95.4" y2="0.0"/>
@@ -638,24 +621,24 @@
   <text x="156.8" y="-39.5">O</text>
   <text x="166.0" y="35.3">OH</text>
 </svg>
-      <div class="fg-answer" hidden><strong>Carboxylic acid</strong><p>The –COOH group contains C=O and OH on the same carbon.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Carboxylic acid</strong><p>The –COOH group contains C=O and OH on the same carbon.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <div class="fg-exercise-formula"><span>CH<sub>3</sub>CH<sub>2</sub>COCH<sub>3</sub></span></div>
-      <div class="fg-answer" hidden><strong>Ketone</strong><p>The carbonyl carbon lies between two carbon groups.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Ketone</strong><p>The carbonyl carbon lies between two carbon groups.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
-      <svg class="fg-displayed fg-skeletal" viewBox="-35.1 -89.6 230.0 145.0" role="img" aria-label="Molecular structure for identification">
-  <line x1="0.0" y1="0.0" x2="47.7" y2="-33.0"/>
-  <line x1="47.7" y1="-33.0" x2="95.4" y2="0.0"/>
-  <line x1="92.6" y1="-5.3" x2="143.8" y2="-32.4"/>
-  <line x1="95.4" y1="0.0" x2="146.6" y2="-27.1"/>
-  <line x1="98.2" y1="5.3" x2="149.4" y2="-21.8"/>
-  <text x="159.9" y="-34.2">N</text>
-</svg>
-      <div class="fg-answer" hidden><strong>Nitrile</strong><p>The terminal C≡N triple bond identifies a nitrile.</p></div>
+      <article class="fg-question">
+      <svg class="fg-displayed fg-skeletal" viewBox="0 0 320 166" role="img" aria-label="Molecular structure for identification">
+        <line x1="28" y1="116" x2="88" y2="81"/>
+        <line x1="88" y1="81" x2="157.46" y2="81"/>
+        <line x1="157.46" y1="75" x2="226.92" y2="75"/>
+        <line x1="157.46" y1="81" x2="226.92" y2="81"/>
+        <line x1="157.46" y1="87" x2="226.92" y2="87"/>
+        <text x="243" y="81">N</text>
+      </svg>
+      <div class="fg-answer" role="status" hidden><strong>Nitrile</strong><p>The terminal C≡N triple bond identifies a nitrile.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <svg class="fg-displayed" viewBox="-92.0 -92.0 376.0 184.0" role="img" aria-label="Molecular structure for identification">
   <line x1="15.0" y1="0.0" x2="49.0" y2="0.0"/>
   <line x1="60.5" y1="-15.0" x2="60.5" y2="-49.0"/>
@@ -680,51 +663,24 @@
   <text x="192.0" y="-64.0">H</text>
   <text x="192.0" y="64.0">H</text>
 </svg>
-      <div class="fg-answer" hidden><strong>Ester</strong><p>The carbonyl carbon is bonded to an oxygen that connects to another carbon.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Ester</strong><p>The carbonyl carbon is bonded to an oxygen that connects to another carbon.</p></div>
     </article>
-    </div>
-    <div class="fg-question-actions">
-      <button type="button" class="ctrl-btn" data-fg-previous>Previous</button>
-      <button type="button" class="ctrl-btn fg-check" data-fg-check>Check Answer</button>
-      <button type="button" class="ctrl-btn" data-fg-next>Next</button>
-    </div>
-  </div>
-</section>
-
-<section class="slide fg-slide" data-index="8" data-title="Practice 3: Identify multiple functional groups">
-  <div class="slide-banner">
-    <div class="slide-title-group"><span class="stage-pill green">Practice 3</span></div>
-  </div>
-  <p class="fg-exercise-instruction">Identify every functional group in the molecule.</p>
-  <div class="fg-question-player" data-fg-player>
-    <div class="fg-question-toolbar">
-      <span class="fg-question-number" data-fg-counter aria-live="polite">Question 1</span>
-      <button type="button" class="ctrl-btn" data-fg-restart>Restart</button>
-    </div>
-    <div class="fg-exercise-grid">
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <div class="fg-exercise-formula"><span>CH<sub>3</sub>CH(NH<sub>2</sub>)COOH</span></div>
-      <div class="fg-answer" hidden><strong>Primary amine and carboxylic acid</strong><p>Alanine contains –NH₂ and –COOH.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Primary amine and carboxylic acid</strong><p>Alanine contains –NH₂ and –COOH.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
-      <svg class="fg-displayed fg-skeletal" viewBox="-28.0 -148.6 363.3 176.6" role="img" aria-label="Molecular structure for identification">
-  <line x1="12.8" y1="-16.6" x2="48.3" y2="-62.6"/>
-  <line x1="48.3" y1="-62.6" x2="85.3" y2="-17.9"/>
-  <line x1="82.6" y1="-20.1" x2="119.6" y2="-64.8"/>
-  <line x1="88.0" y1="-15.7" x2="125.0" y2="-60.3"/>
-  <line x1="122.3" y1="-62.6" x2="159.3" y2="-17.9"/>
-  <line x1="159.3" y1="-17.9" x2="196.3" y2="-62.6"/>
-  <line x1="196.3" y1="-62.6" x2="233.3" y2="-17.9"/>
-  <line x1="230.6" y1="-20.1" x2="267.6" y2="-64.8"/>
-  <line x1="236.0" y1="-15.7" x2="273.0" y2="-60.3"/>
-  <line x1="270.3" y1="-62.6" x2="307.3" y2="-17.9"/>
-  <line x1="122.3" y1="-62.6" x2="122.3" y2="-120.6"/>
-  <line x1="270.3" y1="-62.6" x2="270.3" y2="-120.6"/>
-  <text x="0.0" y="0.0">HO</text>
-</svg>
-      <div class="fg-answer" hidden><strong>Alcohol and alkene</strong><p>Geraniol contains one OH group and two C=C double bonds.</p></div>
+      <article class="fg-question">
+      <svg class="fg-displayed fg-skeletal" viewBox="0 0 560 210" role="img" aria-label="Molecular structure for identification">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M60 150 L119 116 L178 150 L237 116 L296 150 L355 116 L414 150 L473 116 L532 150"/>
+          <path d="M237 116 V48 M473 116 V48"/>
+          <path d="M178 140 L237 106 M414 140 L473 106"/>
+        </g>
+        <text x="40" y="157">HO</text>
+      </svg>
+      <div class="fg-answer" role="status" hidden><strong>Alcohol and alkene</strong><p>Geraniol contains one OH group and two C=C double bonds.</p></div>
     </article>
-    <article class="fg-card fg-exercise-card" hidden>
+      <article class="fg-question">
       <svg class="fg-displayed" viewBox="-93.7 -92.0 230.0 184.0" role="img" aria-label="Molecular structure for identification">
   <line x1="15.0" y1="0.0" x2="49.0" y2="0.0"/>
   <line x1="-15.0" y1="0.0" x2="-49.0" y2="0.0"/>
@@ -743,47 +699,8 @@
   <text x="106.6" y="-47.7">O</text>
   <text x="106.6" y="47.7">H</text>
 </svg>
-      <div class="fg-answer" hidden><strong>Alcohol and aldehyde</strong><p>The molecule contains a hydroxyl group and a terminal –CHO group.</p></div>
+      <div class="fg-answer" role="status" hidden><strong>Alcohol and aldehyde</strong><p>The molecule contains a hydroxyl group and a terminal –CHO group.</p></div>
     </article>
-    </div>
-    <div class="fg-question-actions">
-      <button type="button" class="ctrl-btn" data-fg-previous>Previous</button>
-      <button type="button" class="ctrl-btn fg-check" data-fg-check>Check Answer</button>
-      <button type="button" class="ctrl-btn" data-fg-next>Next</button>
-    </div>
-  </div>
-</section>
-
-<section class="slide fg-slide" data-index="9" data-title="Practice: classify the carbonyl compounds">
-  <div class="slide-banner">
-    <div class="slide-title-group"><span class="stage-pill green">Practice</span></div>
-  </div>
-  <div class="fg-panel">
-    <p>Drag or tap each structural formula into the correct class.</p>
-    <div class="practice-head">
-      <span class="stage-pill green" id="fg-sort-score">0 / 6</span>
-      <button type="button" class="ctrl-btn" data-myin-reset="fg-s6">Reset practice</button>
-    </div>
-    <div class="classifier-list" id="fg-sort-host" data-myin-sorter="fg-s6" data-score-target="fg-sort-score"></div>
-  </div>
-</section>
-
-<section class="slide fg-slide" data-index="10" data-title="Practice: identify functional groups">
-  <div class="slide-banner">
-    <div class="slide-title-group"><span class="stage-pill green">Practice</span></div>
-  </div>
-  <div class="fg-panel practice-card" data-fg-quiz="fg-s7">
-    <div class="fg-question-toolbar">
-      <span class="fg-question-number" data-fg-counter aria-live="polite">Question 1</span>
-      <button type="button" class="ctrl-btn" data-fg-restart>Restart</button>
-    </div>
-    <p class="practice-quiz-q" data-fg-question></p>
-    <div class="quiz-options" data-fg-options></div>
-    <div class="fg-answer" data-fg-feedback aria-live="polite" hidden></div>
-    <div class="fg-question-actions">
-      <button type="button" class="ctrl-btn" data-fg-previous>Previous</button>
-      <button type="button" class="ctrl-btn fg-check" data-fg-check>Check Answer</button>
-      <button type="button" class="ctrl-btn" data-fg-next>Next</button>
-    </div>
+    </template>
   </div>
 </section>

@@ -1769,6 +1769,7 @@
             if (Array.isArray(pkgMeta.slides)) lesson.slides = pkgMeta.slides;
             if (pkgMeta.hasCss != null) lesson.hasCss = pkgMeta.hasCss;
             if (pkgMeta.hasJs != null) lesson.hasJs = pkgMeta.hasJs;
+            if (pkgMeta.assetVersion) lesson.assetVersion = pkgMeta.assetVersion;
             if (pkgMeta.cssFile) lesson.cssFile = pkgMeta.cssFile;
             if (pkgMeta.scriptFile) lesson.scriptFile = pkgMeta.scriptFile;
             if (pkgMeta.slidesFile) lesson.slidesFile = pkgMeta.slidesFile;
@@ -1777,13 +1778,20 @@
 
         if (loadToken !== activeLoadToken) return;
 
+        function packageFile(file) {
+          const url = resolvePackageAssetUrl(lesson.packagePath, file);
+          if (!lesson.assetVersion) return url;
+          const separator = url.includes('?') ? '&' : '?';
+          return url + separator + 'v=' + encodeURIComponent(lesson.assetVersion);
+        }
+
         if (lesson.hasCss || lesson.cssFile) {
-          loadLessonStylesheetOnce(resolvePackageAssetUrl(lesson.packagePath, lesson.cssFile || 'lesson.css'));
+          loadLessonStylesheetOnce(packageFile(lesson.cssFile || 'lesson.css'));
         }
 
         let slidesHtml = '';
         if (lesson.slidesFile !== false) {
-          const htmlUrl = resolvePackageAssetUrl(lesson.packagePath, lesson.slidesFile || 'slides.html');
+          const htmlUrl = packageFile(lesson.slidesFile || 'slides.html');
           const htmlRes = await fetch(htmlUrl, { cache: 'no-store', credentials: 'same-origin' });
           if (htmlRes.ok) {
             slidesHtml = await htmlRes.text();
@@ -1807,7 +1815,7 @@
         }
 
         if (lesson.hasJs || lesson.scriptFile) {
-          await loadLessonScriptOnce(resolvePackageAssetUrl(lesson.packagePath, lesson.scriptFile || 'lesson.js'));
+          await loadLessonScriptOnce(packageFile(lesson.scriptFile || 'lesson.js'));
         }
 
         loadedPackageLessons.add(chapterId);

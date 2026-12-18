@@ -1648,7 +1648,7 @@ window.MYIN_DEFAULT_DATA = {
         {
           "dotColor": "magenta",
           "boldPrefix": "Apply understanding:",
-          "text": "Classify unfamiliar compounds from structural formulae.",
+          "text": "Identify functional groups in 15 structures, including molecules with multiple groups.",
           "slideIndex": 6
         }
       ]

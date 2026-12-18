@@ -27,7 +27,7 @@
     {
       "dotColor": "magenta",
       "boldPrefix": "Apply understanding:",
-      "text": "Classify unfamiliar compounds from structural formulae.",
+      "text": "Identify functional groups in 15 structures, including molecules with multiple groups.",
       "slideIndex": 6
     }
   ],
@@ -73,136 +73,7 @@
       "title": "Practice 1: Identify functional groups",
       "pillText": "Practice 1",
       "pillColor": "green"
-    },
-    {
-      "id": "fg-mixed-2",
-      "title": "Practice 2: Identify functional groups",
-      "pillText": "Practice 2",
-      "pillColor": "green"
-    },
-    {
-      "id": "fg-mixed-multiple",
-      "title": "Practice 3: Identify multiple functional groups",
-      "pillText": "Practice 3",
-      "pillColor": "green"
-    },
-    {
-      "id": "fg-s6",
-      "title": "Practice: classify the carbonyl compounds",
-      "pillText": "Practice",
-      "pillColor": "green",
-      "classifierChoices": [
-        "Aldehyde",
-        "Ketone",
-        "Carboxylic acid"
-      ],
-      "classifierItems": [
-        {
-          "prompt": "CH₃CH₂CHO",
-          "ans": 0,
-          "explain": "Terminal –CHO identifies an aldehyde."
-        },
-        {
-          "prompt": "CH₃COCH₃",
-          "ans": 1,
-          "explain": "C=O between two carbon groups identifies a ketone."
-        },
-        {
-          "prompt": "CH₃COOH",
-          "ans": 2,
-          "explain": "–COOH identifies a carboxylic acid."
-        },
-        {
-          "prompt": "CH₃CH₂COOH",
-          "ans": 2,
-          "explain": "The carboxyl group contains both C=O and OH."
-        },
-        {
-          "prompt": "CH₃CH₂COCH₃",
-          "ans": 1,
-          "explain": "The carbonyl carbon is attached to two carbons."
-        },
-        {
-          "prompt": "CH₃CH₂CH₂CHO",
-          "ans": 0,
-          "explain": "The carbonyl carbon is attached to hydrogen."
-        }
-      ]
-    },
-    {
-      "id": "fg-s7",
-      "title": "Practice: identify functional groups",
-      "pillText": "Practice",
-      "pillColor": "green",
-      "quizHeading": "Functional group quick check",
-      "quizBank": [
-        {
-          "q": "Which compound is a hydrocarbon?",
-          "options": [
-            "CH₃CH₂OH",
-            "CH₃CH=CH₂",
-            "CH₃CH₂Cl",
-            "CH₃CH₂NH₂"
-          ],
-          "ans": 1,
-          "explain": "Propene contains only carbon and hydrogen."
-        },
-        {
-          "q": "Which functional group is present in CH₃CH₂CHO?",
-          "options": [
-            "Carboxyl",
-            "Hydroxyl",
-            "Aldehyde",
-            "Ester"
-          ],
-          "ans": 2,
-          "explain": "The terminal –CHO group identifies an aldehyde."
-        },
-        {
-          "q": "Which compound is a secondary alcohol?",
-          "options": [
-            "CH₃CH₂OH",
-            "CH₃CH₂CH₂OH",
-            "(CH₃)₃COH",
-            "CH₃CH(OH)CH₃"
-          ],
-          "ans": 3,
-          "explain": "The carbon bearing OH is bonded directly to two carbon atoms."
-        },
-        {
-          "q": "Which structural formula represents an ester?",
-          "options": [
-            "CH₃COOCH₃",
-            "CH₃COOH",
-            "CH₃COCH₃",
-            "CH₃CH₂CHO"
-          ],
-          "ans": 0,
-          "explain": "An ester has a –C(=O)O– linkage between carbon groups."
-        },
-        {
-          "q": "Which group identifies a nitrile?",
-          "options": [
-            "–NH₂",
-            "–C≡N",
-            "–OH",
-            "–COOH"
-          ],
-          "ans": 1,
-          "explain": "A nitrile contains a carbon–nitrogen triple bond."
-        },
-        {
-          "q": "What is the functional group of CH₃CH₂Br?",
-          "options": [
-            "C=C",
-            "–CHO",
-            "–Br",
-            "–NH₂"
-          ],
-          "ans": 2,
-          "explain": "A bromine atom attached to a saturated carbon identifies a halogenoalkane."
-        }
-      ]
     }
-  ]
+  ],
+  "assetVersion": "20261213e"
 }
