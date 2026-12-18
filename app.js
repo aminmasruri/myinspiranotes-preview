@@ -343,6 +343,165 @@
   const slidesViewportEl = document.querySelector('.slides-viewport');
   const bottomNavEl = document.querySelector('.bottom-nav');
 
+  // Strokes live only in this page and are replayed when the slide is resized.
+  const slideInk = (() => {
+    const open = document.getElementById('annotateBtn');
+    const tools = document.getElementById('inkTools');
+    const pen = document.getElementById('inkPen');
+    const eraser = document.getElementById('inkErase');
+    const colors = document.getElementById('inkColors');
+    const palette = document.getElementById('inkPalette');
+    const width = document.getElementById('inkWidth');
+    const canvas = document.createElement('canvas');
+    canvas.className = 'slide-ink';
+    canvas.setAttribute('aria-label', 'Slide drawing area');
+    const context = canvas.getContext('2d');
+    const pages = new Map();
+    let slide;
+    let page;
+    let pointer = null;
+    let erasing = false;
+    let color = '#d32f2f';
+
+    function selectTool(useEraser) {
+      erasing = useEraser;
+      pen.setAttribute('aria-pressed', String(!erasing));
+      eraser.setAttribute('aria-pressed', String(erasing));
+      colors.open = false;
+    }
+
+    const swatches = {
+      Black: '#161b22', Grey: '#64748b', White: '#ffffff', Red: '#d32f2f',
+      Orange: '#e86612', Yellow: '#ffcf00', Green: '#248a42', Teal: '#00857e',
+      Blue: '#20719c', Indigo: '#343eb5', Purple: '#8439be', Magenta: '#b8296b'
+    };
+    for (const [name, value] of Object.entries(swatches)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.title = name;
+      button.setAttribute('aria-label', name);
+      button.style.background = value;
+      button.setAttribute('aria-pressed', String(value === color));
+      button.onclick = () => {
+        color = value;
+        colors.style.setProperty('--ink', color);
+        for (const item of palette.children) item.setAttribute('aria-pressed', String(item === button));
+        selectTool(false);
+        colors.querySelector('summary').focus();
+      };
+      palette.appendChild(button);
+    }
+
+    function draw(stroke, from, to) {
+      context.globalCompositeOperation = stroke.erase ? 'destination-out' : 'source-over';
+      context.strokeStyle = stroke.color;
+      context.lineWidth = stroke.size;
+      context.lineCap = 'round';
+      context.beginPath();
+      if (from === to) {
+        context.fillStyle = stroke.color;
+        context.arc(from.x * slide.clientWidth, from.y * slide.scrollHeight - slide.scrollTop,
+          stroke.size / 2, 0, Math.PI * 2);
+        context.fill();
+        return;
+      }
+      context.moveTo(from.x * slide.clientWidth, from.y * slide.scrollHeight - slide.scrollTop);
+      context.lineTo(to.x * slide.clientWidth, to.y * slide.scrollHeight - slide.scrollTop);
+      context.stroke();
+    }
+
+    function repaint() {
+      if (!slide || !slide.clientWidth) return;
+      const scale = window.devicePixelRatio || 1;
+      canvas.width = Math.round(slide.clientWidth * scale);
+      canvas.height = Math.round(slide.clientHeight * scale);
+      canvas.style.width = slide.clientWidth + 'px';
+      canvas.style.height = slide.clientHeight + 'px';
+      context.scale(scale, scale);
+      for (const stroke of page) {
+        stroke.points.forEach((point, i) => draw(stroke, stroke.points[i - 1] || point, point));
+      }
+    }
+
+    function addPoint(event) {
+      if (pointer !== event.pointerId) return;
+      const bounds = canvas.getBoundingClientRect();
+      const point = {
+        x: (event.clientX - bounds.left) / slide.clientWidth,
+        y: (event.clientY - bounds.top + slide.scrollTop) / slide.scrollHeight
+      };
+      const stroke = page[page.length - 1];
+      draw(stroke, stroke.points.at(-1) || point, point);
+      stroke.points.push(point);
+    }
+
+    canvas.onpointerdown = event => {
+      if (pointer !== null || event.button !== 0) return;
+      colors.open = false;
+      pointer = event.pointerId;
+      canvas.setPointerCapture(pointer);
+      const size = Number(width.value);
+      page.push({ color, erase: erasing, size: erasing ? Math.max(16, size * 3) : size, points: [] });
+      addPoint(event);
+    };
+    canvas.onpointermove = addPoint;
+    canvas.onlostpointercapture = event => {
+      if (pointer === event.pointerId) pointer = null;
+    };
+
+    function setDrawing(enabled) {
+      pointer = null;
+      colors.open = false;
+      tools.hidden = !enabled;
+      canvas.classList.toggle('drawing', enabled);
+      if (enabled) pen.focus();
+      else open.focus();
+    }
+    open.onclick = () => setDrawing(true);
+    pen.onclick = () => selectTool(false);
+    eraser.onclick = () => selectTool(true);
+    width.oninput = () => { tools.querySelector('output').value = width.value; };
+    tools.addEventListener('keydown', event => {
+      event.stopPropagation();
+      if (event.key === 'Escape') setDrawing(false);
+    });
+    document.getElementById('inkDone').onclick = () => setDrawing(false);
+    document.getElementById('inkClear').onclick = () => {
+      pointer = null;
+      page.length = 0;
+      repaint();
+    };
+
+    const resize = new ResizeObserver(repaint);
+    function detach() {
+      pointer = null;
+      if (slide) slide.removeEventListener('scroll', repaint);
+      resize.disconnect();
+      canvas.remove();
+      slide = null;
+      open.hidden = true;
+      tools.hidden = true;
+      colors.open = false;
+      canvas.classList.remove('drawing');
+    }
+    function attach(element, chapter, index) {
+      const drawing = !tools.hidden;
+      detach();
+      slide = element;
+      const key = JSON.stringify([chapter, index]);
+      if (!pages.has(key)) pages.set(key, []);
+      page = pages.get(key);
+      slide.parentElement.appendChild(canvas);
+      open.hidden = false;
+      tools.hidden = !drawing;
+      canvas.classList.toggle('drawing', drawing);
+      slide.addEventListener('scroll', repaint);
+      resize.observe(slide);
+      repaint();
+    }
+    return { attach, detach };
+  })();
+
   function closeLandingView() {
     if (landingView) landingView.style.display = 'none';
     if (slidesViewportEl) slidesViewportEl.style.display = '';
@@ -352,6 +511,7 @@
   }
 
   function showLandingView() {
+    slideInk.detach();
     stopAutoWalk();
     if (slidesViewportEl) slidesViewportEl.style.display = 'none';
     if (bottomNavEl) bottomNavEl.style.display = 'none';
@@ -1933,6 +2093,7 @@
     });
 
     const activeSlideEl = activeSlides[target];
+    slideInk.attach(activeSlideEl, currentChapter, target);
     if (activeSlideEl && activeSlideEl.dataset.title) {
       let canvasTitle = activeSlideEl.querySelector(':scope > .slide-canvas-title');
       if (!canvasTitle) {

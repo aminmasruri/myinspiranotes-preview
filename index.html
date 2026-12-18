@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" id="dynamicGoogleFont" />
-  <link rel="stylesheet" href="styles.css?v=20261205b" />
+  <link rel="stylesheet" href="styles.css?v=20261213f" />
 </head>
 <body>
   <noscript>
@@ -93,6 +93,12 @@
         </div>
 
         <div class="header-right">
+          <button type="button" class="ctrl-btn" id="annotateBtn" aria-label="Annotate" title="Annotate this slide" hidden>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/>
+            </svg>
+            <span>Annotate</span>
+          </button>
           <button class="ctrl-btn" id="toggleAnimBtn" title="Pause or Play Diagram Animations">
             &#9646;&#9646; Pause Animations
           </button>
@@ -104,6 +110,20 @@
             <span class="lo-btn-label">Learning Objectives</span>
             <span class="lo-btn-short">LO</span>
           </button>
+        </div>
+        <div id="inkTools" role="group" aria-label="Slide annotations" hidden>
+          <button type="button" id="inkPen" aria-pressed="true">Pen</button>
+          <details id="inkColors">
+            <summary aria-label="Pen color" title="Pen color"><span></span></summary>
+            <div id="inkPalette" role="group" aria-label="Pen colors"></div>
+          </details>
+          <label class="ink-width"><span>Thickness</span>
+            <input id="inkWidth" type="range" min="1" max="16" value="4" aria-label="Thickness">
+            <output for="inkWidth">4</output>
+          </label>
+          <button type="button" id="inkErase" aria-pressed="false">Eraser</button>
+          <button type="button" id="inkClear" title="Clear all annotations on this slide">Clear</button>
+          <button type="button" id="inkDone">Done</button>
         </div>
       </header>
 
@@ -4419,6 +4439,6 @@
   </div>
 
   <script src="data/site-data.js?v=20261213e"></script>
-  <script src="app.js?v=20261213e" defer></script>
+  <script src="app.js?v=20261213f" defer></script>
 </body>
 </html>

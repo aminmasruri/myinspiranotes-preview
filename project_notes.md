@@ -26,6 +26,8 @@
 
 ## 2. Recent Completed Work (Latest Commits on `main`)
 
+- **Shared player annotations** — Annotate opens a 12-colour pen, thickness slider, eraser and per-slide Clear control. Done restores slide interactions. Drawings stay in memory by lesson and slide until refresh. New slides inherit the tools through the shared player.
+
 - **AS Level Chemistry — Introducing Functional Groups:** Added the second Organic Chemistry lesson, covering hydrocarbons, halogenoalkanes, oxygen- and nitrogen-containing functional groups, alcohol classification, mixed-structure identification practice. Updated Representing Organic Molecules slides 5 and 6 to use uniform full-card borders. Replaced the condensed worked examples across the functional groups teaching slides with full displayed formulae, showing every atom and bond and highlighting the functional group in magenta. The lesson now ends on slide 7 with a single 15-question practice activity. Only the current structure is mounted. Check Answer reveals the explanation and Next advances the question.
 
 - **Cambridge International AS Level Chemistry — Representing Organic Molecules:** Added the first Organic Chemistry modular lesson at `lessons/cambridge/ias/chemistry/organic-chemistry/representing-organic-molecules/` (13.1.4 and 13.1.6), with six formula types, displayed and skeletal diagrams, worked examples, formula conversion and exam-style MCQs. Registered AS Level Chemistry under Cambridge International AS Level and synchronized both catalogs.

@@ -5277,3 +5277,85 @@ body.security-protected .landing-card-media svg {
     display: none;
   }
 }
+
+/* Shared slide annotation controls */
+.top-header { position: relative; }
+#annotateBtn:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  color: var(--brand-blue);
+}
+#annotateBtn[hidden], #inkTools[hidden] { display: none; }
+.top-header:has(#inkTools:not([hidden])) > :is(.header-left, .header-right) {
+  visibility: hidden;
+}
+#inkTools {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 14px);
+  padding: 4px;
+  background: white;
+}
+#inkTools button, #inkColors summary {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #c5d9e8;
+  border-radius: 8px;
+  color: #0c354d;
+  background: white;
+  font: 700 13px var(--app-font);
+  cursor: pointer;
+}
+#inkTools button[aria-pressed="true"] { background: #e6f2f8; border-color: #20719c; }
+#inkTools #inkDone { background: #20719c; color: white; }
+#inkColors { position: relative; }
+#inkColors summary { padding: 0 7px; list-style: none; }
+#inkColors summary::-webkit-details-marker { display: none; }
+#inkColors summary span {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--ink, #d32f2f);
+  border: 1px solid #0002;
+}
+#inkPalette {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -32px;
+  display: grid;
+  grid-template-columns: repeat(4, 36px);
+  gap: 8px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #c5d9e8;
+  padding: 12px;
+  box-shadow: 0 6px 20px #0c354d26;
+}
+#inkPalette button { border-radius: 50%; border: 1px solid #0002; }
+#inkPalette button[aria-pressed="true"] { outline: 2px solid #0c354d; outline-offset: 2px; }
+.ink-width { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.ink-width output { min-width: 2ch; }
+#inkWidth { width: clamp(54px, 12vw, 150px); accent-color: #20719c; }
+.slide-ink {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.slide-ink.drawing { pointer-events: auto; touch-action: none; cursor: crosshair; }
+@media (max-width: 780px) {
+  #annotateBtn span, .ink-width span { display: none; }
+  #annotateBtn { padding: 6px; }
+}
+@media (max-width: 480px) {
+  #inkTools button { padding: 0 5px; font-size: 12px; }
+  .ink-width output { display: none; }
+  #inkTools { gap: 3px; }
+}
