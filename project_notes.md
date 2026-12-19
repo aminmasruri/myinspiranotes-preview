@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Codex · **Idle**
-- Updated the What Is Organic Chemistry? timeline in slides.html, lesson.css and lesson.json. Removed the introductory question and corrected Wöhler’s facial outline.
-- Checked the enlarged sketch and 1366px and 360px widths in Chrome. No blockers. Await the next request.
+- Expanded Representing Organic Molecules in lesson.js, lesson.css, lesson.json and slides.html. Synced both site-data files and index.html. Six formula tints and 16 conversion prompts with separate answer reveals. Kept the exam quiz separate.
+- Verified catalog equality and all 16 reveals in Chrome at 1366, 360 and 320 px. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -110,3 +110,5 @@
 - 2026-12-19 — Added coloured sketches and assetVersion to the organic introduction. Bump the lesson assetVersion on subsequent stylesheet or script updates.
 
 - 2026-12-19 — Removed the opening urea question and redrew Wöhler’s cheek and nose.
+
+- 2026-12-19 — Added 16 formula interconversion questions with explanations and responsive question and answer columns. Used intro_organic.pptx slides 24–30 and chem_as_organic.pdf.

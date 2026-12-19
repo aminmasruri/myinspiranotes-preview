@@ -8,7 +8,8 @@
   "topic": "Introduction to Organic Chemistry",
   "status": "published",
   "deliveryMode": "package",
-  "hasJs": false,
+  "hasJs": true,
+  "assetVersion": "20261219a",
   "hasCss": true,
   "smartObjective": "Interpret and use general, structural, displayed and skeletal formulae, and derive molecular and empirical formulae from organic structures.",
   "indicators": [

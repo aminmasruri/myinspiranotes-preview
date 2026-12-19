@@ -1631,7 +1631,7 @@ window.MYIN_DEFAULT_DATA = {
       "title": "Representing Organic Molecules",
       "deliveryMode": "package",
       "packagePath": "lessons/cambridge/ias/chemistry/organic-chemistry/representing-organic-molecules",
-      "hasJs": false,
+      "hasJs": true,
       "hasCss": true,
       "smartObjective": "Interpret and use general, structural, displayed and skeletal formulae, and derive molecular and empirical formulae from organic structures.",
       "indicators": [

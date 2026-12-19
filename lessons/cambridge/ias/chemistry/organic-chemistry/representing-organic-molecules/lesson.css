@@ -124,3 +124,35 @@
   .org-overview, .org-example-grid { grid-template-columns: 1fr; }
   .org-card { min-height: 105px; }
 }
+
+.org-card[data-kind="molecular"] { background: #f0f8fd; }
+.org-card[data-kind="empirical"] { background: #effaf5; }
+.org-card[data-kind="general"] { background: #fffbed; }
+.org-card[data-kind="structural"] { background: #fff3f8; }
+.org-card[data-kind="displayed"] { background: #f6f4ff; }
+.org-card[data-kind="skeletal"] { background: #fff6ee; }
+
+.org-slide [data-paired-practice], .convert { flex: 1 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.convert-nav { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 18px; }
+.convert button { font: 700 16px var(--app-font); border: 1px solid #a9cada; background: white; color: #195c80; border-radius: 8px; padding: 10px 18px; cursor: pointer; }
+.convert button:disabled { opacity: .5; cursor: default; }
+.convert button:is([data-check],[data-next]) { background: #20719c; color: white; }
+.convert button:hover:enabled { box-shadow: 0 0 0 3px #c7e3ef; }
+.convert-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; flex: 1; }
+.convert article { display: flex; flex-direction: column; align-items: center; text-align: center; background: #f3f9fd; border: 1px solid #c2dce9; border-radius: 14px; padding: 18px; gap: 16px; min-width: 0; container-type: inline-size; }
+.convert article + article { background: #f2fbf6; border-color: #b6ddce; }
+.convert h3 { color: #195c80; margin: 0; font-size: 21px; }
+.convert article + article h3 { color: #176849; }
+.convert p { margin: 0; line-height: 1.45; font-size: clamp(16px, 4cqw, 21px); }
+.convert [data-given], #conversionAnswer:not([hidden]) { width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; align-items: center; }
+.convert [data-check][aria-expanded="false"] { margin: auto; }
+.convert .org-diagram { width: 95%; max-width: 510px; max-height: 27vh; }
+.convert .org-formula { font-size: clamp(16px, 7cqw, 36px); white-space: normal; overflow-wrap: anywhere; }
+.convert .convert-row { width: 100%; justify-items: center; display: grid; grid-template-columns: minmax(0,1fr); gap: 3px; color: #486276; font-size: 16px; }
+.convert .convert-row strong { color: #0c354d; font-size: clamp(16px, 6.3cqw, 29px); overflow-wrap: anywhere; }
+@media (max-width: 780px) {
+  .convert-pair { grid-template-columns: minmax(0,1fr); }
+  .convert-nav { gap: 6px; font-size: 14px; }
+  .convert button { font-size: 14px; padding: 10px; }
+  .convert article { padding: 12px; }
+}
