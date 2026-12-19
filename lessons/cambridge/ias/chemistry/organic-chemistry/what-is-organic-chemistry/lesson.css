@@ -30,8 +30,6 @@
   .oc-intro .oc-board { flex: none; }
 }
 
-.oc-intro .oc-hook { text-align: center; text-wrap: balance; }
-.oc-hook em { color: #a62460; font-family: Georgia, serif; }
 .oc-timeline {
   --art: clamp(145px,24vh,245px);
   --rail: #20719c;
