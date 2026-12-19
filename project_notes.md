@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Antigravity · **Idle**
-- Extended the shared **Fixed-Left / Scrollable-Right** diagram-exercise layout (`.diagram-ex-split` in `styles.css?v=20261219e`, `app.js?v=20261219f`) to **Energy → Practice: Structure of ATP, ADP & AMP** (`buildAtpDragBuilder`), joining Mitochondrion Slide 2 and Oxidative Phosphorylation Slide 6 so all three diagram-labelling/building exercises have zero vertical slide scrolling on desktop.
-- Verified in headless Chrome at `1366×768` (`0px` slide scroll across Energy ATP Builder `653×514px` with all 8 slots + 11 tiles, Mitochondrion Slide 2, and OxPhos Slide 6; tap-to-place working) and `360px` (zero horizontal overflow, zero JS errors). No blockers. Await the next request.
+- Restyled the sidebar-free Homepage (`renderHomeView` in `app.js?v=20261219g` and `.home-*` in `styles.css?v=20261219f`) to feature a full-bleed brand-blue hero band with a transparent header (`logo_full_white.png`, board jump links, `Enter Platform` button), a 44-curve parametric SVG wave mesh, `Browse Lessons →` / `Explore Platform` CTAs, and a 3-column Examination Boards accordion grid (Cambridge International expanded by default; OxfordAQA & Pearson Edexcel expandable with `Coming soon` pills and live `→` subject links).
+- Verified in headless Chrome at `1366×820` (visually inspected screenshot, transparent header, 44 wave curves, 3 aligned columns, accordion toggle, live subject navigation) and `360px` (zero horizontal overflow, zero JS errors). No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -128,3 +128,5 @@
 - 2026-12-19 — Delegated `[data-jump]` click/keyboard navigation globally in `app.js`, removed the overview step-by-step bar on Aerobic Respiration Slide 0, and split Stage 4 across Slides 4–6 (ETC hero view, Rotary F₀F₁ ATP Synthase close-up, and full-canvas Diagram Exercise).
 
 - 2026-12-19 — Adopted shared `.diagram-ex-split` fixed-left / scrollable-right layout for diagram-labelling exercises (Mitochondrion TEM Slide 2 & Oxidative Phosphorylation Slide 6) so diagrams and all drop targets stay 100% visible with zero vertical scrolling on desktop; documented rule in `AGENTS.md`.
+
+- 2026-12-19 — Extended `.diagram-ex-split` to Energy ATP Builder and restyled the Homepage with a full-bleed brand-blue hero, transparent header, parametric SVG wave mesh, and 3-column Examination Board accordions.

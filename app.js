@@ -1042,40 +1042,76 @@
     }
   }
 
+  const openHomeBoards = new Set(['cambridge']);
+
+  function buildHeroMeshSvg() {
+    const paths = [];
+    const lines = 26;
+    for (let i = 0; i < lines; i++) {
+      const t = i / (lines - 1);
+      const op = (0.07 + Math.sin(t * Math.PI) * 0.28).toFixed(3);
+      const sw = (0.85 + Math.sin(t * Math.PI) * 0.55).toFixed(2);
+      // Sweeping outer ribbon wave across the right half
+      const x0 = 120 + t * 180;
+      const y0 = 510 - t * 60;
+      const c1x = 420 + t * 110;
+      const c1y = 60 + t * 230;
+      const c2x = 760 - t * 90;
+      const c2y = -40 + t * 340;
+      const x3 = 1140;
+      const y3 = 120 + t * 250;
+      paths.push(
+        `<path d="M ${x0.toFixed(1)} ${y0.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${x3.toFixed(1)} ${y3.toFixed(1)}" fill="none" stroke="#d8f1ff" stroke-opacity="${op}" stroke-width="${sw}" />`
+      );
+    }
+    // Secondary intersecting torus-like loop ribbon on lower right
+    const loops = 18;
+    for (let i = 0; i < loops; i++) {
+      const t = i / (loops - 1);
+      const op = (0.06 + Math.sin(t * Math.PI) * 0.24).toFixed(3);
+      const x0 = 560 + t * 95;
+      const y0 = 520;
+      const c1x = 460 + t * 120;
+      const c1y = 210 - t * 40;
+      const c2x = 960 - t * 40;
+      const c2y = 140 + t * 190;
+      const x3 = 1140;
+      const y3 = 100 + t * 320;
+      paths.push(
+        `<path d="M ${x0.toFixed(1)} ${y0.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${x3.toFixed(1)} ${y3.toFixed(1)}" fill="none" stroke="#ffffff" stroke-opacity="${op}" stroke-width="0.95" />`
+      );
+    }
+    return `<svg class="home-hero-mesh" viewBox="0 0 1100 500" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${paths.join('')}</svg>`;
+  }
+
   function renderHomeView() {
     if (!homeViewEl) return;
     const bData = (siteData && siteData.branding) || {};
-    const headerLogo = bData.headerLogo || 'logo_full_blue.png';
+    const sidebarLogo = bData.sidebarLogo || 'logo_full_white.png';
+    const siteName = bData.siteName || 'MyInspiraNotes';
     const copy1 = bData.copyrightTitle || '\u00a9 2026 MyInspiraNotes';
     const copy2 = bData.copyrightSub || 'All rights reserved.';
 
+    const navBoardLinks = [
+      { id: 'cambridge', short: 'Cambridge International' },
+      { id: 'oxfordaqa', short: 'OxfordAQA' },
+      { id: 'edexcel', short: 'Pearson Edexcel' }
+    ]
+      .map(
+        (b) =>
+          `<button type="button" class="home-nav-link" data-home-nav-board="${b.id}">${escapeHtml(b.short)} <span class="home-nav-caret" aria-hidden="true">&#9662;</span></button>`
+      )
+      .join('');
+
     const boardsHtml = EXAM_BOARDS.map((board) => {
-      const count = getBoardPublishedLessonCount(board.id);
-      const isSelected = selectedHomeBoard === board.id;
-      const countText = count > 0 ? `${count} ${count === 1 ? 'lesson' : 'lessons'}` : 'Coming soon';
-      return `
-        <button type="button" class="home-board-card${isSelected ? ' selected' : ''}" data-home-board="${board.id}" data-board-accent="${board.accent}">
-          <div class="home-board-top">
-            <span class="home-board-monogram">${escapeHtml(board.monogram)}</span>
-            <span class="home-count-pill${count === 0 ? ' empty' : ''}">${countText}</span>
-          </div>
-          <div class="home-board-title">${escapeHtml(board.title)}</div>
-          <div class="home-board-desc">${escapeHtml(board.desc)}</div>
-          <div class="home-board-cta">
-            ${isSelected ? 'Selected &darr;' : 'Choose qualification &rarr;'}
-          </div>
-        </button>`;
-    }).join('');
+      const boardCount = getBoardPublishedLessonCount(board.id);
+      const isOpen = openHomeBoards.has(board.id);
 
-    let qualsPanelHtml = '';
-    if (selectedHomeBoard) {
-      const activeBoard = getBoardMeta(selectedHomeBoard);
-      const qualCardsHtml = activeBoard.qualifications
+      const qualRowsHtml = board.qualifications
         .map((q) => {
-          const matchingSubjs = getSubjectsForBoardQual(activeBoard.id, q.id);
-          const qualTotalLessons = matchingSubjs.reduce((acc, s) => acc + getPublishedLessonsForSubject(s).length, 0);
+          const matchingSubjs = getSubjectsForBoardQual(board.id, q.id);
+          const qualTotal = matchingSubjs.reduce((acc, s) => acc + getPublishedLessonsForSubject(s).length, 0);
 
-          // Build rows for Biology, Chemistry, Physics + any extra custom subjects under this board+qualification
           const usedSubjIds = new Set();
           const scienceRows = CORE_SCIENCES.map((sciName) => {
             const match = matchingSubjs.find((s) =>
@@ -1083,11 +1119,7 @@
             );
             if (match) usedSubjIds.add(match.id);
             const cnt = match ? getPublishedLessonsForSubject(match).length : 0;
-            return {
-              label: sciName,
-              subjId: match ? match.id : null,
-              count: cnt
-            };
+            return { label: sciName, subjId: match ? match.id : null, count: cnt };
           });
           matchingSubjs.forEach((s) => {
             if (!usedSubjIds.has(s.id)) {
@@ -1099,79 +1131,121 @@
             }
           });
 
-          const subjButtonsHtml = scienceRows
+          const subjInlineHtml = scienceRows
             .map((row) => {
               const hasLessons = row.subjId && row.count > 0;
-              return `
-                <button type="button" class="home-subj-btn" ${hasLessons ? `data-home-open-subj="${escapeHtml(row.subjId)}" data-home-b="${activeBoard.id}" data-home-q="${q.id}"` : 'disabled'}>
-                  <span>${escapeHtml(row.label)}</span>
-                  <span class="home-subj-meta">${hasLessons ? `${row.count} ${row.count === 1 ? 'lesson' : 'lessons'} &rarr;` : 'Coming soon'}</span>
-                </button>`;
+              if (hasLessons) {
+                return `<button type="button" class="home-acc-subj live" data-home-open-subj="${escapeHtml(row.subjId)}" data-home-b="${board.id}" data-home-q="${q.id}">${escapeHtml(row.label)} <span class="home-acc-arrow" aria-hidden="true">&rarr;</span></button>`;
+              }
+              return `<span class="home-acc-subj muted">${escapeHtml(row.label)}</span>`;
             })
-            .join('');
+            .join('<span class="home-acc-dot" aria-hidden="true">&middot;</span>');
 
-          const firstLiveSubj = matchingSubjs.find((s) => getPublishedLessonsForSubject(s).length > 0);
           return `
-            <div class="home-qual-card${qualTotalLessons > 0 ? ' has-content' : ''}">
-              <div class="home-qual-head">
-                <div>
-                  <button type="button" class="home-qual-title-btn" ${firstLiveSubj ? `data-home-open-subj="${escapeHtml(firstLiveSubj.id)}" data-home-b="${activeBoard.id}" data-home-q="${q.id}"` : 'disabled'}>
-                    ${escapeHtml(q.label)}
-                  </button>
-                  <div class="home-qual-sub">${escapeHtml(q.sub)}</div>
-                </div>
-                <span class="home-count-pill${qualTotalLessons === 0 ? ' empty' : ''}">
-                  ${qualTotalLessons > 0 ? `${qualTotalLessons} live` : '0 lessons'}
-                </span>
+            <div class="home-acc-row">
+              <div class="home-acc-row-main">
+                <div class="home-acc-qual">${escapeHtml(q.label)}</div>
+                <div class="home-acc-subjects">${subjInlineHtml}</div>
               </div>
-              <div class="home-subjects-list">${subjButtonsHtml}</div>
+              ${qualTotal === 0 ? '<span class="home-soon-pill">Coming soon</span>' : ''}
             </div>`;
         })
         .join('');
 
-      qualsPanelHtml = `
-        <section class="home-quals-panel" aria-live="polite">
-          <div class="home-step-label">
-            <span class="home-step-num">2</span>
-            <span>Choose Qualification &amp; Subject &mdash; ${escapeHtml(activeBoard.title)}</span>
+      return `
+        <article class="home-acc-card${isOpen ? ' open' : ''}" data-acc-board="${board.id}">
+          <button type="button" class="home-acc-head" data-home-board="${board.id}" aria-expanded="${String(isOpen)}">
+            <span class="home-acc-title">${escapeHtml(board.title)}</span>
+            <span class="home-acc-right">
+              ${boardCount === 0 ? '<span class="home-soon-pill">Coming soon</span>' : ''}
+              <span class="home-acc-chevron" aria-hidden="true">${isOpen ? '&#9652;' : '&#9662;'}</span>
+            </span>
+          </button>
+          <div class="home-acc-body"${isOpen ? '' : ' hidden'}>
+            ${qualRowsHtml}
           </div>
-          <div class="home-quals-grid">${qualCardsHtml}</div>
-        </section>`;
-    }
+        </article>`;
+    }).join('');
 
     homeViewEl.innerHTML = `
-      <header class="home-header">
-        <img src="${escapeHtml(headerLogo)}" alt="MyInspiraNotes" class="home-brand-logo" />
-        <span class="home-header-tag">Interactive Science Presentations</span>
-      </header>
-      <div class="home-container">
-        <div class="home-hero">
-          <span class="home-hero-kicker">Classroom Teaching Platform</span>
-          <h1 class="home-hero-title">Select Your Examination Board</h1>
-          <p class="home-hero-sub">Choose an international examination board and qualification below to open the interactive slide library for Biology, Chemistry, and Physics.</p>
-        </div>
-
-        <div>
-          <div class="home-step-label">
-            <span class="home-step-num">1</span>
-            <span>Examination Board</span>
+      <div class="home-hero-band">
+        ${buildHeroMeshSvg()}
+        <header class="home-nav">
+          <div class="home-nav-brand">
+            <img src="${escapeHtml(sidebarLogo)}" alt="${escapeHtml(siteName)}" class="home-nav-logo" />
           </div>
-          <div class="home-boards-grid">${boardsHtml}</div>
-        </div>
+          <nav class="home-nav-links" aria-label="Examination Boards">
+            ${navBoardLinks}
+          </nav>
+          <button type="button" class="home-nav-enter" id="homeEnterBtn">Enter Platform</button>
+        </header>
 
-        ${qualsPanelHtml}
+        <div class="home-hero-inner">
+          <div class="home-hero-copy">
+            <span class="home-hero-kicker">Classroom &amp; Self-Study Science Platform</span>
+            <h1 class="home-hero-title">${escapeHtml(siteName)}</h1>
+            <p class="home-hero-sub">Structured science lessons for IGCSE, International GCSE, AS, and A Level across 3 awarding bodies. Built for self-study and classroom teaching.</p>
+            <div class="home-hero-actions">
+              <button type="button" class="home-cta-primary" id="homeBrowseBtn">Browse Lessons &rarr;</button>
+              <button type="button" class="home-cta-ghost" id="homeExploreBtn">Explore Platform</button>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <section class="home-boards-section" id="homeBoardsSection" aria-labelledby="homeBoardsHeading">
+        <div class="home-boards-head">
+          <h2 id="homeBoardsHeading">Examination Boards</h2>
+          <p>Select an awarding body to view syllabus courses</p>
+        </div>
+        <div class="home-boards-grid">${boardsHtml}</div>
+      </section>
+
       <footer class="home-footer">
         <span><strong>${escapeHtml(copy1)}</strong> &middot; ${escapeHtml(copy2)}</span>
         <span>Designed for Classroom Projectors, Smartboards &amp; Tablets</span>
       </footer>`;
 
+    const enterPlatform = () => {
+      const firstId = getFirstMenuLessonId();
+      if (firstId) goToChapter(firstId, 0);
+    };
+
+    const enterBtn = homeViewEl.querySelector('#homeEnterBtn');
+    const exploreBtn = homeViewEl.querySelector('#homeExploreBtn');
+    const browseBtn = homeViewEl.querySelector('#homeBrowseBtn');
+    if (enterBtn) enterBtn.addEventListener('click', enterPlatform);
+    if (exploreBtn) exploreBtn.addEventListener('click', enterPlatform);
+    if (browseBtn) {
+      browseBtn.addEventListener('click', () => {
+        if (!openHomeBoards.size) {
+          openHomeBoards.add('cambridge');
+          renderHomeView();
+        }
+        const sec = homeViewEl.querySelector('#homeBoardsSection');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    homeViewEl.querySelectorAll('[data-home-nav-board]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bId = btn.dataset.homeNavBoard;
+        openHomeBoards.add(bId);
+        renderHomeView();
+        const card = homeViewEl.querySelector(`[data-acc-board="${bId}"]`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
     homeViewEl.querySelectorAll('[data-home-board]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        selectedHomeBoard = btn.dataset.homeBoard;
+        const bId = btn.dataset.homeBoard;
+        if (openHomeBoards.has(bId)) {
+          openHomeBoards.delete(bId);
+        } else {
+          openHomeBoards.add(bId);
+        }
         renderHomeView();
-        const panel = homeViewEl.querySelector('.home-quals-panel');
-        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     });
 
