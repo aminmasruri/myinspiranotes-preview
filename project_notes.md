@@ -5,6 +5,17 @@
 
 ---
 
+## Current handoff
+
+- 2026-12-19 · Codex · **Idle**
+- Added shared checkpoint instructions in `AGENTS.md` and a reusable switch prompt here. No application changes.
+- Checked the clean starting tree on `main` and recent history. The latest application change (`d6f4264`) separated paired quizzes and updated responsive practice cards. No runtime tests needed for this documentation update.
+- No blockers or pending steps for this task. Await the next request.
+
+## Switch prompt for Codex or Antigravity
+
+> Continue MyInspiraNotes in this workspace. Read AGENTS.md and project_notes.md first. Check git status -sb, staged and unstaged diffs, untracked files and recent commits. Reconcile the current handoff with the working tree and preserve existing edits. Resume any unfinished task from its next step. If idle, wait for my next request. Keep the handoff current and follow the repository’s verification, commit and push instructions.
+
 ## 1. Project Overview & Architecture (v2 Modular Multi-Science Platform)
 
 **MyInspiraNotes** is a zero-dependency, responsive HTML5 interactive science presentation platform covering **all 6 Cambridge IGCSE and AS & A Level Sciences** (Biology, Chemistry, Physics), paired with an offline local CMS Studio and `.zip` Lesson Package importer.

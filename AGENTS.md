@@ -103,3 +103,5 @@ All new lessons across IGCSE and AS & A Level Biology, Chemistry, and Physics MU
   - Run `git status` before and after edits.
   - **Auto-commit & push:** After every completed change, stage, commit with a clear descriptive message, and `git push origin main`. Update `project_notes.md` after notable milestones or new lessons so switching between Antigravity and Codex stays seamless.
   - Never edit files with two AI tools simultaneously.
+  - At session start, compare the current handoff in `project_notes.md` with `git status -sb`, staged and unstaged diffs, and recent commits. Preserve existing work.
+  - Replace the current handoff at meaningful checkpoints, when blocked, before pausing or switching tools, and at completion. Record the date, tool, goal, affected files, decisions, checks run or pending, blockers and next action. Mark completed work idle. Keep milestone history below and include the update in the same commit as completed work. Leave unfinished edits visible locally for the next tool.
