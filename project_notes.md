@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Antigravity · **Idle**
-- Moved the Stage 4 site info (`Inner Mitochondrial Membrane (Cristae)`) into the right-column summary card and removed the redundant ATP text from the top banner and bottom footnote on Aerobic Respiration Slide 4 (`lessons/cambridge/ial/biology/energy-and-respiration/aerobic/slides.html`), expanding the ETC diagram to `647×426px` at `1366px`.
-- Chrome checks passed at `1366px` and `360px` across all Aerobic overview jump links, split Stage 4–6 slides, zero overflow, and zero JS errors. No blockers. Await the next request.
+- Implemented the shared **Fixed-Left / Scrollable-Right** diagram-exercise layout (`.diagram-ex-split` in `styles.css?v=20261219d`, `app.js?v=20261219e`) for both **Mitochondrion Slide 2** (`buildMitoDiagramLabeler`) and **Aerobic Respiration Slide 6** (`initOxDiagramExercise`), keeping the full diagram & all drop zones fixed and 100% visible on the left while placing instructions, draggable tiles, and Check/Retry in a scrollable right panel. Documented this layout rule in `AGENTS.md`.
+- Verified in headless Chrome at `1366×768` (`0px` slide scroll on both slides, TEM `653×358px` with all 4 slots in view, OxPhos `668×349px` with all 6 slots in view, tap-to-place working) and `360px` (zero horizontal overflow, zero JS errors). No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -126,3 +126,5 @@
 - 2026-12-19 — Completed 3-layer framed slide architecture (`.player-bar` outside pure `[data-export-region="slide"]` card, preserved in SCORM), added 5-level recursive `Unit → Topic → Lesson` hierarchy (`AS Level Chemistry → Organic Chemistry → Introduction to Organic Chemistry`), and extracted all 8 legacy inline decks out of `index.html` (now a 187-line shell) into self-contained modular packages under `lessons/cambridge/ial/...`.
 
 - 2026-12-19 — Delegated `[data-jump]` click/keyboard navigation globally in `app.js`, removed the overview step-by-step bar on Aerobic Respiration Slide 0, and split Stage 4 across Slides 4–6 (ETC hero view, Rotary F₀F₁ ATP Synthase close-up, and full-canvas Diagram Exercise).
+
+- 2026-12-19 — Adopted shared `.diagram-ex-split` fixed-left / scrollable-right layout for diagram-labelling exercises (Mitochondrion TEM Slide 2 & Oxidative Phosphorylation Slide 6) so diagrams and all drop targets stay 100% visible with zero vertical scrolling on desktop; documented rule in `AGENTS.md`.

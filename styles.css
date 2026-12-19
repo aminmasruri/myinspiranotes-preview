@@ -5496,3 +5496,136 @@ body:not(.animations-paused) #toggleAnimBtn .play-icon,
 .slide-banner > .player-slide-heading { margin-right: auto; }
 .slide-title-group > .stage-pill[hidden] { display: none; }
 .slide-workspace:has(.fg-slide.active) .slide-canvas-title { text-transform: uppercase; }
+
+/* Shared Fixed-Left / Scrollable-Right Layout for Diagram Labelling Exercises */
+.diagram-ex-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(245px, 0.92fr);
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  align-items: stretch;
+}
+.diagram-ex-stage {
+  container-type: size;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.diagram-ex-stage > .mito-ex-canvas {
+  width: min(100cqw, calc(100cqh * 820 / 450));
+  aspect-ratio: 820 / 450;
+  min-height: 0;
+}
+.diagram-ex-stage > .ox-ex-canvas {
+  width: min(100cqw, calc(100cqh * 680 / 355));
+  aspect-ratio: 680 / 355;
+  min-height: 0;
+}
+.diagram-ex-panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  background: #f8fbfd;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.diagram-ex-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.diagram-ex-panel-head h4 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--dark-blue);
+}
+.diagram-ex-panel-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.diagram-ex-panel .atp-tile-bank {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px;
+  background: #ffffff;
+  border: 1.5px dashed #b9d2e2;
+  border-radius: 10px;
+  min-height: 54px;
+}
+.diagram-ex-panel .atp-tile-bank .atp-tile {
+  width: 100%;
+  text-align: left;
+  font-size: 12px !important;
+  padding: 7px 10px !important;
+}
+.diagram-ex-panel .drag-check-bar {
+  margin-top: auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+.diagram-ex-panel .drag-actions-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+@media (min-width: 901px) {
+  .slide:has(.diagram-ex-split) {
+    overflow: hidden;
+  }
+  .slide:has(.diagram-ex-split) .practice-grid,
+  .slide:has(.diagram-ex-split) .practice-card,
+  .slide:has(.diagram-ex-split) .mito-ex-wrap {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .slide:has(.diagram-ex-split) .practice-card {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    gap: 0;
+  }
+  .slide:has(.diagram-ex-split) .practice-card > .practice-head {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .diagram-ex-split {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .diagram-ex-stage {
+    container-type: normal;
+  }
+  .diagram-ex-stage > .mito-ex-canvas,
+  .diagram-ex-stage > .ox-ex-canvas {
+    width: 100%;
+  }
+  .diagram-ex-panel {
+    overflow-y: visible;
+  }
+  .diagram-ex-panel .atp-tile-bank {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .diagram-ex-panel .atp-tile-bank .atp-tile {
+    width: auto;
+  }
+}

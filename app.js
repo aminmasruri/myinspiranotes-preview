@@ -2898,10 +2898,31 @@
       bar.appendChild(status);
       bar.appendChild(actions);
 
-      oxDiagramExercise.appendChild(head);
-      oxDiagramExercise.appendChild(bank);
-      oxDiagramExercise.appendChild(canvas);
-      oxDiagramExercise.appendChild(bar);
+      const split = document.createElement('div');
+      split.className = 'diagram-ex-split';
+
+      const stage = document.createElement('div');
+      stage.className = 'diagram-ex-stage';
+      stage.appendChild(canvas);
+
+      const panel = document.createElement('aside');
+      panel.className = 'diagram-ex-panel';
+      const panelHead = document.createElement('div');
+      panelHead.className = 'diagram-ex-panel-head';
+      panelHead.innerHTML = '<h4>Label Bank</h4>';
+      panelHead.appendChild(scoreBadge);
+      const panelHint = document.createElement('p');
+      panelHint.className = 'diagram-ex-panel-hint';
+      panelHint.textContent = 'Drag each label onto the diagram (or tap a label, then tap a target; ignore 2 distractors).';
+
+      panel.appendChild(panelHead);
+      panel.appendChild(panelHint);
+      panel.appendChild(bank);
+      panel.appendChild(bar);
+
+      split.appendChild(stage);
+      split.appendChild(panel);
+      oxDiagramExercise.appendChild(split);
 
       function makeTile(tile) {
         const el = document.createElement('div');
@@ -5881,9 +5902,39 @@
       bar.appendChild(status);
       bar.appendChild(actions);
 
-      container.appendChild(bank);
-      container.appendChild(canvas);
-      container.appendChild(bar);
+      const split = document.createElement('div');
+      split.className = 'diagram-ex-split';
+
+      const stage = document.createElement('div');
+      stage.className = 'diagram-ex-stage';
+      stage.appendChild(canvas);
+
+      const panel = document.createElement('aside');
+      panel.className = 'diagram-ex-panel';
+      const panelHead = document.createElement('div');
+      panelHead.className = 'diagram-ex-panel-head';
+      panelHead.innerHTML = '<h4>Label the Mitochondrion (TEM)</h4>';
+      const panelScore = document.createElement('span');
+      panelScore.className = 'stage-pill green';
+      panelScore.textContent = scoreEl.textContent;
+      panelHead.appendChild(panelScore);
+      const panelHint = document.createElement('p');
+      panelHint.className = 'diagram-ex-panel-hint';
+      panelHint.innerHTML = 'Drag each label onto the micrograph (or tap a label, then tap a target; ignore 2 distractors). Press <strong>Check</strong> when all 4 are placed.';
+
+      const origCheck = checkBtn.onclick;
+      checkBtn.addEventListener('click', () => {
+        panelScore.textContent = scoreEl.textContent;
+      });
+
+      panel.appendChild(panelHead);
+      panel.appendChild(panelHint);
+      panel.appendChild(bank);
+      panel.appendChild(bar);
+
+      split.appendChild(stage);
+      split.appendChild(panel);
+      container.appendChild(split);
 
       function makeTile(tile) {
         const el = document.createElement('div');

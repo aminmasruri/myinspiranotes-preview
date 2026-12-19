@@ -83,6 +83,7 @@ All new lessons across IGCSE and AS & A Level Biology, Chemistry, and Physics MU
   - Canvas: `#ffffff` / subtle `#f4f8fb`
 - **Typography:** `Open Sans` (`--app-font` in `styles.css`).
 - **Responsive & Smartboard-Friendly:**
+  - **Fixed-Left / Scrollable-Right Slide Rule:** On desktop (`> 900px`), split visual/interactive slides into a **fixed, non-scrolling left stage** (hero diagram, simulation, or drag-and-drop canvas scaled to fit 100% of slide height) and an **independently scrollable right panel** (notes, site/yield metadata, or draggable label banks + Check/Feedback controls, using `.diagram-ex-split` for diagram-labelling exercises). On compact screens (`<= 900px`), stack cleanly into one column.
   - Keep slides focused — split distinct interactive activities onto separate slides rather than overcrowding one slide.
   - Pair drag-and-drop interactions with click/tap-to-place so iPads, tablets, and classroom smartboards work without a mouse.
   - Respect `window.MYIN_ENGINE.isAnimationsPaused()` in every custom animation loop.
