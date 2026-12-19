@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Codex · **Idle**
-- Restyled the What Is Organic Chemistry? timeline in slides.html and lesson.css. Original static inline SVG sketches replace portrait photos. The timeline line and milestones animate independently.
-- Inspected the Chrome preview and checked 320, 360 and 1366 px layouts, pause, undo and all seven practice rounds. No blockers. Await the next request.
+- Fixed the What Is Organic Chemistry? timeline in lesson.json, slides.html and lesson.css. Versioned package assets, embedded portrait colours in SVG and anchored the animated line to the dates.
+- Reproduced stale CSS in Chrome. Confirmed versioned loading, desktop and mobile layouts, pause and all seven builder rounds. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -106,3 +106,5 @@
 - 2026-12-19 — Added the Berzelius–Wöhler timeline and modern meaning of organic chemistry. Practice shows only question progress and explains bond removal.
 
 - 2026-12-19 — Replaced boxed history cards with a continuous illustrated timeline and original line drawings of Berzelius and Wöhler.
+
+- 2026-12-19 — Added coloured sketches and assetVersion to the organic introduction. Bump the lesson assetVersion on subsequent stylesheet or script updates.
