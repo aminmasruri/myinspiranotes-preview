@@ -8,11 +8,9 @@
 ## Current handoff
 
 - 2026-12-19 · Antigravity · **Idle**
-- Completed the 3-part platform architecture refactor in `index.html`, `styles.css`, `app.js`, `data/site-data.json`, `data/site-data.js`, `scripts/export_scorm.py`, `lesson-starter-template/preview.html`, and `lessons/cambridge/ial/...` (`styles.css?v=20261219c`, `app.js?v=20261219c`, `data/site-data.js?v=20261219d`):
-  1. **3-Layer Layout & Framed Slide:** Moved `.player-bar` (`[data-player-part="controls"]`, holding Lesson Title + `Objectives | Pause | Annotate`) cleanly *outside* `[data-export-region="slide"]` and visually framed `.slide-frame` as a bordered rounded white card inside the `#eaf2f8` `.slide-workspace` stage (mirrored in `lesson-starter-template/preview.html`).
-  2. **5-Level Hierarchy (`Board/Qual → Subject → Unit → Topic → Lesson`):** Added recursive `topics` support across `app.js` (sidebar tree, search, landing views, multi-segment breadcrumbs, localStorage migration), `scripts/export_scorm.py` (`--list` & `--topic`), and nested `AS Level Chemistry → Organic Chemistry → Introduction to Organic Chemistry → lessons`.
-  3. **Slim `index.html` Shell (187 lines):** Extracted all 8 legacy inline decks (`energy`, `aerobic`, `mitochondrion`, `anaerobic`, `substrates`, `electrode-potentials`, `reproduction`, `meiosis`) into self-contained modular packages under `lessons/cambridge/ial/...` with local `assets/` and lazy mount initialization in `app.js`.
-- Verified with `node --check app.js`, `python scripts/export_scorm.py --list`, headless Chrome/Playwright across 1366px, 360px, and 320px (all 8 extracted lessons, Organic Chemistry 5-level navigation, player controls, framed slide geometry, zero overflow), and live unpacked SCORM 1.2 player-only rendering (`aerobic`, `meiosis`, `unit-as-organic-chemistry`). No blockers. Await the next request.
+- Fixed delegated `[data-jump]` navigation in `app.js` (`app.js?v=20261219d`, `data/site-data.js?v=20261219e`) so clicking any stage hotspot on lazy-loaded lessons (e.g. Aerobic Respiration Overview Stages 1–4 and `← Overview`) jumps directly to its target slide.
+- Cleaned Aerobic Respiration (`lessons/cambridge/ial/biology/energy-and-respiration/aerobic/slides.html` & `lesson.json`): removed the unnecessary step-by-step bar and dimming classes from Slide 0, streamlined Slide 4 (ETC & Chemiosmosis) to one compact top bar so the diagram is hero-sized (647×373px at 1366px), and split Stage 4 into dedicated slides — Slide 5 (Rotary F₀F₁ ATP Synthase close-up with self-contained bilayer pattern and active turbine animation) and Slide 6 (full-canvas Oxidative Phosphorylation Diagram Exercise), updating `tickSimulation` in `app.js` and slide indices across `lesson.json` / `site-data.json` / `site-data.js`.
+- Verified in headless Chrome at 1366px and 360px (all 4 overview jump links, `← Overview`, Slides 4–6 dimensions & animations, 9 total slides including separated quiz, zero overflow, zero JS errors). No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -127,3 +125,5 @@
 - 2026-12-19 — Extended the naming stem list to dec- and added numbered alkane comparisons. References include intro_organic.pptx slides 42–45 and chem_as_organic.pdf p. 193.
 
 - 2026-12-19 — Completed 3-layer framed slide architecture (`.player-bar` outside pure `[data-export-region="slide"]` card, preserved in SCORM), added 5-level recursive `Unit → Topic → Lesson` hierarchy (`AS Level Chemistry → Organic Chemistry → Introduction to Organic Chemistry`), and extracted all 8 legacy inline decks out of `index.html` (now a 187-line shell) into self-contained modular packages under `lessons/cambridge/ial/...`.
+
+- 2026-12-19 — Delegated `[data-jump]` click/keyboard navigation globally in `app.js`, removed the overview step-by-step bar on Aerobic Respiration Slide 0, and split Stage 4 across Slides 4–6 (ETC hero view, Rotary F₀F₁ ATP Synthase close-up, and full-canvas Diagram Exercise).

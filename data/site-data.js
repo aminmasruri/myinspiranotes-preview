@@ -224,7 +224,7 @@ window.MYIN_DEFAULT_DATA = {
           "dotColor": "blue",
           "boldPrefix": "Mitochondria & Anaerobic Link:",
           "text": "Relate mitochondrial structure to function and outline lactate fermentation (mammals) and ethanol fermentation (yeast) in anaerobic conditions.",
-          "slideIndex": 5
+          "slideIndex": 7
         }
       ]
     },

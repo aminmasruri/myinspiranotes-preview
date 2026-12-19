@@ -39,7 +39,7 @@
       "dotColor": "blue",
       "boldPrefix": "Mitochondria & Anaerobic Link:",
       "text": "Relate mitochondrial structure to function and outline lactate fermentation (mammals) and ethanol fermentation (yeast) in anaerobic conditions.",
-      "slideIndex": 5
+      "slideIndex": 7
     }
   ],
   "slides": [
@@ -88,16 +88,36 @@
       "type": "builtin",
       "builtinDeck": "aerobic",
       "builtinIndex": 4,
-      "title": "Stage 4: Oxidative Phosphorylation (Inner Mitochondrial Membrane)",
-      "pillText": "Stage 4",
+      "title": "Stage 4: Oxidative Phosphorylation & Chemiosmosis",
+      "pillText": "Stage 4 of 4",
       "pillColor": "darkblue",
       "subtitle": "Inner Mitochondrial Membrane (Cristae)"
+    },
+    {
+      "id": "aero-s4b",
+      "type": "builtin",
+      "builtinDeck": "aerobic",
+      "builtinIndex": 5,
+      "title": "Stage 4 Close-up: Rotary F₀F₁ ATP Synthase",
+      "pillText": "Stage 4 • Chemiosmosis",
+      "pillColor": "green",
+      "subtitle": "Facilitated diffusion of H⁺ through ATP synthase drives rotary ATP synthesis"
+    },
+    {
+      "id": "aero-s4c",
+      "type": "builtin",
+      "builtinDeck": "aerobic",
+      "builtinIndex": 6,
+      "title": "Practice: Label Oxidative Phosphorylation",
+      "pillText": "Interactive Diagram Exercise",
+      "pillColor": "magenta",
+      "subtitle": "Drag or tap the 6 correct labels onto the blank inner membrane diagram"
     },
     {
       "id": "aero-s5",
       "type": "builtin",
       "builtinDeck": "aerobic",
-      "builtinIndex": 5,
+      "builtinIndex": 7,
       "title": "Mitochondrial Structure-Function & ATP Balance Sheet",
       "pillText": "Synthesis & Review",
       "pillColor": "blue",

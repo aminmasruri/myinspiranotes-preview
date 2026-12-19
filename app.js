@@ -2329,14 +2329,19 @@
   prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
   nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
 
-  document.querySelectorAll('[data-jump]').forEach((el) => {
-    el.addEventListener('click', () => goToSlide(Number(el.dataset.jump)));
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        goToSlide(Number(el.dataset.jump));
-      }
-    });
+  document.addEventListener('click', (e) => {
+    const jumpEl = e.target.closest('[data-jump]');
+    if (jumpEl) {
+      goToSlide(Number(jumpEl.dataset.jump));
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const jumpEl = e.target && e.target.closest ? e.target.closest('[data-jump]') : null;
+    if (jumpEl) {
+      e.preventDefault();
+      goToSlide(Number(jumpEl.dataset.jump));
+    }
   });
 
   function syncSidebarLogoState() {
@@ -3246,7 +3251,9 @@
     const dt = Math.min(0.05, (now - lastTs) / 1000);
     lastTs = now;
 
-    if (!animationsPaused && currentChapter === 'aerobic' && currentSlide === 4 && currentOxView !== 'exercise') {
+    const etcActive = !!(etcLayer && etcLayer.closest('.slide.active'));
+    const zoomActive = !!(zoomLayer && zoomLayer.closest('.slide.active'));
+    if (!animationsPaused && currentChapter === 'aerobic' && (etcActive || zoomActive)) {
       ambientClock += dt;
       oxSimClock += dt;
 
@@ -3266,7 +3273,7 @@
         t = lerp(0.36, 0.98, (oxSimClock / 9.0) % 1);
       }
 
-      if (currentOxView === 'etc') {
+      if (etcActive) {
         let imsCount = 0;
         let h2oDone = 0;
         const pulses = [0, 0, 0];
