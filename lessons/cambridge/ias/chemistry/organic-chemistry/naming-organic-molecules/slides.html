@@ -27,65 +27,36 @@
   <p>Every name has a stem. Prefixes and functional-group suffixes are optional.</p>
 </section>
 
-<section class="slide naming nm-intro" data-index="1" data-title="Which part of the structure gives each part of the name?">
-  <div class="nm-choices" aria-label="Group on carbon 2">
-    <button type="button" data-sub="Cl">Chlorine</button>
-    <button type="button" data-sub="CH₃">Methyl branch</button>
-    <button type="button" data-sub="H">No substituent</button>
+<section class="slide naming nm-intro" data-index="1" data-title="From propane to a branched alcohol">
+  <div class="nm-choices" role="group" aria-label="Build the structure">
+    <button type="button" data-build="0">1 · Straight chain</button>
+    <button type="button" data-build="1">2 · Add –OH</button>
+    <button type="button" data-build="2">3 · Add a methyl branch</button>
   </div>
-  <div class="nm-map">
-    <svg viewBox="0 0 650 254" role="img" aria-label="Three-carbon chain numbered from the alcohol end">
-      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
-        <path d="M170 146H238 M322 146H390" class="nm-stem"/>
-        <path d="M490 146H558" class="nm-suffix"/>
-        <path d="M280 105V64" class="nm-prefix" data-branch-line/>
-        <path d="M77 177v18h414v-18" class="nm-stem" stroke-width="2"/>
-      </g>
-      <g text-anchor="middle" font-size="39" font-weight="700" fill="currentColor">
-        <g class="nm-stem"><text x="120" y="158">CH₃</text><text x="280" y="158" data-centre>CH</text><text x="440" y="158">CH₂</text></g>
-        <text class="nm-suffix" x="603" y="158">OH</text>
-        <text class="nm-prefix" x="280" y="49" data-branch>Cl</text>
-        <g font-size="22" class="nm-stem"><text x="120" y="105">3</text><text x="235" y="105">2</text><text x="440" y="105">1</text><text x="284" y="232">3 carbons → prop</text></g>
-      </g>
-    </svg>
-    <div class="nm-whole" aria-live="polite"><span class="nm-prefix" data-prefix></span><span class="nm-stem">prop</span><span class="nm-ending">an</span><span class="nm-suffix">-1-ol</span></div>
-    <div class="nm-key"><b class="nm-prefix" data-prefix-note></b><b class="nm-suffix">–OH on carbon 1 → -1-ol</b></div>
-    <p>Before <b>-ol</b>, drop the final <b>e</b> of <b>-ane</b>.</p>
+  <div class="nm-map" aria-live="polite">
+    <div data-structure></div>
+    <div class="nm-whole" data-built-name></div>
+    <p data-build-note></p>
   </div>
 </section>
 
-<section class="slide naming" data-index="2" data-title="How many carbons are in the parent chain?">
-  <p>Choose a chain length. Watch the stem change while the ending stays the same.</p>
-  <div class="nm-choices" aria-label="Chain length">
-      <button type="button" data-chain="1" aria-pressed="false">1 · meth-</button>
-      <button type="button" data-chain="2" aria-pressed="false">2 · eth-</button>
-      <button type="button" data-chain="3" aria-pressed="false">3 · prop-</button>
-      <button type="button" data-chain="4" aria-pressed="true">4 · but-</button>
-      <button type="button" data-chain="5" aria-pressed="false">5 · pent-</button>
-      <button type="button" data-chain="6" aria-pressed="false">6 · hex-</button>
-  </div>
-  <div class="nm-board" aria-live="polite">
-    <div class="nm-formula" data-chain-formula></div>
-    <h2 data-chain-name></h2>
+<section class="slide naming nm-intro" data-index="2" data-title="Carbon stems from meth- to dec-">
+  <p>Select a stem to see its straight-chain alkane. The first six are required here. Seven to ten are for extension.</p>
+  <div class="nm-choices nm-stems" role="group" aria-label="Number of carbons and stem"></div>
+  <div class="nm-chain-view" aria-live="polite">
+    <div data-chain-formula></div>
+    <strong data-chain-name></strong>
   </div>
 </section>
 
-<section class="slide naming" data-index="3" data-title="How to number a branched alkane">
-  <p>Find the longest continuous chain. Number it from the end that gives the branches the lowest numbers at the first point of difference.</p>
-  <div class="nm-pair">
-    <article class="nm-card">
-      <h3>One branch</h3>
-      <div class="nm-formula">CH<sub>3</sub>CH<mark>(CH<sub>3</sub>)</mark>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></div>
-      <h2>2-methylpentane</h2>
-      <p>Five carbons form the parent chain. The methyl branch is on carbon 2 when you count from the left and carbon 4 from the right.</p>
-    </article>
-    <article class="nm-card">
-      <h3>Two identical branches</h3>
-      <div class="nm-formula">CH<sub>3</sub>C<mark>(CH<sub>3</sub>)<sub>2</sub></mark>CH<sub>2</sub>CH<sub>3</sub></div>
-      <h2>2,2-dimethylbutane</h2>
-      <p>Both methyl groups attach to carbon 2. Give each branch a number and use di‑ for two identical groups.</p>
-    </article>
+<section class="slide naming nm-intro" data-index="3" data-title="Naming alkanes from straight chains to branched chains">
+  <div class="nm-choices" role="group" aria-label="Alkane examples">
+    <button type="button" data-family="0">1 · Straight chains</button>
+    <button type="button" data-family="1">2 · One branch</button>
+    <button type="button" data-family="2">3 · Two branches</button>
   </div>
+  <p data-alkane-rule></p>
+  <div class="nm-alkanes" aria-live="polite"></div>
 </section>
 
 <section class="slide naming" data-index="4" data-title="Repeated and different branches">

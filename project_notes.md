@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Codex · **Idle**
-- Revised Naming Organic Molecules slide 1 in slides.html, lesson.js, lesson.css and lesson.json. Six selectable fragments include both position numbers. A single callout points to the selection. Six examples have separate cards. Asset version 20261219e.
-- Inspected desktop rendering and checked pointer alignment, dismissal, substitutions, chain selection and 22 practice reveals at 1366, 360 and 320 px in Chrome. No blockers. Await the next request.
+- Revised Naming Organic Molecules slides 2–4 in slides.html, lesson.js, lesson.css and lesson.json (20261219f). Propane progresses to an alcohol then a methyl branch. Ten selectable stems and nine alkane diagrams cover straight and branched chains.
+- Chrome checks passed at 1366, 360 and 320 px for the three structures, ten names, three alkane groups and 22 practice reveals. Checked desktop alignment of dimethylbutane isomers. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -120,3 +120,5 @@
 - 2026-12-19 — Replaced naming definition boxes with a selectable compound name and six linked examples.
 
 - 2026-12-19 — Added position explanations and anchored callouts to the naming lesson. Replaced simultaneous example underlines with six individual cards.
+
+- 2026-12-19 — Extended the naming stem list to dec- and added numbered alkane comparisons. References include intro_organic.pptx slides 42–45 and chem_as_organic.pdf p. 193.

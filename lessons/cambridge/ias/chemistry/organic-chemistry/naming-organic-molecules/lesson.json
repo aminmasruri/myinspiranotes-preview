@@ -44,17 +44,17 @@
     },
     {
       "id": "naming-intro-1",
-      "title": "Which part of the structure gives each part of the name?"
+      "title": "From propane to a branched alcohol"
     },
     {
       "id": "naming-0",
-      "title": "How many carbons are in the parent chain?",
+      "title": "Carbon stems from meth- to dec-",
       "pillText": "Nomenclature",
       "pillColor": "blue"
     },
     {
       "id": "naming-1",
-      "title": "How to number a branched alkane",
+      "title": "Naming alkanes from straight chains to branched chains",
       "pillText": "Nomenclature",
       "pillColor": "blue"
     },
@@ -229,5 +229,5 @@
       "draw": true
     }
   ],
-  "assetVersion": "20261219e"
+  "assetVersion": "20261219f"
 }

@@ -69,8 +69,6 @@
 .naming .nm-stem { color: #195f89; }
 .naming .nm-ending { color: #ac481a; }
 .naming .nm-suffix { color: #176e4b; }
-.nm-map svg text { fill: currentColor; }
-.nm-map svg path { stroke: currentColor; }
 .nm-intro { text-align: center; }
 .nm-intro .player-slide-heading { text-align: left; }
 .nm-anatomy, .nm-map {
@@ -140,7 +138,7 @@
 }
 .nm-samples > div > span { font-weight: 600; }
 .nm-whole { font-size: clamp(23px,4.1vw,56px); font-weight: 800; line-height: 1.2; }
-.nm-map svg { display: block; width: min(100%, 86vh); max-height: 37vh; }
+.nm-map svg { display: block; margin: 0 auto; }
 .nm-key { display: flex; gap: 12px 40px; flex-wrap: wrap; justify-content: center; font-size: clamp(16px,1.6vw,22px); }
 .nm-intro button { cursor: pointer; }
 @media (max-width: 760px) {
@@ -152,4 +150,41 @@
 }
 @media (max-width: 420px) {
   .nm-samples { grid-template-columns: 1fr; }
+}
+
+/* Chain length and branching demonstrations */
+.naming :is(.nm-alkanes, .nm-map) svg text {
+  fill: currentColor;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-weight: 700;
+}
+.naming :is(.nm-alkanes, .nm-map) svg path {
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+.nm-map [data-structure] { width: 100%; }
+.nm-map [data-structure] svg { width: min(100%,720px); max-height: 33vh; }
+.naming .nm-stems { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
+.naming .nm-stems button { font-size: clamp(16px,1.5vw,22px); padding: 10px 4px; }
+.nm-stems small { display: block; margin-top: 3px; font-weight: 500; }
+.nm-chain-view { flex: 1 0 auto; display: grid; place-content: center; gap: 16px; container-type: inline-size; }
+.nm-chain-view [data-chain-formula] { font-size: clamp(18px,6cqw,44px); font-weight: 700; }
+.naming .nm-chain-view [data-chain-name] { margin: 0; font-size: clamp(24px,5cqw,36px); }
+.nm-alkanes { flex: 1 0 auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.nm-alkanes article {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 8px; background: #f6fafc; border: 1px solid #d3e2ec; border-radius: 12px;
+  padding: 10px; font-size: clamp(17px,1.55vw,24px);
+}
+.nm-alkanes article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.nm-alkanes svg { width: 100%; max-width: 610px; max-height: 18vh; }
+.nm-alkanes article:nth-last-child(2):first-child svg,
+.nm-alkanes article:nth-child(2):last-child svg { max-height: 32vh; }
+@media (max-width: 760px) {
+  .naming .nm-stems { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .nm-alkanes { grid-template-columns: 1fr; }
+  .nm-alkanes svg { max-height: 160px; }
 }
