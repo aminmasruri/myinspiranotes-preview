@@ -43,18 +43,34 @@
       const { signal } = listeners;
       const parts = deck.querySelectorAll('.nm-word button');
       const definition = deck.querySelector('.nm-definition');
+      const callout = definition.parentElement;
+      const hint = callout.querySelector('p');
+      let selected;
+      function alignDefinition() {
+        if (!selected || !callout.clientWidth) return;
+        const wordPart = selected.getBoundingClientRect();
+        const area = callout.getBoundingClientRect();
+        const centre = wordPart.left + wordPart.width / 2 - area.left;
+        const left = Math.max(0, Math.min(centre - definition.offsetWidth / 2, area.width - definition.offsetWidth));
+        definition.style.left = left + 'px';
+        definition.style.setProperty('--pointer', (centre - left) + 'px');
+      }
       function explain(part) {
-        parts.forEach(btn => btn.setAttribute('aria-pressed', String(btn === part)));
-        const label = definition.querySelector('strong');
-        label.className = part.className;
-        label.textContent = part.dataset.part;
+        selected = selected === part ? null : part;
+        parts.forEach(btn => btn.setAttribute('aria-pressed', String(btn === selected)));
+        definition.hidden = !selected;
+        hint.hidden = !!selected;
+        if (!selected) return;
+        definition.style.setProperty('--ink', getComputedStyle(part).color);
+        definition.querySelector('strong').textContent = part.dataset.part;
         definition.querySelector('p').textContent = part.dataset.meaning;
-        deck.querySelectorAll('.nm-samples b span').forEach(fragment => {
-          fragment.classList.toggle('nm-match', fragment.classList.contains(part.className));
-        });
+        alignDefinition();
       }
       parts.forEach(btn => btn.addEventListener('click', () => explain(btn), { signal }));
-      explain(deck.querySelector('.nm-word .nm-stem'));
+      const observer = new ResizeObserver(alignDefinition);
+      observer.observe(callout);
+      parts.forEach(btn => observer.observe(btn));
+      signal.addEventListener('abort', () => observer.disconnect(), { once: true });
 
       const substitutions = deck.querySelectorAll('[data-sub]');
       function selectGroup(group) {

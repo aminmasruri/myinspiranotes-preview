@@ -84,10 +84,10 @@
 .nm-word {
   display: flex;
   justify-content: center;
-  font-size: clamp(22px, min(8vw, 6.5cqw), 72px);
+  font-size: clamp(22px, min(8vw, 7.8cqw), 62px);
   font-weight: 800;
 }
-.nm-anatomy { container-type: inline-size; }
+.nm-anatomy { container-type: inline-size; justify-content: center; gap: 20px; }
 .naming .nm-word button {
   font: inherit;
   background: transparent;
@@ -96,23 +96,48 @@
   border-radius: 0;
   min-height: 44px;
 }
-.nm-word button:is(:hover,:focus-visible,[aria-pressed="true"]),
-.nm-samples .nm-match {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-  text-decoration-thickness: .075em;
+.nm-word button:is(:hover,:focus-visible,[aria-pressed="true"]) {
+  box-shadow: inset 0 -3px currentColor;
 }
-.nm-definition strong { font-size: clamp(20px,2vw,30px); }
-.nm-definition { min-height: 4.5em; }
+.nm-callout { position: relative; width: 100%; min-height: 104px; }
+.nm-callout > p { color: #486276; padding-top: 8px; }
+.nm-definition {
+  position: relative;
+  width: min(100%, 410px);
+  padding: 10px 12px;
+  border: 1px solid var(--ink);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #0c354d0c;
+}
+.nm-definition::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: var(--pointer);
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border: solid var(--ink);
+  border-width: 1px 1px 0 0;
+  transform: translateX(-50%) rotate(-45deg);
+}
+.nm-definition strong { color: var(--ink); font-size: 19px; }
+.nm-definition p { font-size: 16px; }
 .nm-samples {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: clamp(18px,3vh,36px) 10px;
-  border-block: 1px solid #d3e2ec;
-  padding-block: clamp(18px,3vh,36px);
-  font-size: clamp(17px,1.7vw,26px);
+  gap: 12px;
+  font-size: clamp(17px,1.55vw,23px);
 }
-.nm-samples > div { display: grid; gap: 4px; }
+.nm-samples > div {
+  display: grid;
+  gap: 6px;
+  padding: clamp(12px,2vh,22px) 6px;
+  border: 1px solid #d3e2ec;
+  border-radius: 12px;
+  background: #f8fbfd;
+}
 .nm-samples > div > span { font-weight: 600; }
 .nm-whole { font-size: clamp(23px,4.1vw,56px); font-weight: 800; line-height: 1.2; }
 .nm-map svg { display: block; width: min(100%, 86vh); max-height: 37vh; }
