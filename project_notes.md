@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Codex · **Idle**
-- Updated app.js, styles.css and index.html for a fixed presentation title beside the tools and individual slide headings below. Renamed Functional Groups in its manifest and both catalog files.
-- Verified catalog equality and 32 slides across five lessons in Chrome at 1366 and 360 px. No blockers. Await the next request.
+- Added two graphical introductions to Naming Organic Molecules in slides.html, lesson.json, lesson.css and lesson.js. Updated objective links in both catalog files and the index cache version.
+- Verified catalog equality, 13 slide indices, substitution controls, chain selection and all 22 practice reveals in Chrome at 1366, 360 and 320 px. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -114,3 +114,5 @@
 - 2026-12-19 — Added 16 formula interconversion questions with explanations and responsive question and answer columns. Used intro_organic.pptx slides 24–30 and chem_as_organic.pdf.
 
 - 2026-12-19 — The player uses the lesson title in the toolbar and data-title inside each slide. Duplicate banner labels are hidden.
+
+- 2026-12-19 — Naming opens with colour-coded name parts and an interactive substitution diagram. Bond endings are distinct from optional functional-group suffixes. References include intro_organic.pptx slides 42–44 and chem_as_organic.pdf pp. 192–193.

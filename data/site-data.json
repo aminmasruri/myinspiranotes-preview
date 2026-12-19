@@ -1695,21 +1695,27 @@
       "indicators": [
         {
           "dotColor": "blue",
+          "boldPrefix": "Parts of a name",
+          "text": "Match the prefix, stem, bond ending and suffix to the structure.",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "blue",
           "boldPrefix": "Parent chain",
           "text": "Choose the chain and number its branches.",
-          "slideIndex": 0
+          "slideIndex": 2
         },
         {
           "dotColor": "green",
           "boldPrefix": "Functional groups",
           "text": "Choose the correct prefixes, suffixes and positions.",
-          "slideIndex": 3
+          "slideIndex": 5
         },
         {
           "dotColor": "magenta",
           "boldPrefix": "Practice",
           "text": "Translate between names and structures.",
-          "slideIndex": 9
+          "slideIndex": 11
         }
       ],
       "packagePath": "lessons/cambridge/ias/chemistry/organic-chemistry/naming-organic-molecules"

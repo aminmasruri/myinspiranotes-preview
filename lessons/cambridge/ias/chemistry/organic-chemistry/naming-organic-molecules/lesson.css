@@ -63,3 +63,51 @@
   .naming .nm-formula { min-height: 78px; }
   .naming .nm-actions button { padding: 6px; font-size: 12px; }
 }
+
+/* The same colours link each name fragment to its structural feature. */
+.naming .nm-prefix { color: #a52361; }
+.naming .nm-stem { color: #195f89; }
+.naming .nm-ending { color: #ac481a; }
+.naming .nm-suffix { color: #176e4b; }
+.nm-map svg text { fill: currentColor; }
+.nm-map svg path { stroke: currentColor; }
+.nm-intro { text-align: center; }
+.nm-intro .player-slide-heading { text-align: left; }
+.nm-anatomy, .nm-map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 12px;
+  flex: 1 0 auto;
+}
+.nm-parts, .nm-bonds { width: 100%; display: grid; gap: 12px; }
+.nm-parts { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.nm-parts > div, .nm-bonds > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: clamp(10px,1.5vw,24px) 6px;
+  border-radius: 12px;
+}
+.nm-parts .nm-prefix { background: #fff1f7; }
+.nm-parts .nm-stem { background: #edf7fc; }
+.nm-parts .nm-ending { background: #fff5e9; }
+.nm-parts .nm-suffix { background: #ebf9f2; }
+.nm-parts strong { font-size: clamp(16px,1.65vw,26px); }
+.nm-parts span { font-size: clamp(14px,1.15vw,18px); color: #304d60; }
+.nm-parts b { font-size: clamp(21px,2vw,34px); }
+.nm-parts b::before { display: block; content: "↓"; font-size: 18px; font-weight: 400; }
+.nm-whole { font-size: clamp(23px,4.1vw,56px); font-weight: 800; line-height: 1.2; }
+.nm-bonds { grid-template-columns: 1fr 1fr; flex: 1 0 auto; }
+.nm-bonds > div { background: #f5f9fc; font-size: clamp(21px,2.35vw,36px); }
+.nm-map svg { display: block; width: min(100%, 86vh); max-height: 37vh; }
+.nm-key { display: flex; gap: 12px 40px; flex-wrap: wrap; justify-content: center; font-size: clamp(16px,1.6vw,22px); }
+.nm-intro button { cursor: pointer; }
+@media (max-width: 760px) {
+  .nm-parts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .nm-parts > div { justify-content: space-between; }
+  .nm-bonds { grid-template-columns: 1fr; }
+  .nm-intro .nm-choices button { padding: 6px; font-size: 13px; }
+}

@@ -14,24 +14,38 @@
   "indicators": [
     {
       "dotColor": "blue",
+      "boldPrefix": "Parts of a name",
+      "text": "Match the prefix, stem, bond ending and suffix to the structure.",
+      "slideIndex": 0
+    },
+    {
+      "dotColor": "blue",
       "boldPrefix": "Parent chain",
       "text": "Choose the chain and number its branches.",
-      "slideIndex": 0
+      "slideIndex": 2
     },
     {
       "dotColor": "green",
       "boldPrefix": "Functional groups",
       "text": "Choose the correct prefixes, suffixes and positions.",
-      "slideIndex": 3
+      "slideIndex": 5
     },
     {
       "dotColor": "magenta",
       "boldPrefix": "Practice",
       "text": "Translate between names and structures.",
-      "slideIndex": 9
+      "slideIndex": 11
     }
   ],
   "slides": [
+    {
+      "id": "naming-intro-0",
+      "title": "The anatomy of an organic name"
+    },
+    {
+      "id": "naming-intro-1",
+      "title": "Which part of the structure gives each part of the name?"
+    },
     {
       "id": "naming-0",
       "title": "How many carbons are in the parent chain?",
@@ -214,5 +228,6 @@
       ],
       "draw": true
     }
-  ]
+  ],
+  "assetVersion": "20261219c"
 }

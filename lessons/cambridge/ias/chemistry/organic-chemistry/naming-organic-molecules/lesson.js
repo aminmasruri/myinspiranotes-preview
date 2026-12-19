@@ -41,13 +41,32 @@
       listeners?.abort();
       listeners = new AbortController();
       const { signal } = listeners;
+      const substitutions = deck.querySelectorAll('[data-sub]');
+      function selectGroup(group) {
+        const bare = group === 'H';
+        const prefix = group === 'Cl' ? 'chloro' : 'methyl';
+        substitutions.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.sub === group)));
+        deck.querySelector('[data-branch]').textContent = bare ? '' : group;
+        deck.querySelector('[data-branch-line]').style.display = bare ? 'none' : '';
+        deck.querySelector('[data-centre]').textContent = bare ? 'CH₂' : 'CH';
+        deck.querySelector('[data-prefix]').textContent = bare ? '' : '2-' + prefix;
+        deck.querySelector('[data-prefix-note]').textContent = bare ? 'No prefix' : group + ' on carbon 2 → 2-' + prefix;
+      }
+      substitutions.forEach(btn => btn.addEventListener('click', () => selectGroup(btn.dataset.sub), { signal }));
+      selectGroup('Cl');
       const buttons = deck.querySelectorAll('[data-chain]');
       const names = ['methane', 'ethane', 'propane', 'butane', 'pentane', 'hexane'];
       function choose(length) {
         buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.chain) === length)));
         const groups = Array.from({ length }, (_, i) => i === 0 || i === length - 1 ? 'CH₃' : 'CH₂');
         deck.querySelector('[data-chain-formula]').textContent = length === 1 ? 'CH₄' : groups.join('–');
-        deck.querySelector('[data-chain-name]').textContent = names[length - 1];
+        const stem = document.createElement('span');
+        stem.className = 'nm-stem';
+        stem.textContent = names[length - 1].slice(0, -3);
+        const ending = document.createElement('span');
+        ending.className = 'nm-ending';
+        ending.textContent = 'ane';
+        deck.querySelector('[data-chain-name]').replaceChildren(stem, ending);
       }
       buttons.forEach(button => {
         button.addEventListener('click', () => choose(Number(button.dataset.chain)), { signal });
