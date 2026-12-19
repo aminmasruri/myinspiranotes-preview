@@ -1,0 +1,204 @@
+{
+  "id": "electrode-potentials",
+  "slug": "electrode-potentials",
+  "status": "published",
+  "title": "Electrode Potentials",
+  "smartObjective": "By the end of this lesson, you will be able to define standard electrode (reduction) potential (E⦵), describe the standard hydrogen electrode (SHE) and its standard operating conditions, and describe methods used to measure E⦵ for metals or non-metals in contact with their aqueous ions and for ions of the same element in different oxidation states.",
+  "indicators": [
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Define Standard Electrode Potential:",
+      "text": "Define standard electrode (reduction) potential, E⦵, as the voltage produced when a standard half-cell (1.00 mol dm⁻³ ions, 298 K, 101 kPa gases) is connected to a standard hydrogen electrode.",
+      "slideIndex": 0
+    },
+    {
+      "dotColor": "magenta",
+      "boldPrefix": "Standard Hydrogen Electrode (SHE):",
+      "text": "Describe the SHE (H₂ gas at 101 kPa / 1 atm, 1.00 mol dm⁻³ H⁺(aq), 298 K, platinum electrode coated with platinum black; E⦵ = 0.00 V) and explain why platinum black is used.",
+      "slideIndex": 1
+    },
+    {
+      "dotColor": "green",
+      "boldPrefix": "Measure E⦵ (Metals & Non-Metals):",
+      "text": "Describe how to measure E⦵ for metal/metal-ion half-cells (pure metal rod in 1.00 mol dm⁻³ ions) and non-metal/non-metal-ion half-cells (inert Pt electrode in contact with element and 1.00 mol dm⁻³ ions), using a high-resistance voltmeter and KNO₃(aq) salt bridge.",
+      "slideIndex": 2
+    },
+    {
+      "dotColor": "yellow",
+      "boldPrefix": "Measure E⦵ (Ion / Ion Systems):",
+      "text": "Describe how to measure E⦵ for ions of the same element in different oxidation states (e.g. Fe³⁺/Fe²⁺, MnO₄⁻/Mn²⁺, VO²⁺/V³⁺) using an inert Pt electrode with each aqueous ion (and H⁺ if required) at 1.00 mol dm⁻³.",
+      "slideIndex": 3
+    },
+    {
+      "dotColor": "magenta",
+      "boldPrefix": "Apply & Practice:",
+      "text": "Classify half-cell setups by electrode type and solve exam-style questions on SHE conditions, salt bridges, polarity, and electron flow.",
+      "slideIndex": 4
+    }
+  ],
+  "slides": [
+    {
+      "id": "ep-s0",
+      "type": "builtin",
+      "builtinDeck": "electrode-potentials",
+      "builtinIndex": 0,
+      "title": "Redox Equilibria & Standard Electrode Potential",
+      "pillText": "24.2 Electrode Potentials",
+      "pillColor": "blue",
+      "subtitle": "Electrical double layer, redox equilibria & definition of standard electrode potential (E⦵)"
+    },
+    {
+      "id": "ep-s1",
+      "type": "builtin",
+      "builtinDeck": "electrode-potentials",
+      "builtinIndex": 1,
+      "title": "The Standard Hydrogen Electrode (SHE)",
+      "pillText": "24.2 Reference Half-Cell",
+      "pillColor": "magenta",
+      "subtitle": "Animated reference half-cell (E⦵ = 0.00 V) — H₂(g) at 101 kPa, 1.00 mol dm⁻³ H⁺(aq), Pt black"
+    },
+    {
+      "id": "ep-s2",
+      "type": "builtin",
+      "builtinDeck": "electrode-potentials",
+      "builtinIndex": 2,
+      "title": "Measuring E⦵: Metal & Non-Metal Half-Cells",
+      "pillText": "24.2 Measuring E⦵ (a)",
+      "pillColor": "green",
+      "subtitle": "Metals or non-metals in contact with their ions in aqueous solution coupled to the SHE"
+    },
+    {
+      "id": "ep-s3",
+      "type": "builtin",
+      "builtinDeck": "electrode-potentials",
+      "builtinIndex": 3,
+      "title": "Measuring E⦵: Ion / Ion Half-Cells",
+      "pillText": "24.2 Measuring E⦵ (b)",
+      "pillColor": "yellow",
+      "subtitle": "Ions of the same element in different oxidation states (Fe³⁺/Fe²⁺, MnO₄⁻/Mn²⁺, VO²⁺/V³⁺)"
+    },
+    {
+      "id": "ep-s4",
+      "type": "builtin",
+      "builtinDeck": "electrode-potentials",
+      "builtinIndex": 4,
+      "title": "Practice: Electrode Potentials & Measuring E⦵",
+      "pillText": "Practice",
+      "pillColor": "magenta",
+      "subtitle": "Classify half-cell setups & test Cambridge 9701 exam concepts",
+      "classifierChoices": [
+        "Metal / Metal Ion (Metal Rod)",
+        "Non-Metal / Ion (Pt Electrode)",
+        "Ion / Ion (Pt + Both Ions)"
+      ],
+      "classifierItems": [
+        {
+          "prompt": "Pure copper rod dipped into 1.00 mol dm⁻³ CuSO₄(aq) at 298 K (Cu²⁺(aq) + 2e⁻ ⇌ Cu(s))",
+          "ans": 0,
+          "explain": "Copper is a metal in contact with its own aqueous ions, so a pure copper rod acts directly as the electrode."
+        },
+        {
+          "prompt": "Cl₂(g) at 101 kPa bubbled over platinum foil in 1.00 mol dm⁻³ Cl⁻(aq) (½Cl₂(g) + e⁻ ⇌ Cl⁻(aq))",
+          "ans": 1,
+          "explain": "Chlorine is a gaseous non-metal; an inert platinum electrode makes electrical contact between Cl₂(g) and Cl⁻(aq)."
+        },
+        {
+          "prompt": "Platinum foil immersed in a mixture of 1.00 mol dm⁻³ Fe³⁺(aq) and 1.00 mol dm⁻³ Fe²⁺(aq)",
+          "ans": 2,
+          "explain": "Both oxidised and reduced species are aqueous ions of iron, so both must be at 1.00 mol dm⁻³ with an inert Pt electrode."
+        },
+        {
+          "prompt": "Solid iodine in contact with 1.00 mol dm⁻³ I⁻(aq) and a platinum electrode (½I₂ + e⁻ ⇌ I⁻(aq))",
+          "ans": 1,
+          "explain": "Iodine is a solid non-metal element in contact with its aqueous halide ions, requiring an inert platinum electrode."
+        },
+        {
+          "prompt": "Platinum foil in 1.00 mol dm⁻³ MnO₄⁻(aq), 1.00 mol dm⁻³ Mn²⁺(aq), and 1.00 mol dm⁻³ H⁺(aq)",
+          "ans": 2,
+          "explain": "MnO₄⁻ and Mn²⁺ are ions of manganese in different oxidation states (+7 and +2); H⁺(aq) at 1.00 mol dm⁻³ is also required."
+        },
+        {
+          "prompt": "Pure zinc strip dipped into 1.00 mol dm⁻³ ZnSO₄(aq) at 298 K (Zn²⁺(aq) + 2e⁻ ⇌ Zn(s))",
+          "ans": 0,
+          "explain": "Zinc is a metal in contact with its aqueous Zn²⁺ ions, using a pure zinc rod as the electrode."
+        }
+      ],
+      "quizBank": [
+        {
+          "q": "Which set of conditions correctly defines the standard conditions for measuring a standard electrode potential, E⦵?",
+          "options": [
+            "1.00 mol dm⁻³ ions, 273 K (0 °C), gas pressure 101 kPa",
+            "1.00 mol dm⁻³ ions, 298 K (25 °C), gas pressure 101 kPa (1 atm), measured relative to the SHE",
+            "0.10 mol dm⁻³ ions, 298 K (25 °C), gas pressure 101 kPa",
+            "1.00 mol dm⁻³ ions, 298 K (25 °C), gas pressure 200 kPa, measured with an ammeter"
+          ],
+          "ans": 1,
+          "explain": "Correct! Standard conditions are 1.00 mol dm⁻³ aqueous ions, 298 K (25 °C), 101 kPa (1 atm) for gases, coupled to the standard hydrogen electrode."
+        },
+        {
+          "q": "In the Standard Hydrogen Electrode (SHE), why is the platinum electrode coated with finely divided platinum black?",
+          "options": [
+            "To react irreversibly with H⁺(aq) ions and maintain a constant pH",
+            "To increase surface area so H₂(g) and H⁺(aq) make close contact and reach redox equilibrium quickly",
+            "To prevent hydrogen gas from bubbling out of the glass bell",
+            "To dissolve into solution and act as a salt bridge"
+          ],
+          "ans": 1,
+          "explain": "Correct! Finely divided platinum black provides a huge catalytic surface area so the 2H⁺(aq) + 2e⁻ ⇌ H₂(g) equilibrium establishes rapidly while remaining chemically inert."
+        },
+        {
+          "q": "Why is saturated KNO₃(aq) used in a salt bridge rather than AgNO₃(aq) when connecting a half-cell containing Cl⁻(aq) ions?",
+          "options": [
+            "KNO₃ allows electrons to flow freely through the solution",
+            "Ag⁺ ions from AgNO₃(aq) would react with Cl⁻(aq) ions to form a precipitate of AgCl(s)",
+            "KNO₃ increases the temperature of the half-cell to 298 K",
+            "AgNO₃ cannot conduct ions between two beakers"
+          ],
+          "ans": 1,
+          "explain": "Correct! A salt bridge maintains ionic balance without reacting with either half-cell; Ag⁺ would precipitate AgCl(s) with Cl⁻ ions."
+        },
+        {
+          "q": "A standard Zn²⁺(aq) / Zn(s) half-cell (E⦵ = −0.76 V) is connected to the SHE. Which statement is correct?",
+          "options": [
+            "The zinc rod is the positive pole and electrons flow from the SHE to zinc",
+            "The zinc rod is the negative pole, Zn is oxidised to Zn²⁺, and electrons flow from zinc to the SHE",
+            "H₂ gas is oxidised at the zinc rod while Zn²⁺ ions are reduced",
+            "The voltmeter reads +0.76 V with the SHE as the negative pole"
+          ],
+          "ans": 1,
+          "explain": "Correct! Zn²⁺/Zn has a more negative E⦵ (−0.76 V) than the SHE (0.00 V), so Zn loses electrons (oxidation) at the negative pole and electrons flow externally to the SHE."
+        },
+        {
+          "q": "Which aqueous species must all be present at 1.00 mol dm⁻³ in the left-hand beaker when measuring E⦵ for MnO₄⁻(aq) + 8H⁺(aq) + 5e⁻ ⇌ Mn²⁺(aq) + 4H₂O(l)?",
+          "options": [
+            "Only MnO₄⁻(aq) and Mn²⁺(aq)",
+            "MnO₄⁻(aq), Mn²⁺(aq), and H⁺(aq)",
+            "Only MnO₄⁻(aq) and H⁺(aq) with a manganese metal rod",
+            "Mn²⁺(aq) and OH⁻(aq) with a platinum electrode"
+          ],
+          "ans": 1,
+          "explain": "Correct! Because H⁺(aq) appears in the half-equation, the half-cell must contain 1.00 mol dm⁻³ MnO₄⁻(aq), 1.00 mol dm⁻³ Mn²⁺(aq), and 1.00 mol dm⁻³ H⁺(aq) with a Pt electrode."
+        },
+        {
+          "q": "Why must a high-resistance voltmeter be used when measuring the standard electrode potential of a half-cell?",
+          "options": [
+            "To speed up the consumption of reactants in both beakers",
+            "To prevent significant current flowing so the half-cells remain at equilibrium and concentrations stay at 1.00 mol dm⁻³",
+            "To force electrons to flow through the salt bridge instead of the wire",
+            "To double the measured voltage reading"
+          ],
+          "ans": 1,
+          "explain": "Correct! A high-resistance voltmeter draws virtually zero current, measuring the true equilibrium EMF without altering the 1.00 mol dm⁻³ ion concentrations."
+        }
+      ]
+    }
+  ],
+  "board": "cambridge",
+  "qualification": "ial",
+  "subject": "AS & A Level Chemistry",
+  "topic": "Electrochemistry",
+  "deliveryMode": "package",
+  "packagePath": "lessons/cambridge/ial/chemistry/electrochemistry/electrode-potentials",
+  "hasJs": false,
+  "hasCss": false
+}

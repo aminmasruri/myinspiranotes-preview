@@ -1,0 +1,708 @@
+<!-- EP SLIDE 0: REDOX EQUILIBRIA & DEFINITION OF E⊖ -->
+<section class="slide active" data-index="0" data-title="Redox Equilibria &amp; Standard Electrode Potential">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill blue">24.2 Electrode Potentials</span>
+      <span class="location-tag">&#9883; Electrical double layer, redox equilibria &amp; definition of E<sup class="ep-std">&#10677;</sup></span>
+    </div>
+    <div class="figure-controls" data-step-bar="chem-ep-def">
+      <button class="step-walk-btn" data-walk-stage="chem-ep-def">&#9654; Step-by-Step Process</button>
+      <button class="ctrl-btn active" data-stage-id="chem-ep-def" data-step-idx="all">All</button>
+      <button class="ctrl-btn" data-stage-id="chem-ep-def" data-step-idx="1">1</button>
+      <button class="ctrl-btn accent-green" data-stage-id="chem-ep-def" data-step-idx="2">2</button>
+      <button class="ctrl-btn accent-magenta" data-stage-id="chem-ep-def" data-step-idx="3">3</button>
+      <button class="ctrl-btn" data-stage-id="chem-ep-def" data-step-idx="4">4</button>
+    </div>
+  </div>
+
+  <div class="slide-grid energy-wide-grid">
+    <div class="figure-card">
+      <div class="figure-toolbar">
+        <span style="font-size:12px; font-weight:800; color:var(--dark-blue);">Compare Half-Cell Equilibrium:</span>
+        <div class="ep-toggle-group">
+          <button type="button" class="ctrl-btn active" data-ep-s0-metal="cu">Cu&#178;&#8314; / Cu (+0.34 V)</button>
+          <button type="button" class="ctrl-btn accent-magenta" data-ep-s0-metal="zn">Zn&#178;&#8314; / Zn (&minus;0.76 V)</button>
+          <button type="button" class="ctrl-btn accent-green" data-ep-s0-metal="v">V&#178;&#8314; / V (&minus;1.20 V)</button>
+        </div>
+      </div>
+      <div class="figure-svg-wrap">
+        <svg viewBox="0 0 820 415" role="img" aria-label="Electrical double layer and redox equilibrium when a metal rod is placed in an aqueous solution of its ions">
+          <defs>
+            <marker id="ep-s0-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#20719c" />
+            </marker>
+            <marker id="ep-s0-arr-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b8296b" />
+            </marker>
+            <marker id="ep-s0-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#248a62" />
+            </marker>
+          </defs>
+
+          <rect x="6" y="6" width="808" height="403" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+
+          <!-- Left Panel: Half-Cell Beaker & Electrical Double Layer -->
+          <text x="205" y="30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0c354d">Half-Cell: Metal in 1.00 mol dm&#8315;&#179; Ions</text>
+
+          <!-- Beaker Glass & Solution -->
+          <rect x="65" y="135" width="280" height="225" rx="10" fill="#d9eefb" id="ep-s0-sol-fill" />
+          <path d="M 55 96 L 65 96 L 65 352 Q 65 362 75 362 L 335 362 Q 345 362 345 352 L 345 96 L 355 96" fill="none" stroke="#0c354d" stroke-width="3" stroke-linecap="round" />
+          <line x1="65" y1="135" x2="345" y2="135" stroke="#20719c" stroke-width="1.8" stroke-dasharray="6 4" />
+
+          <!-- Step 1: Metal Rod -->
+          <g class="svg-step-node" data-stage-group="chem-ep-def" data-step="1">
+            <rect x="176" y="48" width="58" height="266" rx="5" fill="#d97745" stroke="#7c2d12" stroke-width="2.2" id="ep-s0-rod" />
+            <text x="205" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" id="ep-s0-rod-label">Cu(s)</text>
+          </g>
+
+          <!-- Step 2: Electrical Double Layer (Electrons on rod + cations in solution) -->
+          <g class="svg-step-node" data-stage-group="chem-ep-def" data-step="2">
+            <g id="ep-s0-electrons-group">
+              <circle cx="184" cy="166" r="7.5" fill="#fff5bf" stroke="#b45309" stroke-width="1.4" />
+              <text x="184" y="169.5" text-anchor="middle" font-size="9" font-weight="800" fill="#6e5200">e&#8315;</text>
+              <circle cx="184" cy="216" r="7.5" fill="#fff5bf" stroke="#b45309" stroke-width="1.4" />
+              <text x="184" y="219.5" text-anchor="middle" font-size="9" font-weight="800" fill="#6e5200">e&#8315;</text>
+              <circle cx="226" cy="190" r="7.5" fill="#fff5bf" stroke="#b45309" stroke-width="1.4" />
+              <text x="226" y="193.5" text-anchor="middle" font-size="9" font-weight="800" fill="#6e5200">e&#8315;</text>
+              <circle cx="226" cy="242" r="7.5" fill="#fff5bf" stroke="#b45309" stroke-width="1.4" />
+              <text x="226" y="245.5" text-anchor="middle" font-size="9" font-weight="800" fill="#6e5200">e&#8315;</text>
+            </g>
+
+            <g id="ep-s0-ions-group" class="ep-double-layer">
+              <circle cx="152" cy="168" r="13" fill="#20719c" stroke="#ffffff" stroke-width="1.6" />
+              <text x="152" y="172" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Cu&#178;&#8314;</text>
+              <circle cx="152" cy="218" r="13" fill="#20719c" stroke="#ffffff" stroke-width="1.6" />
+              <text x="152" y="222" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Cu&#178;&#8314;</text>
+              <circle cx="152" cy="268" r="13" fill="#20719c" stroke="#ffffff" stroke-width="1.6" />
+              <text x="152" y="272" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Cu&#178;&#8314;</text>
+              <circle cx="258" cy="188" r="13" fill="#20719c" stroke="#ffffff" stroke-width="1.6" />
+              <text x="258" y="192" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Cu&#178;&#8314;</text>
+              <circle cx="258" cy="242" r="13" fill="#20719c" stroke="#ffffff" stroke-width="1.6" />
+              <text x="258" y="246" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Cu&#178;&#8314;</text>
+            </g>
+
+            <!-- Opposing dynamic exchange arrows (clean horizontal orientation) -->
+            <path d="M 174 294 L 116 294" fill="none" stroke="#b8296b" stroke-width="2.2" class="flow-path-slow" marker-end="url(#ep-s0-arr-mag)" id="ep-s0-ox-arrow" />
+            <path d="M 288 162 L 240 162" fill="none" stroke="#248a62" stroke-width="3.2" class="flow-path" marker-end="url(#ep-s0-arr-green)" id="ep-s0-red-arrow" />
+            <text x="128" y="313" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b8296b">M &rarr; M&#178;&#8314; + 2e&#8315;</text>
+            <text x="288" y="151" text-anchor="middle" font-size="9.5" font-weight="800" fill="#248a62">M&#178;&#8314; + 2e&#8315; &rarr; M</text>
+          </g>
+
+          <text x="205" y="348" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c354d" id="ep-s0-sol-label">Cu&#178;&#8314;(aq), 1.00 mol dm&#8315;&#179; at 298 K</text>
+          <text x="205" y="388" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a6375">Electrical double layer creates a potential (cannot be measured alone)</text>
+
+          <!-- Right Panel: Equilibrium Position & Standard Conditions -->
+          <g class="svg-step-node" data-stage-group="chem-ep-def" data-step="3">
+            <rect x="384" y="24" width="410" height="176" rx="12" fill="#ffffff" stroke="#20719c" stroke-width="2" />
+            <text x="404" y="48" font-size="12" font-weight="800" fill="#20719c">REDOX EQUILIBRIUM (REDUCTION CONVENTION)</text>
+
+            <rect x="404" y="60" width="256" height="40" rx="9" fill="#0c354d" />
+            <text x="532" y="85" text-anchor="middle" font-size="14" font-weight="800" fill="#fff5bf" id="ep-s0-eq-text">Cu&#178;&#8314;(aq) + 2e&#8315; &#8652; Cu(s)</text>
+
+            <rect x="670" y="60" width="106" height="40" rx="9" fill="#e2f5ed" stroke="#248a62" stroke-width="2" id="ep-s0-val-box" />
+            <text x="723" y="85" text-anchor="middle" font-size="14.5" font-weight="800" fill="#248a62" id="ep-s0-val-badge">+0.34 V</text>
+
+            <!-- Equilibrium shift bar (labels cleanly above track so dot never overlaps text) -->
+            <text x="406" y="120" font-size="9.8" font-weight="800" fill="#b8296b">&larr; Oxidation favoured</text>
+            <text x="774" y="120" text-anchor="end" font-size="9.8" font-weight="800" fill="#248a62">Reduction favoured &rarr;</text>
+            <rect x="404" y="128" width="372" height="10" rx="5" fill="#e6f0f6" stroke="#c5d9e8" stroke-width="1.2" />
+            <circle cx="672" cy="133" r="7.5" fill="#248a62" stroke="#ffffff" stroke-width="2" id="ep-s0-eq-pos-arrow" />
+
+            <text x="404" y="162" font-size="10.2" font-weight="700" fill="#142a38" id="ep-s0-eq-caption">Equilibrium lies right: Cu&#178;&#8314; is easy to reduce; Cu is unreactive.</text>
+            <text x="404" y="182" font-size="9.8" font-weight="600" fill="#4a6375">Electrons are always written on the LHS (oxidised + ne&#8315; &#8652; reduced).</text>
+          </g>
+
+          <!-- Step 4: Standard Conditions & Comparison to SHE -->
+          <g class="svg-step-node" data-stage-group="chem-ep-def" data-step="4">
+            <rect x="384" y="216" width="410" height="170" rx="12" fill="#fffbeb" stroke="#dfb228" stroke-width="2" />
+            <text x="404" y="242" font-size="12" font-weight="800" fill="#6e5200">THREE STANDARD CONDITIONS FOR E<tspan dy="-4.5" font-size="0.72em">&#10677;</tspan></text>
+
+            <rect x="404" y="256" width="116" height="72" rx="10" fill="#ffffff" stroke="#dfb228" stroke-width="1.5" />
+            <text x="462" y="280" text-anchor="middle" font-size="12.5" font-weight="800" fill="#20719c">1.00 mol dm&#8315;&#179;</text>
+            <text x="462" y="298" text-anchor="middle" font-size="10" font-weight="700" fill="#4a6375">Concentration of</text>
+            <text x="462" y="312" text-anchor="middle" font-size="10" font-weight="700" fill="#4a6375">all aqueous ions</text>
+
+            <rect x="531" y="256" width="116" height="72" rx="10" fill="#ffffff" stroke="#dfb228" stroke-width="1.5" />
+            <text x="589" y="280" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b8296b">298 K (25 &#176;C)</text>
+            <text x="589" y="298" text-anchor="middle" font-size="10" font-weight="700" fill="#4a6375">Standard cell</text>
+            <text x="589" y="312" text-anchor="middle" font-size="10" font-weight="700" fill="#4a6375">temperature</text>
+
+            <rect x="658" y="256" width="118" height="72" rx="10" fill="#ffffff" stroke="#dfb228" stroke-width="1.5" />
+            <text x="717" y="280" text-anchor="middle" font-size="12.5" font-weight="800" fill="#248a62">101 kPa (1 atm)</text>
+            <text x="717" y="298" text-anchor="middle" font-size="10" font-weight="700" fill="#4a6375">Pressure of any</text>
+            <text x="717" y="312" text-anchor="middle" font-size="10" font-weight="700" fill="#4a6375">gas present</text>
+
+            <text x="589" y="352" text-anchor="middle" font-size="11" font-weight="800" fill="#0c354d">Measured relative to the Standard Hydrogen Electrode (E<tspan dy="-4" font-size="0.72em">&#10677;</tspan><tspan dy="4"> = 0.00 V)</tspan></text>
+            <text x="589" y="370" text-anchor="middle" font-size="10" font-weight="600" fill="#6e5200">using a high-resistance voltmeter and a salt bridge.</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="info-card highlight-blue">
+        <h3>Key Definition (Cambridge 9701)</h3>
+        <p>
+          <strong>Standard electrode (reduction) potential, E<sup class="ep-std">&#10677;</sup>:</strong> the voltage produced when a standard half-cell
+          (ion concentration <strong>1.00 mol dm<sup>&minus;3</sup></strong>, temperature <strong>298 K</strong>, gas pressure <strong>101 kPa / 1 atm</strong>)
+          is connected to a <strong>standard hydrogen electrode</strong> under standard conditions.
+        </p>
+      </div>
+
+      <div class="info-card highlight-green">
+        <h3>How Electrode Potentials Arise</h3>
+        <ul class="step-list" data-bullet-list="chem-ep-def">
+          <li class="step-item" data-stage-id="chem-ep-def" data-step-idx="1" style="cursor:pointer;">
+            <span class="step-badge">1</span>
+            <div><strong>Metal / Ion Contact:</strong> Placing a pure metal rod into a 1.00 mol dm<sup>&minus;3</sup> solution of its ions sets up a reversible redox equilibrium.</div>
+          </li>
+          <li class="step-item" data-stage-id="chem-ep-def" data-step-idx="2" style="cursor:pointer;">
+            <span class="step-badge green">2</span>
+            <div><strong>Electrical Double Layer:</strong> Atoms entering solution leave excess e<sup>&minus;</sup> on the metal rod while cations are attracted near the surface, creating a potential difference.</div>
+          </li>
+          <li class="step-item" data-stage-id="chem-ep-def" data-step-idx="3" style="cursor:pointer;">
+            <span class="step-badge magenta">3</span>
+            <div><strong>Reduction Convention:</strong> Half-equations are written as reduction (e<sup>&minus;</sup> on LHS). More positive E<sup class="ep-std">&#10677;</sup> = easier to reduce the ion; more negative E<sup class="ep-std">&#10677;</sup> = more reactive metal (better reducing agent).</div>
+          </li>
+          <li class="step-item" data-stage-id="chem-ep-def" data-step-idx="4" style="cursor:pointer;">
+            <span class="step-badge darkblue">4</span>
+            <div><strong>Need for a Reference:</strong> Absolute single-electrode potentials cannot be measured directly, so all half-cells are measured against the SHE under standard conditions.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EP SLIDE 1: THE STANDARD HYDROGEN ELECTRODE (ANIMATED) -->
+<section class="slide" data-index="1" data-title="The Standard Hydrogen Electrode (SHE)">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill magenta">24.2 Reference Half-Cell</span>
+      <span class="location-tag">&#9889; Animated Standard Hydrogen Electrode (E<sup class="ep-std">&#10677;</sup> = 0.00 V)</span>
+    </div>
+    <div class="figure-controls" data-step-bar="chem-she">
+      <button class="step-walk-btn" data-walk-stage="chem-she">&#9654; Step-by-Step Process</button>
+      <button class="ctrl-btn active" data-stage-id="chem-she" data-step-idx="all">All</button>
+      <button class="ctrl-btn" data-stage-id="chem-she" data-step-idx="1">1</button>
+      <button class="ctrl-btn accent-green" data-stage-id="chem-she" data-step-idx="2">2</button>
+      <button class="ctrl-btn accent-magenta" data-stage-id="chem-she" data-step-idx="3">3</button>
+      <button class="ctrl-btn" data-stage-id="chem-she" data-step-idx="4">4</button>
+    </div>
+  </div>
+
+  <div class="slide-grid energy-wide-grid">
+    <div class="figure-card">
+      <div class="figure-toolbar">
+        <span style="font-size:12px; font-weight:800; color:var(--dark-blue);">SHE Operating Mode:</span>
+        <div class="ep-toggle-group">
+          <button type="button" class="ctrl-btn active" data-ep-she-mode="eq">Equilibrium (0.00 V)</button>
+          <button type="button" class="ctrl-btn accent-magenta" data-ep-she-mode="ox">Negative Pole (H&#8322; &rarr; 2H&#8314; + 2e&#8315;)</button>
+          <button type="button" class="ctrl-btn accent-green" data-ep-she-mode="red">Positive Pole (2H&#8314; + 2e&#8315; &rarr; H&#8322;)</button>
+        </div>
+      </div>
+      <div class="figure-svg-wrap">
+        <svg viewBox="0 0 820 415" role="img" aria-label="Animated Standard Hydrogen Electrode showing hydrogen gas at 101 kPa, 1.00 mol dm-3 H+ solution, smooth glass bell, and platinum black electrode">
+          <defs>
+            <marker id="ep-s1-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#20719c" />
+            </marker>
+            <marker id="ep-s1-arr-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b8296b" />
+            </marker>
+            <marker id="ep-s1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706" />
+            </marker>
+            <linearGradient id="ep-s1-sol-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e4f4fc" />
+              <stop offset="100%" stop-color="#c6e5f7" />
+            </linearGradient>
+            <linearGradient id="ep-s1-glass-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+              <stop offset="45%" stop-color="#e8f5fc" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.62" />
+            </linearGradient>
+            <linearGradient id="ep-s1-pt-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="55%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+          </defs>
+
+          <rect x="6" y="6" width="808" height="403" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+
+          <!-- Beaker & 1.00 mol dm-3 H+ solution (smooth curved glassware & meniscus) -->
+          <path d="M 116 178 Q 270 185 424 178 L 424 352 Q 424 373 403 373 L 137 373 Q 116 373 116 352 Z" fill="url(#ep-s1-sol-grad)" />
+          <path d="M 116 178 Q 270 185 424 178" fill="none" stroke="#20719c" stroke-width="1.8" opacity="0.75" />
+          <path d="M 103 142 Q 115 142 115 154 L 115 352 Q 115 374 137 374 L 403 374 Q 425 374 425 352 L 425 154 Q 425 142 437 142" fill="none" stroke="#1e3a52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Subtle glass reflection on beaker wall -->
+          <path d="M 124 166 L 124 344 Q 124 360 138 363" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.7" />
+
+          <!-- Step 1: Hydrogen Gas Supply & Smooth Curved Glass Bell -->
+          <g class="svg-step-node" data-stage-group="chem-she" data-step="1">
+            <!-- Translucent smooth glass bell interior -->
+            <path d="M 248 56 C 248 40 292 40 292 56 L 292 84 C 292 88 296 90 302 90 L 382 90 C 387 90 387 108 382 108 L 302 108 C 296 108 292 111 292 117 C 292 142 328 152 328 192 L 328 298 C 328 308 331 314 335 318 L 205 318 C 209 314 212 308 212 298 L 212 192 C 212 152 248 142 248 117 Z" fill="url(#ep-s1-glass-grad)" />
+
+            <!-- Smooth curved glass bell walls (no rigid corners) -->
+            <path d="M 205 318 C 209 314 212 307 212 296 L 212 192 C 212 152 248 142 248 117 L 248 56 C 248 40 292 40 292 56 L 292 82 C 292 87 296 90 304 90 L 382 90" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 382 108 L 304 108 C 296 108 292 111 292 117 C 292 142 328 152 328 192 L 328 296 C 328 307 331 314 335 318" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Curved glass nozzle rim at gas inlet -->
+            <ellipse cx="382" cy="99" rx="3.2" ry="9" fill="#e8f5fc" stroke="#334155" stroke-width="2" />
+            <!-- Curved glass sheen along bell shoulder -->
+            <path d="M 254 64 L 254 116 C 254 142 220 156 220 192 L 220 278" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.82" />
+            <!-- Inner curved gas-liquid interface inside bell -->
+            <path d="M 213 246 Q 270 252 327 246" fill="none" stroke="#20719c" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7" />
+
+            <!-- Animated H2 inflow arrows -->
+            <line x1="448" y1="99" x2="312" y2="99" stroke="#20719c" stroke-width="2.6" class="flow-path" marker-end="url(#ep-s1-arr-blue)" />
+            <line x1="284" y1="118" x2="284" y2="226" stroke="#20719c" stroke-width="2.1" class="flow-path-slow" marker-end="url(#ep-s1-arr-blue)" />
+
+            <!-- Smooth oval vent ports on glass bell -->
+            <ellipse cx="328" cy="242" rx="4.5" ry="6" fill="#d9eefb" stroke="#1e3a52" stroke-width="1.6" />
+            <ellipse cx="212" cy="242" rx="4.5" ry="6" fill="#d9eefb" stroke="#1e3a52" stroke-width="1.6" />
+
+            <!-- Animated rising H2 bubbles -->
+            <g id="ep-s1-bubbles">
+              <circle cx="346" cy="264" r="5" fill="#ffffff" stroke="#20719c" stroke-width="1.5" class="ep-bubble ep-b1" />
+              <circle cx="358" cy="238" r="6.5" fill="#ffffff" stroke="#20719c" stroke-width="1.5" class="ep-bubble ep-b2" />
+              <circle cx="344" cy="206" r="4.5" fill="#ffffff" stroke="#20719c" stroke-width="1.5" class="ep-bubble ep-b3" />
+              <circle cx="192" cy="260" r="5" fill="#ffffff" stroke="#20719c" stroke-width="1.5" class="ep-bubble ep-b2" />
+              <circle cx="182" cy="226" r="6" fill="#ffffff" stroke="#20719c" stroke-width="1.5" class="ep-bubble ep-b1" />
+              <circle cx="196" cy="196" r="4" fill="#ffffff" stroke="#20719c" stroke-width="1.5" class="ep-bubble ep-b3" />
+            </g>
+
+            <!-- Labels for gas & bell -->
+            <text x="456" y="92" font-size="11.5" font-weight="800" fill="#20719c">H&#8322;(g) supply</text>
+            <text x="456" y="108" font-size="10.5" font-weight="700" fill="#4a6375">101 kPa (1 atm)</text>
+            <path d="M 126 158 Q 168 158 216 184" fill="none" stroke="#334155" stroke-width="1.2" />
+            <text x="122" y="152" text-anchor="end" font-size="10.5" font-weight="800" fill="#0c354d">Glass bell</text>
+            <text x="122" y="165" text-anchor="end" font-size="9.5" font-weight="600" fill="#4a6375">(vent holes for H&#8322;)</text>
+          </g>
+
+          <!-- Step 2: 1.00 mol dm-3 H+(aq) Solution & Temperature -->
+          <g class="svg-step-node" data-stage-group="chem-she" data-step="2">
+            <circle cx="152" cy="306" r="12" fill="#b8296b" stroke="#ffffff" stroke-width="1.5" />
+            <text x="152" y="310" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">H&#8314;</text>
+            <circle cx="386" cy="312" r="12" fill="#b8296b" stroke="#ffffff" stroke-width="1.5" />
+            <text x="386" y="316" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">H&#8314;</text>
+            <circle cx="236" cy="336" r="12" fill="#b8296b" stroke="#ffffff" stroke-width="1.5" />
+            <text x="236" y="340" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">H&#8314;</text>
+            <circle cx="304" cy="336" r="12" fill="#b8296b" stroke="#ffffff" stroke-width="1.5" />
+            <text x="304" y="340" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">H&#8314;</text>
+            <text x="270" y="364" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c354d">H&#8314;(aq), 1.00 mol dm&#8315;&#179; &bull; 298 K (25 &#176;C)</text>
+          </g>
+
+          <!-- Step 3: Platinum Wire & Platinum Black Electrode -->
+          <g class="svg-step-node" data-stage-group="chem-she" data-step="3">
+            <!-- Inner sealed glass capillary around Pt wire -->
+            <rect x="266" y="45" width="8" height="198" rx="4" fill="rgba(255,255,255,0.65)" stroke="#64748b" stroke-width="1" />
+            <!-- Wire up to external circuit (smooth rounded elbow) -->
+            <path d="M 270 250 L 270 32 Q 270 22 280 22 L 430 22" fill="none" stroke="#64748b" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Animated electron flow pulses along wire -->
+            <path d="M 270 250 L 270 32 Q 270 22 280 22 L 430 22" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" class="ep-wire-pulse ep-pulse-eq" id="ep-s1-e-flow-group" />
+
+            <!-- Direction arrows on external wire -->
+            <polygon points="354,14 370,22 354,30" fill="#d97706" id="ep-s1-e-arrow-up" style="display:none;" />
+            <polygon points="370,14 354,22 370,30" fill="#248a62" id="ep-s1-e-arrow-down" style="display:none;" />
+
+            <!-- Platinum Black Foil (soft rounded porous plate) -->
+            <rect x="255" y="250" width="30" height="54" rx="8" fill="url(#ep-s1-pt-grad)" stroke="#0f172a" stroke-width="1.8" />
+            <!-- Spongy platinum black surface dots -->
+            <circle cx="263" cy="260" r="1.8" fill="#94a3b8" />
+            <circle cx="276" cy="266" r="1.8" fill="#94a3b8" />
+            <circle cx="264" cy="278" r="1.8" fill="#94a3b8" />
+            <circle cx="277" cy="288" r="1.8" fill="#94a3b8" />
+            <circle cx="265" cy="295" r="1.8" fill="#94a3b8" />
+            <circle cx="273" cy="276" r="1.4" fill="#cbd5e1" />
+
+            <text x="150" y="52" text-anchor="end" font-size="11" font-weight="800" fill="#475569">Platinum wire</text>
+            <line x1="154" y1="49" x2="266" y2="49" stroke="#475569" stroke-width="1.2" />
+
+            <path d="M 286 280 Q 368 272 452 260" fill="none" stroke="#0f172a" stroke-width="1.2" />
+            <text x="458" y="256" font-size="11.2" font-weight="800" fill="#0c354d">Platinum electrode</text>
+            <text x="458" y="271" font-size="10" font-weight="700" fill="#b8296b">coated with platinum black</text>
+          </g>
+
+          <!-- Step 4: Right-Side Surface Reaction & Mode Callout -->
+          <g class="svg-step-node" data-stage-group="chem-she" data-step="4">
+            <rect x="456" y="136" width="340" height="106" rx="12" fill="#ffffff" stroke="#b8296b" stroke-width="2" />
+            <text x="474" y="158" font-size="11" font-weight="800" fill="#b8296b" id="ep-s1-mode-badge">REFERENCE EQUILIBRIUM (E<tspan dy="-3.8" font-size="0.72em">&#10677;</tspan><tspan dy="3.8"> = 0.00 V)</tspan></text>
+            <rect x="474" y="168" width="304" height="34" rx="8" fill="#0c354d" />
+            <text x="626" y="190" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff5bf" id="ep-s1-mode-eq">2H&#8314;(aq) + 2e&#8315; &#8652; H&#8322;(g)    E<tspan dy="-4.2" font-size="0.72em">&#10677;</tspan><tspan dy="4.2"> = 0.00 V</tspan></text>
+            <text x="474" y="224" font-size="10.5" font-weight="700" fill="#4a6375" id="ep-s1-mode-note">Dynamic equilibrium: rate of H&#8322; oxidation = rate of H&#8314; reduction.</text>
+
+            <!-- Zoom Inset: Catalytic Pt Black Surface -->
+            <rect x="456" y="286" width="340" height="96" rx="12" fill="#fffbeb" stroke="#dfb228" stroke-width="1.8" />
+            <text x="474" y="308" font-size="11" font-weight="800" fill="#6e5200">WHY PLATINUM BLACK IS ESSENTIAL</text>
+            <text x="474" y="328" font-size="10.5" font-weight="600" fill="#142a38">&bull; Finely divided Pt provides a huge surface area.</text>
+            <text x="474" y="346" font-size="10.5" font-weight="600" fill="#142a38">&bull; Brings H&#8322;(g) and H&#8314;(aq) into close contact so</text>
+            <text x="474" y="363" font-size="10.5" font-weight="700" fill="#20719c">  equilibrium is established quickly (Pt is inert).</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="info-card highlight-magenta">
+        <h3>SHE Standard Reference (E<sup class="ep-std">&#10677;</sup> = 0.00 V)</h3>
+        <p>
+          The SHE is assigned a standard electrode potential of exactly <strong>0.00 V</strong>.
+          Writing <strong>2H<sup>+</sup>(aq) + 2e<sup>&minus;</sup> &#8652; H<sub>2</sub>(g)</strong> or
+          <strong>H<sup>+</sup>(aq) + e<sup>&minus;</sup> &#8652; &frac12;H<sub>2</sub>(g)</strong> makes <strong>no difference</strong> to E<sup class="ep-std">&#10677;</sup> (still 0.00 V).
+        </p>
+      </div>
+
+      <div class="info-card highlight-blue">
+        <h3>Structure &amp; Function of the SHE</h3>
+        <ul class="step-list" data-bullet-list="chem-she">
+          <li class="step-item" data-stage-id="chem-she" data-step-idx="1" style="cursor:pointer;">
+            <span class="step-badge">1</span>
+            <div><strong>H<sub>2</sub>(g) at 101 kPa (1 atm):</strong> Pure hydrogen gas is bubbled continuously into a glass bell with a side hole so excess gas escapes at 101 kPa.</div>
+          </li>
+          <li class="step-item" data-stage-id="chem-she" data-step-idx="2" style="cursor:pointer;">
+            <span class="step-badge green">2</span>
+            <div><strong>1.00 mol dm<sup>&minus;3</sup> H<sup>+</sup>(aq) at 298 K:</strong> The electrode dips into an acid solution (e.g. 1.00 mol dm<sup>&minus;3</sup> HCl or 0.50 mol dm<sup>&minus;3</sup> H<sub>2</sub>SO<sub>4</sub>) at 298 K (25 &deg;C).</div>
+          </li>
+          <li class="step-item" data-stage-id="chem-she" data-step-idx="3" style="cursor:pointer;">
+            <span class="step-badge magenta">3</span>
+            <div><strong>Inert Pt + Platinum Black:</strong> Platinum conducts electrons without reacting; its finely divided platinum-black coating catalyses rapid H<sub>2</sub>/H<sup>+</sup> equilibrium.</div>
+          </li>
+          <li class="step-item" data-stage-id="chem-she" data-step-idx="4" style="cursor:pointer;">
+            <span class="step-badge darkblue">4</span>
+            <div><strong>Two-Way Reference:</strong> Depending on the coupled half-cell, the SHE acts either as the negative pole (H<sub>2</sub> oxidised) or positive pole (H<sup>+</sup> reduced).</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EP SLIDE 2: MEASURING E⊖ FOR METALS & NON-METALS -->
+<section class="slide" data-index="2" data-title="Measuring E&#10677;: Metal &amp; Non-Metal Half-Cells">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill green">24.2 Measuring E<sup class="ep-std">&#10677;</sup> (a)</span>
+      <span class="location-tag">&#9889; Metals or non-metals in contact with their aqueous ions</span>
+    </div>
+  </div>
+
+  <div class="slide-grid energy-wide-grid">
+    <div class="figure-card">
+      <div class="figure-toolbar">
+        <span style="font-size:12px; font-weight:800; color:var(--dark-blue);">Select Half-Cell to Couple with SHE:</span>
+        <div class="ep-toggle-group">
+          <button type="button" class="ctrl-btn active" data-ep-s2-preset="cu">Cu&#178;&#8314; / Cu (+0.34 V)</button>
+          <button type="button" class="ctrl-btn accent-magenta" data-ep-s2-preset="zn">Zn&#178;&#8314; / Zn (&minus;0.76 V)</button>
+          <button type="button" class="ctrl-btn accent-green" data-ep-s2-preset="cl2">Cl&#8322; / Cl&#8315; (+1.36 V)</button>
+          <button type="button" class="ctrl-btn" data-ep-s2-preset="i2">I&#8322; / I&#8315; (+0.54 V)</button>
+        </div>
+      </div>
+      <div class="figure-svg-wrap">
+        <svg viewBox="0 0 820 436" role="img" aria-label="Electrochemical cell measuring standard electrode potential of a metal or non-metal half-cell against the Standard Hydrogen Electrode">
+          <defs>
+            <marker id="ep-s2-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706" />
+            </marker>
+          </defs>
+
+          <rect x="6" y="6" width="808" height="424" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+
+          <!-- External Circuit Wires -->
+          <path d="M 195 160 L 195 42 L 352 42" fill="none" stroke="#334155" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M 468 42 L 625 42 L 625 256" fill="none" stroke="#334155" stroke-width="3.2" stroke-linecap="round" />
+
+          <!-- Animated Electron Flow Overlay (LTR or RTL controlled by class) -->
+          <path d="M 195 154 L 195 42 L 625 42 L 625 250" fill="none" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round" class="ep-eflow-rtl" id="ep-s2-eflow-path" />
+
+          <!-- High-Resistance Voltmeter -->
+          <rect x="352" y="18" width="116" height="48" rx="10" fill="#0c354d" stroke="#20719c" stroke-width="2.2" />
+          <text x="410" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#cbe4f2">HIGH-R VOLTMETER</text>
+          <text x="410" y="55" text-anchor="middle" font-size="16" font-weight="800" fill="#fff5bf" id="ep-s2-vm-val">+0.34 V</text>
+
+          <!-- Polarity Badges -->
+          <circle cx="332" cy="42" r="13" fill="#248a62" stroke="#ffffff" stroke-width="2" id="ep-s2-pol-left" />
+          <text x="332" y="47" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff" id="ep-s2-pol-left-txt">+</text>
+
+          <circle cx="488" cy="42" r="13" fill="#b8296b" stroke="#ffffff" stroke-width="2" id="ep-s2-pol-right" />
+          <text x="488" y="47" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff" id="ep-s2-pol-right-txt">&minus;</text>
+
+          <!-- Electron Flow Direction Banner -->
+          <rect x="292" y="76" width="236" height="24" rx="12" fill="#fffbeb" stroke="#dfb228" stroke-width="1.5" id="ep-s2-eflow-dir-badge" />
+          <text x="410" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6e5200" id="ep-s2-eflow-dir-txt">&larr; e&#8315; flow from SHE to Cu&#178;&#8314;/Cu</text>
+
+          <!-- LEFT BEAKER: Test Half-Cell (Smooth Curved Glassware) -->
+          <path d="M 66 218 Q 195 224 324 218 L 324 352 Q 324 363 313 363 L 77 363 Q 66 363 66 352 Z" fill="#bae6fd" id="ep-s2-left-sol" />
+          <path d="M 55 184 Q 65 184 65 194 L 65 352 Q 65 364 77 364 L 313 364 Q 325 364 325 352 L 325 194 Q 325 184 335 184" fill="none" stroke="#0c354d" stroke-width="3" stroke-linecap="round" />
+          <path d="M 66 218 Q 195 224 324 218" fill="none" stroke="#20719c" stroke-width="1.6" opacity="0.7" />
+
+          <!-- Apparatus Variant A: Metal Rod (Cu / Zn) -->
+          <g id="ep-s2-app-metal">
+            <rect x="176" y="156" width="38" height="164" rx="5" fill="#d97745" stroke="#7c2d12" stroke-width="2" id="ep-s2-metal-rod" />
+            <text x="195" y="246" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" id="ep-s2-metal-rod-lbl">Cu rod</text>
+          </g>
+
+          <!-- Apparatus Variant B: Gaseous Non-Metal (Cl2 / Cl-) — Smooth Curved Glass Bell -->
+          <g id="ep-s2-app-gas" style="display:none;">
+            <path d="M 178 158 C 178 146 212 146 212 158 L 212 192 C 212 208 236 216 236 244 L 236 318 C 236 324 238 328 240 330 L 150 330 C 152 328 154 324 154 318 L 154 244 C 154 216 178 208 178 192 C 178 196 174 196 168 196 L 106 196 C 103 196 103 178 106 178 L 168 178 C 174 178 178 175 178 170 Z" fill="rgba(255,255,255,0.52)" />
+            <path d="M 150 330 C 152 327 154 323 154 316 L 154 244 C 154 216 178 208 178 196 C 178 196 174 196 168 196 L 106 196" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M 106 178 L 168 178 C 174 178 178 175 178 170 L 178 158 C 178 146 212 146 212 158 L 212 192 C 212 208 236 216 236 244 L 236 316 C 236 323 238 327 240 330" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" />
+            <line x1="90" y1="187" x2="176" y2="187" stroke="#248a62" stroke-width="2.4" class="flow-path" />
+            <text x="122" y="154" text-anchor="middle" font-size="10.2" font-weight="800" fill="#248a62" id="ep-s2-gas-in-lbl">Cl&#8322;(g)</text>
+            <text x="122" y="167" text-anchor="middle" font-size="9.2" font-weight="700" fill="#4a6375">101 kPa</text>
+            <line x1="195" y1="150" x2="195" y2="270" stroke="#475569" stroke-width="2.6" />
+            <rect x="183" y="270" width="24" height="44" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.8" />
+            <text x="195" y="296" text-anchor="middle" font-size="10" font-weight="800" fill="#fff5bf">Pt</text>
+            <circle cx="248" cy="284" r="4" fill="#d9f99d" stroke="#248a62" stroke-width="1.3" class="ep-bubble ep-b1" />
+            <circle cx="256" cy="252" r="5" fill="#d9f99d" stroke="#248a62" stroke-width="1.3" class="ep-bubble ep-b2" />
+          </g>
+
+          <!-- Apparatus Variant C: Solid Non-Metal (I2 / I-) — Pt directly touching solid I2 at bottom -->
+          <g id="ep-s2-app-solid" style="display:none;">
+            <!-- Solid iodine crystals resting on the beaker floor -->
+            <path d="M 146 361 Q 152 336 168 334 Q 180 326 195 332 Q 210 325 224 335 Q 238 338 244 361 Z" fill="#581c87" stroke="#3b0764" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M 160 359 L 174 340 L 188 352 L 204 336 L 222 350 L 234 359 Z" fill="#7e22ce" opacity="0.65" />
+            <!-- Platinum wire extending down so Pt foil sits directly in contact with solid I2 -->
+            <line x1="195" y1="154" x2="195" y2="294" stroke="#475569" stroke-width="2.8" />
+            <rect x="183" y="294" width="24" height="52" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.8" />
+            <text x="195" y="324" text-anchor="middle" font-size="10" font-weight="800" fill="#fff5bf">Pt</text>
+            <!-- Foreground iodine crystals overlapping bottom of Pt to emphasize direct contact -->
+            <path d="M 176 359 Q 186 340 198 345 Q 208 338 218 359 Z" fill="#4c1d95" stroke="#3b0764" stroke-width="1.4" />
+            <line x1="128" y1="346" x2="152" y2="346" stroke="#581c87" stroke-width="1.2" />
+            <text x="124" y="343" text-anchor="end" font-size="9.8" font-weight="800" fill="#581c87" id="ep-s2-solid-lbl">Solid I&#8322;(s)</text>
+            <text x="124" y="355" text-anchor="end" font-size="8.6" font-weight="700" fill="#6b21a8">(touches Pt)</text>
+          </g>
+
+          <!-- Clean Left Half-Cell Caption Below Beaker (zero wire overlap) -->
+          <text x="195" y="388" text-anchor="middle" font-size="12" font-weight="800" fill="#0c354d" id="ep-s2-left-label">Cu&#178;&#8314;(aq) / Cu(s) Half-Cell</text>
+          <text x="195" y="406" text-anchor="middle" font-size="10.8" font-weight="700" fill="#20719c" id="ep-s2-left-conc">Cu&#178;&#8314;(aq), 1.00 mol dm&#8315;&#179;</text>
+
+          <!-- RIGHT BEAKER: Standard Hydrogen Electrode (SHE) — Smooth Curved Glassware -->
+          <path d="M 496 218 Q 625 224 754 218 L 754 352 Q 754 363 743 363 L 507 363 Q 496 363 496 352 Z" fill="#dff0fa" />
+          <path d="M 485 184 Q 495 184 495 194 L 495 352 Q 495 364 507 364 L 743 364 Q 755 364 755 352 L 755 194 Q 755 184 765 184" fill="none" stroke="#0c354d" stroke-width="3" stroke-linecap="round" />
+          <path d="M 496 218 Q 625 224 754 218" fill="none" stroke="#20719c" stroke-width="1.6" opacity="0.7" />
+
+          <!-- Smooth Curved SHE Glass Bell + H2 gas -->
+          <path d="M 608 158 C 608 146 642 146 642 158 L 642 172 C 642 176 646 178 652 178 L 714 178 C 718 178 718 196 714 196 L 652 196 C 646 196 642 198 642 202 C 642 214 666 222 666 248 L 666 318 C 666 324 668 327 670 330 L 580 330 C 582 327 584 324 584 318 L 584 248 C 584 222 608 214 608 202 Z" fill="rgba(255,255,255,0.52)" />
+          <path d="M 580 330 C 582 327 584 323 584 316 L 584 248 C 584 222 608 214 608 200 L 608 158 C 608 146 642 146 642 158 L 642 172 C 642 176 646 178 652 178 L 714 178" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M 714 196 L 652 196 C 646 196 642 198 642 202 C 642 214 666 222 666 248 L 666 316 C 666 323 668 327 670 330" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="734" y1="187" x2="646" y2="187" stroke="#20719c" stroke-width="2.4" class="flow-path" />
+          <!-- Clean H2 label positioned ABOVE inlet tube, clear of beaker rim -->
+          <text x="698" y="154" text-anchor="middle" font-size="10.2" font-weight="800" fill="#20719c">H&#8322;(g)</text>
+          <text x="698" y="167" text-anchor="middle" font-size="9.2" font-weight="700" fill="#4a6375">101 kPa</text>
+          <!-- Pt black in SHE -->
+          <line x1="625" y1="150" x2="625" y2="270" stroke="#475569" stroke-width="2.6" />
+          <rect x="613" y="270" width="24" height="44" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.8" />
+          <text x="625" y="296" text-anchor="middle" font-size="10" font-weight="800" fill="#fff5bf">Pt</text>
+          <!-- Rising H2 bubbles -->
+          <circle cx="678" cy="284" r="4" fill="#ffffff" stroke="#20719c" stroke-width="1.4" class="ep-bubble ep-b1" />
+          <circle cx="686" cy="252" r="5" fill="#ffffff" stroke="#20719c" stroke-width="1.4" class="ep-bubble ep-b2" />
+          <circle cx="572" cy="274" r="4.5" fill="#ffffff" stroke="#20719c" stroke-width="1.4" class="ep-bubble ep-b3" />
+
+          <!-- Clean Right SHE Caption Below Beaker -->
+          <text x="625" y="388" text-anchor="middle" font-size="12" font-weight="800" fill="#0c354d">Standard Hydrogen Electrode (SHE)</text>
+          <text x="625" y="406" text-anchor="middle" font-size="10.8" font-weight="700" fill="#20719c">H&#8314;(aq), 1.00 mol dm&#8315;&#179;</text>
+
+          <!-- SALT BRIDGE (rendered AFTER both beakers so both arms visibly dip into solutions) -->
+          <path d="M 288 298 L 288 188 Q 288 168 308 168 L 512 168 Q 532 168 532 188 L 532 298" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" />
+          <path d="M 288 298 L 288 188 Q 288 168 308 168 L 512 168 Q 532 168 532 188 L 532 298" fill="none" stroke="#0c354d" stroke-width="22" stroke-linecap="round" opacity="0.22" />
+          <path d="M 288 298 L 288 188 Q 288 168 308 168 L 512 168 Q 532 168 532 188 L 532 298" fill="none" stroke="#fef3c7" stroke-width="15" stroke-linecap="round" />
+          <text x="410" y="146" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c354d">Salt bridge (saturated KNO&#8323;(aq))</text>
+          <text x="410" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b8296b">Ions move to maintain balance (no e&#8315;)</text>
+
+          <!-- Shared temperature badge -->
+          <rect x="358" y="334" width="104" height="28" rx="8" fill="#0c354d" />
+          <text x="410" y="352" text-anchor="middle" font-size="11" font-weight="800" fill="#fff5bf">298 K (25 &#176;C)</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="info-card highlight-green">
+        <h3 id="ep-s2-card-title">Cu&#178;&#8314;(aq) / Cu(s) Half-Cell</h3>
+        <div class="ep-eq-box" id="ep-s2-half-left">Cu&#178;&#8314;(aq) + 2e&#8315; &#8652; Cu(s) &nbsp; E<sup class="ep-std">&#10677;</sup> = +0.34 V</div>
+        <div class="ep-eq-box she" id="ep-s2-half-right">H&#8314;(aq) + e&#8315; &#8652; &frac12;H&#8322;(g) &nbsp; E<sup class="ep-std">&#10677;</sup> = 0.00 V</div>
+        <p id="ep-s2-pol-summary" style="margin-top:8px;">
+          <strong>Polarity:</strong> Copper is the <strong>positive pole (+)</strong>; the SHE is the <strong>negative pole (&minus;)</strong>.
+        </p>
+        <p id="ep-s2-flow-summary" style="margin-top:5px;">
+          <strong>Electron Flow:</strong> Cu<sup>2+</sup> ions are easier to reduce than H<sup>+</sup> ions, so electrons flow from the <strong>SHE &rarr; Cu rod</strong> (Cu<sup>2+</sup> reduced, H<sub>2</sub> oxidised).
+        </p>
+        <p id="ep-s2-method-note" style="margin-top:5px; font-size:12px; color:var(--text-secondary);">
+          <strong>Electrode Setup:</strong> Pure copper rod immersed in 1.00 mol dm<sup>&minus;3</sup> CuSO<sub>4</sub>(aq) at 298 K.
+        </p>
+      </div>
+
+      <div class="info-card highlight-blue">
+        <h3>Essential Apparatus Rules (Method a)</h3>
+        <ul class="info-bullets">
+          <li><strong>Metal / Metal Ion:</strong> Pure metal rod dipped into 1.00 mol dm<sup>&minus;3</sup> aqueous solution of its ions at 298 K.</li>
+          <li><strong>Non-Metal / Non-Metal Ion:</strong> Use an <strong>inert platinum (Pt)</strong> electrode in contact with both the element (101 kPa if gas, e.g. Cl<sub>2</sub>; or solid, e.g. I<sub>2</sub>) and 1.00 mol dm<sup>&minus;3</sup> aqueous ions.</li>
+          <li><strong>Salt Bridge:</strong> Filter paper soaked in saturated <strong>KNO<sub>3</sub>(aq)</strong> completes the circuit by allowing ion movement (never electrons). <em>Avoid AgNO<sub>3</sub>(aq) if Cl<sup>&minus;</sup>/Br<sup>&minus;</sup>/I<sup>&minus;</sup> ions are present (precipitates AgX)!</em></li>
+          <li><strong>High-Resistance Voltmeter:</strong> Draws negligible current so equilibrium concentrations stay at 1.00 mol dm<sup>&minus;3</sup>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EP SLIDE 3: MEASURING E⊖ FOR ION / ION HALF-CELLS -->
+<section class="slide" data-index="3" data-title="Measuring E&#10677;: Ion / Ion Half-Cells">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill yellow">24.2 Measuring E<sup class="ep-std">&#10677;</sup> (b)</span>
+      <span class="location-tag">&#9883; Ions of the same element in different oxidation states</span>
+    </div>
+  </div>
+
+  <div class="slide-grid energy-wide-grid">
+    <div class="figure-card">
+      <div class="figure-toolbar">
+        <span style="font-size:12px; font-weight:800; color:var(--dark-blue);">Select Ion / Ion Half-Cell:</span>
+        <div class="ep-toggle-group">
+          <button type="button" class="ctrl-btn active" data-ep-s3-preset="fe">Fe&#179;&#8314; / Fe&#178;&#8314; (+0.77 V)</button>
+          <button type="button" class="ctrl-btn accent-magenta" data-ep-s3-preset="mno4">MnO&#8324;&#8315; / Mn&#178;&#8314; (+1.52 V)</button>
+          <button type="button" class="ctrl-btn accent-green" data-ep-s3-preset="vo2">VO&#178;&#8314; / V&#179;&#8314; (+0.34 V)</button>
+        </div>
+      </div>
+      <div class="figure-svg-wrap">
+        <svg viewBox="0 0 820 436" role="img" aria-label="Electrochemical cell measuring standard electrode potential of ions of the same element in different oxidation states using a platinum electrode">
+          <rect x="6" y="6" width="808" height="424" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+
+          <!-- External Circuit Wires -->
+          <path d="M 195 156 L 195 42 L 352 42" fill="none" stroke="#334155" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M 468 42 L 625 42 L 625 256" fill="none" stroke="#334155" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M 195 150 L 195 42 L 625 42 L 625 250" fill="none" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round" class="ep-eflow-rtl" id="ep-s3-eflow-path" />
+
+          <!-- High-Resistance Voltmeter -->
+          <rect x="352" y="18" width="116" height="48" rx="10" fill="#0c354d" stroke="#20719c" stroke-width="2.2" />
+          <text x="410" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#cbe4f2">HIGH-R VOLTMETER</text>
+          <text x="410" y="55" text-anchor="middle" font-size="16" font-weight="800" fill="#fff5bf" id="ep-s3-vm-val">+0.77 V</text>
+
+          <!-- Polarity Badges -->
+          <circle cx="332" cy="42" r="13" fill="#248a62" stroke="#ffffff" stroke-width="2" id="ep-s3-pol-left" />
+          <text x="332" y="47" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff" id="ep-s3-pol-left-txt">+</text>
+
+          <circle cx="488" cy="42" r="13" fill="#b8296b" stroke="#ffffff" stroke-width="2" id="ep-s3-pol-right" />
+          <text x="488" y="47" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff" id="ep-s3-pol-right-txt">&minus;</text>
+
+          <!-- Electron Flow Banner -->
+          <rect x="288" y="76" width="244" height="24" rx="12" fill="#fffbeb" stroke="#dfb228" stroke-width="1.5" />
+          <text x="410" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6e5200">&larr; e&#8315; flow from SHE to Pt (reduction at + pole)</text>
+
+          <!-- LEFT BEAKER: Ion / Ion Half-Cell with Smooth Curved Glassware -->
+          <path d="M 66 218 Q 195 224 324 218 L 324 352 Q 324 363 313 363 L 77 363 Q 66 363 66 352 Z" fill="#fde68a" id="ep-s3-left-sol" />
+          <path d="M 55 184 Q 65 184 65 194 L 65 352 Q 65 364 77 364 L 313 364 Q 325 364 325 352 L 325 194 Q 325 184 335 184" fill="none" stroke="#0c354d" stroke-width="3" stroke-linecap="round" />
+          <path d="M 66 218 Q 195 224 324 218" fill="none" stroke="#20719c" stroke-width="1.6" opacity="0.7" />
+
+          <!-- Inert Platinum Foil Electrode -->
+          <line x1="195" y1="156" x2="195" y2="266" stroke="#475569" stroke-width="3" />
+          <rect x="181" y="266" width="28" height="48" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+          <text x="195" y="294" text-anchor="middle" font-size="11" font-weight="800" fill="#fff5bf">Pt</text>
+          <text x="128" y="170" text-anchor="end" font-size="10.2" font-weight="800" fill="#334155">Inert platinum</text>
+          <line x1="134" y1="167" x2="192" y2="167" stroke="#334155" stroke-width="1.2" />
+
+          <!-- Clean Left Half-Cell Title & Ion Concentrations Below Beaker (zero overlap) -->
+          <text x="195" y="384" text-anchor="middle" font-size="11.8" font-weight="800" fill="#0c354d" id="ep-s3-left-title">Fe&#179;&#8314;(aq) / Fe&#178;&#8314;(aq) Half-Cell</text>
+          <text x="195" y="400" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0c354d" id="ep-s3-ion1-lbl">Fe&#179;&#8314;(aq), 1.00 mol dm&#8315;&#179; &bull; Fe&#178;&#8314;(aq), 1.00 mol dm&#8315;&#179;</text>
+          <text x="195" y="415" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b8296b" id="ep-s3-ion2-lbl">(No H&#8314; needed in half-equation)</text>
+          <text x="195" y="427" text-anchor="middle" font-size="9.2" font-weight="700" fill="#4a6375" id="ep-s3-ion3-lbl"></text>
+
+          <!-- RIGHT BEAKER: SHE (Smooth Curved Glassware) -->
+          <path d="M 496 218 Q 625 224 754 218 L 754 352 Q 754 363 743 363 L 507 363 Q 496 363 496 352 Z" fill="#dff0fa" />
+          <path d="M 485 184 Q 495 184 495 194 L 495 352 Q 495 364 507 364 L 743 364 Q 755 364 755 352 L 755 194 Q 755 184 765 184" fill="none" stroke="#0c354d" stroke-width="3" stroke-linecap="round" />
+          <path d="M 496 218 Q 625 224 754 218" fill="none" stroke="#20719c" stroke-width="1.6" opacity="0.7" />
+
+          <path d="M 608 158 C 608 146 642 146 642 158 L 642 172 C 642 176 646 178 652 178 L 714 178 C 718 178 718 196 714 196 L 652 196 C 646 196 642 198 642 202 C 642 214 666 222 666 248 L 666 318 C 666 324 668 327 670 330 L 580 330 C 582 327 584 324 584 318 L 584 248 C 584 222 608 214 608 202 Z" fill="rgba(255,255,255,0.52)" />
+          <path d="M 580 330 C 582 327 584 323 584 316 L 584 248 C 584 222 608 214 608 200 L 608 158 C 608 146 642 146 642 158 L 642 172 C 642 176 646 178 652 178 L 714 178" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M 714 196 L 652 196 C 646 196 642 198 642 202 C 642 214 666 222 666 248 L 666 316 C 666 323 668 327 670 330" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="734" y1="187" x2="646" y2="187" stroke="#20719c" stroke-width="2.4" class="flow-path" />
+          <!-- Clean H2 label ABOVE inlet tube, completely clear of beaker rim -->
+          <text x="698" y="154" text-anchor="middle" font-size="10.2" font-weight="800" fill="#20719c">H&#8322;(g)</text>
+          <text x="698" y="167" text-anchor="middle" font-size="9.2" font-weight="700" fill="#4a6375">101 kPa</text>
+          <line x1="625" y1="150" x2="625" y2="270" stroke="#475569" stroke-width="2.6" />
+          <rect x="613" y="270" width="24" height="44" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.8" />
+          <text x="625" y="296" text-anchor="middle" font-size="10" font-weight="800" fill="#fff5bf">Pt</text>
+          <circle cx="678" cy="284" r="4" fill="#ffffff" stroke="#20719c" stroke-width="1.4" class="ep-bubble ep-b1" />
+          <circle cx="686" cy="252" r="5" fill="#ffffff" stroke="#20719c" stroke-width="1.4" class="ep-bubble ep-b2" />
+          <circle cx="572" cy="274" r="4.5" fill="#ffffff" stroke="#20719c" stroke-width="1.4" class="ep-bubble ep-b3" />
+
+          <!-- Clean Right SHE Caption Below Beaker -->
+          <text x="625" y="384" text-anchor="middle" font-size="11.8" font-weight="800" fill="#0c354d">Standard Hydrogen Electrode (SHE)</text>
+          <text x="625" y="400" text-anchor="middle" font-size="10.4" font-weight="700" fill="#20719c">H&#8314;(aq), 1.00 mol dm&#8315;&#179;</text>
+
+          <!-- SALT BRIDGE (rendered AFTER both beakers so both arms visibly dip into solutions) -->
+          <path d="M 288 298 L 288 188 Q 288 168 308 168 L 512 168 Q 532 168 532 188 L 532 298" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" />
+          <path d="M 288 298 L 288 188 Q 288 168 308 168 L 512 168 Q 532 168 532 188 L 532 298" fill="none" stroke="#0c354d" stroke-width="22" stroke-linecap="round" opacity="0.22" />
+          <path d="M 288 298 L 288 188 Q 288 168 308 168 L 512 168 Q 532 168 532 188 L 532 298" fill="none" stroke="#fef3c7" stroke-width="15" stroke-linecap="round" />
+          <text x="410" y="146" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c354d">Salt bridge (saturated KNO&#8323;(aq))</text>
+
+          <rect x="358" y="334" width="104" height="28" rx="8" fill="#0c354d" />
+          <text x="410" y="352" text-anchor="middle" font-size="11" font-weight="800" fill="#fff5bf">298 K (25 &#176;C)</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="info-card highlight-yellow">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <h3 id="ep-s3-card-title" style="margin:0;">Fe&#179;&#8314;(aq) / Fe&#178;&#8314;(aq) Half-Cell</h3>
+          <span class="stage-pill green" id="ep-s3-e0-badge">E<sup class="ep-std">&#10677;</sup> = +0.77 V</span>
+        </div>
+        <div class="ep-eq-box" id="ep-s3-half-eq">Fe&#179;&#8314;(aq) + e&#8315; &#8652; Fe&#178;&#8314;(aq)</div>
+        <p id="ep-s3-explain" style="margin-top:8px;">
+          Both Fe<sup>3+</sup> and Fe<sup>2+</sup> remain in solution, so an <strong>inert platinum electrode</strong> provides the surface for electron transfer without taking part in the reaction.
+        </p>
+        <p id="ep-s3-species-list" style="margin-top:6px; font-size:12px; color:var(--text-secondary);">
+          <strong>Required in beaker:</strong> 1.00 mol dm<sup>&minus;3</sup> Fe<sup>3+</sup>(aq) + 1.00 mol dm<sup>&minus;3</sup> Fe<sup>2+</sup>(aq) at 298 K.
+        </p>
+      </div>
+
+      <div class="info-card highlight-blue">
+        <h3>Exam Diagram Checklist (Method b)</h3>
+        <ul class="info-bullets">
+          <li><strong>Why Platinum?</strong> Platinum is chemically inert, conducts electricity, and does not react with the ions in solution.</li>
+          <li><strong>Equimolar Standard Ions:</strong> Every aqueous ion in the half-equation (both oxidised and reduced forms) must be at <strong>1.00 mol dm<sup>&minus;3</sup></strong>.</li>
+          <li><strong>Include H<sup>+</sup>(aq) When Needed:</strong> For oxoanions like MnO<sub>4</sub><sup>&minus;</sup>/Mn<sup>2+</sup> or VO<sup>2+</sup>/V<sup>3+</sup>, <strong>1.00 mol dm<sup>&minus;3</sup> H<sup>+</sup>(aq)</strong> must also be labelled in that beaker!</li>
+          <li><strong>Complete Standard Cell:</strong> Label high-resistance voltmeter, salt bridge, 298 K, and SHE (H<sub>2</sub> at 101 kPa, 1.00 mol dm<sup>&minus;3</sup> H<sup>+</sup>, Pt).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EP SLIDE 4: PRACTICE -->
+<section class="slide" data-index="4" data-title="Practice: Electrode Potentials &amp; Measuring E&#10677;">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill magenta">Practice</span>
+      <span class="location-tag">&#9883; Classify half-cell setups &amp; test Cambridge 9701 exam concepts</span>
+    </div>
+    <button class="ctrl-btn" id="resetEpPracticeBtn">&#8635; Reset Practice</button>
+  </div>
+
+  <div class="practice-grid">
+    <div class="info-card highlight-green practice-card">
+      <div class="practice-head">
+        <div>
+          <h3 style="margin-bottom:2px;">Activity 1: Half-Cell Setup Classifier</h3>
+          <p style="font-size:12px; color:var(--text-secondary);">Identify whether each half-cell uses a <strong>Metal Rod</strong>, <strong>Non-Metal + Pt</strong>, or <strong>Ion / Ion + Pt</strong>.</p>
+        </div>
+        <span class="stage-pill green" id="epClassifierScore">0 / 6</span>
+      </div>
+      <div class="classifier-list" id="epClassifierList"></div>
+    </div>
+
+    <div class="info-card highlight-magenta practice-card">
+      <div class="practice-head">
+        <h3 style="margin:0;">Exam-Style Quick Check</h3>
+        <span class="stage-pill magenta" id="epQuizCounter">Q1 / 6</span>
+      </div>
+      <p class="practice-quiz-q" id="epQuizQuestion"></p>
+      <div class="quiz-options" id="epQuizOptions"></div>
+      <div class="practice-quiz-footer">
+        <span class="practice-quiz-fb" id="epQuizFeedback">Select an answer to check!</span>
+        <button class="ctrl-btn accent-magenta" id="nextEpQuizBtn">Next Question &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>

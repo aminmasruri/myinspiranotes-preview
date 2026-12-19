@@ -21,7 +21,9 @@ For recent history and current status, also read `project_notes.md`.
 
 ## 2. How to Add New Lessons (CRITICAL RULE FOR ALL AGENTS)
 
-**Do NOT add new lessons inline into `index.html` or `app.js`.** Keep `index.html` and `app.js` strictly as the shared shell and legacy built-in lessons.
+**Do NOT add new lessons inline into `index.html` or `app.js`.** `index.html` is a slim (~187-line) 3-layer App Shell (`Site Shell` → `.player-bar` controls → pure framed `[data-export-region="slide"]` card). Every lesson—including the 8 migrated Cambridge IAL lessons under `lessons/cambridge/ial/`—loads lazily as a **Modular Lesson Package**.
+
+`menuTree` in `data/site-data.json` supports both flat `Subject → Topic → Lesson` and nested 5-level `Board/Qual → Subject → Unit → Topic → Lesson` (by nesting `topics: [...]` inside a Unit node, e.g. `AS Level Chemistry → Organic Chemistry → Introduction to Organic Chemistry`).
 
 All new lessons across IGCSE and AS & A Level Biology, Chemistry, and Physics MUST be created as **Modular Lesson Packages**:
 

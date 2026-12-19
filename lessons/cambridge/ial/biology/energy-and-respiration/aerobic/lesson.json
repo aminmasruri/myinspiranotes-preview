@@ -1,0 +1,161 @@
+{
+  "id": "aerobic",
+  "slug": "aerobic-respiration",
+  "status": "published",
+  "title": "Aerobic Respiration",
+  "smartObjective": "By the end of this lesson, you will be able to accurately map and explain the four stages of aerobic respiration in eukaryotic cells—linking their cellular locations, carbon changes, coenzymes (NAD, FAD, CoA), and chemiosmotic ATP synthesis.",
+  "indicators": [
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Locations:",
+      "text": "State where each stage occurs — glycolysis in the cytoplasm, link reaction and Krebs cycle in the mitochondrial matrix, and oxidative phosphorylation on the inner mitochondrial membrane.",
+      "slideIndex": 0
+    },
+    {
+      "dotColor": "green",
+      "boldPrefix": "Glycolysis:",
+      "text": "Outline phosphorylation of glucose (6C), splitting of fructose 1,6-bisphosphate (6C) into two triose phosphates (3C), and oxidation to pyruvate (3C) producing ATP and reduced NAD.",
+      "slideIndex": 1
+    },
+    {
+      "dotColor": "magenta",
+      "boldPrefix": "Link Reaction:",
+      "text": "Explain pyruvate entry into mitochondria when O₂ is available, and describe decarboxylation, dehydrogenation, and Coenzyme A transferring acetyl (2C) groups.",
+      "slideIndex": 2
+    },
+    {
+      "dotColor": "yellow",
+      "boldPrefix": "Krebs Cycle & Coenzymes:",
+      "text": "Outline citrate (6C) formation from oxaloacetate (4C) and acetyl CoA (2C), regeneration of oxaloacetate via decarboxylation and dehydrogenation, and how NAD and FAD transfer hydrogen to the inner membrane.",
+      "slideIndex": 3
+    },
+    {
+      "dotColor": "darkblue",
+      "boldPrefix": "Oxidative Phosphorylation:",
+      "text": "Explain H splitting into H⁺ and energetic e⁻, e⁻ energy pumping H⁺ across the inner membrane, H⁺ diffusing back via ATP synthase to make ATP, and O₂ forming water as final electron acceptor.",
+      "slideIndex": 4
+    },
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Mitochondria & Anaerobic Link:",
+      "text": "Relate mitochondrial structure to function and outline lactate fermentation (mammals) and ethanol fermentation (yeast) in anaerobic conditions.",
+      "slideIndex": 5
+    }
+  ],
+  "slides": [
+    {
+      "id": "aero-s0",
+      "type": "builtin",
+      "builtinDeck": "aerobic",
+      "builtinIndex": 0,
+      "title": "The Four Stages of Aerobic Respiration in a Cell",
+      "pillText": "Overview",
+      "pillColor": "blue",
+      "subtitle": "Click any stage in the cell to jump to its slide"
+    },
+    {
+      "id": "aero-s1",
+      "type": "builtin",
+      "builtinDeck": "aerobic",
+      "builtinIndex": 1,
+      "title": "Stage 1: Glycolysis (Cytoplasm)",
+      "pillText": "Stage 1",
+      "pillColor": "green",
+      "subtitle": "Cytoplasm (Cytosol)"
+    },
+    {
+      "id": "aero-s2",
+      "type": "builtin",
+      "builtinDeck": "aerobic",
+      "builtinIndex": 2,
+      "title": "Stage 2: The Link Reaction (Mitochondrial Matrix)",
+      "pillText": "Stage 2",
+      "pillColor": "magenta",
+      "subtitle": "Mitochondrial Matrix"
+    },
+    {
+      "id": "aero-s3",
+      "type": "builtin",
+      "builtinDeck": "aerobic",
+      "builtinIndex": 3,
+      "title": "Stage 3: The Krebs Cycle (Mitochondrial Matrix)",
+      "pillText": "Stage 3",
+      "pillColor": "yellow",
+      "subtitle": "Mitochondrial Matrix"
+    },
+    {
+      "id": "aero-s4",
+      "type": "builtin",
+      "builtinDeck": "aerobic",
+      "builtinIndex": 4,
+      "title": "Stage 4: Oxidative Phosphorylation (Inner Mitochondrial Membrane)",
+      "pillText": "Stage 4",
+      "pillColor": "darkblue",
+      "subtitle": "Inner Mitochondrial Membrane (Cristae)"
+    },
+    {
+      "id": "aero-s5",
+      "type": "builtin",
+      "builtinDeck": "aerobic",
+      "builtinIndex": 5,
+      "title": "Mitochondrial Structure-Function & ATP Balance Sheet",
+      "pillText": "Synthesis & Review",
+      "pillColor": "blue",
+      "subtitle": "Mitochondrial Structure, Complete ATP Balance Sheet & Self-Check",
+      "quizBank": [
+        {
+          "q": "Which stage(s) of aerobic respiration produce ATP directly by substrate-linked reactions?",
+          "options": [
+            "Glycolysis and Krebs cycle",
+            "Link reaction and Krebs cycle",
+            "Glycolysis and Link reaction",
+            "Oxidative phosphorylation only"
+          ],
+          "ans": 0,
+          "explain": "Correct! Substrate-linked ATP is made in Glycolysis (net 2) and the Krebs cycle (2 per glucose)."
+        },
+        {
+          "q": "Per molecule of glucose, how many reduced NAD and reduced FAD are oxidised in oxidative phosphorylation?",
+          "options": [
+            "2 reduced NAD and 2 reduced FAD",
+            "6 reduced NAD and 2 reduced FAD",
+            "10 reduced NAD and 2 reduced FAD (producing ~28 ATP)",
+            "10 reduced NAD and 6 reduced FAD"
+          ],
+          "ans": 2,
+          "explain": "Correct! 10 reduced NAD (25 ATP) + 2 reduced FAD (3 ATP) are oxidised, producing 28 ATP."
+        },
+        {
+          "q": "Where does a high concentration of H⁺ ions (lower pH) build up during chemiosmosis?",
+          "options": [
+            "Cell cytoplasm (cytosol)",
+            "Mitochondrial matrix",
+            "Intermembrane space of the mitochondrial envelope",
+            "Inside the nucleus"
+          ],
+          "ans": 2,
+          "explain": "Correct! Energy from electrons in the ETC pumps H⁺ from the matrix into the intermembrane space."
+        },
+        {
+          "q": "Why do both the Krebs cycle and Link reaction stop when oxygen is absent?",
+          "options": [
+            "Glucose can no longer enter the cell",
+            "Coenzyme A is denatured without oxygen",
+            "ETC stops, so reduced NAD and reduced FAD cannot be re-oxidised",
+            "ATP synthase reverses to break down pyruvate"
+          ],
+          "ans": 2,
+          "explain": "Correct! Without O₂ as final electron acceptor, the ETC halts and oxidised NAD/FAD run out in the matrix."
+        }
+      ]
+    }
+  ],
+  "board": "cambridge",
+  "qualification": "ial",
+  "subject": "AS & A Level Biology",
+  "topic": "Energy and Respiration",
+  "deliveryMode": "package",
+  "packagePath": "lessons/cambridge/ial/biology/energy-and-respiration/aerobic",
+  "hasJs": false,
+  "hasCss": false
+}

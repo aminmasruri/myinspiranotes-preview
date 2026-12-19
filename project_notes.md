@@ -7,9 +7,12 @@
 
 ## Current handoff
 
-- 2026-12-19 · Codex · **Idle**
-- Revised Naming Organic Molecules slides 2–4 in slides.html, lesson.js, lesson.css and lesson.json (20261219f). Propane progresses to an alcohol then a methyl branch. Ten selectable stems and nine alkane diagrams cover straight and branched chains.
-- Chrome checks passed at 1366, 360 and 320 px for the three structures, ten names, three alkane groups and 22 practice reveals. Checked desktop alignment of dimethylbutane isomers. No blockers. Await the next request.
+- 2026-12-19 · Antigravity · **Idle**
+- Completed the 3-part platform architecture refactor in `index.html`, `styles.css`, `app.js`, `data/site-data.json`, `data/site-data.js`, `scripts/export_scorm.py`, `lesson-starter-template/preview.html`, and `lessons/cambridge/ial/...` (`styles.css?v=20261219c`, `app.js?v=20261219c`, `data/site-data.js?v=20261219d`):
+  1. **3-Layer Layout & Framed Slide:** Moved `.player-bar` (`[data-player-part="controls"]`, holding Lesson Title + `Objectives | Pause | Annotate`) cleanly *outside* `[data-export-region="slide"]` and visually framed `.slide-frame` as a bordered rounded white card inside the `#eaf2f8` `.slide-workspace` stage (mirrored in `lesson-starter-template/preview.html`).
+  2. **5-Level Hierarchy (`Board/Qual → Subject → Unit → Topic → Lesson`):** Added recursive `topics` support across `app.js` (sidebar tree, search, landing views, multi-segment breadcrumbs, localStorage migration), `scripts/export_scorm.py` (`--list` & `--topic`), and nested `AS Level Chemistry → Organic Chemistry → Introduction to Organic Chemistry → lessons`.
+  3. **Slim `index.html` Shell (187 lines):** Extracted all 8 legacy inline decks (`energy`, `aerobic`, `mitochondrion`, `anaerobic`, `substrates`, `electrode-potentials`, `reproduction`, `meiosis`) into self-contained modular packages under `lessons/cambridge/ial/...` with local `assets/` and lazy mount initialization in `app.js`.
+- Verified with `node --check app.js`, `python scripts/export_scorm.py --list`, headless Chrome/Playwright across 1366px, 360px, and 320px (all 8 extracted lessons, Organic Chemistry 5-level navigation, player controls, framed slide geometry, zero overflow), and live unpacked SCORM 1.2 player-only rendering (`aerobic`, `meiosis`, `unit-as-organic-chemistry`). No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -122,3 +125,5 @@
 - 2026-12-19 — Added position explanations and anchored callouts to the naming lesson. Replaced simultaneous example underlines with six individual cards.
 
 - 2026-12-19 — Extended the naming stem list to dec- and added numbered alkane comparisons. References include intro_organic.pptx slides 42–45 and chem_as_organic.pdf p. 193.
+
+- 2026-12-19 — Completed 3-layer framed slide architecture (`.player-bar` outside pure `[data-export-region="slide"]` card, preserved in SCORM), added 5-level recursive `Unit → Topic → Lesson` hierarchy (`AS Level Chemistry → Organic Chemistry → Introduction to Organic Chemistry`), and extracted all 8 legacy inline decks out of `index.html` (now a 187-line shell) into self-contained modular packages under `lessons/cambridge/ial/...`.

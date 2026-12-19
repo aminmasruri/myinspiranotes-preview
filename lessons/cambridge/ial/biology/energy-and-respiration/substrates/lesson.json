@@ -1,0 +1,83 @@
+{
+  "id": "substrates",
+  "slug": "respiratory-substrates",
+  "status": "published",
+  "title": "Respiratory Substrates",
+  "smartObjective": "By the end of this lesson, you will be able to explain the relative energy densities of carbohydrates, lipids, and proteins, calculate Respiratory Quotient (RQ) values from equations, and use a virtual respirometer to measure O₂ uptake and determine RQ.",
+  "indicators": [
+    {
+      "dotColor": "magenta",
+      "boldPrefix": "Energy Values of Substrates:",
+      "text": "Explain why lipids (39.4 kJ g⁻¹) release more than twice as much energy per gram as carbohydrates (15.8 kJ g⁻¹) and proteins (17.0 kJ g⁻¹).",
+      "slideIndex": 0
+    },
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Respiratory Quotient (RQ):",
+      "text": "State RQ = CO₂ produced / O₂ taken in and follow step-by-step calculations from balanced respiration equations.",
+      "slideIndex": 1
+    },
+    {
+      "dotColor": "green",
+      "boldPrefix": "Calculate RQ Values:",
+      "text": "Calculate RQ to 2 decimal places from balanced equations and identify the respiratory substrate.",
+      "slideIndex": 2
+    },
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Respirometer Practical Simulator:",
+      "text": "Measure O₂ uptake with KOH and net gas change without KOH at controlled temperatures to determine RQ of seeds and invertebrates.",
+      "slideIndex": 3
+    }
+  ],
+  "slides": [
+    {
+      "id": "sub-s0",
+      "type": "builtin",
+      "builtinDeck": "substrates",
+      "builtinIndex": 0,
+      "title": "Respiratory Substrates: Relative Energy Values",
+      "pillText": "12.5 Respiratory Substrates",
+      "pillColor": "blue",
+      "subtitle": "Comparing carbohydrates, lipids & proteins by energy density (kJ g⁻¹)"
+    },
+    {
+      "id": "sub-s1",
+      "type": "builtin",
+      "builtinDeck": "substrates",
+      "builtinIndex": 1,
+      "title": "Respiratory Quotient (RQ): Step-by-Step Calculation",
+      "pillText": "Respiratory Quotient (RQ)",
+      "pillColor": "blue",
+      "subtitle": "Step-by-step RQ calculation from balanced respiration equations"
+    },
+    {
+      "id": "sub-s2",
+      "type": "builtin",
+      "builtinDeck": "substrates",
+      "builtinIndex": 2,
+      "title": "Exercise: Calculating Respiratory Quotient (RQ)",
+      "pillText": "RQ Exercise",
+      "pillColor": "green",
+      "subtitle": "Calculate RQ to 2 d.p. from balanced equations & identify the substrate"
+    },
+    {
+      "id": "sub-s3",
+      "type": "builtin",
+      "builtinDeck": "substrates",
+      "builtinIndex": 3,
+      "title": "Practical Simulator: Respirometer (O₂ Uptake & RQ)",
+      "pillText": "Virtual Practical",
+      "pillColor": "magenta",
+      "subtitle": "Measure O₂ uptake (Run 1: with KOH) & net gas change (Run 2: no KOH) to determine RQ"
+    }
+  ],
+  "board": "cambridge",
+  "qualification": "ial",
+  "subject": "AS & A Level Biology",
+  "topic": "Energy and Respiration",
+  "deliveryMode": "package",
+  "packagePath": "lessons/cambridge/ial/biology/energy-and-respiration/substrates",
+  "hasJs": false,
+  "hasCss": false
+}

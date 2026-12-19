@@ -1,0 +1,130 @@
+{
+  "id": "mitochondrion",
+  "slug": "mitochondrion",
+  "status": "published",
+  "title": "Mitochondrion",
+  "smartObjective": "By the end of this lesson, you will be able to identify the ultrastructure of a mitochondrion on a transmission electron micrograph (TEM) and relate each structure—outer membrane, cristae, intermembrane space, and matrix—to its role in aerobic respiration.",
+  "indicators": [
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Mitochondrial Ultrastructure (TEM):",
+      "text": "Identify the smooth outer membrane, folded inner membrane (cristae), intermembrane space, and granular matrix on a labelled TEM micrograph.",
+      "slideIndex": 0
+    },
+    {
+      "dotColor": "green",
+      "boldPrefix": "Structure–Function Links:",
+      "text": "Explain how cristae surface area, 9 nm stalked ATP synthase particles, low intermembrane pH, and 70S ribosomes/circular DNA support mitochondrial function.",
+      "slideIndex": 1
+    }
+  ],
+  "slides": [
+    {
+      "id": "mito-s0",
+      "type": "builtin",
+      "builtinDeck": "mitochondrion",
+      "builtinIndex": 0,
+      "title": "Mitochondrial Structure & Function (TEM)",
+      "pillText": "12.3 Mitochondrion",
+      "pillColor": "blue",
+      "subtitle": "0.5–1.0 µm diameter • TEM ×15 000"
+    },
+    {
+      "id": "mito-s1",
+      "type": "builtin",
+      "builtinDeck": "mitochondrion",
+      "builtinIndex": 1,
+      "title": "Practice: Mitochondrial Structure & Function",
+      "pillText": "Practice",
+      "pillColor": "green",
+      "subtitle": "Match mitochondrial structures to functions & test TEM interpretation",
+      "classifierChoices": [
+        "Outer Membrane",
+        "Inner Membrane (Cristae)",
+        "Intermembrane Space",
+        "Matrix"
+      ],
+      "classifierItems": [
+        {
+          "prompt": "Site of the link reaction and Krebs cycle; contains 70S ribosomes and circular DNA",
+          "ans": 3,
+          "explain": "The mitochondrial matrix holds Krebs/link enzymes, 70S ribosomes, and circular mitochondrial DNA."
+        },
+        {
+          "prompt": "Folded into cristae to increase surface area for ETC carriers and stalked ATP synthase",
+          "ans": 1,
+          "explain": "The folded inner membrane (cristae) houses electron transport carriers and 9 nm stalked ATP synthase particles."
+        },
+        {
+          "prompt": "Smooth envelope layer that is relatively permeable to pyruvate, O₂, CO₂, ATP, and ADP",
+          "ans": 0,
+          "explain": "The smooth outer membrane is permeable to small respiratory substrates and products."
+        },
+        {
+          "prompt": "Narrow compartment that develops a high H⁺ concentration (lower pH) during chemiosmosis",
+          "ans": 2,
+          "explain": "Protons pumped from the matrix accumulate in the intermembrane space, lowering its pH."
+        },
+        {
+          "prompt": "Studded with 9 nm spherical stalked particles visible under high-power electron microscopy",
+          "ans": 1,
+          "explain": "The 9 nm stalked particles projecting from the inner membrane (cristae) into the matrix are ATP synthase."
+        }
+      ],
+      "quizBank": [
+        {
+          "q": "Why do mitochondria in active cells (such as liver or muscle cells) have longer, more densely packed cristae?",
+          "options": [
+            "To store more glycogen granules inside the organelle",
+            "To provide a larger surface area for electron transport chains and ATP synthase, enabling faster ATP synthesis",
+            "To make the outer membrane impermeable to oxygen",
+            "To increase the volume of the cytoplasm occupied by ribosomes"
+          ],
+          "ans": 1,
+          "explain": "Correct! Denser cristae maximise surface area for ETC proteins and ATP synthase, meeting high ATP demand."
+        },
+        {
+          "q": "What are the tiny ~9 nm spherical stalked particles attached to the inner mitochondrial membrane?",
+          "options": [
+            "70S ribosomes",
+            "ATP synthase enzymes",
+            "Circular DNA loops",
+            "Glycogen granules"
+          ],
+          "ans": 1,
+          "explain": "Correct! Those 9 nm stalked spheres are the enzyme ATP synthase (responsible for chemiosmotic ATP synthesis)."
+        },
+        {
+          "q": "Why does the intermembrane space usually have a lower pH than the mitochondrial matrix?",
+          "options": [
+            "CO₂ dissolves in the intermembrane space during glycolysis",
+            "H⁺ ions (protons) are actively pumped across the inner membrane into the intermembrane space",
+            "Lactate accumulates inside the intermembrane space",
+            "70S ribosomes release acidic amino acids there"
+          ],
+          "ans": 1,
+          "explain": "Correct! High [H⁺] in the intermembrane space creates high acidity (low pH) and drives chemiosmosis."
+        },
+        {
+          "q": "Which features inside the mitochondrial matrix support the endosymbiotic theory that mitochondria evolved from prokaryotes?",
+          "options": [
+            "Smooth outer membrane and linear chromosomes",
+            "70S ribosomes and circular DNA",
+            "80S ribosomes and nuclear pores",
+            "Phospholipid bilayer and cellulose cell wall"
+          ],
+          "ans": 1,
+          "explain": "Correct! Small 70S ribosomes and circular DNA match prokaryotic cells."
+        }
+      ]
+    }
+  ],
+  "board": "cambridge",
+  "qualification": "ial",
+  "subject": "AS & A Level Biology",
+  "topic": "Energy and Respiration",
+  "deliveryMode": "package",
+  "packagePath": "lessons/cambridge/ial/biology/energy-and-respiration/mitochondrion",
+  "hasJs": false,
+  "hasCss": false
+}

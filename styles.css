@@ -5294,37 +5294,52 @@ body.security-protected .landing-card-media svg {
 }
 
 
-/* The frame is the exportable slide. Player chrome sits outside it. */
+/* Layer 2 (Player Stage + Controls) wraps Layer 3 (Pure Exportable Slide Card). */
 .slide-workspace {
   display: flex;
+  flex-direction: column;
   flex: 1;
   min-height: 0;
   min-width: 0;
-  background: #f4f8fb;
+  background: #eaf2f8;
+  padding: 0 clamp(8px, 1.4vw, 18px) clamp(8px, 1.2vw, 14px);
+  gap: 6px;
 }
 .home-mode .slide-workspace { display: none; }
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 2px 2px;
+  position: relative;
+  z-index: 15;
+  flex: none;
+}
+.player-bar .slide-canvas-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.player-dock-sep {
+  width: 1px;
+  height: 22px;
+  background: #c5d9e8;
+  margin: 0 2px;
+  flex: none;
+}
 .slide-frame {
   flex: 1;
   min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background: white;
-}
-.slide-title-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 5px clamp(10px, 2vw, 26px);
-  background: #f4f8fb;
-  border-bottom: 1px solid #d3e2ec;
-}
-.slide-title-row .slide-canvas-title {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
+  background: #ffffff;
+  border: 1.5px solid #c6dbe8;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(12, 53, 77, 0.06);
+  overflow: hidden;
 }
 .ink-dock, #inkTools {
   display: flex;
@@ -5415,8 +5430,11 @@ body:not(.animations-paused) #toggleAnimBtn .play-icon,
 }
 .slide-ink.drawing { pointer-events: auto; touch-action: none; cursor: crosshair; }
 @media (max-width: 640px) {
-  .slide-title-row { gap: 6px; padding: 7px 8px; }
-  .ink-dock { gap: 1px; }
+  .slide-workspace { padding: 0 6px 6px; gap: 4px; }
+  .player-bar { gap: 6px; padding: 5px 2px 1px; }
+  .slide-frame { border-radius: 10px; }
+  .ink-dock { gap: 2px; }
+  .player-dock-sep { margin: 0 1px; }
   .ink-dock > button { padding: 0; }
 }
 
@@ -5477,4 +5495,4 @@ body:not(.animations-paused) #toggleAnimBtn .play-icon,
 }
 .slide-banner > .player-slide-heading { margin-right: auto; }
 .slide-title-group > .stage-pill[hidden] { display: none; }
-.slide-frame:has(.fg-slide.active) .slide-canvas-title { text-transform: uppercase; }
+.slide-workspace:has(.fg-slide.active) .slide-canvas-title { text-transform: uppercase; }

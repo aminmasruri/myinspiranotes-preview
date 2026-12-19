@@ -1,0 +1,275 @@
+{
+  "id": "energy",
+  "slug": "energy",
+  "status": "published",
+  "title": "Energy",
+  "smartObjective": "By the end of this lesson, you will be able to outline why living organisms require energy, describe the molecular structure and stepwise hydrolysis of ATP, ADP, and AMP, and explain why ATP is suited as the universal energy currency of cells.",
+  "indicators": [
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Need for Energy:",
+      "text": "Outline the need for energy in living organisms, illustrated by active transport, movement, and anabolic reactions such as DNA replication and protein synthesis.",
+      "slideIndex": 0
+    },
+    {
+      "dotColor": "green",
+      "boldPrefix": "Apply Energy Concepts:",
+      "text": "Classify real cellular scenarios into active transport, movement, or anabolic reactions and distinguish cellular respiration from combustion.",
+      "slideIndex": 1
+    },
+    {
+      "dotColor": "magenta",
+      "boldPrefix": "ATP, ADP, AMP & Currency Features:",
+      "text": "Describe ATP as a phosphorylated nucleotide (adenine, ribose, 3 phosphates), state its stepwise hydrolysis energy (30.5, 30.5, 14.2 kJ mol⁻¹), and explain why it is the universal energy currency.",
+      "slideIndex": 2
+    },
+    {
+      "dotColor": "yellow",
+      "boldPrefix": "ATP Synthesis & Practice:",
+      "text": "State that ATP is synthesised by substrate-linked reactions and chemiosmosis (mitochondria and chloroplasts) and solve ATP structure and hydrolysis practice questions.",
+      "slideIndex": 3
+    }
+  ],
+  "slides": [
+    {
+      "id": "energy-s0",
+      "type": "builtin",
+      "builtinDeck": "energy",
+      "builtinIndex": 0,
+      "title": "The Need for Energy in Living Organisms",
+      "pillText": "12.1 Energy",
+      "pillColor": "blue",
+      "subtitle": "Source of cellular energy and what living organisms use it for"
+    },
+    {
+      "id": "energy-s1",
+      "type": "builtin",
+      "builtinDeck": "energy",
+      "builtinIndex": 1,
+      "title": "Practice: The Need for Energy",
+      "pillText": "Practice 1",
+      "pillColor": "green",
+      "subtitle": "Classify cellular processes & test your understanding of cellular energy",
+      "classifierChoices": [
+        "Active Transport",
+        "Movement",
+        "Anabolic Reaction"
+      ],
+      "classifierItems": [
+        {
+          "prompt": "Pumping mineral ions from soil into root hair cells against a concentration gradient",
+          "ans": 0,
+          "explain": "Active transport uses membrane carrier pumps and ATP to move ions against their concentration gradient."
+        },
+        {
+          "prompt": "Synthesising a new DNA strand during DNA replication before cell division",
+          "ans": 2,
+          "explain": "DNA replication joins small nucleotides into a large polymer — a classic anabolic reaction."
+        },
+        {
+          "prompt": "Transporting a newly made protein in a vesicle from a ribosome to the Golgi apparatus",
+          "ans": 1,
+          "explain": "Intracellular transport of proteins and organelles is an example of cellular movement requiring ATP."
+        },
+        {
+          "prompt": "Joining amino acids on ribosomes during protein synthesis",
+          "ans": 2,
+          "explain": "Building polypeptides from amino acids is an anabolic reaction that requires energy from ATP."
+        },
+        {
+          "prompt": "Contraction of skeletal muscle fibres during sprinting",
+          "ans": 1,
+          "explain": "Muscle contraction is whole-tissue/organ movement powered directly by ATP hydrolysis."
+        },
+        {
+          "prompt": "Sodium-potassium (Na⁺/K⁺) pump restoring ion gradients across a neurone membrane",
+          "ans": 0,
+          "explain": "Moving Na⁺ and K⁺ against their concentration gradients is active transport."
+        }
+      ],
+      "quizBank": [
+        {
+          "q": "Why does cellular respiration release energy from glucose in many small enzyme-catalysed steps rather than in one step like combustion?",
+          "options": [
+            "So energy is released in small quantities that can be trapped in ATP without damaging cells with sudden heat",
+            "Because glucose cannot react with oxygen unless temperatures exceed 100 °C",
+            "So that zero heat energy is ever lost from living organisms",
+            "Because enzymes can only catalyse catabolic reactions in plants"
+          ],
+          "ans": 0,
+          "explain": "Correct! Small controlled steps allow energy to be trapped in ATP while preventing destructive heat release."
+        },
+        {
+          "q": "Which of the following is an example of an anabolic reaction?",
+          "options": [
+            "Hydrolysis of starch into maltose",
+            "Breakdown of glucose to pyruvate in glycolysis",
+            "Synthesis of proteins from amino acids",
+            "Diffusion of oxygen across alveolar walls"
+          ],
+          "ans": 2,
+          "explain": "Correct! Anabolic reactions build large complex molecules (like proteins and DNA) from smaller ones."
+        },
+        {
+          "q": "For most living organisms, where does the energy locked in organic nutrients originally come from?",
+          "options": [
+            "Geothermal heat absorbed by roots",
+            "Sunlight captured by photosynthetic organisms",
+            "Inorganic phosphate ions in drinking water",
+            "Oxygen gas diffusing from the atmosphere"
+          ],
+          "ans": 1,
+          "explain": "Correct! Autotrophs capture sunlight in photosynthesis and transfer it to chemical potential energy in organic molecules."
+        },
+        {
+          "q": "What useful role does the small amount of heat lost during cellular respiration play in mammals and birds?",
+          "options": [
+            "It directly phosphorylates ADP to ATP",
+            "It helps maintain a constant body temperature",
+            "It replaces the need for active transport",
+            "It drives photosynthesis inside mitochondria"
+          ],
+          "ans": 1,
+          "explain": "Correct! Heat released during metabolic steps helps endothermic animals regulate their body temperature."
+        }
+      ]
+    },
+    {
+      "id": "energy-s2",
+      "type": "builtin",
+      "builtinDeck": "energy",
+      "builtinIndex": 2,
+      "title": "Structure of ATP, ADP, AMP & Universal Energy Currency",
+      "pillText": "12.1 ATP Structure",
+      "pillColor": "magenta",
+      "subtitle": "Click ATP, ADP, or AMP to compare their chemical structure & energy released per phosphate removed"
+    },
+    {
+      "id": "energy-s3",
+      "type": "builtin",
+      "builtinDeck": "energy",
+      "builtinIndex": 3,
+      "title": "Practice: Structure of ATP, ADP & AMP",
+      "pillText": "Practice 2",
+      "pillColor": "magenta",
+      "subtitle": "Match ATP / ADP / AMP components, calculate hydrolysis energy & self-check",
+      "classifierItems": [
+        {
+          "prompt": "Which three components make up one molecule of ATP?",
+          "choices": [
+            "Adenine + deoxyribose + 3 phosphates",
+            "Adenine + ribose + 3 phosphates",
+            "Thymine + ribose + 2 phosphates"
+          ],
+          "ans": 1,
+          "explain": "ATP is a phosphorylated nucleotide made of adenine (base), ribose (pentose sugar), and 3 phosphate groups."
+        },
+        {
+          "prompt": "What makes up the nucleoside 'Adenosine'?",
+          "choices": [
+            "Adenine + ribose",
+            "Adenine + 1 phosphate",
+            "Ribose + 3 phosphates"
+          ],
+          "ans": 0,
+          "explain": "Adenosine = Adenine + Ribose (without any phosphate groups attached)."
+        },
+        {
+          "prompt": "How much energy is released when 1 mole of ATP is hydrolysed to ADP + Pᵢ?",
+          "choices": [
+            "14.2 kJ mol⁻¹",
+            "30.5 kJ mol⁻¹",
+            "61.0 kJ mol⁻¹"
+          ],
+          "ans": 1,
+          "explain": "Removing the terminal phosphate from ATP to form ADP releases 30.5 kJ mol⁻¹."
+        },
+        {
+          "prompt": "Total energy released if 1 mole of ATP is hydrolysed step-by-step all the way to AMP + 2 Pᵢ?",
+          "choices": [
+            "30.5 kJ mol⁻¹",
+            "44.7 kJ mol⁻¹",
+            "61.0 kJ mol⁻¹"
+          ],
+          "ans": 2,
+          "explain": "ATP → ADP (30.5) + ADP → AMP (30.5) = 61.0 kJ mol⁻¹."
+        },
+        {
+          "prompt": "How much energy is released when the final phosphate is removed from AMP to form Adenosine?",
+          "choices": [
+            "14.2 kJ mol⁻¹",
+            "30.5 kJ mol⁻¹",
+            "75.2 kJ mol⁻¹"
+          ],
+          "ans": 0,
+          "explain": "AMP → Adenosine + Pᵢ releases only 14.2 kJ mol⁻¹ (bringing ATP → Adenosine total to 75.2 kJ mol⁻¹)."
+        }
+      ],
+      "quizBank": [
+        {
+          "q": "Which equation correctly represents the synthesis (formation) of ATP from ADP?",
+          "options": [
+            "ADP + Pᵢ + energy → ATP + H₂O",
+            "ADP + H₂O → ATP + Pᵢ + 30.5 kJ mol⁻¹",
+            "AMP + Pᵢ → ATP + H₂O",
+            "ATP + H₂O → ADP + Pᵢ"
+          ],
+          "ans": 0,
+          "explain": "Correct! Forming ATP from ADP and inorganic phosphate (Pᵢ) is a condensation reaction requiring energy."
+        },
+        {
+          "q": "Which statement best explains why ATP is stable enough to act as the universal energy currency in cells?",
+          "options": [
+            "It is insoluble in water so it stays locked in membranes",
+            "It is relatively stable at normal cellular pH and does not break down unless an enzyme such as ATPase is present",
+            "It releases all 2870 kJ mol⁻¹ of glucose energy in one burst",
+            "Cells store several kilograms of ATP in vacuoles for long-term use"
+          ],
+          "ans": 1,
+          "explain": "Correct! ATP is small, water-soluble, and stable at cellular pH until hydrolysed by ATPase where needed."
+        },
+        {
+          "q": "By which two main processes is ATP synthesised in living cells?",
+          "options": [
+            "Diffusion and osmosis",
+            "Substrate-linked reactions and chemiosmosis (in mitochondria and chloroplasts)",
+            "Hydrolysis and deamination",
+            "Active transport and endocytosis"
+          ],
+          "ans": 1,
+          "explain": "Correct! ATP is synthesised by transfer of phosphate in substrate-linked reactions and by chemiosmosis in membranes of mitochondria and chloroplasts."
+        },
+        {
+          "q": "Why must cells synthesise ATP continuously throughout the day?",
+          "options": [
+            "Cells only hold a small pool (~50–200 g in the human body) and constantly recycle over 50 kg/day via the ATP–ADP cycle",
+            "ATP is permanently excreted in urine after one hydrolysis",
+            "ATP can only be made during daylight hours in humans",
+            "ADP cannot be phosphorylated back into ATP"
+          ],
+          "ans": 0,
+          "explain": "Correct! Cells cannot build up large stores of ATP, so ADP and Pᵢ are constantly recycled back into ATP."
+        },
+        {
+          "q": "How does the structure of ATP differ from a standard RNA nucleotide (like AMP)?",
+          "options": [
+            "ATP contains thymine instead of adenine",
+            "ATP contains deoxyribose instead of ribose",
+            "ATP has three terminal phosphate groups linked in a linear sequence instead of one",
+            "ATP contains no nitrogenous base"
+          ],
+          "ans": 2,
+          "explain": "Correct! ATP is a phosphorylated nucleotide with three linear phosphate groups (AMP has 1, ADP has 2, ATP has 3)."
+        }
+      ]
+    }
+  ],
+  "board": "cambridge",
+  "qualification": "ial",
+  "subject": "AS & A Level Biology",
+  "topic": "Energy and Respiration",
+  "deliveryMode": "package",
+  "packagePath": "lessons/cambridge/ial/biology/energy-and-respiration/energy",
+  "hasJs": false,
+  "hasCss": false
+}

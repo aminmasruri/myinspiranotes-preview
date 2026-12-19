@@ -1,0 +1,490 @@
+<!-- SUBSTRATES SLIDE 0: ENERGY DENSITY -->
+<section class="slide active" data-index="0" data-title="Respiratory Substrates: Relative Energy Values">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill blue">12.5 Respiratory Substrates</span>
+      <span class="location-tag">&#128293; Comparing carbohydrates, lipids &amp; proteins by energy density (kJ g&#8315;&#185;)</span>
+    </div>
+  </div>
+
+  <div class="slide-grid energy-wide-grid">
+    <div class="figure-card">
+      <div class="figure-svg-wrap">
+        <svg viewBox="0 0 820 260" id="substratesOverviewSvg" role="img" aria-label="Relative energy densities of carbohydrates, lipids, and proteins">
+          <rect x="6" y="6" width="808" height="248" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+
+          <!-- Energy Density Bar Chart -->
+          <rect x="24" y="20" width="772" height="220" rx="12" fill="#ffffff" stroke="#d8e5ee" stroke-width="1.6" />
+          <text x="42" y="48" font-size="14" font-weight="800" fill="#0c354d">Relative Energy Values (Energy Density / kJ g&#8315;&#185;)</text>
+
+          <!-- Lipid -->
+          <text x="42" y="92" font-size="13" font-weight="800" fill="#b8296b">Lipid (Triglyceride)</text>
+          <rect x="210" y="73" width="490" height="28" rx="8" fill="#b8296b" />
+          <text x="712" y="92" font-size="13.5" font-weight="800" fill="#b8296b">39.4 kJ g&#8315;&#185;</text>
+
+          <!-- Protein -->
+          <text x="42" y="140" font-size="13" font-weight="800" fill="#20719c">Protein</text>
+          <rect x="210" y="121" width="212" height="28" rx="8" fill="#20719c" />
+          <text x="434" y="140" font-size="13.5" font-weight="800" fill="#20719c">17.0 kJ g&#8315;&#185;</text>
+
+          <!-- Carbohydrate -->
+          <text x="42" y="188" font-size="13" font-weight="800" fill="#248a62">Carbohydrate</text>
+          <rect x="210" y="169" width="197" height="28" rx="8" fill="#248a62" />
+          <text x="419" y="188" font-size="13.5" font-weight="800" fill="#248a62">15.8 kJ g&#8315;&#185;</text>
+
+          <text x="410" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a6375">More hydrogen (H) atoms per gram &rarr; more reduced NAD &amp; FAD &rarr; more ATP via oxidative phosphorylation</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="info-card highlight-magenta">
+        <h3>Why Lipids Yield &gt;2&times; Energy</h3>
+        <p style="font-size:12.5px; line-height:1.5; color:var(--text-primary);">
+          Most ATP comes from oxidising H in the electron transport chain to form water. Triglycerides contain far more <strong>hydrogen atoms per gram</strong> (more reduced C&ndash;H bonds) than carbohydrates, producing more reduced NAD/FAD and <strong>39.4 kJ g<sup>&minus;1</sup></strong>.
+        </p>
+      </div>
+
+      <div class="info-card highlight-blue">
+        <h3>Order of Substrate Use</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <span class="step-badge green">1</span>
+            <div><strong>Carbohydrates:</strong> Glucose is used first; immediate energy supply.</div>
+          </li>
+          <li class="step-item">
+            <span class="step-badge magenta">2</span>
+            <div><strong>Lipids:</strong> Broken into fatty acids (2C acetyl units &rarr; Krebs cycle) &amp; glycerol.</div>
+          </li>
+          <li class="step-item">
+            <span class="step-badge">3</span>
+            <div><strong>Proteins (Last Resort):</strong> Amino acids are <strong>deaminated</strong> (urea excreted) before carbon skeletons enter respiration.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSTRATES SLIDE 1: RESPIRATORY QUOTIENT (RQ) STEP-BY-STEP -->
+<section class="slide" data-index="1" data-title="Respiratory Quotient (RQ): Step-by-Step Calculation">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill blue">Respiratory Quotient (RQ)</span>
+      <span class="location-tag">&#128202; Step-by-step RQ calculation from balanced respiration equations</span>
+    </div>
+  </div>
+
+  <div class="slide-grid energy-wide-grid">
+    <div class="figure-card rq-scroll-card">
+      <div class="rq-calc-card" id="rqCalcCard">
+        <div class="rq-calc-head">
+          <h3>Step-by-Step RQ Calculator</h3>
+          <span class="rq-formula-chip">RQ = CO&#8322; produced &divide; O&#8322; taken in</span>
+        </div>
+        <div class="rq-calc-row">
+          <span class="rq-ctl-label">Equation:</span>
+          <div class="rq-eq-tabs" id="rqEqTabs"></div>
+        </div>
+        <div class="rq-calc-row">
+          <button type="button" class="step-walk-btn" id="rqWalkBtn">&#9654; Step-by-Step Process</button>
+          <div class="figure-controls" id="rqStepBtns"></div>
+        </div>
+        <div class="rq-calc-stage" id="rqCalcStage"></div>
+        <div class="rq-ref-row" id="rqRefRow"></div>
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="info-card highlight-yellow">
+        <h3>What RQ Tells Us</h3>
+        <p style="font-size:12.5px; line-height:1.5; color:var(--text-primary);">
+          RQ identifies which substrate is being respired (<strong>0.7</strong> lipid, <strong>0.9</strong> protein, <strong>1.0</strong> carbohydrate). Values <strong>&gt; 1.0</strong> indicate <strong>anaerobic respiration</strong> (extra CO<sub>2</sub> released without O<sub>2</sub> uptake) or an oxygen-rich organic acid.
+        </p>
+      </div>
+
+      <div class="info-card highlight-blue">
+        <h3>How to Calculate RQ</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <span class="step-badge">1</span>
+            <div>Check the respiration equation is <strong>balanced</strong>.</div>
+          </li>
+          <li class="step-item">
+            <span class="step-badge magenta">2</span>
+            <div>Read the coefficient of <strong>CO<sub>2</sub></strong> (products) and <strong>O<sub>2</sub></strong> (reactants).</div>
+          </li>
+          <li class="step-item">
+            <span class="step-badge green">3</span>
+            <div>Divide <strong>CO<sub>2</sub> &divide; O<sub>2</sub></strong> (same ratio for molecules, moles, or gas volumes per unit time).</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card highlight-magenta">
+        <h3>Why Lipids Have Lower RQ (~0.7)</h3>
+        <p style="font-size:12.2px; line-height:1.48; color:var(--text-primary);">
+          Lipids have a much higher <strong>H : O ratio</strong> than carbohydrates, so far more external <strong>O<sub>2</sub></strong> is needed to oxidise all the hydrogen to water per CO<sub>2</sub> produced.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSTRATES SLIDE 2: RQ CALCULATION EXERCISE -->
+<section class="slide" data-index="2" data-title="Exercise: Calculating Respiratory Quotient (RQ)">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill green">RQ Exercise</span>
+      <span class="location-tag">&#128290; Calculate RQ to 2 d.p. from balanced equations &amp; identify the substrate</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="stage-pill green" id="rqExerciseScore">0 / 6</span>
+      <button class="ctrl-btn" id="resetRqExerciseBtn">&#8635; Reset Exercise</button>
+    </div>
+  </div>
+
+  <div class="rq-exercise-grid" id="rqExerciseGrid"></div>
+</section>
+
+<!-- SUBSTRATES SLIDE 3: VIRTUAL RESPIROMETER SIMULATOR -->
+<section class="slide" data-index="3" data-title="Practical Simulator: Differential Respirometer (O&#8322; Uptake, RQ &amp; Temperature)">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill magenta">Virtual Practical 12.1</span>
+      <span class="location-tag" id="respBannerTag">&#129514; Measure O&#8322; uptake rate (with KOH), calculate RQ, or plot rate vs temperature</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+      <div class="resp-inv-tabs" role="tablist" aria-label="Investigation Mode">
+        <button type="button" class="ctrl-btn active" id="respTabRqBtn" data-inv="rq" role="tab" aria-selected="true">RQ Investigation</button>
+        <button type="button" class="ctrl-btn accent-green" id="respTabTempBtn" data-inv="temp" role="tab" aria-selected="false">Temperature &amp; Graph</button>
+      </div>
+      <button class="step-walk-btn" id="respRunBtn">&#9654; Run 2-Min Trial</button>
+      <button class="ctrl-btn accent-green" id="respLevelSyringeBtn" disabled title="Push syringe plunger to level manometer fluid back to 0 mm">Level Fluid</button>
+      <button class="ctrl-btn" id="respResetBtn">&#8635; Reset</button>
+    </div>
+  </div>
+
+  <div class="slide-grid energy-wide-grid">
+    <!-- Left Column: Apparatus View & Temperature Graph View -->
+    <div class="figure-card resp-figure-card">
+      <div class="figure-toolbar resp-view-toolbar" id="respViewToolbar">
+        <span style="font-size:11.5px; font-weight:800; color:var(--dark-blue);" id="respViewTitle">Differential Respirometer</span>
+        <div class="resp-view-switch">
+          <button type="button" class="ctrl-btn active" id="respViewApparatusBtn" data-view="apparatus">Apparatus</button>
+          <button type="button" class="ctrl-btn accent-magenta" id="respViewGraphBtn" data-view="graph">Temperature Graph <span class="resp-count-badge" id="respGraphCountBadge">0/7</span></button>
+        </div>
+      </div>
+
+      <div class="figure-svg-wrap" id="respApparatusWrap">
+        <svg viewBox="0 0 820 465" id="respirometerSvg" role="img" aria-label="Textbook differential respirometer with experimental tube, rubber bungs, screw-clip, capillary U-tube manometer, control thermobarometer tube, 1 cm3 graduated syringe, three-way tap, and thermostatic water bath">
+          <rect x="6" y="6" width="808" height="453" rx="14" fill="#ffffff" stroke="#c5d9e8" stroke-width="1.8" />
+
+          <!-- Top Live Readout Banner -->
+          <rect x="234" y="14" width="318" height="50" rx="11" fill="#0c354d" />
+          <text x="393" y="34" text-anchor="middle" font-size="11.2" font-weight="800" fill="#fff5bf" id="respLiveReadout">Ready (Equilibrated) &mdash; Click &ldquo;Run 2-Min Trial&rdquo;</text>
+          <text x="393" y="52" text-anchor="middle" font-size="10.2" font-weight="700" fill="#7fd1b0" id="respLiveSub">Manometer: 0.0 mm &bull; Syringe: 0.00 cm&#179; &bull; Rate: 0.00 cm&#179; min&#8315;&#185;</text>
+
+          <!-- ================= THERMOSTATIC WATER BATH BEAKER ================= -->
+          <!-- Water fill inside beaker -->
+          <path d="M 146 212 Q 280 209 400 212 T 666 212 L 666 426 Q 666 436 656 436 L 156 436 Q 146 436 146 426 Z" fill="#dcf0fa" id="respWaterBath" />
+          <path d="M 146 212 Q 280 209 400 212 T 666 212" fill="none" stroke="#6db3d8" stroke-width="1.8" />
+          <!-- Glass beaker walls with flared lip -->
+          <path d="M 138 192 Q 146 194 146 202 L 146 426 Q 146 436 158 436 L 654 436 Q 666 436 666 426 L 666 202 Q 666 194 674 192" fill="none" stroke="#335c75" stroke-width="2.4" stroke-linecap="round" />
+          <text x="400" y="451" text-anchor="middle" font-size="10.8" font-weight="800" fill="#195c80" id="respTempLabel">Thermostatic Water Bath: 25 &deg;C (keeps temperature constant; equilibrate 5 min before closing clip)</text>
+
+          <!-- Immersed Thermometer (left inside edge of water bath, x=158) -->
+          <rect x="155" y="164" width="6" height="196" rx="3" fill="#ffffff" stroke="#4a6375" stroke-width="1.3" />
+          <circle cx="158" cy="364" r="6.5" fill="#d92d20" stroke="#4a6375" stroke-width="1.3" />
+          <line x1="158" y1="360" x2="158" y2="256" stroke="#d92d20" stroke-width="3.2" stroke-linecap="round" id="respThermColumn" />
+
+          <!-- ================= LEFT: EXPERIMENTAL BOILING TUBE ================= -->
+          <!-- Glass boiling tube with round bottom (x=176..268, y=168..418) -->
+          <path d="M 172 168 Q 176 170 176 176 L 176 374 A 46 42 0 0 0 268 374 L 268 176 Q 268 170 272 168" fill="#ffffff" fill-opacity="0.93" stroke="#0c354d" stroke-width="2.3" />
+
+          <!-- Bottom Absorbent Layer (Soda lime / KOH or Inert Water/Beads) -->
+          <path d="M 178 352 L 266 352 L 266 374 A 44 40 0 0 1 178 374 Z" fill="#fce8f2" stroke="#b8296b" stroke-width="1.4" id="respKohTray" />
+          <g id="respKohPellets" fill="#e38ab3" opacity="0.75">
+            <circle cx="192" cy="366" r="3.5" /><circle cx="204" cy="369" r="3.8" /><circle cx="218" cy="365" r="3.5" />
+            <circle cx="232" cy="370" r="3.8" /><circle cx="246" cy="366" r="3.5" /><circle cx="255" cy="374" r="3.2" />
+            <circle cx="198" cy="382" r="3.8" /><circle cx="212" cy="386" r="4" /><circle cx="226" cy="384" r="3.8" />
+            <circle cx="240" cy="383" r="3.8" /><circle cx="208" cy="398" r="3.6" /><circle cx="222" cy="401" r="3.8" /><circle cx="235" cy="397" r="3.5" />
+          </g>
+
+          <!-- Corrugated Wire Gauze Platform (y=320) -->
+          <line x1="178" y1="324" x2="266" y2="324" stroke="#475569" stroke-width="1.8" />
+          <path d="M 178 320 Q 183.5 314 189 320 T 200 320 T 211 320 T 222 320 T 233 320 T 244 320 T 255 320 T 266 320" fill="none" stroke="#475569" stroke-width="1.8" />
+
+          <!-- Respiring Organisms on Gauze Platform (dynamically updated by JS) -->
+          <g id="respOrganismGraphic"></g>
+
+          <!-- Tapered 2-Hole Rubber Bung in Experimental Tube -->
+          <polygon points="173,156 271,156 264,192 180,192" fill="#b85d3b" stroke="#5c2610" stroke-width="1.8" />
+
+          <!-- Bore Hole 1 (Left, x=198): Vent Glass Tube + Rubber Sleeve + Hoffman Screw-Clip -->
+          <line x1="198" y1="206" x2="198" y2="104" stroke="#0c354d" stroke-width="5.5" stroke-linecap="round" />
+          <line x1="198" y1="206" x2="198" y2="104" stroke="#eef8fd" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Rubber sleeve & Hoffman screw-clip at y=118..136 -->
+          <rect x="193" y="114" width="10" height="24" rx="2" fill="#475569" />
+          <g id="respScrewClip">
+            <rect x="186" y="120" width="24" height="11" rx="2" fill="#cbd5e1" stroke="#0c354d" stroke-width="1.5" />
+            <line x1="210" y1="125.5" x2="220" y2="125.5" stroke="#0c354d" stroke-width="2.2" />
+            <line x1="220" y1="119" x2="220" y2="132" stroke="#b8296b" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- Bore Hole 2 (Right, x=246): Delivery Capillary Tube -> Left Arm of Manometer (x=358) -->
+          <path d="M 246 206 L 246 136 Q 246 126 256 126 L 348 126 Q 358 126 358 136 L 358 168" fill="none" stroke="#0c354d" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M 246 206 L 246 136 Q 246 126 256 126 L 348 126 Q 358 126 358 136 L 358 168" fill="none" stroke="#eef8fd" stroke-width="2.5" stroke-linecap="round" />
+
+          <!-- ================= RIGHT: CONTROL TUBE (THERMOBAROMETER) ================= -->
+          <!-- Glass boiling tube with round bottom (x=532..624, y=168..418) -->
+          <path d="M 528 168 Q 532 170 532 176 L 532 374 A 46 42 0 0 0 624 374 L 624 176 Q 624 170 628 168" fill="#ffffff" fill-opacity="0.93" stroke="#0c354d" stroke-width="2.3" />
+
+          <!-- Control Bottom Soda-lime / KOH (equal volume) -->
+          <path d="M 534 352 L 622 352 L 622 374 A 44 40 0 0 1 534 374 Z" fill="#fce8f2" stroke="#b8296b" stroke-width="1.4" />
+          <g fill="#e38ab3" opacity="0.7">
+            <circle cx="548" cy="366" r="3.5" /><circle cx="562" cy="369" r="3.8" /><circle cx="576" cy="365" r="3.5" />
+            <circle cx="590" cy="370" r="3.8" /><circle cx="604" cy="366" r="3.5" /><circle cx="556" cy="384" r="3.8" />
+            <circle cx="572" cy="386" r="4" /><circle cx="588" cy="384" r="3.8" /><circle cx="602" cy="382" r="3.6" />
+            <circle cx="566" cy="399" r="3.6" /><circle cx="582" cy="401" r="3.8" /><circle cx="596" cy="397" r="3.5" />
+          </g>
+
+          <!-- Control Gauze Platform + Equal Volume of Glass Beads -->
+          <line x1="534" y1="324" x2="622" y2="324" stroke="#475569" stroke-width="1.8" />
+          <g fill="#dbeafe" stroke="#475569" stroke-width="1.3">
+            <circle cx="546" cy="316" r="5.5" /><circle cx="558" cy="316" r="5.5" /><circle cx="570" cy="316" r="5.5" />
+            <circle cx="582" cy="316" r="5.5" /><circle cx="594" cy="316" r="5.5" /><circle cx="606" cy="316" r="5.5" /><circle cx="615" cy="316" r="5" />
+            <circle cx="552" cy="306" r="5.5" /><circle cx="564" cy="306" r="5.5" /><circle cx="576" cy="306" r="5.5" />
+            <circle cx="588" cy="306" r="5.5" /><circle cx="600" cy="306" r="5.5" /><circle cx="611" cy="306" r="5" />
+            <circle cx="560" cy="296" r="5.5" /><circle cx="572" cy="296" r="5.5" /><circle cx="584" cy="296" r="5.5" /><circle cx="596" cy="296" r="5.5" />
+          </g>
+
+          <!-- Tapered 2-Hole Rubber Bung in Control Tube -->
+          <polygon points="529,156 627,156 620,192 536,192" fill="#b85d3b" stroke="#5c2610" stroke-width="1.8" />
+
+          <!-- Bore Hole 1 (Left, x=554): Delivery Capillary Tube -> Right Arm of Manometer (x=442) -->
+          <path d="M 554 206 L 554 136 Q 554 126 544 126 L 452 126 Q 442 126 442 136 L 442 168" fill="none" stroke="#0c354d" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M 554 206 L 554 136 Q 554 126 544 126 L 452 126 Q 442 126 442 136 L 442 168" fill="none" stroke="#eef8fd" stroke-width="2.5" stroke-linecap="round" />
+
+          <!-- Bore Hole 2 (Right, x=602): Three-Way Tap + 1 cm3 Graduated Syringe (matching Fig 12.16 & 12.20!) -->
+          <line x1="602" y1="206" x2="602" y2="114" stroke="#0c354d" stroke-width="5.5" stroke-linecap="round" />
+          <line x1="602" y1="206" x2="602" y2="114" stroke="#eef8fd" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Three-way tap valve body & side port -->
+          <rect x="595" y="124" width="14" height="16" rx="2" fill="#0f766e" stroke="#0c354d" stroke-width="1.5" />
+          <rect x="609" y="128" width="11" height="7" rx="1.5" fill="#0f766e" stroke="#0c354d" stroke-width="1.4" />
+          <!-- 1 cm3 Graduated Syringe Barrel (y=36..114) -->
+          <rect x="591" y="38" width="22" height="74" rx="2.5" fill="#ffffff" stroke="#0c354d" stroke-width="1.8" />
+          <line x1="586" y1="38" x2="618" y2="38" stroke="#0c354d" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Syringe graduation ticks (0.0 to 1.0 cm3) -->
+          <g stroke="#475569" stroke-width="1.1">
+            <line x1="591" y1="48" x2="598" y2="48" /><line x1="591" y1="54" x2="596" y2="54" />
+            <line x1="591" y1="60" x2="598" y2="60" /><line x1="591" y1="66" x2="596" y2="66" />
+            <line x1="591" y1="72" x2="599" y2="72" /><line x1="591" y1="78" x2="596" y2="78" />
+            <line x1="591" y1="84" x2="598" y2="84" /><line x1="591" y1="90" x2="596" y2="90" />
+            <line x1="591" y1="96" x2="598" y2="96" /><line x1="591" y1="102" x2="596" y2="102" />
+          </g>
+          <!-- Animated Syringe Plunger Assembly -->
+          <g id="respSyringePlunger" transform="translate(0, 0)">
+            <rect x="593" y="46" width="18" height="7" rx="1.5" fill="#334155" />
+            <line x1="602" y1="12" x2="602" y2="46" stroke="#334155" stroke-width="3" />
+            <line x1="590" y1="12" x2="614" y2="12" stroke="#0c354d" stroke-width="3.2" stroke-linecap="round" />
+          </g>
+
+          <!-- ================= CENTER: CAPILLARY U-TUBE MANOMETER & SCALE CARD ================= -->
+          <!-- Backing Board -->
+          <rect x="320" y="168" width="160" height="244" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.8" />
+          <rect x="334" y="182" width="132" height="190" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+
+          <!-- Fine Millimetre Scale Graduations (baseline 0 mm at y=282; 1.8 px per mm) -->
+          <g stroke="#64748b" stroke-width="1">
+            <!-- Major 10 mm lines across card -->
+            <line x1="364" y1="210" x2="436" y2="210" stroke="#cbd5e1" />
+            <line x1="364" y1="228" x2="436" y2="228" stroke="#cbd5e1" />
+            <line x1="364" y1="246" x2="436" y2="246" stroke="#cbd5e1" />
+            <line x1="364" y1="264" x2="436" y2="264" stroke="#cbd5e1" />
+            <line x1="362" y1="282" x2="438" y2="282" stroke="#0c354d" stroke-width="1.4" stroke-dasharray="3 2" />
+            <line x1="364" y1="300" x2="436" y2="300" stroke="#cbd5e1" />
+            <line x1="364" y1="318" x2="436" y2="318" stroke="#cbd5e1" />
+            <line x1="364" y1="336" x2="436" y2="336" stroke="#cbd5e1" />
+            <!-- Fine 3.6px ticks along inner left & right ruler edges -->
+            <path d="M365,213.6 h5 M365,217.2 h5 M365,220.8 h5 M365,224.4 h5 M365,231.6 h5 M365,235.2 h5 M365,238.8 h5 M365,242.4 h5 M365,249.6 h5 M365,253.2 h5 M365,256.8 h5 M365,260.4 h5 M365,267.6 h5 M365,271.2 h5 M365,274.8 h5 M365,278.4 h5 M365,285.6 h5 M365,289.2 h5 M365,292.8 h5 M365,296.4 h5 M365,303.6 h5 M365,307.2 h5 M365,310.8 h5 M365,314.4 h5 M365,321.6 h5 M365,325.2 h5 M365,328.8 h5 M365,332.4 h5" />
+            <path d="M435,213.6 h-5 M435,217.2 h-5 M435,220.8 h-5 M435,224.4 h-5 M435,231.6 h-5 M435,235.2 h-5 M435,238.8 h-5 M435,242.4 h-5 M435,249.6 h-5 M435,253.2 h-5 M435,256.8 h-5 M435,260.4 h-5 M435,267.6 h-5 M435,271.2 h-5 M435,274.8 h-5 M435,278.4 h-5 M435,285.6 h-5 M435,289.2 h-5 M435,292.8 h-5 M435,296.4 h-5 M435,303.6 h-5 M435,307.2 h-5 M435,310.8 h-5 M435,314.4 h-5 M435,321.6 h-5 M435,325.2 h-5 M435,328.8 h-5 M435,332.4 h-5" />
+          </g>
+          <text x="400" y="278" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0c354d">0 mm</text>
+          <text x="400" y="244" text-anchor="middle" font-size="8" font-weight="700" fill="#20719c">+20</text>
+          <text x="400" y="208" text-anchor="middle" font-size="8" font-weight="700" fill="#20719c">+40</text>
+          <text x="400" y="316" text-anchor="middle" font-size="8" font-weight="700" fill="#64748b">&minus;20</text>
+
+          <!-- Capillary U-Tube Glass Walls + Rubber Join Collars (matching Fig 12.16) -->
+          <path d="M 358 168 L 358 354 A 42 42 0 0 0 442 354 L 442 168" fill="none" stroke="#0c354d" stroke-width="10.5" stroke-linecap="round" />
+          <path d="M 358 168 L 358 354 A 42 42 0 0 0 442 354 L 442 168" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" />
+          <!-- Rubber connector sleeves at top of U-tube -->
+          <rect x="352" y="154" width="12" height="18" rx="2.5" fill="#1f7a56" stroke="#0c354d" stroke-width="1.4" />
+          <rect x="436" y="154" width="12" height="18" rx="2.5" fill="#1f7a56" stroke="#0c354d" stroke-width="1.4" />
+
+          <!-- Continuous Animated Manometer Fluid Column -->
+          <path d="M 358 282 L 358 354 A 42 42 0 0 0 442 354 L 442 282" fill="none" stroke="#d92d20" stroke-width="5.6" stroke-linecap="butt" id="respFluidPath" />
+
+          <!-- Two Spring Mounting Clips Holding U-tube to Backing Card -->
+          <rect x="349" y="294" width="18" height="7" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.3" />
+          <rect x="433" y="294" width="18" height="7" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.3" />
+
+          <!-- ================= CLEAN TEXTBOOK LEADER-LINE LABELS ================= -->
+          <!-- Left Side Labels -->
+          <line x1="108" y1="118" x2="185" y2="125" stroke="#334155" stroke-width="1.2" />
+          <text x="104" y="117" text-anchor="end" font-size="10.5" font-weight="800" fill="#b8296b" id="respClipLabel">screw-clip (closed)</text>
+
+          <line x1="126" y1="246" x2="194" y2="296" stroke="#334155" stroke-width="1.2" />
+          <text x="122" y="243" text-anchor="end" font-size="10.2" font-weight="800" fill="#248a62" id="respOrganismLabel">germinating pea seeds</text>
+          <text x="122" y="256" text-anchor="end" font-size="9.2" font-weight="600" fill="#4a6375">(organisms studied)</text>
+
+          <line x1="126" y1="308" x2="178" y2="321" stroke="#334155" stroke-width="1.2" />
+          <text x="122" y="311" text-anchor="end" font-size="10.2" font-weight="700" fill="#0c354d">gauze platform</text>
+
+          <line x1="126" y1="366" x2="184" y2="376" stroke="#334155" stroke-width="1.2" />
+          <text x="122" y="364" text-anchor="end" font-size="10.2" font-weight="800" fill="#b8296b" id="respKohTitle">soda-lime or KOH</text>
+          <text x="122" y="377" text-anchor="end" font-size="9.2" font-weight="700" fill="#6b153b" id="respKohSub">(absorbs all CO&#8322;)</text>
+
+          <line x1="130" y1="418" x2="196" y2="406" stroke="#334155" stroke-width="1.2" />
+          <text x="126" y="422" text-anchor="end" font-size="10.5" font-weight="800" fill="#0c354d">experimental tube</text>
+
+          <!-- Right Side Labels -->
+          <line x1="615" y1="68" x2="676" y2="56" stroke="#334155" stroke-width="1.2" />
+          <text x="680" y="59" font-size="10.5" font-weight="800" fill="#0c354d">1 cm&#179; syringe</text>
+          <text x="680" y="72" font-size="9.2" font-weight="700" fill="#20719c" id="respSyringeLabel">(levels fluid &amp; reads O&#8322;)</text>
+
+          <line x1="620" y1="132" x2="676" y2="128" stroke="#334155" stroke-width="1.2" />
+          <text x="680" y="131" font-size="10.5" font-weight="800" fill="#0f766e">three-way tap</text>
+
+          <line x1="447" y1="228" x2="676" y2="228" stroke="#334155" stroke-width="1.2" />
+          <text x="680" y="226" font-size="10.2" font-weight="800" fill="#d92d20">capillary U-tube</text>
+          <text x="680" y="238" font-size="9.2" font-weight="600" fill="#4a6375">with manometer fluid</text>
+
+          <line x1="616" y1="306" x2="676" y2="286" stroke="#334155" stroke-width="1.2" />
+          <text x="680" y="285" font-size="10.2" font-weight="800" fill="#0c354d">glass beads</text>
+          <text x="680" y="297" font-size="9.2" font-weight="600" fill="#4a6375">(equal volume to sample)</text>
+
+          <line x1="618" y1="376" x2="676" y2="346" stroke="#334155" stroke-width="1.2" />
+          <text x="680" y="345" font-size="10.2" font-weight="700" fill="#0c354d">soda-lime or KOH</text>
+
+          <line x1="618" y1="398" x2="676" y2="392" stroke="#334155" stroke-width="1.2" />
+          <text x="680" y="391" font-size="10.5" font-weight="800" fill="#0c354d">control tube</text>
+          <text x="680" y="403" font-size="9.2" font-weight="600" fill="#4a6375">(compensates for pressure)</text>
+        </svg>
+      </div>
+
+      <!-- Temperature vs Mean Rate of O2 Consumption Graph View -->
+      <div class="resp-graph-wrap" id="respGraphWrap" hidden>
+        <div class="figure-svg-wrap">
+          <svg viewBox="0 0 820 430" id="respGraphSvg" role="img" aria-label="Graph of mean rate of oxygen consumption in cm3 per minute against temperature in degrees Celsius"></svg>
+        </div>
+        <div class="resp-graph-note" id="respGraphNote">
+          <strong>Practical 12.1:</strong> Take repeat measurements with KOH at each water-bath temperature (15&ndash;45 &deg;C), calculate the mean O<sub>2</sub> uptake rate, and plot mean rate against temperature.
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Lab Controls & Live Calculation / Temperature Table -->
+    <div class="info-column resp-info-col">
+      <div class="info-card highlight-blue resp-control-card">
+        <h3>Experiment Setup</h3>
+        <label class="resp-field">
+          <span>1. Respiring Organism</span>
+          <select id="respOrganismSelect">
+            <option value="peas">Germinating Pea Seeds (Carbohydrate, RQ &approx; 1.0)</option>
+            <option value="sunflower">Germinating Sunflower Seeds (Lipid, RQ &approx; 0.7)</option>
+            <option value="larvae">Blowfly Larvae (Mixed / Protein, RQ &approx; 0.85)</option>
+          </select>
+        </label>
+
+        <div style="display:grid; grid-template-columns:1.25fr 0.9fr; gap:8px; align-items:end;">
+          <label class="resp-field">
+            <span>2. Water Bath: <strong id="respTempVal">25 &deg;C</strong></span>
+            <input type="range" id="respTempSlider" min="15" max="45" step="5" value="25" />
+          </label>
+          <label class="resp-field">
+            <span>3. Reading Time</span>
+            <select id="respDurationSelect">
+              <option value="1">1 min</option>
+              <option value="2" selected>2 min (Ideal)</option>
+              <option value="3">3 min</option>
+              <option value="5">5 min</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- RQ Mode Absorbent Selector -->
+        <div class="resp-field" id="respKohField">
+          <span>4. Experimental Tube Absorbent</span>
+          <div class="resp-mode-toggle">
+            <button type="button" class="ctrl-btn active" id="respModeKohBtn" data-koh="true">Run 1: With KOH</button>
+            <button type="button" class="ctrl-btn accent-magenta" id="respModeNoKohBtn" data-koh="false">Run 2: No KOH</button>
+          </div>
+        </div>
+
+        <!-- Temperature Mode Quick Actions -->
+        <div class="resp-field" id="respTempActionsField" hidden>
+          <span>4. Temperature Investigation (KOH present &mdash; absorbs CO<sub>2</sub>)</span>
+          <div class="resp-temp-actions">
+            <button type="button" class="ctrl-btn accent-green" id="respRunRepeatBtn">+ Record Repeat at 25 &deg;C</button>
+            <button type="button" class="step-walk-btn" id="respRunAllTempsBtn">&#9889; Run All Temps (15&ndash;45 &deg;C)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RQ Results Card (shown in RQ mode) -->
+      <div class="info-card highlight-magenta" id="respRqCard">
+        <h3>Respiration Rate (cm&#179; min&#8315;&#185;) &amp; RQ</h3>
+        <div class="resp-results-grid">
+          <div class="resp-metric">
+            <span class="lbl">Run 1 Rate (x, with KOH)</span>
+            <span class="val" id="respValX">&mdash;</span>
+          </div>
+          <div class="resp-metric">
+            <span class="lbl">Run 2 Net Drop Rate (z)</span>
+            <span class="val" id="respValZ">&mdash;</span>
+          </div>
+          <div class="resp-metric">
+            <span class="lbl">CO<sub>2</sub> Rate (x &minus; z)</span>
+            <span class="val" id="respValCo2">&mdash;</span>
+          </div>
+          <div class="resp-metric highlight">
+            <span class="lbl">Calculated RQ = (x &minus; z) / x</span>
+            <span class="val" id="respValRq">&mdash;</span>
+          </div>
+        </div>
+        <p style="font-size:11.3px; line-height:1.4; color:var(--text-secondary); margin-top:7px;" id="respStatusHint">
+          Run both <strong>With KOH</strong> and <strong>No KOH</strong> at the same temperature to calculate RQ.
+        </p>
+      </div>
+
+      <!-- Temperature Repeat Readings & Mean Table Card (shown in Temp mode) -->
+      <div class="info-card highlight-green resp-temp-table-card" id="respTempTableCard" hidden>
+        <div class="resp-table-head-row">
+          <h3>Mean O<sub>2</sub> Consumption vs Temperature</h3>
+          <div style="display:flex; gap:5px; align-items:center;">
+            <button type="button" class="ctrl-btn accent-magenta" id="respOpenGraphBtn">View Graph</button>
+            <button type="button" class="ctrl-btn" id="respClearTempBtn">Clear</button>
+          </div>
+        </div>
+        <div class="resp-table-wrap">
+          <table class="resp-data-table" id="respTempTable" aria-label="Repeat O2 consumption rates and mean across temperatures">
+            <thead>
+              <tr>
+                <th>Temp / &deg;C</th>
+                <th>Trial 1</th>
+                <th>Trial 2</th>
+                <th>Trial 3</th>
+                <th>Mean / cm&#179; min&#8315;&#185;</th>
+              </tr>
+            </thead>
+            <tbody id="respTempTableBody"></tbody>
+          </table>
+        </div>
+        <p class="resp-table-hint" id="respTempHint">
+          Click any temperature row to set the water bath, run up to 3 repeats per temperature, or click <strong>Run All Temps</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

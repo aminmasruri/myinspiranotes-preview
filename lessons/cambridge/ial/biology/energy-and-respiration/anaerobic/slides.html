@@ -1,0 +1,297 @@
+<!-- ANAEROBIC SLIDE 0: LACTATE & ETHANOL FERMENTATION -->
+<section class="slide active" data-index="0" data-title="Anaerobic Respiration: Lactate &amp; Ethanol Fermentation">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill magenta">12.4 Anaerobic Respiration</span>
+      <span class="location-tag">&#128168; Cytoplasmic pathways regenerating NAD when O&#8322; is absent</span>
+    </div>
+    <div class="figure-controls" data-step-bar="anaerobic-paths">
+      <button class="step-walk-btn" data-walk-stage="anaerobic-paths">&#9654; Step-by-Step Process</button>
+      <button class="ctrl-btn active" data-stage-id="anaerobic-paths" data-step-idx="all">All</button>
+      <button class="ctrl-btn accent-green" data-stage-id="anaerobic-paths" data-step-idx="1">1</button>
+      <button class="ctrl-btn accent-magenta" data-stage-id="anaerobic-paths" data-step-idx="2">2</button>
+      <button class="ctrl-btn" data-stage-id="anaerobic-paths" data-step-idx="3">3</button>
+    </div>
+  </div>
+
+  <div class="slide-grid energy-wide-grid">
+    <div class="figure-card">
+      <div class="figure-svg-wrap">
+        <svg viewBox="0 0 820 445" id="anaerobicPathsSvg" role="img" aria-label="Comparison of lactate fermentation in mammals and ethanol fermentation in yeast">
+          <defs>
+            <marker id="an-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#20719c" />
+            </marker>
+            <marker id="an-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#248a62" />
+            </marker>
+            <marker id="an-arr-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b8296b" />
+            </marker>
+          </defs>
+
+          <rect x="6" y="6" width="808" height="433" rx="14" fill="#f7fbfe" stroke="#c5d9e8" stroke-width="1.8" />
+          <text x="410" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#0c354d">Both Pathways Occur in the Cytoplasm (Cytosol) When Oxygen Is Unavailable</text>
+
+          <!-- STEP 1: GLYCOLYSIS -->
+          <g class="svg-step-node" data-stage-group="anaerobic-paths" data-step="1">
+            <rect x="278" y="42" width="264" height="42" rx="12" fill="#ffffff" stroke="#248a62" stroke-width="2.4" />
+            <text x="410" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#0c354d">Glucose (6C)</text>
+
+            <line x1="410" y1="84" x2="410" y2="146" stroke="#248a62" stroke-width="2.8" class="flow-path" marker-end="url(#an-arr-green)" />
+            <rect x="424" y="92" width="166" height="44" rx="8" fill="#e2f5ed" stroke="#7fd1b0" stroke-width="1.4" />
+            <text x="507" y="110" text-anchor="middle" font-size="11" font-weight="800" fill="#248a62">Glycolysis</text>
+            <text x="507" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0c354d">Net +2 ATP &bull; 2 red. NAD</text>
+
+            <rect x="278" y="150" width="264" height="40" rx="12" fill="#e6f2f8" stroke="#20719c" stroke-width="2.4" />
+            <text x="410" y="175" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0c354d">2 Pyruvate (3C)</text>
+          </g>
+
+          <!-- STEP 2: LACTATE FERMENTATION (MAMMALS) -->
+          <g class="svg-step-node" data-stage-group="anaerobic-paths" data-step="2">
+            <rect x="26" y="214" width="360" height="208" rx="14" fill="#ffffff" />
+            <path d="M 64 214 H 40 A 14 14 0 0 0 26 228 V 408 A 14 14 0 0 0 40 422 H 64 Z" fill="#fce8f2" />
+            <line x1="64" y1="214" x2="64" y2="422" stroke="#e38ab3" stroke-width="1.2" />
+            <rect x="26" y="214" width="360" height="208" rx="14" fill="none" stroke="#b8296b" stroke-width="2.2" />
+            <text x="45" y="318" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 45 318)" font-size="12" font-weight="800" fill="#b8296b"><tspan x="45" y="312">Lactate Fermentation</tspan><tspan x="45" y="325" font-size="10.5" font-weight="700">(Mammals)</tspan></text>
+
+            <path d="M 332 190 L 221 232" fill="none" stroke="#b8296b" stroke-width="2.5" marker-end="url(#an-arr-mag)" />
+            <rect x="143" y="236" width="156" height="32" rx="9" fill="#fdf4f8" stroke="#e38ab3" stroke-width="1.4" />
+            <text x="221" y="256" text-anchor="middle" font-size="12" font-weight="800" fill="#0c354d">Pyruvate (3C)</text>
+
+            <line x1="221" y1="268" x2="221" y2="328" stroke="#b8296b" stroke-width="2.6" marker-end="url(#an-arr-mag)" />
+            <text x="233" y="294" text-anchor="start" font-size="10" font-weight="800" fill="#b8296b">lactate dehydrogenase</text>
+            <text x="233" y="308" text-anchor="start" font-size="9.5" font-weight="700" fill="#4a6375">No CO&#8322; released</text>
+
+            <!-- NAD regeneration loop (routed cleanly inside inner area and up to glycolysis) -->
+            <path d="M 213 294 L 135 294 C 70 294, 70 114, 272 114" fill="none" stroke="#20719c" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#an-arr-blue)" />
+            <rect x="70" y="276" width="130" height="34" rx="8" fill="#e6f2f8" stroke="#20719c" stroke-width="1.2" />
+            <text x="135" y="291" text-anchor="middle" font-size="10" font-weight="800" fill="#20719c">red. NAD &rarr; NAD</text>
+            <text x="135" y="304" text-anchor="middle" font-size="9" font-weight="700" fill="#0c354d">re-oxidised for glycolysis</text>
+
+            <rect x="127" y="332" width="188" height="34" rx="9" fill="#b8296b" />
+            <text x="221" y="354" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">Lactate (3C)</text>
+            <text x="221" y="394" text-anchor="middle" font-size="10" font-weight="700" fill="#6b153b">Reversible in liver (requires O&#8322; / oxygen debt)</text>
+          </g>
+
+          <!-- STEP 3: ETHANOL FERMENTATION (YEAST & PLANTS) -->
+          <g class="svg-step-node" data-stage-group="anaerobic-paths" data-step="3">
+            <rect x="434" y="214" width="360" height="208" rx="14" fill="#ffffff" />
+            <path d="M 472 214 H 448 A 14 14 0 0 0 434 228 V 408 A 14 14 0 0 0 448 422 H 472 Z" fill="#e6f2f8" />
+            <line x1="472" y1="214" x2="472" y2="422" stroke="#9dc9e2" stroke-width="1.2" />
+            <rect x="434" y="214" width="360" height="208" rx="14" fill="none" stroke="#20719c" stroke-width="2.2" />
+            <text x="453" y="318" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 453 318)" font-size="12" font-weight="800" fill="#20719c"><tspan x="453" y="312">Ethanol Fermentation</tspan><tspan x="453" y="325" font-size="10.5" font-weight="700">(Yeast &amp; Plants)</tspan></text>
+
+            <path d="M 488 190 L 629 220" fill="none" stroke="#20719c" stroke-width="2.5" marker-end="url(#an-arr-blue)" />
+            <rect x="559" y="224" width="140" height="26" rx="8" fill="#f4f8fb" stroke="#9dc9e2" stroke-width="1.4" />
+            <text x="629" y="241" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c354d">Pyruvate (3C)</text>
+
+            <line x1="629" y1="250" x2="629" y2="282" stroke="#b8296b" stroke-width="2.3" marker-end="url(#an-arr-mag)" />
+            <rect x="648" y="256" width="132" height="22" rx="8" fill="#fce8f2" stroke="#b8296b" stroke-width="1.2" />
+            <text x="714" y="271" text-anchor="middle" font-size="10" font-weight="800" fill="#b8296b">&minus; CO&#8322; (decarboxylated)</text>
+
+            <rect x="564" y="286" width="130" height="26" rx="8" fill="#fffbeb" stroke="#dfb228" stroke-width="1.4" />
+            <text x="629" y="303" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6e5200">Ethanal (2C)</text>
+
+            <line x1="629" y1="312" x2="629" y2="350" stroke="#20719c" stroke-width="2.4" marker-end="url(#an-arr-blue)" />
+            <text x="641" y="336" text-anchor="start" font-size="9.5" font-weight="800" fill="#20719c">ethanol dehydrogenase</text>
+
+            <rect x="486" y="320" width="122" height="24" rx="8" fill="#e2f5ed" stroke="#248a62" stroke-width="1.2" />
+            <text x="547" y="336" text-anchor="middle" font-size="9.5" font-weight="800" fill="#248a62">red. NAD &rarr; NAD</text>
+
+            <rect x="539" y="354" width="180" height="30" rx="9" fill="#20719c" />
+            <text x="629" y="374" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">Ethanol (2C)</text>
+            <text x="629" y="406" text-anchor="middle" font-size="10" font-weight="700" fill="#20719c">Irreversible waste product</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="info-card highlight-yellow">
+        <h3>Why Only 2 ATP (vs 32 ATP Aerobic)?</h3>
+        <p style="font-size:12px; line-height:1.45; color:var(--text-primary);">
+          Without O<sub>2</sub> as final electron acceptor, the ETC and Krebs cycle halt. Only <strong>glycolysis</strong> continues (<strong>net 2 ATP</strong>) because glucose is only <strong>partially oxidised</strong> &mdash; most chemical energy remains in lactate or ethanol.
+        </p>
+      </div>
+
+      <div class="info-card highlight-blue">
+        <h3>Key Steps in Anaerobic Respiration</h3>
+        <ul class="step-list" data-bullet-list="anaerobic-paths">
+          <li class="step-item" data-stage-id="anaerobic-paths" data-step-idx="1" style="cursor:pointer;">
+            <span class="step-badge green">1</span>
+            <div><strong>Glycolysis Continues:</strong> Produces 2 pyruvate, net 2 ATP, and 2 reduced NAD. Must re-oxidise reduced NAD to keep running.</div>
+          </li>
+          <li class="step-item" data-stage-id="anaerobic-paths" data-step-idx="2" style="cursor:pointer;">
+            <span class="step-badge magenta">2</span>
+            <div><strong>Lactate Fermentation (Mammals):</strong> Pyruvate accepts H from reduced NAD &rarr; lactate. Later oxidised or converted to glycogen in liver (<strong>oxygen debt / EPOC</strong>).</div>
+          </li>
+          <li class="step-item" data-stage-id="anaerobic-paths" data-step-idx="3" style="cursor:pointer;">
+            <span class="step-badge">3</span>
+            <div><strong>Ethanol Fermentation (Yeast &amp; Plants):</strong> Pyruvate is decarboxylated (&minus;CO<sub>2</sub>) to <strong>ethanal</strong>, which is reduced by reduced NAD to <strong>ethanol</strong>.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANAEROBIC SLIDE 1: ADAPTATIONS OF RICE -->
+<section class="slide" data-index="1" data-title="Adaptations of Rice to Submerged Roots">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill green">Rice Adaptations</span>
+      <span class="location-tag">&#127806; How Oryza sativa survives waterlogged, oxygen-poor paddy soils</span>
+    </div>
+    <div class="figure-controls" data-step-bar="rice-adapt">
+      <button class="step-walk-btn" data-walk-stage="rice-adapt">&#9654; Step-by-Step Process</button>
+      <button class="ctrl-btn active" data-stage-id="rice-adapt" data-step-idx="all">All</button>
+      <button class="ctrl-btn accent-green" data-stage-id="rice-adapt" data-step-idx="1">1</button>
+      <button class="ctrl-btn accent-magenta" data-stage-id="rice-adapt" data-step-idx="2">2</button>
+      <button class="ctrl-btn" data-stage-id="rice-adapt" data-step-idx="3">3</button>
+    </div>
+  </div>
+
+  <div class="slide-grid energy-wide-grid">
+    <div class="figure-card">
+      <div class="figure-svg-wrap">
+        <svg viewBox="0 0 820 445" id="riceAdaptSvg" role="img" aria-label="Cross-section of flooded rice plant showing faster stem growth, aerenchyma air spaces, and ethanol fermentation in roots">
+          <defs>
+            <marker id="rc-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#20719c" />
+            </marker>
+            <marker id="rc-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#248a62" />
+            </marker>
+          </defs>
+
+          <!-- Sky / Air -->
+          <rect x="6" y="6" width="808" height="150" rx="14" fill="#eef8fd" />
+          <!-- Flood Water -->
+          <rect x="6" y="148" width="808" height="142" fill="#cbe4f2" opacity="0.85" />
+          <line x1="6" y1="148" x2="814" y2="148" stroke="#20719c" stroke-width="2.5" stroke-dasharray="8 4" />
+          <!-- Waterlogged Anoxic Mud -->
+          <rect x="6" y="290" width="808" height="149" rx="14" fill="#d9cbb8" />
+          <rect x="6" y="6" width="808" height="433" rx="14" fill="none" stroke="#c5d9e8" stroke-width="1.8" />
+
+          <text x="28" y="34" font-size="12" font-weight="800" fill="#20719c">AIR (high O&#8322; &amp; CO&#8322;)</text>
+          <text x="28" y="176" font-size="12" font-weight="800" fill="#0c354d">FLOOD WATER (slow gas diffusion)</text>
+          <text x="28" y="314" font-size="12" font-weight="800" fill="#5c3a21">WATERLOGGED MUD</text>
+          <text x="28" y="330" font-size="10.5" font-weight="700" fill="#5c3a21">(anaerobic; microbes consume O&#8322;)</text>
+
+          <!-- Rice Stem & Aerenchyma Core -->
+          <rect x="262" y="92" width="44" height="236" rx="10" fill="#7fd1b0" stroke="#248a62" stroke-width="2.4" />
+          <!-- Hollow Aerenchyma Air Channels -->
+          <rect x="271" y="102" width="10" height="220" rx="5" fill="#ffffff" opacity="0.92" stroke="#20719c" stroke-width="1.2" />
+          <rect x="287" y="102" width="10" height="220" rx="5" fill="#ffffff" opacity="0.92" stroke="#20719c" stroke-width="1.2" />
+
+          <!-- Rice Leaves above water -->
+          <path d="M 272 104 C 226 42, 162 46, 136 86 C 184 74, 226 86, 268 112 Z" fill="#248a62" />
+          <path d="M 296 102 C 344 38, 408 42, 434 82 C 386 70, 344 82, 300 110 Z" fill="#248a62" />
+          <path d="M 284 94 C 280 40, 294 20, 314 18 C 304 44, 298 68, 292 94 Z" fill="#1b6e4e" />
+
+          <!-- Submerged Roots -->
+          <path d="M 274 328 C 254 362, 224 386, 198 416" fill="none" stroke="#6e5200" stroke-width="4" stroke-linecap="round" />
+          <path d="M 284 328 C 284 366, 276 394, 272 422" fill="none" stroke="#6e5200" stroke-width="4" stroke-linecap="round" />
+          <path d="M 294 328 C 316 362, 344 388, 370 416" fill="none" stroke="#6e5200" stroke-width="4" stroke-linecap="round" />
+
+          <!-- O2 Diffusion Arrows down Aerenchyma -->
+          <line x1="276" y1="112" x2="276" y2="306" stroke="#20719c" stroke-width="2.4" class="flow-path" marker-end="url(#rc-arr-blue)" />
+          <line x1="292" y1="112" x2="292" y2="306" stroke="#20719c" stroke-width="2.4" class="flow-path" marker-end="url(#rc-arr-blue)" />
+
+          <!-- STEP 1 CALLOUT: FASTER STEM GROWTH -->
+          <g class="svg-step-node" data-stage-group="rice-adapt" data-step="1">
+            <line x1="340" y1="74" x2="452" y2="74" stroke="#248a62" stroke-width="2.2" />
+            <rect x="454" y="34" width="336" height="86" rx="12" fill="#ffffff" stroke="#248a62" stroke-width="2.2" />
+            <circle cx="476" cy="56" r="11" fill="#248a62" />
+            <text x="476" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text>
+            <text x="496" y="60" font-size="13" font-weight="800" fill="#0c354d">Faster Stem Growth</text>
+            <text x="470" y="80" font-size="11" font-weight="600" fill="#4a6375">Stems elongate rapidly as water rises, keeping</text>
+            <text x="470" y="96" font-size="11" font-weight="600" fill="#4a6375">leaves above water for O&#8322; &amp; CO&#8322; exchange.</text>
+          </g>
+
+          <!-- STEP 2 CALLOUT: AERENCHYMA IN ROOTS/STEMS -->
+          <g class="svg-step-node" data-stage-group="rice-adapt" data-step="2">
+            <line x1="306" y1="214" x2="452" y2="214" stroke="#20719c" stroke-width="2.2" />
+            <rect x="454" y="168" width="336" height="92" rx="12" fill="#ffffff" stroke="#20719c" stroke-width="2.2" />
+            <circle cx="476" cy="190" r="11" fill="#20719c" />
+            <text x="476" y="194" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text>
+            <text x="496" y="194" font-size="13" font-weight="800" fill="#0c354d">Aerenchyma Tissue</text>
+            <text x="470" y="214" font-size="11" font-weight="600" fill="#4a6375">Large interconnecting air spaces allow O&#8322; to</text>
+            <text x="470" y="230" font-size="11" font-weight="600" fill="#4a6375">diffuse from aerial leaves down to submerged</text>
+            <text x="470" y="246" font-size="11" font-weight="700" fill="#20719c">roots for aerobic respiration &amp; active mineral uptake.</text>
+          </g>
+
+          <!-- STEP 3 CALLOUT: ETHANOL FERMENTATION IN ROOTS -->
+          <g class="svg-step-node" data-stage-group="rice-adapt" data-step="3">
+            <line x1="336" y1="368" x2="452" y2="368" stroke="#b8296b" stroke-width="2.2" />
+            <rect x="454" y="318" width="336" height="96" rx="12" fill="#ffffff" stroke="#b8296b" stroke-width="2.2" />
+            <circle cx="476" cy="340" r="11" fill="#b8296b" />
+            <text x="476" y="344" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text>
+            <text x="496" y="344" font-size="13" font-weight="800" fill="#0c354d">Ethanol Fermentation in Roots</text>
+            <text x="470" y="364" font-size="11" font-weight="600" fill="#4a6375">When O&#8322; is scarce, root cells make ATP via</text>
+            <text x="470" y="380" font-size="11" font-weight="600" fill="#4a6375">ethanol fermentation and tolerate ethanol by</text>
+            <text x="470" y="396" font-size="11" font-weight="700" fill="#b8296b">producing high levels of ethanol dehydrogenase.</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="info-card highlight-green">
+        <h3>Three Syllabus Adaptations of Rice</h3>
+        <ul class="step-list" data-bullet-list="rice-adapt">
+          <li class="step-item" data-stage-id="rice-adapt" data-step-idx="1" style="cursor:pointer;">
+            <span class="step-badge green">1</span>
+            <div><strong>Faster Stem Growth:</strong> Keeps upper leaves &amp; flowers above water so photosynthesis and gas exchange continue.</div>
+          </li>
+          <li class="step-item" data-stage-id="rice-adapt" data-step-idx="2" style="cursor:pointer;">
+            <span class="step-badge">2</span>
+            <div><strong>Aerenchyma in Roots &amp; Stems:</strong> Interconnecting air channels conduct O<sub>2</sub> down to submerged roots.</div>
+          </li>
+          <li class="step-item" data-stage-id="rice-adapt" data-step-idx="3" style="cursor:pointer;">
+            <span class="step-badge magenta">3</span>
+            <div><strong>Ethanol Fermentation in Roots:</strong> Generates ATP anaerobically; root cells tolerate higher ethanol levels via ethanol dehydrogenase.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANAEROBIC SLIDE 2: PRACTICE -->
+<section class="slide" data-index="2" data-title="Practice: Anaerobic Respiration &amp; Rice Adaptations">
+  <div class="slide-banner">
+    <div class="slide-title-group">
+      <span class="stage-pill magenta">Practice</span>
+      <span class="location-tag">&#128168; Compare fermentation pathways &amp; test rice adaptation concepts</span>
+    </div>
+    <button class="ctrl-btn" id="resetAnaerobicPracticeBtn">&#8635; Reset Practice</button>
+  </div>
+
+  <div class="practice-grid">
+    <div class="info-card highlight-green practice-card">
+      <div class="practice-head">
+        <div>
+          <h3 style="margin-bottom:2px;">Activity 1: Drag Each Statement to the Correct Column</h3>
+          <p style="font-size:12px; color:var(--text-secondary);">Drag each statement into <strong>Lactate (Mammals)</strong>, <strong>Ethanol (Yeast/Plants)</strong>, or <strong>Both Pathways</strong> (or click a card then click a column). When all are placed, press <strong>Check</strong>.</p>
+        </div>
+        <span class="stage-pill green" id="anaerobicClassifierScore">0 / 6</span>
+      </div>
+      <div class="drag-activity-wrap" id="anaerobicClassifierList"></div>
+    </div>
+
+    <div class="info-card highlight-magenta practice-card">
+      <div class="practice-head">
+        <h3 style="margin:0;">Exam-Style Quick Check</h3>
+        <span class="stage-pill magenta" id="anaerobicQuizCounter">Q1 / 4</span>
+      </div>
+      <p class="practice-quiz-q" id="anaerobicQuizQuestion"></p>
+      <div class="quiz-options" id="anaerobicQuizOptions"></div>
+      <div class="practice-quiz-footer">
+        <span class="practice-quiz-fb" id="anaerobicQuizFeedback">Select an answer to check!</span>
+        <button class="ctrl-btn accent-magenta" id="nextAnaerobicQuizBtn">Next Question &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>

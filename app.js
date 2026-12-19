@@ -133,10 +133,46 @@
     return q ? q.label : 'International A Level';
   }
 
+  function collectTopicLessonIds(topic, out) {
+    const ids = out || [];
+    if (!topic) return ids;
+    (topic.lessons || []).forEach((lid) => {
+      if (!ids.includes(lid)) ids.push(lid);
+    });
+    (topic.topics || []).forEach((sub) => collectTopicLessonIds(sub, ids));
+    return ids;
+  }
+
+  function findTopicPathInList(topics, targetId, trail) {
+    const prefix = trail || [];
+    for (const topic of topics || []) {
+      const nextTrail = prefix.concat(topic);
+      if (topic.id === targetId) return nextTrail;
+      if (Array.isArray(topic.topics) && topic.topics.length) {
+        const found = findTopicPathInList(topic.topics, targetId, nextTrail);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+
+  function findLessonTopicPath(topics, lessonId, trail) {
+    const prefix = trail || [];
+    for (const topic of topics || []) {
+      const nextTrail = prefix.concat(topic);
+      if ((topic.lessons || []).includes(lessonId)) return nextTrail;
+      if (Array.isArray(topic.topics) && topic.topics.length) {
+        const found = findLessonTopicPath(topic.topics, lessonId, nextTrail);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+
   function getPublishedLessonsForSubject(subj) {
     const ids = [];
     (subj && subj.topics ? subj.topics : []).forEach((t) => {
-      (t.lessons || []).forEach((lid) => {
+      collectTopicLessonIds(t).forEach((lid) => {
         const l = siteData.lessons && siteData.lessons[lid];
         if (l && l.status !== 'draft' && !ids.includes(lid)) ids.push(lid);
       });
@@ -191,11 +227,60 @@
           // Merge any newly added default lessons and menuTree branches missing from cached localStorage
           const newlyAdded = new Set();
           Object.keys(base.lessons || {}).forEach((lid) => {
+            const baseL = base.lessons[lid];
             if (!parsed.lessons[lid]) {
-              parsed.lessons[lid] = base.lessons[lid];
+              parsed.lessons[lid] = baseL;
               newlyAdded.add(lid);
+            } else if (
+              baseL &&
+              baseL.deliveryMode === 'package' &&
+              baseL.packagePath &&
+              parsed.lessons[lid].deliveryMode !== 'package'
+            ) {
+              // Upgrade legacy inline lesson entries migrated to modular packages
+              parsed.lessons[lid].deliveryMode = 'package';
+              parsed.lessons[lid].packagePath = baseL.packagePath;
+              if (baseL.hasJs != null) parsed.lessons[lid].hasJs = baseL.hasJs;
+              if (baseL.hasCss != null) parsed.lessons[lid].hasCss = baseL.hasCss;
             }
           });
+          const collectNestedTopicIds = (nodes, set) => {
+            (nodes || []).forEach((n) => {
+              (n.topics || []).forEach((sub) => {
+                set.add(sub.id);
+                collectNestedTopicIds([sub], set);
+              });
+            });
+            return set;
+          };
+          const mergeTopicNodes = (parsedList, baseList) => {
+            const nestedInBase = collectNestedTopicIds(baseList, new Set());
+            // Remove stale top-level copies that have been nested under a Unit in base
+            for (let i = parsedList.length - 1; i >= 0; i--) {
+              if (nestedInBase.has(parsedList[i].id) && !(baseList || []).some((b) => b.id === parsedList[i].id)) {
+                parsedList.splice(i, 1);
+              }
+            }
+            (baseList || []).forEach((baseTopic) => {
+              let parsedTopic = parsedList.find((t) => t.id === baseTopic.id);
+              if (!parsedTopic) {
+                parsedList.push(JSON.parse(JSON.stringify(baseTopic)));
+                return;
+              }
+              if (Array.isArray(baseTopic.topics) && baseTopic.topics.length) {
+                parsedTopic.topics = parsedTopic.topics || [];
+                mergeTopicNodes(parsedTopic.topics, baseTopic.topics);
+              }
+              if (Array.isArray(baseTopic.lessons)) {
+                parsedTopic.lessons = parsedTopic.lessons || [];
+                baseTopic.lessons.forEach((lid) => {
+                  if (newlyAdded.has(lid) && !parsedTopic.lessons.includes(lid)) {
+                    parsedTopic.lessons.push(lid);
+                  }
+                });
+              }
+            });
+          };
           (base.menuTree || []).forEach((baseSubj) => {
             let parsedSubj = parsed.menuTree.find((s) => s.id === baseSubj.id);
             if (!parsedSubj) {
@@ -209,19 +294,7 @@
               parsedSubj.qualification = baseSubj.qualification;
             }
             parsedSubj.topics = parsedSubj.topics || [];
-            (baseSubj.topics || []).forEach((baseTopic) => {
-              let parsedTopic = parsedSubj.topics.find((t) => t.id === baseTopic.id);
-              if (!parsedTopic) {
-                parsedSubj.topics.push(JSON.parse(JSON.stringify(baseTopic)));
-                return;
-              }
-              parsedTopic.lessons = parsedTopic.lessons || [];
-              (baseTopic.lessons || []).forEach((lid) => {
-                if (newlyAdded.has(lid) && !parsedTopic.lessons.includes(lid)) {
-                  parsedTopic.lessons.push(lid);
-                }
-              });
-            });
+            mergeTopicNodes(parsedSubj.topics, baseSubj.topics || []);
           });
           if (!parsed.security && base.security) {
             parsed.security = JSON.parse(JSON.stringify(base.security));
@@ -321,22 +394,23 @@
   /* ================= DYNAMIC SIDEBAR MENU & CLICKABLE BREADCRUMB ================= */
   function findLessonTrail(lessonId) {
     for (const subj of siteData.menuTree || []) {
-      for (const topic of subj.topics || []) {
-        if ((topic.lessons || []).includes(lessonId)) {
-          const lesson = siteData.lessons[lessonId];
-          return {
-            subjId: subj.id,
-            subjTitle: subj.title,
-            topicId: topic.id,
-            topicTitle: topic.title,
-            lessonId,
-            lessonTitle: lesson ? lesson.title : lessonId
-          };
-        }
+      const topicPath = findLessonTopicPath(subj.topics || [], lessonId);
+      if (topicPath && topicPath.length) {
+        const lesson = siteData.lessons[lessonId];
+        const leafTopic = topicPath[topicPath.length - 1];
+        return {
+          subjId: subj.id,
+          subjTitle: subj.title,
+          topicTrail: topicPath.map((t) => ({ id: t.id, title: t.title })),
+          topicId: leafTopic.id,
+          topicTitle: leafTopic.title,
+          lessonId,
+          lessonTitle: lesson ? lesson.title : lessonId
+        };
       }
     }
     const lesson = siteData.lessons[lessonId];
-    return { lessonId, lessonTitle: lesson ? lesson.title : lessonId };
+    return { topicTrail: [], lessonId, lessonTitle: lesson ? lesson.title : lessonId };
   }
 
   const landingView = document.getElementById('landingView');
@@ -716,6 +790,39 @@
       </svg>`;
   }
 
+  function buildLandingNodeCardHtml(subjId, node) {
+    const childTopics = node.topics || [];
+    let subLinksHtml = '';
+    if (childTopics.length > 0) {
+      subLinksHtml = childTopics
+        .map(
+          (sub) =>
+            `<button type="button" class="landing-sublink-pill" data-landing-topic="${escapeHtml(sub.id)}" data-landing-subj="${escapeHtml(subjId)}">${escapeHtml(sub.title)}</button>`
+        )
+        .join('');
+    } else {
+      const publishedLessons = (node.lessons || []).filter((lid) => {
+        const l = siteData.lessons && siteData.lessons[lid];
+        return l && l.status !== 'draft';
+      });
+      subLinksHtml = publishedLessons
+        .map((lid) => {
+          const l = siteData.lessons[lid];
+          return `<button type="button" class="landing-sublink-pill" data-landing-lesson="${escapeHtml(lid)}">${escapeHtml(l.title)}</button>`;
+        })
+        .join('');
+    }
+    return `
+      <article class="landing-card" data-landing-topic="${escapeHtml(node.id)}" data-landing-subj="${escapeHtml(subjId)}">
+        <div class="landing-card-media">${getLandingFeatureMedia(node.id)}</div>
+        <div class="landing-card-body">
+          <h2 class="landing-card-title">${escapeHtml(node.title)}</h2>
+          <span class="landing-card-arrow" aria-hidden="true">&rarr;</span>
+        </div>
+        <div class="landing-sublinks">${subLinksHtml}</div>
+      </article>`;
+  }
+
   function openSubjectLanding(subjId) {
     const subj = (siteData.menuTree || []).find((s) => s.id === subjId);
     if (!subj || !landingView) return;
@@ -731,29 +838,7 @@
     ]);
 
     const topics = subj.topics || [];
-    const topicCardsHtml = topics
-      .map((topic) => {
-        const publishedLessons = (topic.lessons || []).filter((lid) => {
-          const l = siteData.lessons && siteData.lessons[lid];
-          return l && l.status !== 'draft';
-        });
-        const subLinksHtml = publishedLessons
-          .map((lid) => {
-            const l = siteData.lessons[lid];
-            return `<button type="button" class="landing-sublink-pill" data-landing-lesson="${escapeHtml(lid)}">${escapeHtml(l.title)}</button>`;
-          })
-          .join('');
-        return `
-          <article class="landing-card" data-landing-topic="${escapeHtml(topic.id)}" data-landing-subj="${escapeHtml(subj.id)}">
-            <div class="landing-card-media">${getLandingFeatureMedia(topic.id)}</div>
-            <div class="landing-card-body">
-              <h2 class="landing-card-title">${escapeHtml(topic.title)}</h2>
-              <span class="landing-card-arrow" aria-hidden="true">&rarr;</span>
-            </div>
-            <div class="landing-sublinks">${subLinksHtml}</div>
-          </article>`;
-      })
-      .join('');
+    const topicCardsHtml = topics.map((topic) => buildLandingNodeCardHtml(subj.id, topic)).join('');
 
     landingView.innerHTML = `
       <div class="landing-inner">
@@ -778,23 +863,31 @@
 
   function openTopicLanding(subjId, topicId) {
     const subj = (siteData.menuTree || []).find((s) => s.id === subjId);
-    const topic = subj && (subj.topics || []).find((t) => t.id === topicId);
+    const topicPath = subj ? findTopicPathInList(subj.topics || [], topicId) : null;
+    const topic = topicPath && topicPath.length ? topicPath[topicPath.length - 1] : null;
     if (!subj || !topic || !landingView) return;
     showLandingView();
 
-    renderBreadcrumbParts([
+    const parentTopic = topicPath.length > 1 ? topicPath[topicPath.length - 2] : null;
+    const crumbs = [
       {
         label: subj.title,
         title: `View ${subj.title}`,
         onClick: () => openSubjectLanding(subj.id)
-      },
-      {
-        label: topic.title,
-        isCurrent: true,
-        title: topic.title,
-        onClick: () => openTopicLanding(subj.id, topic.id)
       }
-    ]);
+    ];
+    topicPath.forEach((node, idx) => {
+      crumbs.push({
+        label: node.title,
+        isCurrent: idx === topicPath.length - 1,
+        title: node.title,
+        onClick: () => openTopicLanding(subj.id, node.id)
+      });
+    });
+    renderBreadcrumbParts(crumbs);
+
+    const childTopics = topic.topics || [];
+    const subTopicCardsHtml = childTopics.map((sub) => buildLandingNodeCardHtml(subj.id, sub)).join('');
 
     const publishedLessons = (topic.lessons || []).filter((lid) => {
       const l = siteData.lessons && siteData.lessons[lid];
@@ -814,21 +907,27 @@
       })
       .join('');
 
+    const cardsHtml = subTopicCardsHtml + lessonCardsHtml;
+    const kickerText = parentTopic ? `${subj.title} · ${parentTopic.title}` : subj.title;
+    const backBtnHtml = parentTopic
+      ? `<button type="button" class="ctrl-btn" data-landing-topic="${escapeHtml(parentTopic.id)}" data-landing-subj="${escapeHtml(subj.id)}">&larr; ${escapeHtml(parentTopic.title)}</button>`
+      : `<button type="button" class="ctrl-btn" data-landing-subj-back="${escapeHtml(subj.id)}">&larr; ${escapeHtml(subj.title)}</button>`;
+
     landingView.innerHTML = `
       <div class="landing-inner">
         <div class="landing-hero">
           <div>
-            <span class="landing-hero-kicker">${escapeHtml(subj.title)}</span>
+            <span class="landing-hero-kicker">${escapeHtml(kickerText)}</span>
             <h1 class="landing-hero-title">${escapeHtml(topic.title)}</h1>
           </div>
           <div class="landing-hero-actions">
-            <button type="button" class="ctrl-btn" data-landing-subj-back="${escapeHtml(subj.id)}">&larr; ${escapeHtml(subj.title)}</button>
+            ${backBtnHtml}
             <button type="button" class="ctrl-btn" id="landingResumeBtn">Back to Slide</button>
           </div>
         </div>
         ${
-          lessonCardsHtml
-            ? `<div class="landing-grid">${lessonCardsHtml}</div>`
+          cardsHtml
+            ? `<div class="landing-grid">${cardsHtml}</div>`
             : `<div class="package-state-card"><strong>No published lessons in ${escapeHtml(topic.title)} yet.</strong><span>Import a lesson <code>.zip</code> package in CMS Studio to add slides here.</span></div>`
         }
       </div>`;
@@ -856,6 +955,8 @@
     landingView.querySelectorAll('[data-landing-topic]').forEach((el) => {
       el.addEventListener('click', (e) => {
         if (e.target.closest('[data-landing-lesson]')) return;
+        const innerTopic = e.target.closest('[data-landing-topic]');
+        if (innerTopic && innerTopic !== el) return;
         e.stopPropagation();
         openTopicLanding(el.dataset.landingSubj, el.dataset.landingTopic);
       });
@@ -873,7 +974,15 @@
         onClick: () => openSubjectLanding(trail.subjId)
       });
     }
-    if (trail.topicTitle) {
+    if (trail.topicTrail && trail.topicTrail.length) {
+      trail.topicTrail.forEach((node) => {
+        parts.push({
+          label: node.title,
+          title: `View ${node.title} landing page`,
+          onClick: () => openTopicLanding(trail.subjId, node.id)
+        });
+      });
+    } else if (trail.topicTitle) {
       parts.push({
         label: trail.topicTitle,
         title: `View ${trail.topicTitle} landing page`,
@@ -1125,34 +1234,39 @@
       }
 
       const subjMatches = !q || String(subj.title || '').toLowerCase().includes(q);
-      const filteredTopics = [];
-
-      (subj.topics || []).forEach((topic) => {
-        const topicMatches = subjMatches || String(topic.title || '').toLowerCase().includes(q);
-        const matchingLessons = (topic.lessons || []).filter((lessonId) => {
-          const lesson = siteData.lessons && siteData.lessons[lessonId];
-          if (!lesson || lesson.status === 'draft') return false;
-          if (!q || topicMatches) return true;
-          return String(lesson.title || '').toLowerCase().includes(q);
+      const filterTopicNodes = (nodes, ancestorMatched) => {
+        const result = [];
+        (nodes || []).forEach((topic) => {
+          const selfMatched = ancestorMatched || String(topic.title || '').toLowerCase().includes(q);
+          const matchingSubTopics = filterTopicNodes(topic.topics || [], selfMatched);
+          const matchingLessons = (topic.lessons || []).filter((lessonId) => {
+            const lesson = siteData.lessons && siteData.lessons[lessonId];
+            if (!lesson || lesson.status === 'draft') return false;
+            if (!q || selfMatched) return true;
+            return String(lesson.title || '').toLowerCase().includes(q);
+          });
+          if (!q || selfMatched || matchingSubTopics.length > 0 || matchingLessons.length > 0) {
+            result.push({ topic, matchingSubTopics, matchingLessons });
+          }
         });
-        if (!q || topicMatches || matchingLessons.length > 0) {
-          filteredTopics.push({ topic, matchingLessons });
-        }
-      });
+        return result;
+      };
+      const filteredTopics = filterTopicNodes(subj.topics || [], subjMatches);
 
       if (q && !subjMatches && filteredTopics.length === 0) return;
       renderedCount += 1;
 
-      // Helper to render a Unit / Topic group + its Lessons
-      const appendTopicsTo = (containerUl, isTopLevel) => {
-        filteredTopics.forEach(({ topic, matchingLessons }) => {
+      // Helper to render nested Unit -> Topic -> Lesson hierarchy recursively
+      const appendTopicsTo = (containerUl, nodes, depth) => {
+        nodes.forEach(({ topic, matchingSubTopics, matchingLessons }) => {
           const topicForceOpen = Boolean(q) || topic.open !== false;
           const topicLi = document.createElement('li');
           topicLi.className = 'nav-group' + (topicForceOpen ? ' open' : '');
 
           const topicBtn = document.createElement('button');
           topicBtn.type = 'button';
-          topicBtn.className = isTopLevel ? 'nav-menu-btn nav-level-1' : 'nav-menu-btn nav-level-2';
+          const levelClass = depth === 0 ? 'nav-level-1' : 'nav-level-2';
+          topicBtn.className = 'nav-menu-btn ' + levelClass;
           topicBtn.setAttribute('aria-expanded', String(topicForceOpen));
           topicBtn.innerHTML = `
             <span class="nav-menu-label">
@@ -1178,8 +1292,12 @@
           });
           topicLi.appendChild(topicBtn);
 
-          const lessonUl = document.createElement('ul');
-          lessonUl.className = 'nav-subtree';
+          const childUl = document.createElement('ul');
+          childUl.className = 'nav-subtree';
+
+          if (matchingSubTopics.length > 0) {
+            appendTopicsTo(childUl, matchingSubTopics, depth + 1);
+          }
 
           matchingLessons.forEach((lessonId) => {
             const lesson = siteData.lessons && siteData.lessons[lessonId];
@@ -1205,17 +1323,17 @@
               }
             });
             lessonLi.appendChild(lessonBtn);
-            lessonUl.appendChild(lessonLi);
+            childUl.appendChild(lessonLi);
           });
 
-          topicLi.appendChild(lessonUl);
+          topicLi.appendChild(childUl);
           containerUl.appendChild(topicLi);
         });
       };
 
       // When scoped to a single selected subject, show ONLY its Units/Topics -> Lessons directly!
       if (activeSubjectFilter) {
-        appendTopicsTo(sidebarTreeRoot, true);
+        appendTopicsTo(sidebarTreeRoot, filteredTopics, 0);
         return;
       }
 
@@ -1264,7 +1382,7 @@
 
       const topicUl = document.createElement('ul');
       topicUl.className = 'nav-subtree';
-      appendTopicsTo(topicUl, false);
+      appendTopicsTo(topicUl, filteredTopics, 1);
 
       subjLi.appendChild(topicUl);
       sidebarTreeRoot.appendChild(subjLi);
@@ -1510,10 +1628,19 @@
       postMountTasks.forEach((fn) => fn());
     });
 
-    // 3. Re-bind built-in practice slides from siteData so CMS edits apply to them too!
-    const energyLesson = siteData.lessons && siteData.lessons.energy;
-    if (energyLesson && Array.isArray(energyLesson.slides)) {
-      const s1 = energyLesson.slides.find((s) => s.id === 'energy-s1');
+    // 3. Re-bind legacy practice slides if their deck is already mounted in DOM
+    ['energy', 'aerobic', 'mitochondrion', 'anaerobic', 'electrode-potentials', 'reproduction', 'meiosis'].forEach((lid) => {
+      if (document.querySelector(`.chapter-deck[data-chapter-deck="${lid}"]`) && siteData.lessons && siteData.lessons[lid]) {
+        bindLegacyPracticeWidgets(lid, siteData.lessons[lid]);
+      }
+    });
+  }
+
+  function bindLegacyPracticeWidgets(lessonId, lesson) {
+    if (!lesson || !Array.isArray(lesson.slides)) return;
+
+    if (lessonId === 'energy') {
+      const s1 = lesson.slides.find((s) => s.id === 'energy-s1');
       if (s1) {
         const r1 = buildDragSorter({
           containerId: 'needClassifierList',
@@ -1533,7 +1660,7 @@
         if (btn1) btn1.onclick = r1;
       }
 
-      const s3 = energyLesson.slides.find((s) => s.id === 'energy-s3');
+      const s3 = lesson.slides.find((s) => s.id === 'energy-s3');
       if (s3) {
         const r3 = buildAtpDragBuilder({
           containerId: 'atpBuilderList',
@@ -1550,11 +1677,8 @@
         const btn3 = document.getElementById('resetAtpPracticeBtn');
         if (btn3) btn3.onclick = r3;
       }
-    }
-
-    const aerobicLesson = siteData.lessons && siteData.lessons.aerobic;
-    if (aerobicLesson && Array.isArray(aerobicLesson.slides)) {
-      const s5 = aerobicLesson.slides.find((s) => s.id === 'aero-s5');
+    } else if (lessonId === 'aerobic') {
+      const s5 = lesson.slides.find((s) => s.id === 'aero-s5');
       if (s5 && Array.isArray(s5.quizBank) && s5.quizBank.length) {
         buildMcqQuiz({
           counterId: 'quizCounter',
@@ -1565,15 +1689,16 @@
           bank: s5.quizBank
         });
       }
-    }
-
-    const mitoLesson = siteData.lessons && siteData.lessons.mitochondrion;
-    if (mitoLesson && Array.isArray(mitoLesson.slides)) {
-      const ms1 = mitoLesson.slides.find((s) => s.id === 'mito-s1');
+    } else if (lessonId === 'mitochondrion') {
+      const resolveAsset = lesson.packagePath
+        ? (rel) => resolvePackageAssetUrl(lesson.packagePath, rel)
+        : null;
+      const ms1 = lesson.slides.find((s) => s.id === 'mito-s1');
       if (ms1) {
         const rm = buildMitoDiagramLabeler({
           containerId: 'mitoClassifierList',
-          scoreId: 'mitoClassifierScore'
+          scoreId: 'mitoClassifierScore',
+          resolveAsset
         });
         buildMcqQuiz({
           counterId: 'mitoQuizCounter',
@@ -1586,11 +1711,8 @@
         const btnM = document.getElementById('resetMitoPracticeBtn');
         if (btnM) btnM.onclick = rm;
       }
-    }
-
-    const anaerobicLesson = siteData.lessons && siteData.lessons.anaerobic;
-    if (anaerobicLesson && Array.isArray(anaerobicLesson.slides)) {
-      const as2 = anaerobicLesson.slides.find((s) => s.id === 'anaerobic-s2');
+    } else if (lessonId === 'anaerobic') {
+      const as2 = lesson.slides.find((s) => s.id === 'anaerobic-s2');
       if (as2) {
         const ra = buildDragSorter({
           containerId: 'anaerobicClassifierList',
@@ -1609,11 +1731,8 @@
         const btnA = document.getElementById('resetAnaerobicPracticeBtn');
         if (btnA) btnA.onclick = ra;
       }
-    }
-
-    const epLesson = siteData.lessons && siteData.lessons['electrode-potentials'];
-    if (epLesson && Array.isArray(epLesson.slides)) {
-      const eps4 = epLesson.slides.find((s) => s.id === 'ep-s4');
+    } else if (lessonId === 'electrode-potentials') {
+      const eps4 = lesson.slides.find((s) => s.id === 'ep-s4');
       if (eps4) {
         const rep = buildClassifier({
           containerId: 'epClassifierList',
@@ -1636,11 +1755,8 @@
         const btnEp = document.getElementById('resetEpPracticeBtn');
         if (btnEp) btnEp.onclick = rep;
       }
-    }
-
-    const reproLesson = siteData.lessons && siteData.lessons.reproduction;
-    if (reproLesson && Array.isArray(reproLesson.slides)) {
-      const rs3 = reproLesson.slides.find((s) => s.id === 'reproduction-s3');
+    } else if (lessonId === 'reproduction') {
+      const rs3 = lesson.slides.find((s) => s.id === 'reproduction-s3');
       if (rs3) {
         const rfc = buildFlashcardDeck({
           containerId: 'reproFlashcardApp',
@@ -1658,21 +1774,22 @@
         const btnRepro = document.getElementById('resetReproPracticeBtn');
         if (btnRepro) btnRepro.onclick = rfc;
       }
-    }
-
-    const meiosisLesson = siteData.lessons && siteData.lessons.meiosis;
-    if (meiosisLesson && Array.isArray(meiosisLesson.slides)) {
-      const ms3 = meiosisLesson.slides.find((s) => s.id === 'meiosis-s3');
+    } else if (lessonId === 'meiosis') {
+      const resolveAsset = lesson.packagePath
+        ? (rel) => resolvePackageAssetUrl(lesson.packagePath, rel)
+        : null;
+      const ms3 = lesson.slides.find((s) => s.id === 'meiosis-s3');
       if (ms3) {
         const rmeio = buildMicrographIdentifier({
           containerId: 'meiosisMicrographApp',
           scoreId: 'meiosisMicroScore',
-          items: ms3.micrographs || []
+          items: ms3.micrographs || [],
+          resolveAsset
         });
         const btnMicro = document.getElementById('resetMeiosisMicroBtn');
         if (btnMicro) btnMicro.onclick = () => { rmeio(); };
       }
-      const ms4 = meiosisLesson.slides.find((s) => s.id === 'meiosis-s4');
+      const ms4 = lesson.slides.find((s) => s.id === 'meiosis-s4');
       if (ms4) {
         const rdiag = buildDiagramIdentifier({
           containerId: 'meiosisDiagramApp',
@@ -1682,7 +1799,7 @@
         const btnDiag = document.getElementById('resetMeiosisDiagramBtn');
         if (btnDiag) btnDiag.onclick = () => { rdiag(); };
       }
-      const ms5 = meiosisLesson.slides.find((s) => s.id === 'meiosis-s5');
+      const ms5 = lesson.slides.find((s) => s.id === 'meiosis-s5');
       if (ms5) {
         const qmeio = buildMcqQuiz({
           counterId: 'meiosisQuizCounter',
@@ -1695,6 +1812,40 @@
         const btnQuiz = document.getElementById('resetMeiosisQuizBtn');
         if (btnQuiz) btnQuiz.onclick = () => { qmeio(); };
       }
+    }
+  }
+
+  const initializedLegacyLessons = new Set();
+  function initLegacyLessonIfNeeded(chapterId, lesson) {
+    if (initializedLegacyLessons.has(chapterId)) return;
+    initializedLegacyLessons.add(chapterId);
+    if (chapterId === 'energy') {
+      initEnergyAtpExplorer();
+      bindLegacyPracticeWidgets('energy', lesson);
+    } else if (chapterId === 'aerobic') {
+      initAerobicControls();
+      initOxPhosSimulation();
+      initGlycolysisCarbonAnimation();
+      initLinkReactionAnimation();
+      initKrebsCycleAnimation();
+      bindLegacyPracticeWidgets('aerobic', lesson);
+    } else if (chapterId === 'mitochondrion') {
+      bindLegacyPracticeWidgets('mitochondrion', lesson);
+    } else if (chapterId === 'anaerobic') {
+      bindLegacyPracticeWidgets('anaerobic', lesson);
+    } else if (chapterId === 'substrates') {
+      initRqExercise();
+      initRqStepCalculator();
+      initRespirometerSim();
+    } else if (chapterId === 'electrode-potentials') {
+      initElectrochemistryInteractives();
+      bindLegacyPracticeWidgets('electrode-potentials', lesson);
+    } else if (chapterId === 'reproduction') {
+      initReproductionInteractives();
+      bindLegacyPracticeWidgets('reproduction', lesson);
+    } else if (chapterId === 'meiosis') {
+      initMeiosisInteractives();
+      bindLegacyPracticeWidgets('meiosis', lesson);
     }
   }
 
@@ -2030,6 +2181,7 @@
         if (slidesHtml && slidesHtml.trim()) {
           deck.innerHTML = rewritePackageRelativePaths(slidesHtml, lesson.packagePath);
           wireModularDeckWidgets(deck, chapterId, lesson);
+          initLegacyLessonIfNeeded(chapterId, lesson);
         } else if (Array.isArray(lesson.slides) && lesson.slides.length) {
           deck.innerHTML = '';
           lesson.slides.forEach((sl, idx) => {
@@ -2275,14 +2427,13 @@
     }
   };
 
-  const previewPill = document.getElementById('previewPill');
-  const previewLoc = document.getElementById('previewLoc');
-  const previewTitle = document.getElementById('previewTitle');
-  const previewDesc = document.getElementById('previewDesc');
-  const previewProducts = document.getElementById('previewProducts');
-
   function updateOverviewInspector(key) {
     const info = stageMeta[key];
+    const previewPill = document.getElementById('previewPill');
+    const previewLoc = document.getElementById('previewLoc');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewDesc = document.getElementById('previewDesc');
+    const previewProducts = document.getElementById('previewProducts');
     if (!info || !previewPill || !previewLoc || !previewTitle || !previewDesc || !previewProducts) return;
     previewPill.className = info.pillClass;
     previewPill.textContent = info.pill;
@@ -2291,11 +2442,6 @@
     previewDesc.textContent = info.desc;
     previewProducts.textContent = info.products;
   }
-
-  document.querySelectorAll('[data-stage-key]').forEach((el) => {
-    el.addEventListener('mouseenter', () => updateOverviewInspector(el.dataset.stageKey));
-    el.addEventListener('focus', () => updateOverviewInspector(el.dataset.stageKey));
-  });
 
   /* ================= STEP-BY-STEP ENGINE (Highlights ONLY Right-Side Boxes!) ================= */
   const STAGE_MAX_STEPS = {
@@ -2486,101 +2632,111 @@
     const stepTrigger = e.target.closest('[data-stage-id][data-step-idx]');
     if (stepTrigger) {
       setStageStep(stepTrigger.dataset.stageId, stepTrigger.dataset.stepIdx);
+      return;
+    }
+
+    const svgNode = e.target.closest('.svg-step-node[data-stage-group]');
+    if (svgNode) {
+      const grp = svgNode.dataset.stageGroup;
+      if (grp && grp !== 'overview') {
+        setStageStep(grp, svgNode.dataset.step);
+      }
     }
   });
 
-  document.querySelectorAll('.svg-step-node[data-stage-group]').forEach((node) => {
-    const grp = node.dataset.stageGroup;
-    if (grp === 'overview') return;
-    node.addEventListener('click', () => {
-      setStageStep(grp, node.dataset.step);
-    });
-  });
-
-  /* ================= SLIDE 2: LINK REACTION STOICHIOMETRY (1x vs 2x) ================= */
-  const linkBtns = Array.from(document.querySelectorAll('[data-link-mult]'));
-  linkBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const m = Number(btn.dataset.linkMult);
-      linkMult = m;
-      linkBtns.forEach((b) => b.classList.toggle('active', b === btn));
-
-      document.getElementById('svgLinkPyrTop').textContent = m === 1 ? 'pyruvate' : '2 pyruvate';
-      document.getElementById('svgLinkPyr').textContent = m === 1 ? 'pyruvate (3C)' : '2 pyruvate (3C)';
-      document.getElementById('svgLinkCo2').textContent = m === 1 ? 'CO₂ (decarboxylation)' : '2 CO₂ (decarboxylation)';
-      document.getElementById('svgLinkNadIn').textContent = m === 1 ? 'NAD' : '2 NAD';
-      document.getElementById('svgLinkNadOut').textContent = m === 1 ? 'reduced NAD' : '2 reduced NAD';
-      document.getElementById('svgLinkCoa').textContent = m === 1 ? 'coenzyme A (CoA)' : '2 coenzyme A (CoA)';
-      document.getElementById('svgLinkAcetyl').textContent = m === 1 ? 'acetyl coenzyme A (2C)' : '2 acetyl coenzyme A (2C)';
-
-      document.getElementById('linkYieldHeader').textContent =
-        m === 1 ? 'Net Yield (Per Pyruvate)' : 'Net Yield (Per Glucose = 2 Pyruvate)';
-      document.getElementById('linkValCo2').textContent = String(m);
-      document.getElementById('linkValNad').textContent = String(m);
-    });
-  });
-
-  /* ================= SLIDE 3: KREBS CYCLE TURN MULTIPLIER ================= */
-  const krebsBtns = Array.from(document.querySelectorAll('[data-krebs-turns]'));
-  krebsBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const t = Number(btn.dataset.krebsTurns);
-      krebsTurns = t;
-      krebsBtns.forEach((b) => b.classList.toggle('active', b === btn));
-
-      document.getElementById('krbAcetyl').textContent = t === 1 ? 'acetyl CoA' : '2 acetyl CoA';
-      document.getElementById('krbCoaOut').textContent = t === 1 ? 'CoA (reused)' : '2 CoA (reused)';
-      document.getElementById('krbCo2A').textContent = t === 1 ? 'CO₂' : '2 CO₂';
-      document.getElementById('krbCo2B').textContent = t === 1 ? 'CO₂' : '2 CO₂';
-      document.getElementById('krbNad1').textContent = t === 1 ? 'reduced NAD' : '2 reduced NAD';
-      document.getElementById('krbNad2').textContent = t === 1 ? 'reduced NAD' : '2 reduced NAD';
-      document.getElementById('krbNad3').textContent = t === 1 ? 'reduced NAD' : '2 reduced NAD';
-      document.getElementById('krbFad').textContent = t === 1 ? 'reduced FAD' : '2 reduced FAD';
-      document.getElementById('krbAtp').textContent = t === 1 ? 'ATP' : '2 ATP';
-
-      document.getElementById('krebsYieldHeader').textContent =
-        t === 1 ? 'Yield Per Turn (Per Acetyl CoA)' : 'Yield Per 2 Turns (Per Glucose)';
-      document.getElementById('krbValCo2').textContent = String(2 * t);
-      document.getElementById('krbValNad').textContent = String(3 * t);
-      document.getElementById('krbValFad').textContent = String(1 * t);
-      document.getElementById('krbValAtp').textContent = String(1 * t);
-    });
-  });
-
-  /* ================= SLIDE 4: OXIDATIVE PHOSPHORYLATION VIEW SWITCHER ================= */
+  /* ================= AEROBIC RESPIRATION SLIDE CONTROLS (Lazy-Mounted) ================= */
   let currentOxView = 'etc';
-  const oxBtns = Array.from(document.querySelectorAll('[data-ox-view]'));
-  const oxEtcSvg = document.getElementById('oxEtcSvg');
-  const oxAtpaseSvg = document.getElementById('oxAtpaseSvg');
-  const oxDiagramExercise = document.getElementById('oxDiagramExercise');
-  const oxFigCaption = document.getElementById('oxFigCaption');
+  let oxDiagramExercise = null;
 
-  oxBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      currentOxView = btn.dataset.oxView;
-      oxBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      const bannerEl = document.getElementById('oxLivePhaseBanner');
-      if (currentOxView === 'etc') {
-        oxEtcSvg.style.display = 'block';
-        oxAtpaseSvg.style.display = 'none';
-        if (oxDiagramExercise) oxDiagramExercise.style.display = 'none';
-        if (bannerEl) bannerEl.style.display = 'block';
-        oxFigCaption.textContent = 'Figure 12.7: Electron Transport Chain & Chemiosmosis';
-      } else if (currentOxView === 'atpase') {
-        oxEtcSvg.style.display = 'none';
-        oxAtpaseSvg.style.display = 'block';
-        if (oxDiagramExercise) oxDiagramExercise.style.display = 'none';
-        if (bannerEl) bannerEl.style.display = 'block';
-        oxFigCaption.textContent = 'Figure 12.8: Rotary F₀F₁ ATP Synthase Close-up';
-      } else {
-        oxEtcSvg.style.display = 'none';
-        oxAtpaseSvg.style.display = 'none';
-        if (oxDiagramExercise) oxDiagramExercise.style.display = 'flex';
-        if (bannerEl) bannerEl.style.display = 'none';
-        oxFigCaption.textContent = 'Interactive Diagram Exercise: Label Oxidative Phosphorylation';
-      }
+  function initAerobicControls() {
+    document.querySelectorAll('[data-stage-key]').forEach((el) => {
+      el.addEventListener('mouseenter', () => updateOverviewInspector(el.dataset.stageKey));
+      el.addEventListener('focus', () => updateOverviewInspector(el.dataset.stageKey));
     });
-  });
+
+    const linkBtns = Array.from(document.querySelectorAll('[data-link-mult]'));
+    linkBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = Number(btn.dataset.linkMult);
+        linkMult = m;
+        linkBtns.forEach((b) => b.classList.toggle('active', b === btn));
+
+        document.getElementById('svgLinkPyrTop').textContent = m === 1 ? 'pyruvate' : '2 pyruvate';
+        document.getElementById('svgLinkPyr').textContent = m === 1 ? 'pyruvate (3C)' : '2 pyruvate (3C)';
+        document.getElementById('svgLinkCo2').textContent = m === 1 ? 'CO₂ (decarboxylation)' : '2 CO₂ (decarboxylation)';
+        document.getElementById('svgLinkNadIn').textContent = m === 1 ? 'NAD' : '2 NAD';
+        document.getElementById('svgLinkNadOut').textContent = m === 1 ? 'reduced NAD' : '2 reduced NAD';
+        document.getElementById('svgLinkCoa').textContent = m === 1 ? 'coenzyme A (CoA)' : '2 coenzyme A (CoA)';
+        document.getElementById('svgLinkAcetyl').textContent = m === 1 ? 'acetyl coenzyme A (2C)' : '2 acetyl coenzyme A (2C)';
+
+        document.getElementById('linkYieldHeader').textContent =
+          m === 1 ? 'Net Yield (Per Pyruvate)' : 'Net Yield (Per Glucose = 2 Pyruvate)';
+        document.getElementById('linkValCo2').textContent = String(m);
+        document.getElementById('linkValNad').textContent = String(m);
+      });
+    });
+
+    const krebsBtns = Array.from(document.querySelectorAll('[data-krebs-turns]'));
+    krebsBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = Number(btn.dataset.krebsTurns);
+        krebsTurns = t;
+        krebsBtns.forEach((b) => b.classList.toggle('active', b === btn));
+
+        document.getElementById('krbAcetyl').textContent = t === 1 ? 'acetyl CoA' : '2 acetyl CoA';
+        document.getElementById('krbCoaOut').textContent = t === 1 ? 'CoA (reused)' : '2 CoA (reused)';
+        document.getElementById('krbCo2A').textContent = t === 1 ? 'CO₂' : '2 CO₂';
+        document.getElementById('krbCo2B').textContent = t === 1 ? 'CO₂' : '2 CO₂';
+        document.getElementById('krbNad1').textContent = t === 1 ? 'reduced NAD' : '2 reduced NAD';
+        document.getElementById('krbNad2').textContent = t === 1 ? 'reduced NAD' : '2 reduced NAD';
+        document.getElementById('krbNad3').textContent = t === 1 ? 'reduced NAD' : '2 reduced NAD';
+        document.getElementById('krbFad').textContent = t === 1 ? 'reduced FAD' : '2 reduced FAD';
+        document.getElementById('krbAtp').textContent = t === 1 ? 'ATP' : '2 ATP';
+
+        document.getElementById('krebsYieldHeader').textContent =
+          t === 1 ? 'Yield Per Turn (Per Acetyl CoA)' : 'Yield Per 2 Turns (Per Glucose)';
+        document.getElementById('krbValCo2').textContent = String(2 * t);
+        document.getElementById('krbValNad').textContent = String(3 * t);
+        document.getElementById('krbValFad').textContent = String(1 * t);
+        document.getElementById('krbValAtp').textContent = String(1 * t);
+      });
+    });
+
+    const oxBtns = Array.from(document.querySelectorAll('[data-ox-view]'));
+    const oxEtcSvg = document.getElementById('oxEtcSvg');
+    const oxAtpaseSvg = document.getElementById('oxAtpaseSvg');
+    oxDiagramExercise = document.getElementById('oxDiagramExercise');
+    const oxFigCaption = document.getElementById('oxFigCaption');
+
+    oxBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentOxView = btn.dataset.oxView;
+        oxBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        const bannerEl = document.getElementById('oxLivePhaseBanner');
+        if (currentOxView === 'etc') {
+          if (oxEtcSvg) oxEtcSvg.style.display = 'block';
+          if (oxAtpaseSvg) oxAtpaseSvg.style.display = 'none';
+          if (oxDiagramExercise) oxDiagramExercise.style.display = 'none';
+          if (bannerEl) bannerEl.style.display = 'block';
+          if (oxFigCaption) oxFigCaption.textContent = 'Figure 12.7: Electron Transport Chain & Chemiosmosis';
+        } else if (currentOxView === 'atpase') {
+          if (oxEtcSvg) oxEtcSvg.style.display = 'none';
+          if (oxAtpaseSvg) oxAtpaseSvg.style.display = 'block';
+          if (oxDiagramExercise) oxDiagramExercise.style.display = 'none';
+          if (bannerEl) bannerEl.style.display = 'block';
+          if (oxFigCaption) oxFigCaption.textContent = 'Figure 12.8: Rotary F₀F₁ ATP Synthase Close-up';
+        } else {
+          if (oxEtcSvg) oxEtcSvg.style.display = 'none';
+          if (oxAtpaseSvg) oxAtpaseSvg.style.display = 'none';
+          if (oxDiagramExercise) oxDiagramExercise.style.display = 'flex';
+          if (bannerEl) bannerEl.style.display = 'none';
+          if (oxFigCaption) oxFigCaption.textContent = 'Interactive Diagram Exercise: Label Oxidative Phosphorylation';
+        }
+      });
+    });
+
+    initOxDiagramExercise();
+  }
 
   /* ================= CREATIVE ON-DIAGRAM EXERCISE FOR OXIDATIVE PHOSPHORYLATION ================= */
   function initOxDiagramExercise() {
@@ -2814,7 +2970,6 @@
 
     renderEx();
   }
-  initOxDiagramExercise();
 
   /* =========================================================================
      CAUSALLY SYNCHRONIZED OXIDATIVE PHOSPHORYLATION SIMULATION (60 FPS)
@@ -2881,20 +3036,22 @@
     ];
   }
 
-  const etcLayer = document.getElementById('liveEtcParticles');
-  const zoomLayer = document.getElementById('liveZoomParticles');
-  const etcFlashRing = document.getElementById('etcFlashRing');
-  const zoomFlashRing = document.getElementById('zoomFlashRing');
-  const carrier1Pulse = document.getElementById('carrier1Pulse');
-  const carrier3Pulse = document.getElementById('carrier3Pulse');
-  const carrier4Pulse = document.getElementById('carrier4Pulse');
-  const etcTurbineRotor = document.getElementById('etcTurbineRotor');
-  const etcCRingBars = document.getElementById('etcCRingBars');
-  const zoomTurbineRotor = document.getElementById('zoomTurbineRotor');
-  const zoomCRingBars = document.getElementById('zoomCRingBars');
-  const imsGradLabel = document.getElementById('imsGradLabel');
-  const imsBgRect = document.getElementById('imsBgRect');
-  const oxLivePhaseBanner = document.getElementById('oxLivePhaseBanner');
+  function initOxPhosSimulation() {
+    const etcLayer = document.getElementById('liveEtcParticles');
+    const zoomLayer = document.getElementById('liveZoomParticles');
+    if (!etcLayer && !zoomLayer) return;
+    const etcFlashRing = document.getElementById('etcFlashRing');
+    const zoomFlashRing = document.getElementById('zoomFlashRing');
+    const carrier1Pulse = document.getElementById('carrier1Pulse');
+    const carrier3Pulse = document.getElementById('carrier3Pulse');
+    const carrier4Pulse = document.getElementById('carrier4Pulse');
+    const etcTurbineRotor = document.getElementById('etcTurbineRotor');
+    const etcCRingBars = document.getElementById('etcCRingBars');
+    const zoomTurbineRotor = document.getElementById('zoomTurbineRotor');
+    const zoomCRingBars = document.getElementById('zoomCRingBars');
+    const imsGradLabel = document.getElementById('imsGradLabel');
+    const imsBgRect = document.getElementById('imsBgRect');
+    const oxLivePhaseBanner = document.getElementById('oxLivePhaseBanner');
 
   // =========================================================================
   // MULTI-MOLECULE CAUSAL OXIDATIVE PHOSPHORYLATION SIMULATION
@@ -3376,9 +3533,10 @@
     requestAnimationFrame(tickSimulation);
   }
   requestAnimationFrame(tickSimulation);
+  }
 
   /* ================= SLIDE 1: GLYCOLYSIS CARBON-BEAD STEP ANIMATION ================= */
-  (function initGlycolysisCarbonAnimation() {
+  function initGlycolysisCarbonAnimation() {
     const stage = document.getElementById('glyAnimStage');
     const headerBg = document.getElementById('glyAnimHeaderBg');
     const headerText = document.getElementById('glyAnimHeaderText');
@@ -3894,10 +4052,10 @@
       requestAnimationFrame(tickGly);
     }
     requestAnimationFrame(tickGly);
-  })();
+  }
 
   /* ================= SLIDE 2: LINK REACTION CARBON-BEAD STEP ANIMATION ================= */
-  (function initLinkReactionAnimation() {
+  function initLinkReactionAnimation() {
     const stage = document.getElementById('linkAnimStage');
     const headerBg = document.getElementById('linkAnimHeaderBg');
     const headerText = document.getElementById('linkAnimHeaderText');
@@ -4307,10 +4465,10 @@
       requestAnimationFrame(tickLink);
     }
     requestAnimationFrame(tickLink);
-  })();
+  }
 
   /* ================= SLIDE 3: KREBS CYCLE CARBON-BEAD STEP ANIMATION ================= */
-  (function initKrebsCycleAnimation() {
+  function initKrebsCycleAnimation() {
     const stage = document.getElementById('krebsAnimStage');
     const headerBg = document.getElementById('krebsAnimHeaderBg');
     const headerText = document.getElementById('krebsAnimHeaderText');
@@ -4962,7 +5120,7 @@
       requestAnimationFrame(tickKrebs);
     }
     requestAnimationFrame(tickKrebs);
-  })();
+  }
 
   /* ================= LEARNING OBJECTIVES MODAL ================= */
   const loModal = document.getElementById('loModal');
@@ -5126,16 +5284,20 @@
     });
   }
 
-  document.querySelectorAll('#atpStateControls [data-atp-state]').forEach((btn) => {
-    btn.addEventListener('click', () => setAtpState(btn.dataset.atpState));
-  });
+  function initEnergyAtpExplorer() {
+    document.querySelectorAll('#atpStateControls [data-atp-state]').forEach((btn) => {
+      btn.addEventListener('click', () => setAtpState(btn.dataset.atpState));
+    });
 
-  [['bracketATP', 'ATP'], ['bracketADP', 'ADP'], ['bracketAMP', 'AMP']].forEach(([id, st]) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('click', () => setAtpState(st));
-    }
-  });
+    [['bracketATP', 'ATP'], ['bracketADP', 'ADP'], ['bracketAMP', 'AMP']].forEach(([id, st]) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', () => setAtpState(st));
+      }
+    });
+
+    setAtpState('ATP');
+  }
 
   /* ================= HELPER: CREATIVE ATP MOLECULE & HYDROLYSIS DRAG BUILDER ================= */
   function buildAtpDragBuilder({ containerId, scoreId }) {
@@ -5512,7 +5674,8 @@
   }
 
   /* ================= HELPER: MITOCHONDRION TEM DIAGRAM LABELLER ================= */
-  function buildMitoDiagramLabeler({ containerId, scoreId }) {
+  function buildMitoDiagramLabeler({ containerId, scoreId, resolveAsset }) {
+    const temImgUrl = resolveAsset ? resolveAsset('assets/mitochondrion_tem.png') : 'mitochondrion_tem.png';
     const container = document.getElementById(containerId);
     const scoreEl = document.getElementById(scoreId);
     if (!container || !scoreEl) return () => {};
@@ -5603,7 +5766,7 @@
             </clipPath>
           </defs>
           <g clip-path="url(#mitoPracticeTemClip)">
-            <image href="mitochondrion_tem.png" x="6" y="6" width="808" height="438" preserveAspectRatio="xMidYMid slice" />
+            <image href="${escapeHtml(temImgUrl)}" x="6" y="6" width="808" height="438" preserveAspectRatio="xMidYMid slice" />
           </g>
           <rect x="6" y="6" width="808" height="438" rx="12" fill="none" stroke="#c5d9e8" stroke-width="2" />
 
@@ -7140,7 +7303,7 @@
   function getFirstMenuLessonId() {
     for (const subj of siteData.menuTree || []) {
       for (const topic of subj.topics || []) {
-        for (const lid of topic.lessons || []) {
+        for (const lid of collectTopicLessonIds(topic)) {
           if (siteData.lessons && siteData.lessons[lid] && siteData.lessons[lid].status !== 'draft') {
             return lid;
           }
@@ -8612,7 +8775,7 @@
           </div>
 
           <div class="micro-viewport">
-            <img src="${escapeHtml(item.img)}" alt="Light photomicrograph of Lilium pollen mother cell during meiosis" class="micro-img" />
+            <img src="${escapeHtml(cfg.resolveAsset ? cfg.resolveAsset(item.img) : item.img)}" alt="Light photomicrograph of Lilium pollen mother cell during meiosis" class="micro-img" />
           </div>
 
           <div class="micro-credit">Photomicrographs: <em>Lilium</em> pollen mother cells &mdash; Doc. RNDr. Josef Reischig (CC BY-SA 3.0)</div>
@@ -9966,13 +10129,6 @@
   }
 
   initSecurityGuards();
-  setAtpState('ATP');
-  initRqExercise();
-  initRqStepCalculator();
-  initRespirometerSim();
-  initElectrochemistryInteractives();
-  initReproductionInteractives();
-  initMeiosisInteractives();
   syncSecurityState(siteData);
   refreshSiteFromData(false);
 })();

@@ -68,21 +68,70 @@ def load_site_data() -> dict:
         return json.load(fh)
 
 
+def collect_topic_lesson_ids(topic: dict) -> list[str]:
+    ids: list[str] = []
+    for lid in topic.get("lessons", []):
+        if lid not in ids:
+            ids.append(lid)
+    for sub in topic.get("topics", []):
+        for lid in collect_topic_lesson_ids(sub):
+            if lid not in ids:
+                ids.append(lid)
+    return ids
+
+
+def find_topic_by_id(topics: list[dict], target_id: str) -> dict | None:
+    for topic in topics:
+        if topic.get("id") == target_id:
+            return topic
+        found = find_topic_by_id(topic.get("topics", []), target_id)
+        if found:
+            return found
+    return None
+
+
+def filter_topic_nodes(topics: list[dict], keep_set: set[str]) -> list[dict]:
+    kept: list[dict] = []
+    for topic in topics:
+        kept_lids = [lid for lid in topic.get("lessons", []) if lid in keep_set]
+        kept_subs = filter_topic_nodes(topic.get("topics", []), keep_set)
+        if kept_lids or kept_subs:
+            t_copy = dict(topic)
+            t_copy["open"] = True
+            if kept_lids or "lessons" in topic:
+                t_copy["lessons"] = kept_lids
+            if kept_subs or "topics" in topic:
+                t_copy["topics"] = kept_subs
+            kept.append(t_copy)
+    return kept
+
+
+def print_topic_nodes(topics: list[dict], site_data: dict, indent: str = "  ") -> None:
+    for topic in topics:
+        label = "Unit" if topic.get("topics") else "Topic"
+        print(f"{indent}{label}: {topic.get('id')}  —  {topic.get('title')}")
+        if topic.get("topics"):
+            print_topic_nodes(topic["topics"], site_data, indent + "  ")
+        for lid in topic.get("lessons", []):
+            lesson = site_data.get("lessons", {}).get(lid, {})
+            title = lesson.get("title", lid)
+            mode = lesson.get("deliveryMode", "builtin")
+            slides = len(lesson.get("slides", []))
+            if slides == 0 and lesson.get("packagePath"):
+                lj = ROOT_DIR / str(lesson["packagePath"]).strip("/") / "lesson.json"
+                if lj.is_file():
+                    slides = len(json.loads(lj.read_text(encoding="utf-8")).get("slides", []))
+            print(f"{indent}  - Lesson: {lid:<28} | {title} ({mode}, {slides} slides)")
+
+
 def list_catalog(site_data: dict) -> None:
-    print("Available Topics & Lessons:")
+    print("Available Units, Topics & Lessons:")
     for subj in site_data.get("menuTree", []):
         topics = subj.get("topics", [])
         if not topics:
             continue
         print(f"\n[{subj.get('title')}] ({subj.get('id')})")
-        for topic in topics:
-            print(f"  Topic: {topic.get('id')}  —  {topic.get('title')}")
-            for lid in topic.get("lessons", []):
-                lesson = site_data.get("lessons", {}).get(lid, {})
-                title = lesson.get("title", lid)
-                mode = lesson.get("deliveryMode", "builtin")
-                slides = len(lesson.get("slides", []))
-                print(f"    - Lesson: {lid:<22} | {title} ({mode}, {slides} slides)")
+        print_topic_nodes(topics, site_data, "  ")
 
 
 def find_div_block_end(html: str, start_idx: int) -> int:
@@ -252,14 +301,7 @@ def build_filtered_site_data(
 
     filtered_menu = []
     for subj in site_data.get("menuTree", []):
-        kept_topics = []
-        for topic in subj.get("topics", []):
-            kept_lids = [lid for lid in topic.get("lessons", []) if lid in keep_set]
-            if kept_lids:
-                t_copy = dict(topic)
-                t_copy["open"] = True
-                t_copy["lessons"] = kept_lids
-                kept_topics.append(t_copy)
+        kept_topics = filter_topic_nodes(subj.get("topics", []), keep_set)
         if kept_topics:
             s_copy = dict(subj)
             s_copy["open"] = True
@@ -441,16 +483,13 @@ def main() -> int:
     elif args.topic:
         found_topic = None
         for subj in site_data.get("menuTree", []):
-            for topic in subj.get("topics", []):
-                if topic.get("id") == args.topic:
-                    found_topic = topic
-                    break
+            found_topic = find_topic_by_id(subj.get("topics", []), args.topic)
             if found_topic:
                 break
         if not found_topic:
             print(f"Error: Topic '{args.topic}' not found. Run --list to see IDs.", file=sys.stderr)
             return 1
-        lesson_ids = list(found_topic.get("lessons", []))
+        lesson_ids = collect_topic_lesson_ids(found_topic)
         if not custom_title:
             custom_title = found_topic.get("title")
 
