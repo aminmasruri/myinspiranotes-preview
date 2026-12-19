@@ -41,6 +41,21 @@
       listeners?.abort();
       listeners = new AbortController();
       const { signal } = listeners;
+      const parts = deck.querySelectorAll('.nm-word button');
+      const definition = deck.querySelector('.nm-definition');
+      function explain(part) {
+        parts.forEach(btn => btn.setAttribute('aria-pressed', String(btn === part)));
+        const label = definition.querySelector('strong');
+        label.className = part.className;
+        label.textContent = part.dataset.part;
+        definition.querySelector('p').textContent = part.dataset.meaning;
+        deck.querySelectorAll('.nm-samples b span').forEach(fragment => {
+          fragment.classList.toggle('nm-match', fragment.classList.contains(part.className));
+        });
+      }
+      parts.forEach(btn => btn.addEventListener('click', () => explain(btn), { signal }));
+      explain(deck.querySelector('.nm-word .nm-stem'));
+
       const substitutions = deck.querySelectorAll('[data-sub]');
       function selectGroup(group) {
         const bare = group === 'H';

@@ -54,7 +54,7 @@
   color: #195c80;
 }
 .naming .nm-choices button { flex: 1 0 90px; }
-.naming button[aria-pressed="true"], .naming [data-check] { background: #20719c; color: white; }
+.naming .nm-choices button[aria-pressed="true"], .naming [data-check] { background: #20719c; color: white; }
 .naming button:disabled { opacity: .5; }
 .naming .nm-answer { background: #e2f5ed; padding: 14px; border-radius: 9px; }
 .naming .nm-answer h2 { color: #176849; margin-bottom: 6px; }
@@ -81,33 +81,50 @@
   gap: 12px;
   flex: 1 0 auto;
 }
-.nm-parts, .nm-bonds { width: 100%; display: grid; gap: 12px; }
-.nm-parts { grid-template-columns: repeat(4,minmax(0,1fr)); }
-.nm-parts > div, .nm-bonds > div {
+.nm-word {
   display: flex;
-  flex-direction: column;
   justify-content: center;
-  gap: 6px;
-  padding: clamp(10px,1.5vw,24px) 6px;
-  border-radius: 12px;
+  font-size: clamp(22px, min(8vw, 6.5cqw), 72px);
+  font-weight: 800;
 }
-.nm-parts .nm-prefix { background: #fff1f7; }
-.nm-parts .nm-stem { background: #edf7fc; }
-.nm-parts .nm-ending { background: #fff5e9; }
-.nm-parts .nm-suffix { background: #ebf9f2; }
-.nm-parts strong { font-size: clamp(16px,1.65vw,26px); }
-.nm-parts span { font-size: clamp(14px,1.15vw,18px); color: #304d60; }
-.nm-parts b { font-size: clamp(21px,2vw,34px); }
-.nm-parts b::before { display: block; content: "↓"; font-size: 18px; font-weight: 400; }
+.nm-anatomy { container-type: inline-size; }
+.naming .nm-word button {
+  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  border-radius: 0;
+  min-height: 44px;
+}
+.nm-word button:is(:hover,:focus-visible,[aria-pressed="true"]),
+.nm-samples .nm-match {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: .075em;
+}
+.nm-definition strong { font-size: clamp(20px,2vw,30px); }
+.nm-definition { min-height: 4.5em; }
+.nm-samples {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(18px,3vh,36px) 10px;
+  border-block: 1px solid #d3e2ec;
+  padding-block: clamp(18px,3vh,36px);
+  font-size: clamp(17px,1.7vw,26px);
+}
+.nm-samples > div { display: grid; gap: 4px; }
+.nm-samples > div > span { font-weight: 600; }
 .nm-whole { font-size: clamp(23px,4.1vw,56px); font-weight: 800; line-height: 1.2; }
-.nm-bonds { grid-template-columns: 1fr 1fr; flex: 1 0 auto; }
-.nm-bonds > div { background: #f5f9fc; font-size: clamp(21px,2.35vw,36px); }
 .nm-map svg { display: block; width: min(100%, 86vh); max-height: 37vh; }
 .nm-key { display: flex; gap: 12px 40px; flex-wrap: wrap; justify-content: center; font-size: clamp(16px,1.6vw,22px); }
 .nm-intro button { cursor: pointer; }
 @media (max-width: 760px) {
-  .nm-parts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
-  .nm-parts > div { justify-content: space-between; }
-  .nm-bonds { grid-template-columns: 1fr; }
   .nm-intro .nm-choices button { padding: 6px; font-size: 13px; }
+}
+
+@media (max-width: 760px) {
+  .nm-samples { grid-template-columns: repeat(2,minmax(0,1fr)); font-size: clamp(14px,3.5vw,19px); }
+}
+@media (max-width: 420px) {
+  .nm-samples { grid-template-columns: 1fr; }
 }

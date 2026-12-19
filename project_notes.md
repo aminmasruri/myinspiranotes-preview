@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Codex · **Idle**
-- Added two graphical introductions to Naming Organic Molecules in slides.html, lesson.json, lesson.css and lesson.js. Updated objective links in both catalog files and the index cache version.
-- Verified catalog equality, 13 slide indices, substitution controls, chain selection and all 22 practice reveals in Chrome at 1366, 360 and 320 px. No blockers. Await the next request.
+- Revised slide 1 of Naming Organic Molecules in slides.html, lesson.css, lesson.js and lesson.json. The four parts of 2-chloropropan-1-ol reveal concise definitions and underline matching fragments in six examples. Asset version 20261219d.
+- Chrome checks passed at 1366, 360 and 320 px for all four selections, example highlighting, chain and substituent controls, and 22 practice reveals. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -116,3 +116,5 @@
 - 2026-12-19 — The player uses the lesson title in the toolbar and data-title inside each slide. Duplicate banner labels are hidden.
 
 - 2026-12-19 — Naming opens with colour-coded name parts and an interactive substitution diagram. Bond endings are distinct from optional functional-group suffixes. References include intro_organic.pptx slides 42–44 and chem_as_organic.pdf pp. 192–193.
+
+- 2026-12-19 — Replaced naming definition boxes with a selectable compound name and six linked examples.
