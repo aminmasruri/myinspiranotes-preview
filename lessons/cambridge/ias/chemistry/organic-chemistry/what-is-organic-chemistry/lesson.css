@@ -1,0 +1,31 @@
+.oc-intro { color: #0c354d; font-size: clamp(16px,1.3vw,21px); line-height: 1.48; }
+.oc-intro p { margin: 0; }
+.oc-intro .oc-lead { font-size: clamp(19px,1.65vw,28px); }
+.oc-intro > * { flex-shrink: 0; }
+.oc-intro article { background: white; border: 1px solid #c5d9e8; border-radius: 14px; min-width: 0; }
+.oc-intro h3 { margin: 0; padding: 10px 18px; font-size: 1.05em; background: #e6f2f8; border-radius: 13px 13px 0 0; }
+.oc-intro .oc-history article:last-child h3 { background: #e2f5ed; color: #15593f; }
+.oc-intro article p { padding: 12px 18px; }
+.oc-intro .oc-history { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
+.oc-intro :is(.oc-reaction,.oc-isomers,.oc-bar,.oc-examples) { display: flex; align-items: center; justify-content: space-evenly; flex-wrap: wrap; gap: 10px; text-align: center; font-weight: 700; }
+.oc-intro :is(.oc-reaction,.oc-isomers) { font-size: clamp(18px,1.6vw,28px); color: #20719c; padding: 12px; }
+.oc-intro small { display: block; color: #485f70; font-size: 15px; font-weight: 600; }
+.oc-intro .oc-examples { padding: 10px; }
+.oc-intro .oc-examples > div { flex: 1 1 200px; }
+.oc-intro .oc-examples svg { width: 100%; max-height: 21vh; }
+.oc-intro .oc-board { flex: 1 0 270px; min-height: 270px; display: flex; flex-direction: column; }
+.oc-intro [data-builder] { width: 100%; height: 0; flex: 1; min-height: 200px; user-select: none; }
+.oc-intro [data-atom] { cursor: grab; touch-action: none; }
+.oc-intro [data-atom]:focus-visible circle { stroke: #20719c; stroke-width: 5; }
+.oc-intro .oc-bar { justify-content: center; }
+.oc-intro button { padding: 9px 15px; border: 1px solid #a9cada; color: #195c80; background: white; border-radius: 8px; font: 700 16px var(--app-font); cursor: pointer; }
+.oc-intro button:is(:hover,[data-action="check"]) { background: #20719c; color: white; }
+.oc-intro button:disabled { opacity: .5; cursor: default; }
+.oc-intro [data-feedback] { min-height: 1.6em; text-align: center; font-weight: 700; }
+@media(max-width:760px) {
+  .oc-intro .oc-history { grid-template-columns: minmax(0,1fr); }
+  .oc-intro .oc-reaction { flex-direction: column; }
+  .oc-intro .oc-bar { gap: 6px; }
+  .oc-intro button { padding: 9px; font-size: 14px; }
+  .oc-intro .oc-board { flex: none; }
+}

@@ -5,7 +5,7 @@
   "board": "cambridge",
   "qualification": "ias",
   "subject": "AS Level Chemistry",
-  "topic": "Organic Chemistry",
+  "topic": "Introduction to Organic Chemistry",
   "status": "published",
   "deliveryMode": "package",
   "hasJs": true,
@@ -35,55 +35,55 @@
     {
       "id": "naming-0",
       "title": "How many carbons are in the parent chain?",
-      "pillText": "13.1.5",
+      "pillText": "Nomenclature",
       "pillColor": "blue"
     },
     {
       "id": "naming-1",
       "title": "How to number a branched alkane",
-      "pillText": "13.1.5",
+      "pillText": "Nomenclature",
       "pillColor": "blue"
     },
     {
       "id": "naming-2",
       "title": "Repeated and different branches",
-      "pillText": "13.1.5",
+      "pillText": "Nomenclature",
       "pillColor": "blue"
     },
     {
       "id": "naming-3",
       "title": "Alkenes and halogenoalkanes",
-      "pillText": "13.1.5",
+      "pillText": "Nomenclature",
       "pillColor": "blue"
     },
     {
       "id": "naming-4",
       "title": "Alcohols and diols",
-      "pillText": "13.1.5",
+      "pillText": "Nomenclature",
       "pillColor": "blue"
     },
     {
       "id": "naming-5",
       "title": "Aldehydes and ketones",
-      "pillText": "13.1.5",
+      "pillText": "Nomenclature",
       "pillColor": "blue"
     },
     {
       "id": "naming-6",
       "title": "Carboxylic acids and esters",
-      "pillText": "13.1.5",
+      "pillText": "Nomenclature",
       "pillColor": "blue"
     },
     {
       "id": "naming-7",
       "title": "Nitriles and primary amines",
-      "pillText": "13.1.5",
+      "pillText": "Nomenclature",
       "pillColor": "blue"
     },
     {
       "id": "naming-8",
       "title": "When a molecule has several functional groups",
-      "pillText": "13.1.5",
+      "pillText": "Nomenclature",
       "pillColor": "blue"
     },
     {

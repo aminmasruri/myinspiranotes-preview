@@ -5,7 +5,7 @@
   "board": "cambridge",
   "qualification": "ias",
   "subject": "AS Level Chemistry",
-  "topic": "Organic Chemistry",
+  "topic": "Introduction to Organic Chemistry",
   "status": "published",
   "deliveryMode": "package",
   "hasJs": true,
@@ -35,37 +35,37 @@
     {
       "id": "fg-s0",
       "title": "What is a functional group?",
-      "pillText": "13.1 Functional groups",
+      "pillText": "Functional groups",
       "pillColor": "blue"
     },
     {
       "id": "fg-s1",
       "title": "Hydrocarbons and halogenoalkanes",
-      "pillText": "13.1 Functional groups",
+      "pillText": "Functional groups",
       "pillColor": "blue"
     },
     {
       "id": "fg-s2",
       "title": "Oxygen-containing groups: alcohols and carbonyls",
-      "pillText": "13.1 Functional groups",
+      "pillText": "Functional groups",
       "pillColor": "blue"
     },
     {
       "id": "fg-s3",
       "title": "Oxygen-containing groups: carboxylic acids and esters",
-      "pillText": "13.1 Functional groups",
+      "pillText": "Functional groups",
       "pillColor": "blue"
     },
     {
       "id": "fg-s4",
       "title": "Nitrogen-containing groups",
-      "pillText": "13.1 Functional groups",
+      "pillText": "Functional groups",
       "pillColor": "blue"
     },
     {
       "id": "fg-s5",
       "title": "Primary, secondary and tertiary alcohols",
-      "pillText": "13.1 Functional groups",
+      "pillText": "Functional groups",
       "pillColor": "blue"
     },
     {

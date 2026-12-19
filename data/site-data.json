@@ -80,9 +80,10 @@
       "topics": [
         {
           "id": "topic-as-organic-chemistry",
-          "title": "Organic Chemistry",
+          "title": "Introduction to Organic Chemistry",
           "open": true,
           "lessons": [
+            "what-is-organic-chemistry",
             "representing-organic-molecules",
             "introducing-functional-groups",
             "naming-organic-molecules"
@@ -1588,6 +1589,37 @@
       "packagePath": "lessons/igcse/physics/waves/wave-properties",
       "hasJs": true,
       "smartObjective": "By the end of this lesson, you will be able to describe wave motion as energy transfer without net matter transfer, distinguish transverse and longitudinal waves, define amplitude, wavelength, frequency, and wave speed, and apply v = f × λ."
+    },
+    "what-is-organic-chemistry": {
+      "id": "what-is-organic-chemistry",
+      "slug": "what-is-organic-chemistry",
+      "status": "published",
+      "title": "What Is Organic Chemistry?",
+      "deliveryMode": "package",
+      "packagePath": "lessons/cambridge/ias/chemistry/organic-chemistry/what-is-organic-chemistry",
+      "hasJs": true,
+      "hasCss": true,
+      "smartObjective": "Explain the origin of organic chemistry and use typical bonding patterns to build carbon compounds.",
+      "indicators": [
+        {
+          "dotColor": "blue",
+          "boldPrefix": "Origins",
+          "text": "Explain why making urea changed ideas about organic compounds.",
+          "slideIndex": 0
+        },
+        {
+          "dotColor": "green",
+          "boldPrefix": "Carbon",
+          "text": "Relate four covalent bonds to the diversity of carbon structures.",
+          "slideIndex": 1
+        },
+        {
+          "dotColor": "magenta",
+          "boldPrefix": "Practice",
+          "text": "Build a connected molecule using every atom and check each bond count.",
+          "slideIndex": 2
+        }
+      ]
     },
     "representing-organic-molecules": {
       "id": "representing-organic-molecules",

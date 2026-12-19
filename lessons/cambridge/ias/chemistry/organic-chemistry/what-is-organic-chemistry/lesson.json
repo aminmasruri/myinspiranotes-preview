@@ -1,0 +1,48 @@
+{
+  "id": "what-is-organic-chemistry",
+  "slug": "what-is-organic-chemistry",
+  "status": "published",
+  "title": "What Is Organic Chemistry?",
+  "deliveryMode": "package",
+  "hasJs": true,
+  "hasCss": true,
+  "smartObjective": "Explain the origin of organic chemistry and use typical bonding patterns to build carbon compounds.",
+  "indicators": [
+    {
+      "dotColor": "blue",
+      "boldPrefix": "Origins",
+      "text": "Explain why making urea changed ideas about organic compounds.",
+      "slideIndex": 0
+    },
+    {
+      "dotColor": "green",
+      "boldPrefix": "Carbon",
+      "text": "Relate four covalent bonds to the diversity of carbon structures.",
+      "slideIndex": 1
+    },
+    {
+      "dotColor": "magenta",
+      "boldPrefix": "Practice",
+      "text": "Build a connected molecule using every atom and check each bond count.",
+      "slideIndex": 2
+    }
+  ],
+  "board": "cambridge",
+  "qualification": "ias",
+  "subject": "AS Level Chemistry",
+  "topic": "Introduction to Organic Chemistry",
+  "slides": [
+    {
+      "id": "intro-organic-0",
+      "title": "Where did the name “organic chemistry” come from?"
+    },
+    {
+      "id": "intro-organic-1",
+      "title": "Why is carbon special?"
+    },
+    {
+      "id": "intro-organic-2",
+      "title": "Practice · Build a molecule"
+    }
+  ]
+}

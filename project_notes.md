@@ -101,3 +101,5 @@
 - 2026-12-18 — Slide controls sit at the right of the wrapping title row, marked as player controls for export. Drawing options open below the pen. Both anaerobic pathway labels use two centred lines for consistent clearance.
 
 - 2026-12-18 — The shared player separates nine paired quizzes into individual slides at mount time. Authored CMS banks and source indices stay intact. Objective links map to displayed slide positions. Practice and quiz resets are independent. Use .practice-grid for paired widgets or data-paired-practice on a custom grid. Sorters use solid title bands, white drop areas and responsive statement grids. Chrome checks covered 1366px and 360px widths.
+
+- 2026-12-18 — Renamed the AS topic to Introduction to Organic Chemistry and removed the 13-series labels. What Is Organic Chemistry? now precedes Representing Organic Molecules. Three slides cover the historical name, carbon bonding and seven interactive building rounds. The checker tests connectivity and usual neutral valences, allowing alternative arrangements. References include intro_organic.pptx slides 3–6 and chem_as_organic.pdf pp. 189–190.

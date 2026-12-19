@@ -5,7 +5,7 @@
   "board": "cambridge",
   "qualification": "ias",
   "subject": "AS Level Chemistry",
-  "topic": "Organic Chemistry",
+  "topic": "Introduction to Organic Chemistry",
   "status": "published",
   "deliveryMode": "package",
   "hasJs": false,
@@ -35,7 +35,7 @@
     {
       "id": "organic-rep-s0",
       "title": "Six ways to represent organic molecules",
-      "pillText": "13.1 Formulae",
+      "pillText": "Formulae",
       "pillColor": "blue"
     },
     {
