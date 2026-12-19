@@ -5465,3 +5465,16 @@ body:not(.animations-paused) #toggleAnimBtn .play-icon,
 @media (max-width: 500px) {
   .slide .drag-bank { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the lesson title beside the tools and the current heading in the slide. */
+.slide .player-slide-heading {
+  flex: none;
+  max-width: 100%;
+  margin: 0;
+  color: var(--brand-blue);
+  font: 800 clamp(17px, 1.45vw, 23px)/1.3 var(--app-font);
+  overflow-wrap: anywhere;
+}
+.slide-banner > .player-slide-heading { margin-right: auto; }
+.slide-title-group > .stage-pill[hidden] { display: none; }
+.slide-frame:has(.fg-slide.active) .slide-canvas-title { text-transform: uppercase; }

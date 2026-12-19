@@ -1659,7 +1659,7 @@ window.MYIN_DEFAULT_DATA = {
       "id": "introducing-functional-groups",
       "slug": "introducing-functional-groups",
       "status": "published",
-      "title": "Introducing Functional Groups",
+      "title": "Functional Groups",
       "deliveryMode": "package",
       "packagePath": "lessons/cambridge/ias/chemistry/organic-chemistry/introducing-functional-groups",
       "hasJs": true,

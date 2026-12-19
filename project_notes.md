@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Codex · **Idle**
-- Expanded Representing Organic Molecules in lesson.js, lesson.css, lesson.json and slides.html. Synced both site-data files and index.html. Six formula tints and 16 conversion prompts with separate answer reveals. Kept the exam quiz separate.
-- Verified catalog equality and all 16 reveals in Chrome at 1366, 360 and 320 px. No blockers. Await the next request.
+- Updated app.js, styles.css and index.html for a fixed presentation title beside the tools and individual slide headings below. Renamed Functional Groups in its manifest and both catalog files.
+- Verified catalog equality and 32 slides across five lessons in Chrome at 1366 and 360 px. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -112,3 +112,5 @@
 - 2026-12-19 — Removed the opening urea question and redrew Wöhler’s cheek and nose.
 
 - 2026-12-19 — Added 16 formula interconversion questions with explanations and responsive question and answer columns. Used intro_organic.pptx slides 24–30 and chem_as_organic.pdf.
+
+- 2026-12-19 — The player uses the lesson title in the toolbar and data-title inside each slide. Duplicate banner labels are hidden.

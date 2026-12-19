@@ -1763,9 +1763,44 @@
     }
   }
 
+  function renderSlideHeading(slide, lessonTitle) {
+    const banner = slide.querySelector(':scope > .slide-banner');
+    const group = banner?.querySelector('.slide-title-group');
+    let host = group || banner || slide;
+    if (slide.classList.contains('single-practice')) {
+      host = banner?.querySelector('button') ? banner : slide;
+    }
+    let heading = slide.querySelector('.player-slide-heading');
+    const text = slide.dataset.title?.trim();
+    if (!text || text === lessonTitle) {
+      heading?.remove();
+      return;
+    }
+    if (!heading) {
+      heading = document.createElement('h2');
+      heading.className = 'player-slide-heading';
+      heading.dataset.slidePart = 'heading';
+      host.prepend(heading);
+    }
+    heading.innerHTML = formatChemHtml(text);
+    const label = group?.querySelector(':scope > .stage-pill:not([id])');
+    if (label) {
+      const name = label.textContent.trim().toLowerCase();
+      label.hidden = lessonTitle.toLowerCase() === name || text.toLowerCase().startsWith(name);
+    }
+  }
+
   function renderSlideDots() {
     const activeSlides = getActiveSlides();
-    activeSlides.forEach((slide, index) => { slide.dataset.index = String(index); });
+    const lessonTitle = siteData.lessons[currentChapter]?.title || '';
+    const title = document.getElementById('playerSlideTitle');
+    title.innerHTML = formatChemHtml(lessonTitle);
+    title.hidden = !lessonTitle;
+    if (topSlideTitle) topSlideTitle.innerHTML = title.innerHTML;
+    activeSlides.forEach((slide, index) => {
+      slide.dataset.index = String(index);
+      renderSlideHeading(slide, lessonTitle);
+    });
     slideDotsContainer.innerHTML = '';
     activeSlides.forEach((sl, idx) => {
       const btn = document.createElement('button');
@@ -2126,11 +2161,6 @@
 
     const activeSlideEl = activeSlides[target];
     slideInk.attach(activeSlideEl, currentChapter, target);
-    const title = document.getElementById('playerSlideTitle');
-    title.innerHTML = formatChemHtml(activeSlideEl.dataset.title || '');
-    title.hidden = !activeSlideEl.dataset.title;
-    if (topSlideTitle) topSlideTitle.innerHTML = title.innerHTML;
-
     slideCounterText.textContent = `Slide ${target + 1} of ${activeSlides.length}`;
     progressFill.style.width = `${((target + 1) / activeSlides.length) * 100}%`;
 
