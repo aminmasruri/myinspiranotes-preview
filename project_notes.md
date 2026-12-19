@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Codex · **Idle**
-- Updated What Is Organic Chemistry? in slides.html, lesson.css, lesson.js and assets. Static portraits from intro_organic.pptx slides 3–4 accompany an animated timeline. The seven building prompts omit formulae and explain Undo.
-- Chrome checks covered portrait loading, pause, mobile and desktop layouts, bond removal and all seven rounds. No blockers. Await the next request.
+- Restyled the What Is Organic Chemistry? timeline in slides.html and lesson.css. Original static inline SVG sketches replace portrait photos. The timeline line and milestones animate independently.
+- Inspected the Chrome preview and checked 320, 360 and 1366 px layouts, pause, undo and all seven practice rounds. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -104,3 +104,5 @@
 - 2026-12-18 — Renamed the AS topic to Introduction to Organic Chemistry and removed the 13-series labels. What Is Organic Chemistry? now precedes Representing Organic Molecules. Three slides cover the historical name, carbon bonding and seven interactive building rounds. The checker tests connectivity and usual neutral valences, allowing alternative arrangements. References include intro_organic.pptx slides 3–6 and chem_as_organic.pdf pp. 189–190.
 
 - 2026-12-19 — Added the Berzelius–Wöhler timeline and modern meaning of organic chemistry. Practice shows only question progress and explains bond removal.
+
+- 2026-12-19 — Replaced boxed history cards with a continuous illustrated timeline and original line drawings of Berzelius and Wöhler.
