@@ -8,9 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Antigravity · **Idle**
-- Fixed delegated `[data-jump]` navigation in `app.js` (`app.js?v=20261219d`, `data/site-data.js?v=20261219e`) so clicking any stage hotspot on lazy-loaded lessons (e.g. Aerobic Respiration Overview Stages 1–4 and `← Overview`) jumps directly to its target slide.
-- Cleaned Aerobic Respiration (`lessons/cambridge/ial/biology/energy-and-respiration/aerobic/slides.html` & `lesson.json`): removed the unnecessary step-by-step bar and dimming classes from Slide 0, streamlined Slide 4 (ETC & Chemiosmosis) to one compact top bar so the diagram is hero-sized (647×373px at 1366px), and split Stage 4 into dedicated slides — Slide 5 (Rotary F₀F₁ ATP Synthase close-up with self-contained bilayer pattern and active turbine animation) and Slide 6 (full-canvas Oxidative Phosphorylation Diagram Exercise), updating `tickSimulation` in `app.js` and slide indices across `lesson.json` / `site-data.json` / `site-data.js`.
-- Verified in headless Chrome at 1366px and 360px (all 4 overview jump links, `← Overview`, Slides 4–6 dimensions & animations, 9 total slides including separated quiz, zero overflow, zero JS errors). No blockers. Await the next request.
+- Moved the Stage 4 site info (`Inner Mitochondrial Membrane (Cristae)`) into the right-column summary card and removed the redundant ATP text from the top banner and bottom footnote on Aerobic Respiration Slide 4 (`lessons/cambridge/ial/biology/energy-and-respiration/aerobic/slides.html`), expanding the ETC diagram to `647×426px` at `1366px`.
+- Chrome checks passed at `1366px` and `360px` across all Aerobic overview jump links, split Stage 4–6 slides, zero overflow, and zero JS errors. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
