@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Antigravity · **Idle**
-- Restyled the sidebar-free Homepage (`renderHomeView` in `app.js?v=20261219g` and `.home-*` in `styles.css?v=20261219f`) to feature a full-bleed brand-blue hero band with a transparent header (`logo_full_white.png`, board jump links, `Enter Platform` button), a 44-curve parametric SVG wave mesh, `Browse Lessons →` / `Explore Platform` CTAs, and a 3-column Examination Boards accordion grid (Cambridge International expanded by default; OxfordAQA & Pearson Edexcel expandable with `Coming soon` pills and live `→` subject links).
-- Verified in headless Chrome at `1366×820` (visually inspected screenshot, transparent header, 44 wave curves, 3 aligned columns, accordion toggle, live subject navigation) and `360px` (zero horizontal overflow, zero JS errors). No blockers. Await the next request.
+- Updated the restyled Homepage (`app.js?v=20261219h`, `styles.css?v=20261219g`, `hero_wave_pattern.png`): replaced the procedural wave mesh with the user's exact uploaded wave pattern converted to a transparent light-cyan PNG (`hero_wave_pattern.png`, 1086×742) with a soft left fade mask, and upgraded the transparent header menu into clickable multi-level dropdowns (`Board → Qualification submenu → Subject sub-submenu flyout` with live lesson counts & direct navigation).
+- Verified in headless Chrome at `1366×820` (visually inspected screenshot with exact wave pattern and open submenu + sub-submenu flyout, direct Chemistry navigation) and `360px` (zero horizontal overflow, zero JS errors). No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 

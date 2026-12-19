@@ -1044,44 +1044,27 @@
 
   const openHomeBoards = new Set(['cambridge']);
 
-  function buildHeroMeshSvg() {
-    const paths = [];
-    const lines = 26;
-    for (let i = 0; i < lines; i++) {
-      const t = i / (lines - 1);
-      const op = (0.07 + Math.sin(t * Math.PI) * 0.28).toFixed(3);
-      const sw = (0.85 + Math.sin(t * Math.PI) * 0.55).toFixed(2);
-      // Sweeping outer ribbon wave across the right half
-      const x0 = 120 + t * 180;
-      const y0 = 510 - t * 60;
-      const c1x = 420 + t * 110;
-      const c1y = 60 + t * 230;
-      const c2x = 760 - t * 90;
-      const c2y = -40 + t * 340;
-      const x3 = 1140;
-      const y3 = 120 + t * 250;
-      paths.push(
-        `<path d="M ${x0.toFixed(1)} ${y0.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${x3.toFixed(1)} ${y3.toFixed(1)}" fill="none" stroke="#d8f1ff" stroke-opacity="${op}" stroke-width="${sw}" />`
+  function getBoardScienceRows(boardId, qualId) {
+    const matchingSubjs = getSubjectsForBoardQual(boardId, qualId);
+    const usedSubjIds = new Set();
+    const scienceRows = CORE_SCIENCES.map((sciName) => {
+      const match = matchingSubjs.find((s) =>
+        String(s.title || '').toLowerCase().includes(sciName.toLowerCase())
       );
-    }
-    // Secondary intersecting torus-like loop ribbon on lower right
-    const loops = 18;
-    for (let i = 0; i < loops; i++) {
-      const t = i / (loops - 1);
-      const op = (0.06 + Math.sin(t * Math.PI) * 0.24).toFixed(3);
-      const x0 = 560 + t * 95;
-      const y0 = 520;
-      const c1x = 460 + t * 120;
-      const c1y = 210 - t * 40;
-      const c2x = 960 - t * 40;
-      const c2y = 140 + t * 190;
-      const x3 = 1140;
-      const y3 = 100 + t * 320;
-      paths.push(
-        `<path d="M ${x0.toFixed(1)} ${y0.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${x3.toFixed(1)} ${y3.toFixed(1)}" fill="none" stroke="#ffffff" stroke-opacity="${op}" stroke-width="0.95" />`
-      );
-    }
-    return `<svg class="home-hero-mesh" viewBox="0 0 1100 500" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${paths.join('')}</svg>`;
+      if (match) usedSubjIds.add(match.id);
+      const cnt = match ? getPublishedLessonsForSubject(match).length : 0;
+      return { label: sciName, subjId: match ? match.id : null, count: cnt };
+    });
+    matchingSubjs.forEach((s) => {
+      if (!usedSubjIds.has(s.id)) {
+        scienceRows.push({
+          label: s.title,
+          subjId: s.id,
+          count: getPublishedLessonsForSubject(s).length
+        });
+      }
+    });
+    return scienceRows;
   }
 
   function renderHomeView() {
@@ -1092,16 +1075,53 @@
     const copy1 = bData.copyrightTitle || '\u00a9 2026 MyInspiraNotes';
     const copy2 = bData.copyrightSub || 'All rights reserved.';
 
-    const navBoardLinks = [
-      { id: 'cambridge', short: 'Cambridge International' },
-      { id: 'oxfordaqa', short: 'OxfordAQA' },
-      { id: 'edexcel', short: 'Pearson Edexcel' }
-    ]
-      .map(
-        (b) =>
-          `<button type="button" class="home-nav-link" data-home-nav-board="${b.id}">${escapeHtml(b.short)} <span class="home-nav-caret" aria-hidden="true">&#9662;</span></button>`
-      )
-      .join('');
+    const navShortLabels = {
+      cambridge: 'Cambridge International',
+      oxfordaqa: 'OxfordAQA',
+      edexcel: 'Pearson Edexcel'
+    };
+
+    const navBoardLinks = EXAM_BOARDS.map((board) => {
+      const qualSubmenuHtml = board.qualifications
+        .map((q) => {
+          const rows = getBoardScienceRows(board.id, q.id);
+          const qualTotal = rows.reduce((sum, r) => sum + r.count, 0);
+          const flyoutItemsHtml = rows
+            .map((row) => {
+              const live = row.subjId && row.count > 0;
+              if (live) {
+                return `<button type="button" class="home-flyout-link live" data-home-open-subj="${escapeHtml(row.subjId)}" data-home-b="${board.id}" data-home-q="${q.id}"><span>${escapeHtml(row.label)}</span><span class="home-flyout-meta">${row.count} ${row.count === 1 ? 'lesson' : 'lessons'} &rarr;</span></button>`;
+              }
+              return `<span class="home-flyout-link muted"><span>${escapeHtml(row.label)}</span><span class="home-flyout-meta">Soon</span></span>`;
+            })
+            .join('');
+
+          return `
+            <div class="home-nav-subitem" data-nav-qual="${board.id}:${q.id}">
+              <button type="button" class="home-nav-subbtn" aria-expanded="false">
+                <span class="home-nav-sublabel">${escapeHtml(q.label)}</span>
+                <span class="home-nav-subright">
+                  ${qualTotal === 0 ? '<span class="home-soon-mini">Soon</span>' : ''}
+                  <span class="home-nav-subarrow" aria-hidden="true">&#9656;</span>
+                </span>
+              </button>
+              <div class="home-nav-flyout" role="menu" aria-label="${escapeHtml(q.label)} subjects">
+                ${flyoutItemsHtml}
+              </div>
+            </div>`;
+        })
+        .join('');
+
+      return `
+        <div class="home-nav-item" data-nav-board-item="${board.id}">
+          <button type="button" class="home-nav-link" data-home-nav-toggle="${board.id}" aria-expanded="false" aria-haspopup="true">
+            ${escapeHtml(navShortLabels[board.id] || board.title)} <span class="home-nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="home-nav-dropdown" role="menu" aria-label="${escapeHtml(board.title)} qualifications">
+            ${qualSubmenuHtml}
+          </div>
+        </div>`;
+    }).join('');
 
     const boardsHtml = EXAM_BOARDS.map((board) => {
       const boardCount = getBoardPublishedLessonCount(board.id);
@@ -1109,27 +1129,8 @@
 
       const qualRowsHtml = board.qualifications
         .map((q) => {
-          const matchingSubjs = getSubjectsForBoardQual(board.id, q.id);
-          const qualTotal = matchingSubjs.reduce((acc, s) => acc + getPublishedLessonsForSubject(s).length, 0);
-
-          const usedSubjIds = new Set();
-          const scienceRows = CORE_SCIENCES.map((sciName) => {
-            const match = matchingSubjs.find((s) =>
-              String(s.title || '').toLowerCase().includes(sciName.toLowerCase())
-            );
-            if (match) usedSubjIds.add(match.id);
-            const cnt = match ? getPublishedLessonsForSubject(match).length : 0;
-            return { label: sciName, subjId: match ? match.id : null, count: cnt };
-          });
-          matchingSubjs.forEach((s) => {
-            if (!usedSubjIds.has(s.id)) {
-              scienceRows.push({
-                label: s.title,
-                subjId: s.id,
-                count: getPublishedLessonsForSubject(s).length
-              });
-            }
-          });
+          const scienceRows = getBoardScienceRows(board.id, q.id);
+          const qualTotal = scienceRows.reduce((sum, r) => sum + r.count, 0);
 
           const subjInlineHtml = scienceRows
             .map((row) => {
@@ -1169,7 +1170,9 @@
 
     homeViewEl.innerHTML = `
       <div class="home-hero-band">
-        ${buildHeroMeshSvg()}
+        <div class="home-hero-bg" aria-hidden="true">
+          <img src="hero_wave_pattern.png" alt="" class="home-hero-pattern-img" />
+        </div>
         <header class="home-nav">
           <div class="home-nav-brand">
             <img src="${escapeHtml(sidebarLogo)}" alt="${escapeHtml(siteName)}" class="home-nav-logo" />
@@ -1211,6 +1214,19 @@
       if (firstId) goToChapter(firstId, 0);
     };
 
+    const closeAllNavMenus = () => {
+      homeViewEl.querySelectorAll('.home-nav-item.open').forEach((item) => {
+        item.classList.remove('open');
+        const t = item.querySelector('[data-home-nav-toggle]');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+      homeViewEl.querySelectorAll('.home-nav-subitem.open').forEach((sub) => {
+        sub.classList.remove('open');
+        const b = sub.querySelector('.home-nav-subbtn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    };
+
     const enterBtn = homeViewEl.querySelector('#homeEnterBtn');
     const exploreBtn = homeViewEl.querySelector('#homeExploreBtn');
     const browseBtn = homeViewEl.querySelector('#homeBrowseBtn');
@@ -1218,6 +1234,7 @@
     if (exploreBtn) exploreBtn.addEventListener('click', enterPlatform);
     if (browseBtn) {
       browseBtn.addEventListener('click', () => {
+        closeAllNavMenus();
         if (!openHomeBoards.size) {
           openHomeBoards.add('cambridge');
           renderHomeView();
@@ -1227,15 +1244,43 @@
       });
     }
 
-    homeViewEl.querySelectorAll('[data-home-nav-board]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const bId = btn.dataset.homeNavBoard;
-        openHomeBoards.add(bId);
-        renderHomeView();
-        const card = homeViewEl.querySelector(`[data-acc-board="${bId}"]`);
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    homeViewEl.querySelectorAll('[data-home-nav-toggle]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const item = btn.closest('.home-nav-item');
+        const wasOpen = item.classList.contains('open');
+        closeAllNavMenus();
+        if (!wasOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
       });
     });
+
+    homeViewEl.querySelectorAll('.home-nav-subitem').forEach((sub) => {
+      const subBtn = sub.querySelector('.home-nav-subbtn');
+      if (!subBtn) return;
+      subBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const parentDrop = sub.closest('.home-nav-dropdown');
+        const wasOpen = sub.classList.contains('open');
+        parentDrop.querySelectorAll('.home-nav-subitem.open').forEach((other) => {
+          other.classList.remove('open');
+          const ob = other.querySelector('.home-nav-subbtn');
+          if (ob) ob.setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          sub.classList.add('open');
+          subBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    homeViewEl.onclick = (e) => {
+      if (!e.target.closest('.home-nav-item')) {
+        closeAllNavMenus();
+      }
+    };
 
     homeViewEl.querySelectorAll('[data-home-board]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1250,7 +1295,9 @@
     });
 
     homeViewEl.querySelectorAll('[data-home-open-subj]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeAllNavMenus();
         const subjId = btn.dataset.homeOpenSubj;
         const bId = btn.dataset.homeB;
         const qId = btn.dataset.homeQ;
