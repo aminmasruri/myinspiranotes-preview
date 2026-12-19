@@ -7,8 +7,8 @@
 .oc-intro .oc-history article:last-child h3 { background: #e2f5ed; color: #15593f; }
 .oc-intro article p { padding: 12px 18px; }
 .oc-intro .oc-history { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
-.oc-intro :is(.oc-reaction,.oc-isomers,.oc-bar,.oc-examples) { display: flex; align-items: center; justify-content: space-evenly; flex-wrap: wrap; gap: 10px; text-align: center; font-weight: 700; }
-.oc-intro :is(.oc-reaction,.oc-isomers) { font-size: clamp(18px,1.6vw,28px); color: #20719c; padding: 12px; }
+.oc-intro :is(.oc-isomers,.oc-bar,.oc-examples) { display: flex; align-items: center; justify-content: space-evenly; flex-wrap: wrap; gap: 10px; text-align: center; font-weight: 700; }
+.oc-intro :is(.oc-isomers) { font-size: clamp(18px,1.6vw,28px); color: #20719c; padding: 12px; }
 .oc-intro small { display: block; color: #485f70; font-size: 15px; font-weight: 600; }
 .oc-intro .oc-examples { padding: 10px; }
 .oc-intro .oc-examples > div { flex: 1 1 200px; }
@@ -24,8 +24,78 @@
 .oc-intro [data-feedback] { min-height: 1.6em; text-align: center; font-weight: 700; }
 @media(max-width:760px) {
   .oc-intro .oc-history { grid-template-columns: minmax(0,1fr); }
-  .oc-intro .oc-reaction { flex-direction: column; }
+  .oc-intro [data-round] { font-size: 14px; }
   .oc-intro .oc-bar { gap: 6px; }
   .oc-intro button { padding: 9px; font-size: 14px; }
   .oc-intro .oc-board { flex: none; }
+}
+
+.oc-timeline {
+  --rail: #20719c;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: 0;
+  padding: 0;
+  font-size: clamp(16px,1.18vw,20px);
+  line-height: 1.4;
+}
+.oc-timeline li { position: relative; display: flex; flex-direction: column; }
+.oc-timeline li:nth-child(2) { --rail: #217654; }
+.oc-timeline li:last-child { --rail: #a62460; }
+.oc-timeline li > strong { text-align: center; color: var(--rail); font-size: 1.18em; }
+.oc-timeline li > strong::after {
+  content: "";
+  display: block;
+  position: relative;
+  width: 14px;
+  height: 14px;
+  margin: 8px auto 14px;
+  background: var(--rail);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px white, 0 0 0 5px var(--rail);
+}
+.oc-timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(1.652em + 13px);
+  left: 50%;
+  width: 100%;
+  height: 4px;
+  transform-origin: left;
+  background: var(--rail);
+}
+.oc-timeline article { margin: 0 7px; flex: 1; padding-bottom: 10px; }
+.oc-timeline h3 { background: var(--rail); color: white; text-align: center; }
+.oc-timeline :is(img,svg) { display: block; height: clamp(110px,17vh,185px); margin: 10px auto 4px; }
+.oc-timeline img { border-radius: 6px; }
+.oc-timeline article p { padding: 4px 16px; }
+.oc-intro .oc-equation { text-align: center; background: #f4f8fb; padding: 10px; border-radius: 10px; }
+.oc-equation strong { color: #195c80; white-space: nowrap; }
+.oc-equation span { color: #217654; margin: 0 10px; }
+@keyframes oc-connect { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes oc-mark { from { box-shadow: 0 0 0 12px #20719c30; } }
+@media (prefers-reduced-motion: no-preference) {
+  .active .oc-timeline li:not(:last-child)::before { animation: oc-connect 1.1s ease-in-out both; }
+  .active .oc-timeline li:nth-child(2)::before { animation-delay: 1.1s; }
+  .active .oc-timeline li > strong::after { animation: oc-mark .7s ease-out; }
+  .active .oc-timeline li:nth-child(2) > strong::after { animation-delay: 1.1s; }
+  .active .oc-timeline li:last-child > strong::after { animation-delay: 2.2s; }
+  .animations-paused .active .oc-timeline li::before,
+  .animations-paused .active .oc-timeline li > strong::after { animation-play-state: paused; }
+}
+@keyframes oc-descend { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (max-width: 860px) {
+  .oc-timeline { grid-template-columns: 1fr; }
+  .oc-timeline li { padding: 0 0 14px 24px; }
+  .oc-timeline li > strong { text-align: left; margin: 0 0 8px 8px; }
+  .oc-timeline li > strong::after { position: absolute; top: 6px; left: 4px; margin: 0; }
+  .oc-timeline li:not(:last-child)::before {
+    top: 13px; left: 9px; height: 100%; width: 4px; transform-origin: top;
+  }
+  .oc-timeline article { margin: 0; }
+  .oc-equation span { display: block; transform: rotate(90deg); }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .active .oc-timeline li:not(:last-child)::before { animation-name: oc-descend; }
 }

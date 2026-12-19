@@ -91,11 +91,7 @@
           return {symbol, x:300+(Math.floor(i/3)-(count-1)/2)*140, y:50+row*100};
         });
         work = {atoms,bonds:[]};
-        const formula = ['C','H','Br','Cl','N','O'].map(s => {
-          const n = atoms.filter(a => a.symbol===s).length;
-          return n ? s+(n>1?'₀₁₂₃₄₅₆₇₈₉'[n]:'') : '';
-        }).join('');
-        deck.querySelector('[data-round]').textContent = (round+1)+' / '+rounds.length+' · '+formula;
+        deck.querySelector('[data-round]').textContent = 'Question '+(round+1)+' of '+rounds.length;
         button('previous').disabled = round===0;
         button('next').textContent = round===rounds.length-1 ? 'Restart' : 'Next';
         refresh();

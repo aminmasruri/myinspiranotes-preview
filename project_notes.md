@@ -8,9 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Codex · **Idle**
-- Added shared checkpoint instructions in `AGENTS.md` and a reusable switch prompt here. No application changes.
-- Checked the clean starting tree on `main` and recent history. The latest application change (`d6f4264`) separated paired quizzes and updated responsive practice cards. No runtime tests needed for this documentation update.
-- No blockers or pending steps for this task. Await the next request.
+- Updated What Is Organic Chemistry? in slides.html, lesson.css, lesson.js and assets. Static portraits from intro_organic.pptx slides 3–4 accompany an animated timeline. The seven building prompts omit formulae and explain Undo.
+- Chrome checks covered portrait loading, pause, mobile and desktop layouts, bond removal and all seven rounds. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
@@ -103,3 +102,5 @@
 - 2026-12-18 — The shared player separates nine paired quizzes into individual slides at mount time. Authored CMS banks and source indices stay intact. Objective links map to displayed slide positions. Practice and quiz resets are independent. Use .practice-grid for paired widgets or data-paired-practice on a custom grid. Sorters use solid title bands, white drop areas and responsive statement grids. Chrome checks covered 1366px and 360px widths.
 
 - 2026-12-18 — Renamed the AS topic to Introduction to Organic Chemistry and removed the 13-series labels. What Is Organic Chemistry? now precedes Representing Organic Molecules. Three slides cover the historical name, carbon bonding and seven interactive building rounds. The checker tests connectivity and usual neutral valences, allowing alternative arrangements. References include intro_organic.pptx slides 3–6 and chem_as_organic.pdf pp. 189–190.
+
+- 2026-12-19 — Added the Berzelius–Wöhler timeline and modern meaning of organic chemistry. Practice shows only question progress and explains bond removal.
