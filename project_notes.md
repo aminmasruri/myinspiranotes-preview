@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-19 · Antigravity · **Idle**
-- Implemented the shared **Fixed-Left / Scrollable-Right** diagram-exercise layout (`.diagram-ex-split` in `styles.css?v=20261219d`, `app.js?v=20261219e`) for both **Mitochondrion Slide 2** (`buildMitoDiagramLabeler`) and **Aerobic Respiration Slide 6** (`initOxDiagramExercise`), keeping the full diagram & all drop zones fixed and 100% visible on the left while placing instructions, draggable tiles, and Check/Retry in a scrollable right panel. Documented this layout rule in `AGENTS.md`.
-- Verified in headless Chrome at `1366×768` (`0px` slide scroll on both slides, TEM `653×358px` with all 4 slots in view, OxPhos `668×349px` with all 6 slots in view, tap-to-place working) and `360px` (zero horizontal overflow, zero JS errors). No blockers. Await the next request.
+- Extended the shared **Fixed-Left / Scrollable-Right** diagram-exercise layout (`.diagram-ex-split` in `styles.css?v=20261219e`, `app.js?v=20261219f`) to **Energy → Practice: Structure of ATP, ADP & AMP** (`buildAtpDragBuilder`), joining Mitochondrion Slide 2 and Oxidative Phosphorylation Slide 6 so all three diagram-labelling/building exercises have zero vertical slide scrolling on desktop.
+- Verified in headless Chrome at `1366×768` (`0px` slide scroll across Energy ATP Builder `653×514px` with all 8 slots + 11 tiles, Mitochondrion Slide 2, and OxPhos Slide 6; tap-to-place working) and `360px` (zero horizontal overflow, zero JS errors). No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 

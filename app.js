@@ -5567,9 +5567,39 @@
       checkBar.appendChild(statusText);
       checkBar.appendChild(actionsGroup);
 
-      container.appendChild(bank);
-      container.appendChild(blueprint);
-      container.appendChild(checkBar);
+      const split = document.createElement('div');
+      split.className = 'diagram-ex-split';
+
+      const stage = document.createElement('div');
+      stage.className = 'diagram-ex-stage atp-ex-stage';
+      stage.appendChild(blueprint);
+
+      const panel = document.createElement('aside');
+      panel.className = 'diagram-ex-panel';
+      const panelHead = document.createElement('div');
+      panelHead.className = 'diagram-ex-panel-head';
+      panelHead.innerHTML = '<h4>Build ATP &amp; Match Energy</h4>';
+      const panelScore = document.createElement('span');
+      panelScore.className = 'stage-pill blue';
+      panelScore.textContent = scoreEl.textContent;
+      panelHead.appendChild(panelScore);
+
+      const panelHint = document.createElement('p');
+      panelHint.className = 'diagram-ex-panel-hint';
+      panelHint.innerHTML = 'Drag or tap blocks onto the <strong>ATP blueprint</strong> and match each <strong>hydrolysis energy</strong> (ignore distractors).';
+
+      checkBtn.addEventListener('click', () => {
+        panelScore.textContent = scoreEl.textContent;
+      });
+
+      panel.appendChild(panelHead);
+      panel.appendChild(panelHint);
+      panel.appendChild(bank);
+      panel.appendChild(checkBar);
+
+      split.appendChild(stage);
+      split.appendChild(panel);
+      container.appendChild(split);
 
       function createSlotEl(slotDef) {
         const slot = document.createElement('div');
