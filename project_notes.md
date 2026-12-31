@@ -7,9 +7,10 @@
 
 ## Current handoff
 
-- 2026-12-19 · Antigravity · **Idle**
-- Updated the restyled Homepage (`app.js?v=20261219h`, `styles.css?v=20261219g`, `hero_wave_pattern.png`): replaced the procedural wave mesh with the user's exact uploaded wave pattern converted to a transparent light-cyan PNG (`hero_wave_pattern.png`, 1086×742) with a soft left fade mask, and upgraded the transparent header menu into clickable multi-level dropdowns (`Board → Qualification submenu → Subject sub-submenu flyout` with live lesson counts & direct navigation).
-- Verified in headless Chrome at `1366×820` (visually inspected screenshot with exact wave pattern and open submenu + sub-submenu flyout, direct Chemistry navigation) and `360px` (zero horizontal overflow, zero JS errors). No blockers. Await the next request.
+- 2026-12-31 · Antigravity · **Idle**
+- Rebuilt two Cambridge AS Level Organic Chemistry lessons (`representing-organic-molecules` and `introducing-functional-groups`) as standalone Moodle **MyInspiraPresentation** packages in `moodle-presentations/` (`representing-organic-molecules.zip` and `introducing-functional-groups.zip`, plus their 4-file source folders).
+- Each ZIP has `index.html`, `styles.css`, `app.js`, and `inspira.json` at the ZIP root, is 100% offline/self-contained (system fonts, inline SVGs, zero external URLs or `fetch()`, no storage/popups), uses a fixed 16:9 non-scrolling classroom stage (`1600×900` scaled to viewport) with ≥ 56×56 px touch targets, and implements the v1 `MessageChannel` bridge (`inspira:init` → `ready`, `navigate` → `slideChanged`).
+- Verified ZIP-root packaging, strict `inspira.json` schema, slide ID parity, forbidden-API/offline security checks, and JS syntax. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 

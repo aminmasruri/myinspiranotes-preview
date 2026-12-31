@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "entry": "index.html",
+  "aspectRatio": "16:9",
+  "slides": [
+    { "id": "slide_1", "title": "What is a functional group?" },
+    { "id": "slide_2", "title": "Hydrocarbons and halogenoalkanes" },
+    { "id": "slide_3", "title": "Oxygen-containing groups: alcohols and carbonyls" },
+    { "id": "slide_4", "title": "Oxygen-containing groups: carboxylic acids and esters" },
+    { "id": "slide_5", "title": "Nitrogen-containing groups" },
+    { "id": "slide_6", "title": "Primary, secondary and tertiary alcohols" },
+    { "id": "slide_7", "title": "Practice: identify functional groups" }
+  ]
+}
