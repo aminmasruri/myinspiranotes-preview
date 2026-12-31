@@ -19,9 +19,6 @@
   const slideBadge = document.getElementById('slideBadge');
   const slideHeading = document.getElementById('slideHeading');
   const slideCounter = document.getElementById('slideCounter');
-  const prevSlideBtn = document.getElementById('prevSlideBtn');
-  const nextSlideBtn = document.getElementById('nextSlideBtn');
-  const slideDots = document.getElementById('slideDots');
 
   // Responsive fixed 16:9 stage scaling (1600x900)
   function fitStage() {
@@ -30,19 +27,6 @@
   }
   window.addEventListener('resize', fitStage);
   fitStage();
-
-  // Build slide selector buttons (>= 56x56 px)
-  const dotButtons = slideIds.map((id, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'dot-btn';
-    btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
-    btn.textContent = String(idx + 1);
-    btn.addEventListener('click', () => showSlide(idx));
-    slideDots.appendChild(btn);
-    return btn;
-  });
 
   function showSlide(index, requestId) {
     if (index < 0 || index >= slideIds.length) return;
@@ -59,14 +43,6 @@
     }
 
     slideCounter.textContent = (currentIndex + 1) + ' / ' + slideIds.length;
-    prevSlideBtn.disabled = currentIndex === 0;
-    nextSlideBtn.disabled = currentIndex === slideIds.length - 1;
-
-    dotButtons.forEach((btn, i) => {
-      const isCurrent = i === currentIndex;
-      btn.classList.toggle('active', isCurrent);
-      btn.setAttribute('aria-selected', String(isCurrent));
-    });
 
     if (bridgePort) {
       bridgePort.postMessage({
@@ -77,9 +53,6 @@
       });
     }
   }
-
-  prevSlideBtn.addEventListener('click', () => showSlide(currentIndex - 1));
-  nextSlideBtn.addEventListener('click', () => showSlide(currentIndex + 1));
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === 'PageDown') {

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "entry": "index.html",
+  "aspectRatio": "16:9",
+  "slides": [
+    { "id": "slide_1", "title": "The four stages of aerobic respiration in a cell" },
+    { "id": "slide_2", "title": "Stage 1: Glycolysis (cytoplasm)" },
+    { "id": "slide_3", "title": "Stage 2: The link reaction (mitochondrial matrix)" },
+    { "id": "slide_4", "title": "Stage 3: The Krebs cycle (mitochondrial matrix)" },
+    { "id": "slide_5", "title": "Stage 4: Oxidative phosphorylation and chemiosmosis" },
+    { "id": "slide_6", "title": "Stage 4 close-up: rotary F₀F₁ ATP synthase" },
+    { "id": "slide_7", "title": "Complete ATP balance sheet and mitochondrial structure" },
+    { "id": "slide_8", "title": "Exam-style quick check" }
+  ]
+}

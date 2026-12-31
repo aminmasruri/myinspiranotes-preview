@@ -8,9 +8,8 @@
 ## Current handoff
 
 - 2026-12-31 · Antigravity · **Idle**
-- Rebuilt two Cambridge AS Level Organic Chemistry lessons (`representing-organic-molecules` and `introducing-functional-groups`) as standalone Moodle **MyInspiraPresentation** packages in `moodle-presentations/` (`representing-organic-molecules.zip` and `introducing-functional-groups.zip`, plus their 4-file source folders).
-- Each ZIP has `index.html`, `styles.css`, `app.js`, and `inspira.json` at the ZIP root, is 100% offline/self-contained (system fonts, inline SVGs, zero external URLs or `fetch()`, no storage/popups), uses a fixed 16:9 non-scrolling classroom stage (`1600×900` scaled to viewport) with ≥ 56×56 px touch targets, and implements the v1 `MessageChannel` bridge (`inspira:init` → `ready`, `navigate` → `slideChanged`).
-- Verified ZIP-root packaging, strict `inspira.json` schema, slide ID parity, forbidden-API/offline security checks, and JS syntax. No blockers. Await the next request.
+- Updated Moodle **MyInspiraPresentation** packages in `moodle-presentations/`: removed the bottom navigation bar across all decks, refined the title header into a clean frameless editorial layout (no dark header box or pill shades), fixed subscript button spacing on `representing-organic-molecules`, and added the 8-slide **Aerobic Respiration** package (`aerobic-respiration.zip` + source folder) with 100% inline SVG diagrams (including a bespoke eukaryotic cell + mitochondrion overview with clickable stage hotspots, step-by-step Glycolysis / Link Reaction / Krebs Cycle / Oxidative Phosphorylation walkthroughs, 1×/2× yield toggles, Rotary F₀F₁ ATP Synthase close-up, complete ATP balance sheet, and 4-question exam check).
+- Verified all 3 ZIPs (`representing-organic-molecules.zip`, `introducing-functional-groups.zip`, `aerobic-respiration.zip`) for ZIP-root 4-file packaging, strict `inspira.json` schema, slide ID parity, v1 `MessageChannel` bridge, offline/security compliance, and JS syntax (`node --check`). No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
