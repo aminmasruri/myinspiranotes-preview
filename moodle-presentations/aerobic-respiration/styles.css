@@ -170,15 +170,82 @@ button {
 
 .stage-hotspot {
   cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.stage-hotspot:hover rect,
-.stage-hotspot:hover circle {
-  filter: brightness(0.96);
+.stage-hotspot:hover {
+  filter: drop-shadow(0 6px 14px rgba(12, 53, 77, 0.28));
+  transform: scale(1.03);
 }
 
 .stage-hotspot:focus-visible {
   outline: 4px solid #dfb228;
+}
+
+.pulse-ring {
+  animation: pulseGlow 2.4s infinite ease-in-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+
+.flow-path {
+  stroke-dasharray: 7 5;
+  animation: dashFlow 1.4s linear infinite;
+}
+
+.flow-path-slow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 2.2s linear infinite;
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.krebs-spinner {
+  transform-origin: 315px 252px;
+  animation: spinSlow 26s linear infinite;
+}
+
+.live-phase-pill {
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--brand-blue-soft);
+  border: 1.5px solid var(--brand-blue-border);
+  color: var(--brand-blue-dark);
+  font-size: 16.5px;
+  font-weight: 800;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.step-walk-btn {
+  background: #ffffff;
+  color: var(--accent-green);
+  border: 2px solid var(--accent-green-border);
+}
+
+.step-walk-btn:hover:enabled {
+  background: var(--accent-green-soft);
+  border-color: var(--accent-green);
+}
+
+.step-walk-btn.playing {
+  background: var(--accent-green);
+  color: #ffffff;
+  border-color: var(--accent-green);
 }
 
 /* Split Stage Layout */
@@ -236,10 +303,20 @@ button {
 
 .svg-step-node {
   transition: opacity 0.2s ease;
+  cursor: pointer;
 }
 
+.svg-step-node.past-step {
+  opacity: 0.65;
+}
+
+.svg-step-node.future-step,
 .svg-step-node.dimmed {
-  opacity: 0.22;
+  opacity: 0.2;
+}
+
+.svg-step-node.active-step {
+  opacity: 1;
 }
 
 .diagram-foot {
@@ -397,34 +474,68 @@ button {
 .summary-layout {
   flex: 1;
   min-height: 0;
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 22px;
+}
+
+.summary-left-col,
+.summary-right-col {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
+  min-height: 0;
+}
+
+.mito-card {
+  background: #ffffff;
+  border: 2px solid var(--accent-green-border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mito-card h2 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--accent-green);
+}
+
+.mito-summary-svg {
+  width: 100%;
+  height: 220px;
+  display: block;
 }
 
 .table-card {
+  flex: 1;
   background: #ffffff;
   border: 2px solid var(--brand-blue-border);
   border-radius: 16px;
-  padding: 20px 26px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .table-card h2 {
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 800;
   color: var(--brand-blue);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .balance-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 20px;
+  font-size: 17.5px;
 }
 
 .balance-table th,
 .balance-table td {
-  padding: 13px 14px;
+  padding: 10px 10px;
   text-align: left;
   border-bottom: 1.5px solid #d8e7f0;
 }
@@ -440,25 +551,19 @@ button {
   border-top: 2.5px solid var(--accent-green);
   border-bottom: none;
   color: var(--brand-blue-dark);
-  font-size: 21px;
-}
-
-.summary-bottom {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 22px;
+  font-size: 18.5px;
 }
 
 .summary-box {
+  flex: 1;
   background: #ffffff;
   border: 2px solid var(--border-subtle);
   border-radius: 16px;
   padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  justify-content: center;
+  gap: 12px;
 }
 
 .summary-box.green-border { border-color: var(--accent-green-border); background: #f7fcf9; }
@@ -474,14 +579,14 @@ button {
   padding-left: 22px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   font-size: 19.5px;
   line-height: 1.4;
 }
 
 .summary-box p {
   font-size: 20.5px;
-  line-height: 1.45;
+  line-height: 1.48;
   color: var(--text-primary);
 }
 

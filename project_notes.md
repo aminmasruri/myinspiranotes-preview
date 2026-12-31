@@ -8,8 +8,8 @@
 ## Current handoff
 
 - 2026-12-31 · Antigravity · **Idle**
-- Updated Moodle **MyInspiraPresentation** packages in `moodle-presentations/`: removed the bottom navigation bar across all decks, refined the title header into a clean frameless editorial layout (no dark header box or pill shades), fixed subscript button spacing on `representing-organic-molecules`, and added the 8-slide **Aerobic Respiration** package (`aerobic-respiration.zip` + source folder) with 100% inline SVG diagrams (including a bespoke eukaryotic cell + mitochondrion overview with clickable stage hotspots, step-by-step Glycolysis / Link Reaction / Krebs Cycle / Oxidative Phosphorylation walkthroughs, 1×/2× yield toggles, Rotary F₀F₁ ATP Synthase close-up, complete ATP balance sheet, and 4-question exam check).
-- Verified all 3 ZIPs (`representing-organic-molecules.zip`, `introducing-functional-groups.zip`, `aerobic-respiration.zip`) for ZIP-root 4-file packaging, strict `inspira.json` schema, slide ID parity, v1 `MessageChannel` bridge, offline/security compliance, and JS syntax (`node --check`). No blockers. Await the next request.
+- Restored the realistic cell/mitochondrion graphic (optimized inline JPEG data URI, ~80 KB) and all four full-fidelity live animations (Glycolysis, Link Reaction, and Krebs Cycle carbon-bead step-by-step molecular animations with `▶ Step-by-Step` auto-walk, plus the live 12-coenzyme causal Oxidative Phosphorylation ETC & Rotary F₀F₁ ATP Synthase / Zoom animations, and CSS flow/pulse/spinner effects) in `moodle-presentations/aerobic-respiration/` and rebuilt `moodle-presentations/aerobic-respiration.zip` (207 KB, 8 slides).
+- All 3 Moodle **MyInspiraPresentation** ZIPs (`representing-organic-molecules.zip`, `introducing-functional-groups.zip`, `aerobic-respiration.zip`) use the clean frameless title header, have no bottom navigation bar, pass strict 4-file ZIP-root packaging, `inspira.json` schema, v1 `MessageChannel` bridge, offline/security checks, and `node --check` syntax validation. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 
