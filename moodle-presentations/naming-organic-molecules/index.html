@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naming Organic Molecules — AS Level Chemistry</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="viewport-shell" id="viewportShell">
+    <div class="deck-stage" id="deckStage" role="application" aria-label="Naming Organic Molecules Presentation">
+      <header class="deck-header">
+        <div class="header-title-wrap">
+          <span class="slide-eyebrow" id="slideBadge">Nomenclature</span>
+          <h1 class="slide-heading" id="slideHeading">The anatomy of an organic name</h1>
+        </div>
+        <div class="header-meta">
+          <span class="topic-tag">AS Level Chemistry · Organic Chemistry</span>
+          <span class="slide-counter" id="slideCounter" aria-live="polite">1 / 13</span>
+        </div>
+      </header>
+
+      <main class="slides-container" id="slidesContainer">
+        <!-- SLIDE 1 -->
+        <section class="slide nm-intro active" data-slide-id="slide_1" data-badge="Parts of a Name" data-title="The anatomy of an organic name">
+          <div class="nm-anatomy">
+            <div class="nm-word" role="group" aria-label="Parts of 2-chloropropan-1-ol">
+              <button type="button" class="nm-prefix" data-part="Position 2" data-meaning="Chlorine is attached to carbon 2." aria-pressed="false">2-</button>
+              <button type="button" class="nm-prefix" data-part="Prefix" data-meaning="Chloro identifies the chlorine substituent." aria-pressed="false">chloro</button>
+              <button type="button" class="nm-stem" data-part="Stem" data-meaning="The main chain has three carbon atoms." aria-pressed="false">prop</button>
+              <button type="button" class="nm-ending" data-part="Bond ending" data-meaning="All carbon–carbon bonds are single." aria-pressed="false">an</button>
+              <button type="button" class="nm-suffix" data-part="Position 1" data-meaning="The –OH group is attached to carbon 1." aria-pressed="false">-1-</button>
+              <button type="button" class="nm-suffix" data-part="Suffix" data-meaning="The –OH group makes this an alcohol." aria-pressed="false">ol</button>
+            </div>
+            <div class="nm-callout" id="nmCallout">
+              <p id="nmHint">Tap any number or part of the name above to inspect its role.</p>
+              <div class="nm-definition" id="nmDefinition" role="status" aria-atomic="true" hidden>
+                <strong></strong>
+                <p></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="nm-samples" aria-label="More examples">
+            <div><span>CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>3</sub></span><b><span class="nm-stem">prop</span><span class="nm-ending">ane</span></b></div>
+            <div><span>CH<sub>3</sub>–CH=CH<sub>2</sub></span><b><span class="nm-stem">prop</span><span class="nm-ending">ene</span></b></div>
+            <div><span>CH<sub>3</sub>–CH<sub>2</sub>–OH</span><b><span class="nm-stem">eth</span><span class="nm-ending">an</span><span class="nm-suffix">ol</span></b></div>
+            <div><span>CH<sub>3</sub>–CH(CH<sub>3</sub>)–CH<sub>3</sub></span><b><span class="nm-prefix">2-methyl</span><span class="nm-stem">prop</span><span class="nm-ending">ane</span></b></div>
+            <div><span>CH<sub>3</sub>–CH<sub>2</sub>–Br</span><b><span class="nm-prefix">bromo</span><span class="nm-stem">eth</span><span class="nm-ending">ane</span></b></div>
+            <div><span>CH<sub>3</sub>–CH(OH)–CH<sub>3</sub></span><b><span class="nm-stem">prop</span><span class="nm-ending">an</span><span class="nm-suffix">-2-ol</span></b></div>
+          </div>
+
+          <div class="key-note">Every systematic name has a <strong>stem</strong> and a <strong>bond ending</strong>. Prefixes and functional-group suffixes are optional.</div>
+        </section>
+
+        <!-- SLIDE 2 -->
+        <section class="slide nm-intro" data-slide-id="slide_2" data-badge="Stepwise Naming" data-title="From propane to a branched alcohol">
+          <div class="nm-choices" role="group" aria-label="Build the structure">
+            <button type="button" class="touch-btn choice-btn" data-build="0" aria-pressed="true">1 · Straight chain</button>
+            <button type="button" class="touch-btn choice-btn" data-build="1" aria-pressed="false">2 · Add –OH</button>
+            <button type="button" class="touch-btn choice-btn" data-build="2" aria-pressed="false">3 · Add a methyl branch</button>
+          </div>
+          <div class="nm-map" aria-live="polite">
+            <div class="nm-structure-stage" data-structure></div>
+            <div class="nm-whole" data-built-name></div>
+            <p class="nm-build-note" data-build-note></p>
+          </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide nm-intro" data-slide-id="slide_3" data-badge="Parent Chains" data-title="Carbon stems from meth- to dec-">
+          <p class="slide-lead">Select a stem to see its straight-chain alkane. Stems 1–6 are core AS Level; 7–10 are extension.</p>
+          <div class="nm-stems" id="nmStems" role="group" aria-label="Number of carbons and stem"></div>
+          <div class="nm-chain-view" aria-live="polite">
+            <div class="nm-chain-formula" data-chain-formula></div>
+            <strong class="nm-chain-name" data-chain-name></strong>
+          </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide nm-intro" data-slide-id="slide_4" data-badge="Alkanes" data-title="Naming alkanes from straight chains to branched chains">
+          <div class="nm-choices" role="group" aria-label="Alkane examples">
+            <button type="button" class="touch-btn choice-btn" data-family="0" aria-pressed="true">1 · Straight chains</button>
+            <button type="button" class="touch-btn choice-btn" data-family="1" aria-pressed="false">2 · One branch</button>
+            <button type="button" class="touch-btn choice-btn" data-family="2" aria-pressed="false">3 · Two branches</button>
+          </div>
+          <p class="slide-lead" data-alkane-rule></p>
+          <div class="nm-alkanes" id="nmAlkanes" aria-live="polite"></div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide" data-slide-id="slide_5" data-badge="Branched Alkanes" data-title="Repeated and different branches">
+          <p class="slide-lead">Use commas between numbers and hyphens between numbers and words. List different branches alphabetically, ignoring di- and tri-.</p>
+          <div class="nm-pair">
+            <article class="nm-card">
+              <div class="nm-card-head">Three methyl groups</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>C<mark>(CH<sub>3</sub>)<sub>2</sub></mark>CH<mark>(CH<sub>3</sub>)</mark>CH<sub>2</sub>CH<sub>3</sub></div>
+                <h2>2,2,3-trimethylpentane</h2>
+                <p>Two branches attach to carbon 2 and one to carbon 3. The three positions give <strong>2,2,3-</strong>.</p>
+              </div>
+            </article>
+            <article class="nm-card">
+              <div class="nm-card-head">Ethyl and methyl groups</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH<mark>(CH<sub>3</sub>)</mark>CH<mark>(CH<sub>2</sub>CH<sub>3</sub>)</mark>CH<sub>2</sub>CH<sub>3</sub></div>
+                <h2>3-ethyl-2-methylpentane</h2>
+                <p>Number from the left to give 2 and 3. Write <strong>ethyl</strong> before <strong>methyl</strong> because e comes before m.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide" data-slide-id="slide_6" data-badge="Functional Groups" data-title="Alkenes and halogenoalkanes">
+          <p class="slide-lead">For an alkene, choose a chain containing the C=C double bond and give it the lowest possible position before considering branches.</p>
+          <div class="nm-pair">
+            <article class="nm-card">
+              <div class="nm-card-head">Double bond · -ene</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub><mark>CH=CH</mark>CH(CH<sub>3</sub>)CH<sub>3</sub></div>
+                <h2>4-methylpent-2-ene</h2>
+                <p>The double bond starts at carbon 2. The methyl group is on carbon 4.</p>
+              </div>
+            </article>
+            <article class="nm-card">
+              <div class="nm-card-head">Halogen prefix</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH<mark>I</mark>CH<sub>2</sub>CH<sub>3</sub></div>
+                <h2>2-iodobutane</h2>
+                <p>Iodine attaches to carbon 2. The other halogen prefixes are <strong>fluoro-</strong>, <strong>chloro-</strong> and <strong>bromo-</strong>.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide" data-slide-id="slide_7" data-badge="Functional Groups" data-title="Alcohols and diols">
+          <p class="slide-lead">Choose a chain containing the carbon bearing –OH and give the hydroxyl group the lowest possible number.</p>
+          <div class="nm-pair">
+            <article class="nm-card">
+              <div class="nm-card-head">One hydroxyl group</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH<sub>2</sub>CH<mark>(OH)</mark>CH<sub>3</sub></div>
+                <h2>butan-2-ol</h2>
+                <p>Count from the right. Drop the final <strong>e</strong> of butane before adding <strong>-ol</strong>.</p>
+              </div>
+            </article>
+            <article class="nm-card">
+              <div class="nm-card-head">Two hydroxyl groups</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH<sub>2</sub>CH<mark>(OH)</mark>CH<sub>2</sub><mark>OH</mark></div>
+                <h2>butane-1,2-diol</h2>
+                <p>Count from the right to give positions 1 and 2. Keep the <strong>e</strong> of butane before <strong>-diol</strong>.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 8 -->
+        <section class="slide" data-slide-id="slide_8" data-badge="Carbonyls" data-title="Aldehydes and ketones">
+          <p class="slide-lead">Find the carbonyl carbon (C=O) and count it as part of the parent chain. Its neighbours determine the suffix.</p>
+          <div class="nm-pair">
+            <article class="nm-card">
+              <div class="nm-card-head">Aldehyde · -al</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH(CH<sub>3</sub>)<mark>CHO</mark></div>
+                <h2>2-methylpropanal</h2>
+                <p>The –CHO carbon is always carbon 1. The parent chain has three carbons with a methyl branch on carbon 2.</p>
+              </div>
+            </article>
+            <article class="nm-card">
+              <div class="nm-card-head">Ketone · -one</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub><mark>CO</mark>CH<sub>3</sub></div>
+                <h2>pentan-2-one</h2>
+                <p>Number from the right to place the carbonyl carbon at position 2.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 9 -->
+        <section class="slide" data-slide-id="slide_9" data-badge="Acids &amp; Esters" data-title="Carboxylic acids and esters">
+          <p class="slide-lead">Count the carbonyl carbon as carbon 1 of the acid chain. An ester name always has two words.</p>
+          <div class="nm-pair">
+            <article class="nm-card">
+              <div class="nm-card-head">Carboxylic acid · -oic acid</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub><mark>COOH</mark></div>
+                <h2>3-methylbutanoic acid</h2>
+                <p>Count from –COOH to find four carbons in the parent chain and a methyl group on carbon 3.</p>
+              </div>
+            </article>
+            <article class="nm-card">
+              <div class="nm-card-head">Ester · alkyl alkanoate</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH<sub>2</sub>COO<mark>CH<sub>2</sub>CH<sub>3</sub></mark></div>
+                <h2>ethyl propanoate</h2>
+                <p>Name the two-carbon group bonded to the single-bonded oxygen first. The acid side has three carbons including C=O.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 10 -->
+        <section class="slide" data-slide-id="slide_10" data-badge="Nitrogen Groups" data-title="Nitriles and primary amines">
+          <p class="slide-lead">Check whether the functional group adds a carbon atom to the parent chain.</p>
+          <div class="nm-pair">
+            <article class="nm-card">
+              <div class="nm-card-head">Nitrile · -nitrile</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub><mark>C≡N</mark></div>
+                <h2>butanenitrile</h2>
+                <p>The nitrile carbon is carbon 1. Together with the other three carbons, the parent chain has four carbons.</p>
+              </div>
+            </article>
+            <article class="nm-card">
+              <div class="nm-card-head">Primary amine · -amine</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub><mark>NH<sub>2</sub></mark></div>
+                <h2>propan-1-amine</h2>
+                <p>The amino group is on carbon 1 of propane. The alkyl name <strong>propylamine</strong> is also accepted.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 11 -->
+        <section class="slide" data-slide-id="slide_11" data-badge="Multiple Groups" data-title="When a molecule has several functional groups">
+          <p class="slide-lead">The principal functional group sets the suffix and takes priority in numbering. Other groups appear as prefixes.</p>
+          <div class="nm-pair">
+            <article class="nm-card">
+              <div class="nm-card-head">Aldehyde and alcohol</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH<mark>(OH)</mark>CH<sub>2</sub>CHO</div>
+                <h2>3-hydroxybutanal</h2>
+                <p>The aldehyde takes priority. Count from –CHO and use <strong>hydroxy-</strong> for the –OH on carbon 3.</p>
+              </div>
+            </article>
+            <article class="nm-card">
+              <div class="nm-card-head">Carboxylic acid and amine</div>
+              <div class="nm-card-body">
+                <div class="nm-formula">CH<sub>3</sub>CH<mark>(NH<sub>2</sub>)</mark>COOH</div>
+                <h2>2-aminopropanoic acid</h2>
+                <p>The carboxyl carbon is carbon 1. Use <strong>amino-</strong> for the –NH<sub>2</sub> group on carbon 2.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 12 -->
+        <section class="slide" data-slide-id="slide_12" data-badge="Practice 1" data-title="Practice 1: Name the molecule">
+          <div class="nm-practice" data-nm-practice="name">
+            <div class="practice-toolbar">
+              <strong class="practice-progress" data-count aria-live="polite">Question 1 of 15</strong>
+              <span class="practice-prompt">Give the systematic IUPAC name of the compound shown.</span>
+              <button type="button" class="touch-btn secondary-btn" data-restart>Restart ↺</button>
+            </div>
+            <div class="nm-board">
+              <div class="nm-board-formula" data-question></div>
+              <div class="nm-answer" hidden aria-live="polite">
+                <h2></h2>
+                <p></p>
+              </div>
+            </div>
+            <div class="practice-actions">
+              <button type="button" class="touch-btn secondary-btn" data-back disabled>← Previous</button>
+              <button type="button" class="touch-btn primary-btn" data-check>Check Answer</button>
+              <button type="button" class="touch-btn secondary-btn" data-next>Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 13 -->
+        <section class="slide" data-slide-id="slide_13" data-badge="Practice 2" data-title="Practice 2: Draw the molecule">
+          <div class="nm-practice" data-nm-practice="draw">
+            <div class="practice-toolbar">
+              <strong class="practice-progress" data-count aria-live="polite">Question 1 of 7</strong>
+              <span class="practice-prompt">Write or sketch the structural formula on paper, then check your answer.</span>
+              <button type="button" class="touch-btn secondary-btn" data-restart>Restart ↺</button>
+            </div>
+            <div class="nm-board">
+              <div class="nm-board-formula" data-question></div>
+              <div class="nm-answer" hidden aria-live="polite">
+                <h2></h2>
+                <p></p>
+              </div>
+            </div>
+            <div class="practice-actions">
+              <button type="button" class="touch-btn secondary-btn" data-back disabled>← Previous</button>
+              <button type="button" class="touch-btn primary-btn" data-check>Check Answer</button>
+              <button type="button" class="touch-btn secondary-btn" data-next>Next →</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

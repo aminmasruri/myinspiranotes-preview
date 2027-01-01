@@ -7,9 +7,9 @@
 
 ## Current handoff
 
-- 2026-12-31 · Antigravity · **Idle**
-- Restored the realistic cell/mitochondrion graphic (optimized inline JPEG data URI, ~80 KB) and all four full-fidelity live animations (Glycolysis, Link Reaction, and Krebs Cycle carbon-bead step-by-step molecular animations with `▶ Step-by-Step` auto-walk, plus the live 12-coenzyme causal Oxidative Phosphorylation ETC & Rotary F₀F₁ ATP Synthase / Zoom animations, and CSS flow/pulse/spinner effects) in `moodle-presentations/aerobic-respiration/` and rebuilt `moodle-presentations/aerobic-respiration.zip` (207 KB, 8 slides).
-- All 3 Moodle **MyInspiraPresentation** ZIPs (`representing-organic-molecules.zip`, `introducing-functional-groups.zip`, `aerobic-respiration.zip`) use the clean frameless title header, have no bottom navigation bar, pass strict 4-file ZIP-root packaging, `inspira.json` schema, v1 `MessageChannel` bridge, offline/security checks, and `node --check` syntax validation. No blockers. Await the next request.
+- 2027-01-01 · Antigravity · **Idle**
+- Added the 13-slide **Naming Organic Molecules** Moodle **MyInspiraPresentation** package (`moodle-presentations/naming-organic-molecules/` + `moodle-presentations/naming-organic-molecules.zip`, 11.7 KB) covering interactive name anatomy (`2-chloropropan-1-ol` with scale-aware anchored callouts), stepwise propane-to-branched-alcohol substitution builder, `meth-` to `dec-` stem explorer, straight & branched alkane comparisons, all functional-group naming rules (alkenes, halogenoalkanes, alcohols/diols, aldehydes/ketones, carboxylic acids/esters, nitriles/amines, multi-group priority), and two-way practice (15 naming + 7 drawing questions).
+- All 4 Moodle **MyInspiraPresentation** ZIPs in `moodle-presentations/` (`representing-organic-molecules.zip`, `introducing-functional-groups.zip`, `naming-organic-molecules.zip`, `aerobic-respiration.zip`) use the frameless title header, omit bottom navigation, pass strict 4-file ZIP-root packaging, `inspira.json` schema, v1 `MessageChannel` bridge, offline/security checks, and `node --check` syntax validation. No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "entry": "index.html",
+  "aspectRatio": "16:9",
+  "slides": [
+    { "id": "slide_1", "title": "The anatomy of an organic name" },
+    { "id": "slide_2", "title": "From propane to a branched alcohol" },
+    { "id": "slide_3", "title": "Carbon stems from meth- to dec-" },
+    { "id": "slide_4", "title": "Naming alkanes from straight chains to branched chains" },
+    { "id": "slide_5", "title": "Repeated and different branches" },
+    { "id": "slide_6", "title": "Alkenes and halogenoalkanes" },
+    { "id": "slide_7", "title": "Alcohols and diols" },
+    { "id": "slide_8", "title": "Aldehydes and ketones" },
+    { "id": "slide_9", "title": "Carboxylic acids and esters" },
+    { "id": "slide_10", "title": "Nitriles and primary amines" },
+    { "id": "slide_11", "title": "When a molecule has several functional groups" },
+    { "id": "slide_12", "title": "Practice 1: Name the molecule" },
+    { "id": "slide_13", "title": "Practice 2: Draw the molecule" }
+  ]
+}
