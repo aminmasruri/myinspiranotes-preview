@@ -8,7 +8,8 @@
     'slide_4',
     'slide_5',
     'slide_6',
-    'slide_7'
+    'slide_7',
+    'slide_8'
   ];
 
   let currentIndex = 0;
@@ -18,7 +19,6 @@
   const slides = Array.from(document.querySelectorAll('.slide[data-slide-id]'));
   const slideBadge = document.getElementById('slideBadge');
   const slideHeading = document.getElementById('slideHeading');
-  const slideCounter = document.getElementById('slideCounter');
 
   // Responsive fixed 16:9 stage scaling (1600x900)
   function fitStage() {
@@ -37,12 +37,14 @@
     });
 
     const activeSlide = slides[currentIndex];
+    const isTitle = Boolean(activeSlide && activeSlide.dataset.slideKind === 'title');
+    stage.classList.toggle('is-title-slide', isTitle);
     if (activeSlide) {
-      slideBadge.textContent = activeSlide.dataset.badge || 'Functional groups';
+      const secBadge = activeSlide.dataset.badge;
+      slideBadge.textContent = secBadge ? 'AS LEVEL CHEMISTRY · FUNCTIONAL GROUPS · ' + secBadge.toUpperCase() : 'AS LEVEL CHEMISTRY · FUNCTIONAL GROUPS';
       slideHeading.textContent = activeSlide.dataset.title || '';
     }
 
-    slideCounter.textContent = (currentIndex + 1) + ' / ' + slideIds.length;
 
     if (bridgePort) {
       bridgePort.postMessage({

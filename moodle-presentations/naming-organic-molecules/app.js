@@ -14,7 +14,8 @@
     'slide_10',
     'slide_11',
     'slide_12',
-    'slide_13'
+    'slide_13',
+    'slide_14'
   ];
 
   let currentIndex = 0;
@@ -25,7 +26,6 @@
   const slides = Array.from(document.querySelectorAll('.slide[data-slide-id]'));
   const slideBadge = document.getElementById('slideBadge');
   const slideHeading = document.getElementById('slideHeading');
-  const slideCounter = document.getElementById('slideCounter');
 
   function fitStage() {
     currentScale = Math.max(0.2, Math.min(window.innerWidth / 1600, window.innerHeight / 900));
@@ -43,13 +43,15 @@
     });
 
     const activeSlide = slides[currentIndex];
+    const isTitle = Boolean(activeSlide && activeSlide.dataset.slideKind === 'title');
+    stage.classList.toggle('is-title-slide', isTitle);
     if (activeSlide) {
-      slideBadge.textContent = activeSlide.dataset.badge || 'Nomenclature';
+      const secBadge = activeSlide.dataset.badge;
+      slideBadge.textContent = secBadge ? 'AS LEVEL CHEMISTRY · NAMING ORGANIC MOLECULES · ' + secBadge.toUpperCase() : 'AS LEVEL CHEMISTRY · NAMING ORGANIC MOLECULES';
       slideHeading.textContent = activeSlide.dataset.title || '';
     }
 
-    slideCounter.textContent = (currentIndex + 1) + ' / ' + slideIds.length;
-    if (currentIndex === 0) alignDefinition();
+    if (currentIndex === 1) alignDefinition();
 
     if (bridgePort) {
       bridgePort.postMessage({

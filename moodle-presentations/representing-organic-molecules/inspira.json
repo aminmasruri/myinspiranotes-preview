@@ -3,12 +3,37 @@
   "entry": "index.html",
   "aspectRatio": "16:9",
   "slides": [
-    { "id": "slide_1", "title": "Six ways to represent organic molecules" },
-    { "id": "slide_2", "title": "Worked example: pentane and 2-methylbutane" },
-    { "id": "slide_3", "title": "Worked example: propene" },
-    { "id": "slide_4", "title": "Worked examples: atoms other than carbon" },
-    { "id": "slide_5", "title": "General and empirical formulae" },
-    { "id": "slide_6", "title": "Practice: convert organic formulae" },
-    { "id": "slide_7", "title": "Exam-style quick check" }
+    {
+      "id": "slide_1",
+      "title": "Representing Organic Molecules"
+    },
+    {
+      "id": "slide_2",
+      "title": "Six ways to represent organic molecules"
+    },
+    {
+      "id": "slide_3",
+      "title": "Worked example: pentane and 2-methylbutane"
+    },
+    {
+      "id": "slide_4",
+      "title": "Worked example: propene"
+    },
+    {
+      "id": "slide_5",
+      "title": "Worked examples: atoms other than carbon"
+    },
+    {
+      "id": "slide_6",
+      "title": "General and empirical formulae"
+    },
+    {
+      "id": "slide_7",
+      "title": "Practice: convert organic formulae"
+    },
+    {
+      "id": "slide_8",
+      "title": "Exam-style quick check"
+    }
   ]
 }

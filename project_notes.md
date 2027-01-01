@@ -8,8 +8,11 @@
 ## Current handoff
 
 - 2027-01-01 · Antigravity · **Idle**
-- Added the 13-slide **Naming Organic Molecules** Moodle **MyInspiraPresentation** package (`moodle-presentations/naming-organic-molecules/` + `moodle-presentations/naming-organic-molecules.zip`, 11.7 KB) covering interactive name anatomy (`2-chloropropan-1-ol` with scale-aware anchored callouts), stepwise propane-to-branched-alcohol substitution builder, `meth-` to `dec-` stem explorer, straight & branched alkane comparisons, all functional-group naming rules (alkenes, halogenoalkanes, alcohols/diols, aldehydes/ketones, carboxylic acids/esters, nitriles/amines, multi-group priority), and two-way practice (15 naming + 7 drawing questions).
-- All 4 Moodle **MyInspiraPresentation** ZIPs in `moodle-presentations/` (`representing-organic-molecules.zip`, `introducing-functional-groups.zip`, `naming-organic-molecules.zip`, `aerobic-respiration.zip`) use the frameless title header, omit bottom navigation, pass strict 4-file ZIP-root packaging, `inspira.json` schema, v1 `MessageChannel` bridge, offline/security checks, and `node --check` syntax validation. No blockers. Await the next request.
+- Updated all 4 Moodle **MyInspiraPresentation** packages in `moodle-presentations/` (`representing-organic-molecules.zip` 8 slides, `introducing-functional-groups.zip` 8 slides, `naming-organic-molecules.zip` 14 slides, `aerobic-respiration.zip` 9 slides):
+  - Removed outer stage borders, border-radius, box-shadow, and dark letterbox background (pure `#ffffff` flush canvas so no side borders truncate inside Moodle).
+  - Added a dedicated Bauhaus geometric **Title Slide (`slide_1`)** to every deck (soft rose pill eyebrow, large deep-navy title, concise subtitle, top-right geometric grid/arc pattern, and bottom hairline + terracotta accent bar).
+  - Updated all content slide headers to match the same theme (soft light-blue pill eyebrow, crisp deep-navy title, and compact top-right geometric corner motif, with no bottom navigation bar).
+- Rebuilt and validated all 4 ZIP-root packages (exact 4 files, strict `inspira.json` schema, slide ID parity, shifted Aerobic Respiration hotspot indices & Naming callout index, v1 `MessageChannel` bridge, offline/security compliance, and `node --check`). No blockers. Await the next request.
 
 ## Switch prompt for Codex or Antigravity
 

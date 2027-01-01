@@ -749,3 +749,160 @@ button {
   outline: 4px solid #dfb228;
   outline-offset: 2px;
 }
+/* === Borderless Seamless Stage & Bauhaus Title / Header Theme === */
+html, body, .viewport-shell {
+  background: #ffffff !important;
+}
+
+.deck-stage {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #ffffff !important;
+}
+
+.deck-stage.is-title-slide .deck-header {
+  display: none !important;
+}
+
+.deck-stage.is-title-slide .slides-container {
+  padding: 0 !important;
+}
+
+.deck-header {
+  position: relative;
+  padding: 26px 44px 16px !important;
+  background: #ffffff !important;
+  border-bottom: none !important;
+  display: flex;
+  align-items: flex-start !important;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.header-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px !important;
+  min-width: 0;
+  max-width: 1240px;
+  z-index: 1;
+}
+
+.slide-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: #e8f3fa;
+  color: #20719c !important;
+  font-size: 14px !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.slide-heading {
+  font-size: 38px !important;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0e2d44 !important;
+}
+
+.header-pattern-svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 260px;
+  height: 116px;
+  pointer-events: none;
+}
+
+.slides-container {
+  padding: 10px 44px 28px !important;
+  background: #ffffff !important;
+}
+
+/* Full-Bleed Title Slide */
+.title-slide {
+  position: relative;
+  padding: 64px 76px 52px;
+  justify-content: space-between;
+  background: #ffffff;
+}
+
+.title-pattern-svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 480px;
+  height: 480px;
+  pointer-events: none;
+}
+
+.title-hero {
+  margin-top: auto;
+  margin-bottom: auto;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  z-index: 1;
+}
+
+.title-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #f9e8f0;
+  color: #a83b6e;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.title-main {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #102a42;
+}
+
+.title-subtitle {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.48;
+  color: #52687a;
+  max-width: 860px;
+}
+
+.title-bottom-bar {
+  width: 100%;
+  height: 6px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  z-index: 1;
+}
+
+.title-bar-line {
+  flex: 1;
+  height: 2.5px;
+  background: #6c8499;
+}
+
+.title-bar-accent {
+  width: 140px;
+  height: 7px;
+  border-radius: 999px;
+  background: #cc6b3d;
+}
