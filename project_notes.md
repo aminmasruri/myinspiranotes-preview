@@ -8,11 +8,9 @@
 ## Current handoff
 
 - 2027-01-02 · Antigravity · **Idle**
-- Prepared full multi-tool handoff infrastructure for sharing work between **Antigravity** and **Grok Build** (and Codex):
-  - Created `moodle-presentations/SPEC.md` with the complete Moodle **MyInspiraPresentation** packaging/security rules, `inspira.json` schema, v1 `MessageChannel` bridge, Bauhaus geometric Title Slide & Content Header design system, asset/animation preservation rules, and a live 13-lesson conversion tracker (4 done: `representing-organic-molecules`, `introducing-functional-groups`, `naming-organic-molecules`, `aerobic-respiration`; 9 pending).
-  - Created `scripts/pack_moodle_presentations.py` so any tool can zip and validate one or all packages under `moodle-presentations/` with a single command.
-  - Updated `AGENTS.md` and `project_notes.md` with Grok Build handoff instructions and universal switch prompt.
-- Verified `python scripts/pack_moodle_presentations.py` passes on all 4 existing Moodle ZIPs. No blockers. Await the next request.
+- Built the 7-slide **Extraction of Iron (Blast Furnace)** Moodle **MyInspiraPresentation** package (`moodle-presentations/extraction-of-iron/` + `moodle-presentations/extraction-of-iron.zip`, 14.7 KB) matching the borderless white Bauhaus title/header theme:
+  - Reactivity series vs carbon & hematite ore, 4 raw materials (hematite, coke, limestone, hot air), interactive animated blast furnace zone explorer (`~1900 °C` bottom, `~1000 °C` middle, `~600 °C` top) with syllabus clarity note, 3-step reduction equations with interactive Oxidation/Reduction highlighter, limestone thermal decomposition & acid–base slag formation with density-layer visual, and a 6-question exam check.
+- Validated via `python scripts/pack_moodle_presentations.py extraction-of-iron` (`PASS`) and updated the tracker in `moodle-presentations/SPEC.md` (5 Moodle ZIPs Done, 9 repo lessons Pending). No blockers. Await the next request.
 
 ## Switch prompt for Antigravity, Grok Build, or Codex
 

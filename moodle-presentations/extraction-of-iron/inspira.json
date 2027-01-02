@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "entry": "index.html",
+  "aspectRatio": "16:9",
+  "slides": [
+    { "id": "slide_1", "title": "Extraction of Iron" },
+    { "id": "slide_2", "title": "Why carbon? Reactivity series and iron ore" },
+    { "id": "slide_3", "title": "Raw materials fed into the blast furnace" },
+    { "id": "slide_4", "title": "Inside the blast furnace: zones and conditions" },
+    { "id": "slide_5", "title": "Reduction reactions and balanced equations" },
+    { "id": "slide_6", "title": "Removing impurities: limestone and slag formation" },
+    { "id": "slide_7", "title": "Exam-style quick check" }
+  ]
+}
