@@ -7,16 +7,16 @@
 
 ## Current handoff
 
-- 2027-01-01 · Antigravity · **Idle**
-- Updated all 4 Moodle **MyInspiraPresentation** packages in `moodle-presentations/` (`representing-organic-molecules.zip` 8 slides, `introducing-functional-groups.zip` 8 slides, `naming-organic-molecules.zip` 14 slides, `aerobic-respiration.zip` 9 slides):
-  - Removed outer stage borders, border-radius, box-shadow, and dark letterbox background (pure `#ffffff` flush canvas so no side borders truncate inside Moodle).
-  - Added a dedicated Bauhaus geometric **Title Slide (`slide_1`)** to every deck (soft rose pill eyebrow, large deep-navy title, concise subtitle, top-right geometric grid/arc pattern, and bottom hairline + terracotta accent bar).
-  - Updated all content slide headers to match the same theme (soft light-blue pill eyebrow, crisp deep-navy title, and compact top-right geometric corner motif, with no bottom navigation bar).
-- Rebuilt and validated all 4 ZIP-root packages (exact 4 files, strict `inspira.json` schema, slide ID parity, shifted Aerobic Respiration hotspot indices & Naming callout index, v1 `MessageChannel` bridge, offline/security compliance, and `node --check`). No blockers. Await the next request.
+- 2027-01-02 · Antigravity · **Idle**
+- Prepared full multi-tool handoff infrastructure for sharing work between **Antigravity** and **Grok Build** (and Codex):
+  - Created `moodle-presentations/SPEC.md` with the complete Moodle **MyInspiraPresentation** packaging/security rules, `inspira.json` schema, v1 `MessageChannel` bridge, Bauhaus geometric Title Slide & Content Header design system, asset/animation preservation rules, and a live 13-lesson conversion tracker (4 done: `representing-organic-molecules`, `introducing-functional-groups`, `naming-organic-molecules`, `aerobic-respiration`; 9 pending).
+  - Created `scripts/pack_moodle_presentations.py` so any tool can zip and validate one or all packages under `moodle-presentations/` with a single command.
+  - Updated `AGENTS.md` and `project_notes.md` with Grok Build handoff instructions and universal switch prompt.
+- Verified `python scripts/pack_moodle_presentations.py` passes on all 4 existing Moodle ZIPs. No blockers. Await the next request.
 
-## Switch prompt for Codex or Antigravity
+## Switch prompt for Antigravity, Grok Build, or Codex
 
-> Continue MyInspiraNotes in this workspace. Read AGENTS.md and project_notes.md first. Check git status -sb, staged and unstaged diffs, untracked files and recent commits. Reconcile the current handoff with the working tree and preserve existing edits. Resume any unfinished task from its next step. If idle, wait for my next request. Keep the handoff current and follow the repository’s verification, commit and push instructions.
+> Continue MyInspiraNotes in this workspace. Read `AGENTS.md`, `project_notes.md`, and `moodle-presentations/SPEC.md` first. Run `git status -sb`, check staged/unstaged diffs, untracked files, and recent commits (`git log -n 5 --oneline`). Reconcile the current handoff with the working tree and preserve existing work. If converting lessons to Moodle MyInspiraPresentation, follow `moodle-presentations/SPEC.md` strictly, match the borderless white Bauhaus title/header style of the existing packages in `moodle-presentations/`, preserve all original graphics (inline base64 JPEG) and animations, run `python scripts/pack_moodle_presentations.py <slug>`, update the tracker in `moodle-presentations/SPEC.md` and the handoff in `project_notes.md`, then commit and push to `origin main`. If idle, wait for my next request.
 
 ## 1. Project Overview & Architecture (v2 Modular Multi-Science Platform)
 

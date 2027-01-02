@@ -1,8 +1,9 @@
 # AGENTS.md — MyInspiraNotes Shared Agent Instructions
 
-This file defines the project rules, modular architecture, design preferences, and workflow conventions for all AI coding tools working in this repository (e.g., Antigravity, Codex).
+This file defines the project rules, modular architecture, design preferences, and workflow conventions for all AI coding tools working in this repository (e.g., Antigravity, Grok Build, Codex).
 
 For recent history and current status, also read `project_notes.md`.
+For Moodle **MyInspiraPresentation** HTML5 packages (`moodle-presentations/`), also read `moodle-presentations/SPEC.md` and run `python scripts/pack_moodle_presentations.py` after any edits.
 
 ---
 
@@ -13,6 +14,7 @@ For recent history and current status, also read `project_notes.md`.
 - **Frontend App Shell:** Plain HTML5 (`index.html`), CSS3 (`styles.css`), and vanilla JavaScript (`app.js`), plus catalog/store files `data/site-data.json` & `data/site-data.js`.
 - **Modular Lesson Packages (`lessons/`):** Self-contained, lazy-loaded folders (`lessons/<igcse|alevel>/<subject>/<topic>/<lesson-slug>/`) so `index.html` and `app.js` never bloat as hundreds of lessons are added.
 - **Standalone Authoring Kit (`lesson-starter-template/`):** Copy-anywhere starter folder with `preview.html`, `lesson.json`, `slides.html`, and `lesson.js` for building lessons separately and uploading as a `.zip`.
+- **Moodle MyInspiraPresentation Packages (`moodle-presentations/`):** Standalone, 100% offline 4-file ZIP-root HTML5 decks (`index.html`, `styles.css`, `app.js`, `inspira.json`) built to `moodle-presentations/SPEC.md` and packed/validated via `python scripts/pack_moodle_presentations.py`.
 - **Portable Host Security Pack (`deploy-host-template/`):** Host-agnostic PHP + `.htaccess` teacher login gate and `/lessons/` download blocker (plus `_headers` for edge hosts) for moving off temporary GitHub hosting to any standard web host.
 - **Local CMS & Dev Server (offline only, `.gitignore`d):** `cms.html`, `cms.css`, `cms.js`, `server.py`, `start_cms.bat`.
 - **No build step / no npm:** Do not introduce bundlers, Node frameworks, or external runtime CDN dependencies unless explicitly requested.
@@ -104,7 +106,7 @@ All new lessons across IGCSE and AS & A Level Biology, Chemistry, and Physics MU
 - **Git & Multi-Tool Hygiene:**
   - Remote: `origin` -> `https://github.com/aminmasruri/myinspiranotes-preview.git` (`main` branch).
   - Run `git status` before and after edits.
-  - **Auto-commit & push:** After every completed change, stage, commit with a clear descriptive message, and `git push origin main`. Update `project_notes.md` after notable milestones or new lessons so switching between Antigravity and Codex stays seamless.
+  - **Auto-commit & push:** After every completed change, stage, commit with a clear descriptive message, and `git push origin main`. Update `project_notes.md` (and the conversion tracker in `moodle-presentations/SPEC.md` when adding Moodle packages) after notable milestones so switching between Antigravity, Grok Build, and Codex stays seamless.
   - Never edit files with two AI tools simultaneously.
   - At session start, compare the current handoff in `project_notes.md` with `git status -sb`, staged and unstaged diffs, and recent commits. Preserve existing work.
   - Replace the current handoff at meaningful checkpoints, when blocked, before pausing or switching tools, and at completion. Record the date, tool, goal, affected files, decisions, checks run or pending, blockers and next action. Mark completed work idle. Keep milestone history below and include the update in the same commit as completed work. Leave unfinished edits visible locally for the next tool.
